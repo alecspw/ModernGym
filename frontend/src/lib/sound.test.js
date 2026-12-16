@@ -172,6 +172,21 @@ describe('unlock from a tap', () => {
   })
 })
 
+describe('prepareAudio warm-up on the first gesture', () => {
+  it('creates and resumes the context on the first pointerdown, once, before any tick', () => {
+    window.requestIdleCallback = () => 0   // the idle path never fires here
+    sound.prepareAudio(true)
+    expect(FakeCtx.instances).toHaveLength(0)
+    document.dispatchEvent(new Event('pointerdown'))
+    expect(FakeCtx.instances).toHaveLength(1)
+    expect(ctx().state).toBe('running')
+    document.dispatchEvent(new Event('pointerdown'))
+    expect(FakeCtx.instances).toHaveLength(1)
+    expect(ctx().resumes).toBe(1)
+    delete window.requestIdleCallback
+  })
+})
+
 describe('play on silent (Settings switch, WebKit only)', () => {
   it('is offered on an iPhone with the audio-session API', () => {
     expect(sound.playOnSilentSupported()).toBe(true)

@@ -201,7 +201,18 @@ export function prepareAudio(enabled) {
   if (!enabled || typeof window === 'undefined' || !(window.AudioContext || window.webkitAudioContext)) return
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 200))
   idle(() => { try { if (!audioCtx || audioCtx.state === 'closed') ctxFor() } catch (e) { /* */ } })
+  // First touch anywhere: create + resume inside that gesture (iOS), so the tick's beep never pays for it.
+  if (warmArmed) return
+  warmArmed = true
+  const go = () => {
+    warmArmed = false
+    document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true)
+    unlock(true)
+  }
+  document.addEventListener('pointerdown', go, { capture: true, passive: true })
+  document.addEventListener('keydown', go, { capture: true, passive: true })
 }
+let warmArmed = false
 
 export function unlock(enabled) {
   if (!enabled) return

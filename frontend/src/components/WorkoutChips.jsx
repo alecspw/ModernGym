@@ -27,7 +27,10 @@ export default function WorkoutChips({ entries, cur, onPick }) {
   useEffect(() => {
     const el = strip.current
     const chip = el?.querySelector?.('[aria-current]')
-    if (chip) revealChip(el, chip)
+    if (!chip) return
+    // Geometry is read in a frame of its own, not inside the commit that just wrote the DOM.
+    const id = (globalThis.requestAnimationFrame || setTimeout)(() => revealChip(el, chip))
+    return () => (globalThis.cancelAnimationFrame || clearTimeout)(id)
   }, [curKey, chips.length])
   if (!chips.length) return null
   return <nav ref={strip} className="chips wchips" aria-label={t('Exercises in this workout')}>
