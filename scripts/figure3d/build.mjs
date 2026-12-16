@@ -140,7 +140,7 @@ function inferParams(n, e, textLow, pattern) {
   if (variant) p.variant = variant;
   if (pattern === 'squat' && /machine/.test(e.equipment)) { // hack squat sled vs pendulum / belt squat (patterns.js squat)
     const mk = e.machineKind || '';
-    const m = /pendulum/.test(n) || mk === 'squat-machine' ? 'pendulum' : /\bbelt\b/.test(n) || mk === 'belt-squat' ? 'belt' : /hack/.test(n) || mk === 'hack-squat' ? 'hack' : null;
+    const m = /pendulum/.test(n) || mk === 'squat-machine' ? 'pendulum' : /\bbelt\b/.test(n) || mk === 'belt-squat' ? 'belt' : /hack|v-?squat/.test(n) || mk === 'hack-squat' ? 'hack' : null;
     if (m) p.machine = m;
   }
   if (/\bkneeling|\bhalf kneeling|\bon (your )?knees|\ball fours|\bquadruped/.test(n)) p.position = 'kneeling';
