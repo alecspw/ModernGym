@@ -11,7 +11,7 @@ import { STARTER_PLANS } from './starter-plans.js';
 
 export const FORMAT = 'opengym-routines';
 export const FORMAT_VERSION = 1;
-export const DEFAULT_INDEX_URL = 'https://opengym.ch/routines/index.json';
+export { DEFAULT_INDEX_URL } from './routine-index-url.js';
 export const MAX_ENTRIES = 500;
 export const MAX_SESSIONS = 7;
 export const MAX_EXERCISES = 20;

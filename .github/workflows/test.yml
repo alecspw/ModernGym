@@ -175,6 +175,11 @@ jobs:
       - name: Bundle size
         run: node scripts/bundle-size.mjs --out bundle-size.json
         working-directory: frontend
+      # What loads before Home: the entry, its preloads and CSS, gzipped. Also keeps the routines
+      # catalogue (library-data) out of that path (scripts/check-startup-budget.mjs).
+      - name: Startup budget
+        run: node scripts/check-startup-budget.mjs
+        working-directory: frontend
       - name: Locale packs are in sync
         run: node scripts/check-locales.mjs
         working-directory: frontend
