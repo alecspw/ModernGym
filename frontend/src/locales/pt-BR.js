@@ -4590,6 +4590,14 @@ export const PT_BR_OVERRIDES = {
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta e mais",
   "I’ll build my own": "Eu monto o meu",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "A figura 3D gasta um pouco mais de bateria do celular enquanto é preparada. Vale a partir do próximo treino.",
+  // --- Redesign (P6) ---
+  "Pick a plan": "Escolha um plano",
+  "Your basics": "O básico sobre você",
+  "Sign in with a passkey": "Entrar com uma chave de acesso",
+  "Other ways to sign in": "Outras formas de entrar",
+  "Connect my server": "Conectar meu servidor",
+  "Your training log. Your data.": "Seu registro de treino. Seus dados.",
+  "Remove from workout": "Remover do treino",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }
