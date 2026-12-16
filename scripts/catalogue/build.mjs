@@ -39,9 +39,9 @@ const rows = exercises
   .map(e => {
     const row = {
       id: e.id, n: e.name, bp: e.bodyPart, eq: e.equipment, tg: e.target,
-      mg: e.secondaryMuscles[0] || '', sm: e.secondaryMuscles,
-      img: e.id + '.webp', gif: e.id + '.mp4',
+      sm: e.secondaryMuscles,
     }
+    // mg, img and gif are derived at load (see EXPAND below).
     if (e.category) row.cat = e.category
     if (e.machineKind) row.mk = e.machineKind
     if (e.hold) row.hd = 1
@@ -64,7 +64,10 @@ const alias = Object.fromEntries(exercises.filter(e => e.variantOf).map(e => [e.
 // string about a third faster than the same data as code (V8: ~300 -> ~190 ms for EXDB on pve),
 // and EXDB is parsed on every start of the app.
 const jsonLiteral = v => "JSON.parse('" + JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + "')"
-files['frontend/src/lib/exercises-data.js'] = header + 'export const EXDB=' + jsonLiteral(rows) + '\n' +
+// Each row omits mg/img/gif (always sm[0], id.webp, id.mp4); this puts them back so every consumer
+// of EXDB sees the full shape.
+const EXPAND = '.map(r=>({id:r.id,n:r.n,bp:r.bp,eq:r.eq,tg:r.tg,mg:r.sm[0]||\'\',sm:r.sm,img:r.id+\'.webp\',gif:r.id+\'.mp4\',...r}))'
+files['frontend/src/lib/exercises-data.js'] = header + 'export const EXDB=' + jsonLiteral(rows) + EXPAND + '\n' +
   'export const EXALIAS=' + jsonLiteral(alias) + '\n'
 
 const muscleMap = {}
