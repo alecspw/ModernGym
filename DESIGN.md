@@ -246,7 +246,8 @@ indicator, with a pill under the selected tab that slides (transform only). The 
 toast, the bulk bar and back-to-top are capsules too. Top bars are transparent, a scroll-edge scrim
 under the status bar and the pinned headers, with glass capsule buttons: the back or minimise button
 alone, and each group of actions sharing one capsule (`.hdr-actions`; the workout's devices, more
-and Finish; Stats' report and history), so a group blurs once, not per button. Stats' section tabs
+and Finish; Stats' report and history), so a group blurs once, not per button. The sync status icon (`SyncIcon`) is the first button of the capsule on the five tab
+screens; its red or yellow trouble fill is a flat circle inside the capsule, never a second glass. Stats' section tabs
 are a glass capsule with a pill thumb. A sheet's top (grabber and title) is glass; from 64px down it
 is solid, since its body is content.
 
