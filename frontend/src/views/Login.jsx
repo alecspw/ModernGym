@@ -9,6 +9,8 @@ import { useState, useRef, useEffect } from 'react'
 import BrandLogo from '../components/BrandLogo.jsx'
 import LanguageChip from '../components/LanguageChip.jsx'
 import { Button, Segmented } from '../components/ui.jsx'
+import OtherWays from '../components/OtherWays.jsx'
+import '../components/Onboarding.css'
 import { askAddDeviceData } from '../sheets.jsx'
 import { passwordOn, PasswordRegisterForm, openPasswordSignIn } from '../components/PasswordAuth.jsx'
 import { openDeviceLinkRedeem } from '../components/Passkeys.jsx'
@@ -83,18 +85,14 @@ export default function Login() {
   const label = oidcLabel(config)
   const [ssoBack] = useState(() => oidcArrival()?.error || null)
   const [leaving, setLeaving] = useState(false)
-  const [adminWay, setAdminWay] = useState(false)
   useEffect(() => { if (ssoBack) clearOidcArrival() }, [ssoBack])
   // Back from the provider with the browser's back button: the page comes out of the cache as it
   // was left, so the button wakes up again.
   useEffect(() => { const f = () => setLeaving(false); window.addEventListener('pageshow', f); return () => window.removeEventListener('pageshow', f) }, [])
   const ssoGo = () => { setLeaving(true); startWebSignIn() }
-  const ssoButton = sso && <>
-    <Button variant="primary" icon="shield" onClick={ssoGo} disabled={leaving} aria-busy={leaving || undefined}>
-      {leaving ? t('Off to {0}…', label) : t('Sign in with {0}', label)}
-    </Button>
-    <div style={{ height: 10 }} />
-  </>
+  const ssoButton = sso && <Button variant="primary" icon="shield" onClick={ssoGo} disabled={leaving} aria-busy={leaving || undefined}>
+    {leaving ? t('Off to {0}…', label) : t('Sign in with {0}', label)}
+  </Button>
   const ssoNote = ssoBack && ssoBack !== 'cancelled' && <div className="card small" role="alert" style={{ textAlign: 'start', marginBottom: 14, color: 'var(--red)' }}>{oidcErrorText(ssoBack, label)}</div>
   const signIn = async () => {
     try { const u = await passkeyLogin(); setUser(u, { adopt: true }); await adoptProfile(askAddDeviceData); useUI.getState().toast(t('Welcome back, {0}', u.name)) }
@@ -104,79 +102,72 @@ export default function Login() {
     {/* #1037: the language before anything else, in the corner where it stays out of the way. */}
     <LanguageChip />
     {/* The official lockup (assets/logo), not an icon from the app's set. */}
-    <h1 style={{ margin: '0 0 10px', display: 'flex', justifyContent: 'center' }}><BrandLogo size={36} /></h1>
+    <h1 className="ob-brand"><BrandLogo size={36} /></h1>
   </>
   // The server ended this browser's session: say so where the way back in is, not in a banner.
   const authLine = sync?.status === 'auth' && <div className="muted small" role="status" style={{ marginBottom: 14 }}>{connectionView(sync).banner}</div>
-  const wrap = { display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '78vh', textAlign: 'center' }
+  const guestButton = canGuest && <Button variant="ghost" className="dim" onClick={() => setGuest(true)}>{t('Continue as guest')}</Button>
+  const tag = <p className="ob-tag">{t('Your training log. Your data.')}</p>
 
   // Demo build: no backend to sign in against — the only way in is the local guest profile.
   if (DEMO) return (
-    <div className="narrow" style={wrap}>
+    <div className="narrow ob">
       {head}
-      <div className="muted" style={{ marginBottom: 30 }}>{t('Live demo. Everything stays in this browser.')}</div>
-      <Button variant="primary" icon="play" onClick={() => setGuest(true)}>{t('Start the demo')}</Button>
-      <div className="card small muted" style={{ textAlign: 'start', marginTop: 16 }}>
-        {t('This demo runs entirely in your browser on example data. Nothing is sent anywhere. Passkey sign-in and sync across your devices come with the openGym server, which you get by self-hosting it.')}
-      </div>
-      <div className="dim small" style={{ marginTop: 22, lineHeight: 1.6 }}>
-        <a href={REPO} target="_blank" rel="noopener">{t('Self-host it in a minute →')}</a>
+      <div className="ob-card">
+        {tag}
+        <Button variant="primary" icon="play" onClick={() => setGuest(true)}>{t('Start the demo')}</Button>
+        <div className="card small muted ob-note" style={{ marginTop: 16 }}>
+          {t('This demo runs entirely in your browser on example data. Nothing is sent anywhere. Passkey sign-in and sync across your devices come with the openGym server, which you get by self-hosting it.')}
+        </div>
+        <div className="dim small" style={{ lineHeight: 1.6 }}>
+          <a href={REPO} target="_blank" rel="noopener">{t('Self-host it in a minute →')}</a>
+        </div>
       </div>
     </div>
   )
 
-  if (ssoOnly) return (
-    <div className="narrow" style={wrap}>
-      {head}
-      <div className="muted" style={{ marginBottom: 34 }}>{t('Your workouts. Your weights. Your profile.')}</div>
-      {ssoNote}
-      {authLine}
-      {ssoButton}
-      {canGuest && <Button variant="ghost" className="dim" onClick={() => setGuest(true)}>{t('Continue without account')}</Button>}
-      <div className="dim small" style={{ marginTop: 26, lineHeight: 1.5 }}>{t('This server signs everyone in with {0}. New here? Signing in makes your profile.', label)}</div>
-      {/* The break-glass way: an admin's passkey still works when the provider is down. */}
-      {webauthnOK() && (adminWay
-        ? <><div style={{ height: 14 }} /><Button icon="fingerprint" onClick={signIn}>{t('Sign in with passkey')}</Button></>
-        : <Button variant="ghost" className="dim" onClick={() => setAdminWay(true)} style={{ marginTop: 10 }}>{t('Admin? Use your passkey')}</Button>)}
-    </div>
-  )
+  const canPk = webauthnOK()
+  const pk = variant => <Button key="pk" variant={variant} icon="fingerprint" onClick={signIn}>{t('Sign in with a passkey')}</Button>
+  const pw = variant => <Button key="pw" variant={variant} icon="key" onClick={() => openPasswordSignIn()}>{t('Sign in with password')}</Button>
+  // The one big button: the identity provider where there is one, else a passkey, else (a browser
+  // or address that cannot make passkeys) the password.
+  const primary = sso ? ssoButton : canPk ? pk('primary') : pwOn ? pw('primary') : null
+  const hasAccounts = canPk || pwOn
+  const other = ssoOnly
+    // The break-glass way: an admin's passkey still works when the provider is down.
+    ? [canPk && <Button key="admin" variant="ghost" icon="fingerprint" onClick={signIn}>{t('Admin? Use your passkey')}</Button>]
+    : [
+      sso && canPk && pk(),
+      (sso || canPk) && pwOn && pw(),
+      // Already signed in on another device: a code from there gives this one a passkey of its
+      // own (#95), instead of a new, empty profile.
+      canPk && <Button key="link" variant="ghost" onClick={openDeviceLinkRedeem}>{t('Use a code from your other device')}</Button>,
+      // No device signs you in any more (#584): what to try, and where a recovery code goes.
+      hasAccounts && <Button key="lost" variant="ghost" onClick={openLostAccess}>{t('Lost access?')}</Button>,
+    ]
 
   return (
-    <div className="narrow" style={wrap}>
+    <div className="narrow ob">
       {head}
-      <div className="muted" style={{ marginBottom: 34 }}>{t('Your workouts. Your weights. Your profile.')}</div>
-      {ssoNote}
-      {authLine}
-      {ssoButton}
-      {webauthnOK() ? <>
-        <Button variant={sso ? undefined : 'primary'} icon="fingerprint" onClick={signIn}>{t('Sign in with passkey')}</Button>
-        <div style={{ height: 10 }} />
-        {pwOn && <><Button icon="key" onClick={() => openPasswordSignIn()}>{t('Sign in with password')}</Button><div style={{ height: 10 }} /></>}
-        <Button icon="plusCircle" onClick={register}>{t('Create new profile')}</Button>
-        {/* Already signed in on another device: a code from there gives this one a passkey of
-            its own (#95), instead of a new, empty profile. */}
-        <div style={{ height: 10 }} />
-        <Button variant="ghost" className="dim" icon="qr" onClick={openDeviceLinkRedeem}>{t('Use a code from your other device')}</Button>
-        {/* No device signs you in any more (#584): what to try, and where a recovery code goes. */}
-        <Button variant="ghost" className="dim" onClick={openLostAccess}>{t('Lost access?')}</Button>
-        {canGuest && <div style={{ height: 4 }} />}
-      </> : pwOn ? <>
-        {sso && <div style={{ height: 4 }} />}
-        {/* Plain http on a LAN address, or a browser without passkey support: the password is
-            the way in, and the only way to create a profile from here. */}
-        <div className="card small muted" style={{ textAlign: 'start', marginBottom: 14 }}>{t("This browser doesn't support passkeys. Sign in with your name and password instead.")}</div>
-        <Button variant="primary" icon="key" onClick={() => openPasswordSignIn()}>{t('Sign in with password')}</Button>
-        <div style={{ height: 10 }} />
-        <Button icon="plusCircle" onClick={register}>{t('Create new profile')}</Button>
-        <Button variant="ghost" className="dim" onClick={openLostAccess}>{t('Lost access?')}</Button>
-        {canGuest && <div style={{ height: 10 }} />}
-      </> : sso ? null : <div className="card small muted" style={{ textAlign: 'start' }}>{canGuest
-        ? t("This browser doesn't do passkeys, but you can still use openGym locally on this device.")
-        // Without passkeys and without the guest entrance there is no way in from this browser,
-        // so say that plainly instead of offering a local profile that cannot be created.
-        : t("This browser doesn't support passkeys, and this instance requires an account. Try a browser or device with passkey support.")}</div>}
-      {canGuest && <Button variant="ghost" className="dim" onClick={() => setGuest(true)}>{t('Continue without account')}</Button>}
-      <div className="dim small" style={{ marginTop: 26, lineHeight: 1.5 }}>{pwOn ? t('Passkeys use {0}. A password works too, where passkeys do not.', bio()) : t('Passkeys use {0}. No passwords to remember.', bio())}<br />{t('Each profile keeps its own plan, workouts & body weight.')}</div>
+      <div className="ob-card">
+        {tag}
+        {ssoNote}
+        {authLine}
+        {!ssoOnly && !canPk && pwOn && <div className="card small muted ob-note">{t("This browser doesn't support passkeys. Sign in with your name and password instead.")}</div>}
+        {!ssoOnly && !sso && !hasAccounts && <div className="card small muted ob-note">{canGuest
+          ? t("This browser doesn't do passkeys, but you can still use openGym locally on this device.")
+          // Without passkeys and without the guest entrance there is no way in from this browser,
+          // so say that plainly instead of offering a local profile that cannot be created.
+          : t("This browser doesn't support passkeys, and this instance requires an account. Try a browser or device with passkey support.")}</div>}
+        {primary}
+        {!ssoOnly && hasAccounts && <Button icon="plusCircle" onClick={register}>{t('Create a profile')}</Button>}
+        {guestButton}
+        <OtherWays>{other}</OtherWays>
+      </div>
+      <div className="dim small ob-foot">
+        {ssoOnly ? t('This server signs everyone in with {0}. New here? Signing in makes your profile.', label)
+          : <>{pwOn ? t('Passkeys use {0}. A password works too, where passkeys do not.', bio()) : t('Passkeys use {0}. No passwords to remember.', bio())}<br />{t('Each profile keeps its own plan, workouts & body weight.')}</>}
+      </div>
     </div>
   )
 }

@@ -9,6 +9,8 @@ import { t } from '../lib/i18n.js'
 import BrandLogo from '../components/BrandLogo.jsx'
 import LanguageChip from '../components/LanguageChip.jsx'
 import { Button } from '../components/ui.jsx'
+import OtherWays from '../components/OtherWays.jsx'
+import '../components/Onboarding.css'
 import { askAddDeviceData } from '../sheets.jsx'
 import { normalizeServerUrl } from '../lib/remote.js'
 import { loadCfAccess, saveCfAccess } from '../lib/cf-access.js'
@@ -180,33 +182,27 @@ export default function MobileOnboarding() {
   const { chooseLocalMode } = useStore()
   // openGym Offline (lib/build-caps.js): there is no server to connect to, so one way in.
   const offline = useOfflineBuild()
-  const head = <>
-    {/* #1037: the language before anything else, in the corner where it stays out of the way. */}
-    <LanguageChip />
-    {/* The official lockup (assets/logo), not an icon from the app's set. */}
-    <h1 style={{ margin: '0 0 10px', display: 'flex', justifyContent: 'center' }}><BrandLogo size={36} /></h1>
-  </>
-  const wrap = { display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '78vh', textAlign: 'center' }
   return (
-    <div className="narrow" style={wrap}>
-      {head}
-      {offline ? <>
-        <div className="muted" style={{ marginBottom: 34 }}>{t('openGym Offline has no internet permission. Your training stays on this phone, full stop.')}</div>
-        <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Let’s go')}</Button>
-        <div className="dim small" style={{ marginTop: 26, lineHeight: 1.5 }}>
-          {t('Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.')}
-        </div>
-      </> : <>
-      <div className="muted" style={{ marginBottom: 34 }}>{t('How do you want to use openGym?')}</div>
-      <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Use on this device')}</Button>
-      <div style={{ height: 10 }} />
-      <Button icon="cloud" onClick={() => useUI.getState().openSheet(close => <ConnectSheet close={close} />)}>{t('Connect to my server')}</Button>
-      <div className="dim small" style={{ marginTop: 26, lineHeight: 1.5 }}>
-        {t('Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.')}
+    <div className="narrow ob">
+      {/* #1037: the language before anything else, in the corner where it stays out of the way. */}
+      <LanguageChip />
+      {/* The official lockup (assets/logo), not an icon from the app's set. */}
+      <h1 className="ob-brand"><BrandLogo size={36} /></h1>
+      <div className="ob-card">
+        <p className="ob-tag">{t('Your training log. Your data.')}</p>
+        {offline ? <>
+          <div className="muted small ob-note" style={{ textAlign: 'center' }}>{t('openGym Offline has no internet permission. Your training stays on this phone, full stop.')}</div>
+          <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Let’s go')}</Button>
+        </> : <>
+          <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Start on this device')}</Button>
+          <Button icon="cloud" onClick={() => useUI.getState().openSheet(close => <ConnectSheet close={close} />)}>{t('Connect my server')}</Button>
+          <OtherWays><Button variant="ghost" icon="gear" onClick={() => openCfAccess()}>{t('Connection settings')}</Button></OtherWays>
+        </>}
       </div>
-      <div style={{ height: 18 }} />
-      <Button icon="gear" onClick={() => openCfAccess()}>{t('Connection settings')}</Button>
-      </>}
+      <div className="dim small ob-foot">
+        {offline ? t('Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.')
+          : t('Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.')}
+      </div>
     </div>
   )
 }

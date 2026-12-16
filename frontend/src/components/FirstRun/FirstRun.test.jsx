@@ -10,7 +10,7 @@ vi.mock('../../sheets.jsx', () => ({ loadStarterPlan: vi.fn(), importFromApp: vi
 import { useStore, DEF } from '../../store/useStore.js'
 import { loadStarterPlan } from '../../sheets.jsx'
 import { firstRunDue } from './due.js'
-import FirstRun from './FirstRun.jsx'
+import FirstRun, { localeDefaults } from './FirstRun.jsx'
 
 const clone = o => JSON.parse(JSON.stringify(o))
 let root, host
@@ -22,7 +22,7 @@ const mount = () => {
 }
 const click = sel => act(() => { host.querySelector(sel).click() })
 const byText = txt => [...host.querySelectorAll('button')].find(b => b.textContent.includes(txt))
-afterEach(() => { if (root) act(() => root.unmount()); host?.remove(); root = host = null })
+afterEach(() => { vi.mocked(loadStarterPlan).mockClear(); if (root) act(() => root.unmount()); host?.remove(); root = host = null })
 
 describe('firstRunDue', () => {
   it('is for an empty, never-set-up profile only', () => {
@@ -34,26 +34,52 @@ describe('firstRunDue', () => {
   })
 })
 
+describe('localeDefaults', () => {
+  it('uses lb only where the region does, and its week start', () => {
+    expect(localeDefaults('en-US').unit).toBe('lb')
+    expect(localeDefaults('en-US').weekStart).toBe(0)
+    expect(localeDefaults('en-GB')).toEqual({ unit: 'kg', weekStart: 1 })
+    expect(localeDefaults('de-DE').unit).toBe('kg')
+    expect(localeDefaults('not a tag')).toEqual({ unit: 'kg', weekStart: 1 })
+  })
+})
+
 describe('FirstRun', () => {
-  it('walks the four steps, saves a home profile, loads a plan and sets the flag', () => {
+  it('has two steps: basics (saves a home profile), then a plan that loads and finishes', () => {
     mount()
-    act(() => byText('Sunday').click())
-    expect(useStore.getState().S.weekStart).toBe(0)
-    act(() => byText('Next').click())
+    expect(host.querySelector('[role=img]').getAttribute('aria-label')).toBe('Step 1 of 2')
+    act(() => byText('Saturday').click())
+    expect(useStore.getState().S.weekStart).toBe(6)
     act(() => byText('Home gym').click())
     act(() => byText('Next').click())
+    expect(host.querySelector('#fr-h').textContent).toBe('Pick a plan')
+    expect(byText('Skip')).toBeTruthy()
     const p = useStore.getState().S.equipProfiles[0]
     expect(p.equipment.sort()).toEqual(['bench', 'dumbbell'])
     expect(useStore.getState().S.activeEquipId).toBe(p.id)
     click('[data-plan="ppl"]')
     expect(loadStarterPlan).toHaveBeenCalledWith('ppl', expect.objectContaining({ id: p.id }))
-    click('[data-preset="training"]')
-    expect(useStore.getState().S.modules.coach).toBe(false)
-    act(() => byText('Start training').click())
     expect(useStore.getState().S.firstRunDone).toBe(true)
   })
-  it('Skip sets the flag without touching anything else', () => {
+  it('defaults the unit from the locale (lb for en-US) and Back returns to the basics', () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US')
     mount()
+    expect(useStore.getState().S.unit).toBe('lb')
+    act(() => byText('Next').click())
+    act(() => byText('Back').click())
+    expect(host.querySelector('#fr-h').textContent).toBe('Your basics')
+    vi.restoreAllMocks()
+  })
+  it('I\u2019ll build my own finishes without a plan', () => {
+    mount()
+    act(() => byText('Next').click())
+    click('[data-act="own"]')
+    expect(useStore.getState().S.firstRunDone).toBe(true)
+    expect(loadStarterPlan).not.toHaveBeenCalled()
+  })
+  it('Skip sets the flag on either step without touching anything else', () => {
+    mount()
+    act(() => byText('Next').click())
     act(() => byText('Skip').click())
     const S = useStore.getState().S
     expect(S.firstRunDone).toBe('skip')

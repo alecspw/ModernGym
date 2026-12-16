@@ -52,12 +52,15 @@ function mount(el) {
 }
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent.trim() === text)
 
+const openOther = host => act(() => { [...host.querySelectorAll('button')].find(b => b.textContent.trim() === 'Other ways to sign in').click() })
+
 beforeEach(() => { mocks.webauthn = true; mocks.config = null; mocks.sheets.length = 0; mocks.MOBILE = false; mocks.redeem = null })
 afterEach(() => { act(() => { mounted.splice(0).forEach(({ root, host }) => { root.unmount(); host.remove() }) }) })
 
 describe('Login: Lost access?', () => {
   it('sits under the code button where passkeys work, and opens the steps', () => {
     const page = mount(<Login />)
+    openOther(page)
     const all = [...page.querySelectorAll('button')].map(b => b.textContent.trim())
     expect(all.indexOf('Lost access?')).toBe(all.indexOf('Use a code from your other device') + 1)
     act(() => button(page, 'Lost access?').click())
@@ -67,6 +70,7 @@ describe('Login: Lost access?', () => {
     mocks.webauthn = false
     mocks.config = { password_login: true }
     const page = mount(<Login />)
+    openOther(page)
     expect(button(page, 'Lost access?')).toBeTruthy()
   })
 })

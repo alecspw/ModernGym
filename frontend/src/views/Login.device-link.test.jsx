@@ -49,15 +49,19 @@ function mount(el) {
 const buttons = host => [...host.querySelectorAll('button')].map(b => b.textContent)
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent === text)
 
+const openOther = host => act(() => { [...host.querySelectorAll('button')].find(b => b.textContent.trim() === 'Other ways to sign in').click() })
+
 beforeEach(() => { mocks.webauthn = true; mocks.config = null; mocks.sheets.length = 0 })
 afterEach(() => { act(() => { mounted.splice(0).forEach(({ root, host }) => { root.unmount(); host.remove() }) }) })
 
 describe('Login: a code from another device', () => {
-  it('sits under the ways in where passkeys work, and opens the sheet that redeems a code', () => {
+  it('sits under Other ways to sign in where passkeys work, and opens the sheet that redeems a code', () => {
     mocks.config = { allow_guest: true }
     const page = mount(<Login />)
+    openOther(page)
     const all = buttons(page)
-    expect(all.indexOf('Use a code from your other device')).toBe(all.indexOf('Create new profile') + 1)
+    expect(all.indexOf('Other ways to sign in')).toBeGreaterThan(all.indexOf('Create a profile'))
+    expect(all).toContain('Use a code from your other device')
     act(() => button(page, 'Use a code from your other device').click())
     const sheet = mount(mocks.sheets[0](() => {}))
     expect(sheet.querySelector('h3').textContent).toBe('Add this device')
@@ -70,6 +74,7 @@ describe('Login: a code from another device', () => {
     mocks.webauthn = false
     expect(buttons(mount(<Login />))).not.toContain('Use a code from your other device')
     mocks.config = { password_login: true }
-    expect(buttons(mount(<Login />))).not.toContain('Use a code from your other device')
+    const p = mount(<Login />); openOther(p)
+    expect(buttons(p)).not.toContain('Use a code from your other device')
   })
 })

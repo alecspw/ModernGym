@@ -49,6 +49,7 @@ function mount(el) {
 const buttons = host => [...host.querySelectorAll('button:not(.lang-chip)')].map(b => b.textContent)
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent === text)
 
+const openOther = host => act(() => { [...host.querySelectorAll('button')].find(b => b.textContent.trim() === 'Other ways to sign in').click() })
 beforeEach(() => { mocks.webauthn = true; mocks.config = null; mocks.sheets.length = 0 })
 afterEach(() => { act(() => { mounted.splice(0).forEach(({ root, host }) => { root.unmount(); host.remove() }) }) })
 
@@ -57,16 +58,17 @@ import { startWebSignIn, takeOidcReturn } from '../lib/oidc.js'
 describe('Login with an identity provider', () => {
   it('no oidc in the config: no provider button', () => {
     const page = mount(<Login />)
-    expect(buttons(page).some(b => /Sign in with (?!passkey)/.test(b))).toBe(false)
+    expect(buttons(page).some(b => /Sign in with (?!a passkey)/.test(b))).toBe(false)
   })
 
   it('offers the provider first, passkeys still there, and leaves for it on a tap', () => {
     mocks.config = { oidc: { label: 'Authentik' } }
     const page = mount(<Login />)
+    openOther(page)
     const all = buttons(page)
     expect(all[0]).toBe('Sign in with Authentik')
-    expect(all).toContain('Sign in with passkey')
-    expect(all).toContain('Create new profile')
+    expect(all).toContain('Sign in with a passkey')
+    expect(all).toContain('Create a profile')
     act(() => button(page, 'Sign in with Authentik').click())
     expect(startWebSignIn).toHaveBeenCalled()
     expect(buttons(page)[0]).toBe('Off to Authentik…')
@@ -75,10 +77,10 @@ describe('Login with an identity provider', () => {
   it('OIDC_ONLY: only the provider, no profile creation, the admin passkey one tap away', () => {
     mocks.config = { oidc: { label: 'VoidAuth', only: true }, allow_guest: false }
     const page = mount(<Login />)
-    expect(buttons(page)).toEqual(['Sign in with VoidAuth', 'Admin? Use your passkey'])
-    act(() => button(page, 'Admin? Use your passkey').click())
-    expect(buttons(page)).toContain('Sign in with passkey')
-    expect(page.textContent).not.toContain('Create new profile')
+    expect(buttons(page)).toEqual(['Sign in with VoidAuth', 'Other ways to sign in'])
+    openOther(page)
+    expect(buttons(page)).toContain('Admin? Use your passkey')
+    expect(page.textContent).not.toContain('Create a profile')
   })
 
   it('a browser without passkeys still gets the provider, without the "no way in" note', () => {

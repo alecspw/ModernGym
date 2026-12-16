@@ -48,6 +48,7 @@ function mount(el) {
 const buttons = host => [...host.querySelectorAll('button:not(.lang-chip)')].map(b => b.textContent)
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent === text)
 
+const openOther = host => act(() => { [...host.querySelectorAll('button')].find(b => b.textContent.trim() === 'Other ways to sign in').click() })
 beforeEach(() => { mocks.webauthn = true; mocks.config = null; mocks.sheets.length = 0 })
 afterEach(() => { act(() => { mounted.splice(0).forEach(({ root, host }) => { root.unmount(); host.remove() }) }) })
 
@@ -65,7 +66,8 @@ describe('Login with password sign-in', () => {
   it('next to passkeys it is a second button, and the footer no longer says "no passwords"', () => {
     mocks.config = { password_login: true, allow_guest: true }
     const page = mount(<Login />)
-    expect(buttons(page).slice(0, 3)).toEqual(['Sign in with passkey', 'Sign in with password', 'Create new profile'])
+    expect(buttons(page).slice(0, 3)).toEqual(['Sign in with a passkey', 'Create a profile', 'Continue as guest'])
+    openOther(page)
     expect(page.textContent).toContain('Passkeys use your fingerprint. A password works too, where passkeys do not.')
     act(() => button(page, 'Sign in with password').click())
     const sheet = mount(mocks.sheets[0](() => {}))
@@ -79,9 +81,11 @@ describe('Login with password sign-in', () => {
     const page = mount(<Login />)
     expect(page.textContent).toContain("This browser doesn't support passkeys. Sign in with your name and password instead.")
     expect(page.textContent).not.toContain('Try a browser or device with passkey support.')
-    expect(buttons(page)).toEqual(['Sign in with password', 'Create new profile', 'Lost access?'])
+    expect(buttons(page)).toEqual(['Sign in with password', 'Create a profile', 'Other ways to sign in'])
+    openOther(page)
+    expect(buttons(page)).toContain('Lost access?')
     // Creating a profile here can only mean a password: no passkey/password choice to make.
-    act(() => button(page, 'Create new profile').click())
+    act(() => button(page, 'Create a profile').click())
     const sheet = mount(mocks.sheets[0](() => {}))
     expect(sheet.querySelector('.seg')).toBeNull()
     expect(sheet.querySelector('input[placeholder="Repeat the password"]')).toBeTruthy()
@@ -91,7 +95,7 @@ describe('Login with password sign-in', () => {
   it('where both work, creating a profile starts on the passkey and switches to a password', () => {
     mocks.config = { password_login: true, invite_only: true }
     const page = mount(<Login />)
-    act(() => button(page, 'Create new profile').click())
+    act(() => button(page, 'Create a profile').click())
     const sheet = mount(mocks.sheets[0](() => {}))
     expect(buttons(sheet)).toContain('Create passkey')
     act(() => button(sheet, 'Password').click())
