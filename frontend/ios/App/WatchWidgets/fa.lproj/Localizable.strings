@@ -78,10 +78,10 @@
 "Round %lld of %lld" = "دور %1$lld از %2$lld";
 "Round %lld" = "دور %lld";
 "Waiting for iPhone…" = "در انتظار iPhone …";
-"Open openGym on your iPhone" = "openGym را در iPhone باز کنید";
+"Open openGym on your iPhone" = "ModernGym را در iPhone باز کنید";
 "No workout running" = "هیچ تمرینی در جریان نیست";
 "Not synced yet" = "هنوز همگام نشده";
-"Open openGym on your iPhone once and your routines show up here." = "یک بار openGym را در iPhone باز کنید تا روال‌هایتان اینجا نمایش داده شوند.";
+"Open openGym on your iPhone once and your routines show up here." = "یک بار ModernGym را در iPhone باز کنید تا روال‌هایتان اینجا نمایش داده شوند.";
 "Start one on your iPhone and it shows up here." = "یکی را در iPhone شروع کنید تا اینجا نمایش داده شود.";
 "All sets done" = "همه ست‌ها انجام شد";
 "measuring" = "در حال اندازه‌گیری …";
@@ -105,7 +105,7 @@
 "Tap to change it." = "برای تغییر ضربه بزنید.";
 "Added weight" = "وزن اضافه";
 "Your rest, your next set, or today's workout." = "استراحت شما، ست بعدی یا تمرین امروز.";
-"Opens openGym." = "openGym را باز می‌کند.";
+"Opens openGym." = "ModernGym را باز می‌کند.";
 "Hold to finish" = "برای پایان نگه دارید";
 "iPhone out of reach" = "iPhone خارج از دسترس است";
 "Phone away" = "iPhone دور است";
@@ -119,7 +119,7 @@
 "No effort rated yet" = "هنوز شدتی ثبت نشده";
 "max" = "بیشینه";
 "min" = "کمینه";
-"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Apple Health را در iPhone روشن کن تا openGym هنگام استراحت و نگه‌داشتن روی صفحه بماند.";
+"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Apple Health را در iPhone روشن کن تا ModernGym هنگام استراحت و نگه‌داشتن روی صفحه بماند.";
 "No sets yet" = "هنوز ستی نیست";
 "+%lld more" = "+%lld مورد دیگر";
 "On iPhone" = "در iPhone";

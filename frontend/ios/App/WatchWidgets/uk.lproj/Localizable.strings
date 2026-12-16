@@ -78,10 +78,10 @@
 "Round %lld of %lld" = "Коло %1$lld з %2$lld";
 "Round %lld" = "Раунд %lld";
 "Waiting for iPhone…" = "Чекаю на iPhone …";
-"Open openGym on your iPhone" = "Відкрий openGym на iPhone";
+"Open openGym on your iPhone" = "Відкрий ModernGym на iPhone";
 "No workout running" = "Тренування не триває";
 "Not synced yet" = "Ще не синхронізовано";
-"Open openGym on your iPhone once and your routines show up here." = "Відкрий openGym на iPhone один раз, і твої програми з’являться тут.";
+"Open openGym on your iPhone once and your routines show up here." = "Відкрий ModernGym на iPhone один раз, і твої програми з’являться тут.";
 "Start one on your iPhone and it shows up here." = "Почни його на iPhone, і воно з’явиться тут.";
 "All sets done" = "Усі підходи зроблено";
 "measuring" = "вимірюю …";
@@ -105,7 +105,7 @@
 "Tap to change it." = "Торкнись, щоб змінити.";
 "Added weight" = "Додаткова вага";
 "Your rest, your next set, or today's workout." = "Відпочинок, наступний підхід або сьогоднішнє тренування.";
-"Opens openGym." = "Відкриває openGym.";
+"Opens openGym." = "Відкриває ModernGym.";
 "Hold to finish" = "Утримуй, щоб завершити";
 "iPhone out of reach" = "iPhone поза зоною";
 "Phone away" = "Немає iPhone";
@@ -119,7 +119,7 @@
 "No effort rated yet" = "Зусилля ще не оцінено";
 "max" = "макс.";
 "min" = "мін.";
-"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Увімкни Apple Здоров’я на iPhone, і openGym залишатиметься на екрані під час відпочинку та утримань.";
+"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Увімкни Apple Здоров’я на iPhone, і ModernGym залишатиметься на екрані під час відпочинку та утримань.";
 "No sets yet" = "Підходів ще немає";
 "+%lld more" = "ще %lld";
 "On iPhone" = "На iPhone";

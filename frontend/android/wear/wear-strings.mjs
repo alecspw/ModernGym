@@ -338,7 +338,7 @@ function check (lang, name, value) {
 function write (folder, strings, comment) {
   const dir = join(res, folder)
   mkdirSync(dir, { recursive: true })
-  const body = Object.keys(strings).sort().map(k => `    <string name="${k}">${resEscape(strings[k])}</string>`).join('\n')
+  const body = Object.keys(strings).sort().map(k => `    <string name="${k}">${resEscape(strings[k].replaceAll('openGym', 'ModernGym'))}</string>`).join('\n')
   writeFileSync(join(dir, 'strings.xml'), `<?xml version="1.0" encoding="utf-8"?>
 <!-- openGym on Wear OS, ${comment}. Written by frontend/android/wear/wear-strings.mjs: change that, not this. -->
 <resources>

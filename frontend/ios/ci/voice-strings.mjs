@@ -433,6 +433,7 @@ const STATS = {
 const androidWord = (key, lang) => (key === 'Stats' ? STATS[lang] : STRINGS[key][lang])
 
 const esc = s => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+const escV = s => esc(s).replaceAll('openGym', 'ModernGym') // values show the fork's name; keys stay (the app looks them up)
 const xmlEsc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, "\\'").replace(/"/g, '\\"')
 const appVar = s => s.replace(/\{app\}/g, '${applicationName}')
 const HEAD = '/* Written by ios/ci/voice-strings.mjs: change it there. */\n'
@@ -445,7 +446,7 @@ function main () {
     for (const [key, t] of Object.entries(PHRASES)) {
       if (!t[lang]) throw new Error(`${lang}: no phrase for ${key}`)
       if (!t[lang].includes('{app}')) throw new Error(`${lang}: the phrase for ${key} lacks the app name`)
-      phrases += `"${esc(appVar(key))}" = "${esc(appVar(t[lang]))}";\n`
+      phrases += `"${esc(appVar(key))}" = "${escV(appVar(t[lang]))}";\n`
     }
     writeFileSync(join(dir, 'AppShortcuts.strings'), phrases)
     let strings = HEAD
@@ -453,7 +454,7 @@ function main () {
       if (!t[lang]) throw new Error(`${lang}: no words for ${key}`)
       const want = (key.match(/%[@d]/g) || []).sort().join()
       if ((t[lang].match(/%[@d]/g) || []).sort().join() !== want) throw new Error(`${lang}: ${key} changes its placeholders`)
-      strings += `"${esc(key)}" = "${esc(t[lang])}";\n`
+      strings += `"${esc(key)}" = "${escV(t[lang])}";\n`
     }
     writeFileSync(join(dir, 'Localizable.strings'), strings)
   }

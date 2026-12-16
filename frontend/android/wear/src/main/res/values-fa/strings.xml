@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">همه‌جایم درد می‌کند</string>
     <string name="checkin_sore_lo">هیچ‌جا درد نمی‌کند</string>
     <string name="checkin_title">امروز چطوری؟</string>
-    <string name="clock_open_phone">openGym را روی گوشی باز کن</string>
+    <string name="clock_open_phone">ModernGym را روی گوشی باز کن</string>
     <string name="clock_waiting">در انتظار گوشی …</string>
     <string name="complication_desc">ست‌های تا الان، یا رکورد پیوسته‌ات.</string>
     <string name="continue_workout">ادامه تمرین</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">هنوز ستی نیست</string>
     <string name="no_workout">هیچ تمرینی در جریان نیست</string>
     <string name="none">هیچ‌کدام</string>
-    <string name="not_a_watch_body">فقط روی ساعت Wear OS اجرا می‌شود. فعلاً حذفش نکن: حذف آن تمرین‌های این گوشی را پاک می‌کند. راه برگرداندن برنامهٔ گوشی: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">فقط روی ساعت Wear OS اجرا می‌شود. فعلاً حذفش نکن: حذف آن تمرین‌های این گوشی را پاک می‌کند. راه برگرداندن برنامهٔ گوشی: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">این برنامهٔ ساعت است</string>
     <string name="not_now">اکنون نه</string>
     <string name="not_synced">هنوز همگام نشده</string>
     <string name="notif_running">تمرین در جریان است. برای برگشتن بزن.</string>
-    <string name="open_phone_once">یک بار openGym را روی گوشی باز کن تا روال‌هایت اینجا بیایند.</string>
+    <string name="open_phone_once">یک بار ModernGym را روی گوشی باز کن تا روال‌هایت اینجا بیایند.</string>
     <string name="overview">نمای کلی</string>
     <string name="pause">مکث</string>
     <string name="paused">مکث شد</string>

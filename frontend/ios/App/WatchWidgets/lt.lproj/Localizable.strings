@@ -78,10 +78,10 @@
 "Round %lld of %lld" = "Ratas %1$lld iš %2$lld";
 "Round %lld" = "Ratas %lld";
 "Waiting for iPhone…" = "Laukiama iPhone …";
-"Open openGym on your iPhone" = "Atidarykite „openGym“ iPhone";
+"Open openGym on your iPhone" = "Atidarykite „ModernGym“ iPhone";
 "No workout running" = "Treniruotė nevyksta";
 "Not synced yet" = "Dar nesinchronizuota";
-"Open openGym on your iPhone once and your routines show up here." = "Vieną kartą atidarykite „openGym“ iPhone ir jūsų rutinos atsiras čia.";
+"Open openGym on your iPhone once and your routines show up here." = "Vieną kartą atidarykite „ModernGym“ iPhone ir jūsų rutinos atsiras čia.";
 "Start one on your iPhone and it shows up here." = "Pradėkite ją iPhone ir ji atsiras čia.";
 "All sets done" = "Visos serijos atliktos";
 "measuring" = "matuojama …";
@@ -105,7 +105,7 @@
 "Tap to change it." = "Bakstelėkite, kad pakeistumėte.";
 "Added weight" = "Papildomas svoris";
 "Your rest, your next set, or today's workout." = "Jūsų poilsis, kita serija arba šiandienos treniruotė.";
-"Opens openGym." = "Atidaro „openGym“.";
+"Opens openGym." = "Atidaro „ModernGym“.";
 "Hold to finish" = "Palaikykite, kad baigtumėte";
 "iPhone out of reach" = "iPhone nepasiekiamas";
 "Phone away" = "Nėra iPhone";
@@ -119,7 +119,7 @@
 "No effort rated yet" = "Dar neįvertinta jokio krūvio";
 "max" = "maks.";
 "min" = "min.";
-"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Įjunk Apple Health iPhone ir openGym liks ekrane per poilsį ir išlaikymus.";
+"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Įjunk Apple Health iPhone ir ModernGym liks ekrane per poilsį ir išlaikymus.";
 "No sets yet" = "Dar nėra serijų";
 "+%lld more" = "+%lld daugiau";
 "On iPhone" = "Baigta iPhone";

@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">Alles tut weh</string>
     <string name="checkin_sore_lo">Nichts tut weh</string>
     <string name="checkin_title">Wie geht\'s dir heute?</string>
-    <string name="clock_open_phone">Öffne openGym auf dem Handy</string>
+    <string name="clock_open_phone">Öffne ModernGym auf dem Handy</string>
     <string name="clock_waiting">Wartet auf das Handy …</string>
     <string name="complication_desc">Deine Sätze bisher oder deine Serie.</string>
     <string name="continue_workout">Weitertrainieren</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">Noch keine Sätze</string>
     <string name="no_workout">Kein Training läuft</string>
     <string name="none">Keine</string>
-    <string name="not_a_watch_body">Sie läuft nur auf einer Wear-OS-Uhr. Lass sie vorerst installiert: Deinstallieren löscht die Trainings auf diesem Handy. So bekommst du die Handy-App zurück: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Sie läuft nur auf einer Wear-OS-Uhr. Lass sie vorerst installiert: Deinstallieren löscht die Trainings auf diesem Handy. So bekommst du die Handy-App zurück: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">Das ist die Uhren-App</string>
     <string name="not_now">Jetzt nicht</string>
     <string name="not_synced">Noch nicht synchronisiert</string>
     <string name="notif_running">Training läuft. Tippen und weiter geht’s.</string>
-    <string name="open_phone_once">Öffne openGym einmal auf dem Handy, dann tauchen deine Routinen hier auf.</string>
+    <string name="open_phone_once">Öffne ModernGym einmal auf dem Handy, dann tauchen deine Routinen hier auf.</string>
     <string name="overview">Überblick</string>
     <string name="pause">Pausieren</string>
     <string name="paused">Pausiert</string>

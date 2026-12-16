@@ -78,10 +78,10 @@
 "Round %lld of %lld" = "%1$lld. kör / %2$lld";
 "Round %lld" = "%lld. kör";
 "Waiting for iPhone…" = "Várakozás az iPhone-ra …";
-"Open openGym on your iPhone" = "Nyisd meg az openGymet az iPhone-on";
+"Open openGym on your iPhone" = "Nyisd meg az ModernGymet az iPhone-on";
 "No workout running" = "Nincs folyamatban edzés";
 "Not synced yet" = "Még nincs szinkronizálva";
-"Open openGym on your iPhone once and your routines show up here." = "Nyisd meg egyszer az openGymet az iPhone-on, és itt lesznek a rutinjaid.";
+"Open openGym on your iPhone once and your routines show up here." = "Nyisd meg egyszer az ModernGymet az iPhone-on, és itt lesznek a rutinjaid.";
 "Start one on your iPhone and it shows up here." = "Indíts egyet az iPhone-on, és itt megjelenik.";
 "All sets done" = "Minden sorozat kész";
 "measuring" = "mérés …";
@@ -105,7 +105,7 @@
 "Tap to change it." = "Koppints a módosításhoz.";
 "Added weight" = "Plusz súly";
 "Your rest, your next set, or today's workout." = "A pihenőd, a következő sorozat vagy a mai edzés.";
-"Opens openGym." = "Megnyitja az openGymet.";
+"Opens openGym." = "Megnyitja az ModernGymet.";
 "Hold to finish" = "Tartsd nyomva a befejezéshez";
 "iPhone out of reach" = "Az iPhone nincs a közelben";
 "Phone away" = "Nincs iPhone";
@@ -119,7 +119,7 @@
 "No effort rated yet" = "Még nincs értékelt erőfeszítés";
 "max" = "max.";
 "min" = "min.";
-"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Kapcsold be az Apple Egészséget az iPhone-on, és az openGym a pihenők és tartások alatt is a képernyőn marad.";
+"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Kapcsold be az Apple Egészséget az iPhone-on, és az ModernGym a pihenők és tartások alatt is a képernyőn marad.";
 "No sets yet" = "Még nincs sorozat";
 "+%lld more" = "+%lld további";
 "On iPhone" = "iPhone-on";

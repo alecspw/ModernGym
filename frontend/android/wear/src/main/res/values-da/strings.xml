@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">Alt gør ondt</string>
     <string name="checkin_sore_lo">Intet gør ondt</string>
     <string name="checkin_title">Hvordan har du det i dag?</string>
-    <string name="clock_open_phone">Åbn openGym på telefonen</string>
+    <string name="clock_open_phone">Åbn ModernGym på telefonen</string>
     <string name="clock_waiting">Venter på telefonen …</string>
     <string name="complication_desc">Dine sæt indtil nu, eller din streak.</string>
     <string name="continue_workout">Fortsæt passet</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">Ingen sæt endnu</string>
     <string name="no_workout">Ingen træning i gang</string>
     <string name="none">Ingen</string>
-    <string name="not_a_watch_body">Den kører kun på et Wear OS-ur. Lad den blive installeret indtil videre: afinstallerer du den, slettes træningerne på denne telefon. Sådan får du telefonappen tilbage: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Den kører kun på et Wear OS-ur. Lad den blive installeret indtil videre: afinstallerer du den, slettes træningerne på denne telefon. Sådan får du telefonappen tilbage: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">Det her er ur-appen</string>
     <string name="not_now">Ikke nu</string>
     <string name="not_synced">Ikke synkroniseret endnu</string>
     <string name="notif_running">Træning i gang. Tryk for at hoppe ind igen.</string>
-    <string name="open_phone_once">Åbn openGym på telefonen én gang, så dukker dine rutiner op her.</string>
+    <string name="open_phone_once">Åbn ModernGym på telefonen én gang, så dukker dine rutiner op her.</string>
     <string name="overview">Overblik</string>
     <string name="pause">Pause</string>
     <string name="paused">På pause</string>

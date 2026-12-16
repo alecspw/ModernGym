@@ -78,10 +78,10 @@
 "Round %lld of %lld" = "Kolo %1$lld z %2$lld";
 "Round %lld" = "Kolo %lld";
 "Waiting for iPhone…" = "Čekám na iPhone …";
-"Open openGym on your iPhone" = "Otevři openGym na iPhonu";
+"Open openGym on your iPhone" = "Otevři ModernGym na iPhonu";
 "No workout running" = "Žádný trénink neběží";
 "Not synced yet" = "Zatím nesynchronizováno";
-"Open openGym on your iPhone once and your routines show up here." = "Otevři openGym jednou na iPhonu a tvoje rutiny se objeví tady.";
+"Open openGym on your iPhone once and your routines show up here." = "Otevři ModernGym jednou na iPhonu a tvoje rutiny se objeví tady.";
 "Start one on your iPhone and it shows up here." = "Spusť ho na iPhonu a objeví se tady.";
 "All sets done" = "Všechny série hotové";
 "measuring" = "měřím …";
@@ -105,7 +105,7 @@
 "Tap to change it." = "Klepni a změň to.";
 "Added weight" = "Přidaná váha";
 "Your rest, your next set, or today's workout." = "Tvoje pauza, další série nebo dnešní trénink.";
-"Opens openGym." = "Otevře openGym.";
+"Opens openGym." = "Otevře ModernGym.";
 "Hold to finish" = "Podrž pro dokončení";
 "iPhone out of reach" = "iPhone je mimo dosah";
 "Phone away" = "iPhone pryč";
@@ -119,7 +119,7 @@
 "No effort rated yet" = "Zatím žádné hodnocení náročnosti";
 "max" = "max";
 "min" = "min";
-"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Zapni na iPhonu Apple Zdraví a openGym zůstane na displeji i při pauzách a výdržích.";
+"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Zapni na iPhonu Apple Zdraví a ModernGym zůstane na displeji i při pauzách a výdržích.";
 "No sets yet" = "Zatím žádné série";
 "+%lld more" = "+%lld další";
 "On iPhone" = "Na iPhonu";

@@ -282,12 +282,13 @@ export const STRINGS = {
 for (const [k, v] of Object.entries({"Today’s workout":"Päivän treeni","Your plan for today, the week ahead and your streak.":"Tämän päivän ja tulevan viikon suunnitelma sekä treeniputkesi.","Streak":"Putki","Open openGym once to see your plan here.":"Avaa openGym kerran, niin näet suunnitelmasi tässä.","What to show":"Mitä näytetään","And beside it":"Ja sen vieressä","Week streak":"Viikkoputki","Weight goal":"Painotavoite","This week":"Tämä viikko","Next workout":"Seuraava treeni","Records":"Ennätykset","Volume":"Volyymi","Your streak, weight goal, week, next workout, records or volume. You pick.":"Putkesi, painotavoite, viikko, seuraava treeni, ennätykset tai volyymi. Sinä valitset.","Pick what the widget shows.":"Valitse, mitä widget näyttää.","Challenges":"Haasteet","Weeks in a row with a workout.":"Peräkkäisiä treeniviikkoja."})) STRINGS[k].fi = v
 
 const esc = s => s.replaceAll('\\', '\\\\').replaceAll('"', '\\"')
+const escV = s => esc(s).replaceAll('openGym', 'ModernGym') // values show the fork's name; keys stay (the app looks them up)
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const l of LPROJ) {
     const lines = ['/* Written by ios/ci/widget-strings.mjs: change it there. */']
     for (const [k, tr] of Object.entries(STRINGS)) {
       if (!tr[l]) throw new Error(`${k}: no ${l}`)
-      lines.push(`"${esc(k)}" = "${esc(tr[l])}";`)
+      lines.push(`"${esc(k)}" = "${escV(tr[l])}";`)
     }
     const dir = join(out, `${l}.lproj`)
     mkdirSync(dir, { recursive: true })

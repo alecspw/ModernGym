@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">Mi fa male tutto</string>
     <string name="checkin_sore_lo">Non mi fa male niente</string>
     <string name="checkin_title">Come stai oggi?</string>
-    <string name="clock_open_phone">Apri openGym sul telefono</string>
+    <string name="clock_open_phone">Apri ModernGym sul telefono</string>
     <string name="clock_waiting">In attesa del telefono …</string>
     <string name="complication_desc">Le serie fatte finora, o la tua costanza.</string>
     <string name="continue_workout">Continua allenamento</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">Ancora nessuna serie</string>
     <string name="no_workout">Nessun allenamento in corso</string>
     <string name="none">Nessuno</string>
-    <string name="not_a_watch_body">Funziona solo su un orologio Wear OS. Per ora lasciala installata: disinstallarla cancella gli allenamenti su questo telefono. Come riavere l’app per telefono: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Funziona solo su un orologio Wear OS. Per ora lasciala installata: disinstallarla cancella gli allenamenti su questo telefono. Come riavere l’app per telefono: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">Questa è l’app per orologio</string>
     <string name="not_now">Non ora</string>
     <string name="not_synced">Non ancora sincronizzato</string>
     <string name="notif_running">Allenamento in corso. Tocca per tornarci.</string>
-    <string name="open_phone_once">Apri openGym una volta sul telefono e le tue routine compaiono qui.</string>
+    <string name="open_phone_once">Apri ModernGym una volta sul telefono e le tue routine compaiono qui.</string>
     <string name="overview">Panoramica</string>
     <string name="pause">Pausa</string>
     <string name="paused">In pausa</string>

@@ -175,7 +175,7 @@ struct VersionLine: View {
         let info = Bundle.main.infoDictionary
         let version = info?["CFBundleShortVersionString"] as? String ?? ""
         let build = info?["CFBundleVersion"] as? String ?? ""
-        Text(verbatim: "openGym \(version)" + (build.isEmpty ? "" : " (\(build))"))
+        Text(verbatim: "ModernGym \(version)" + (build.isEmpty ? "" : " (\(build))"))
             .font(.system(size: 12, design: .rounded))
             .foregroundStyle(Theme.label3)
             .frame(maxWidth: .infinity)

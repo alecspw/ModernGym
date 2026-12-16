@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">Đau khắp người</string>
     <string name="checkin_sore_lo">Không đau chỗ nào</string>
     <string name="checkin_title">Hôm nay bạn thế nào?</string>
-    <string name="clock_open_phone">Mở openGym trên điện thoại</string>
+    <string name="clock_open_phone">Mở ModernGym trên điện thoại</string>
     <string name="clock_waiting">Đang chờ điện thoại …</string>
     <string name="complication_desc">Số hiệp đến giờ, hoặc chuỗi tuần của bạn.</string>
     <string name="continue_workout">Tiếp tục buổi tập</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">Chưa có hiệp nào</string>
     <string name="no_workout">Không có buổi tập nào đang chạy</string>
     <string name="none">Không</string>
-    <string name="not_a_watch_body">Ứng dụng này chỉ chạy trên đồng hồ Wear OS. Đừng gỡ vội: gỡ sẽ xóa các buổi tập trên điện thoại này. Cách lấy lại ứng dụng cho điện thoại: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Ứng dụng này chỉ chạy trên đồng hồ Wear OS. Đừng gỡ vội: gỡ sẽ xóa các buổi tập trên điện thoại này. Cách lấy lại ứng dụng cho điện thoại: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">Đây là ứng dụng cho đồng hồ</string>
     <string name="not_now">Để sau</string>
     <string name="not_synced">Chưa đồng bộ</string>
     <string name="notif_running">Đang tập. Chạm để quay lại.</string>
-    <string name="open_phone_once">Mở openGym trên điện thoại một lần là các bài tập của bạn sẽ hiện ở đây.</string>
+    <string name="open_phone_once">Mở ModernGym trên điện thoại một lần là các bài tập của bạn sẽ hiện ở đây.</string>
     <string name="overview">Tổng quan</string>
     <string name="pause">Tạm dừng</string>
     <string name="paused">Đã tạm dừng</string>

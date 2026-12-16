@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">Joka paikkaa kolottaa</string>
     <string name="checkin_sore_lo">Missään ei kolota</string>
     <string name="checkin_title">Miten voit tänään?</string>
-    <string name="clock_open_phone">Avaa openGym puhelimella</string>
+    <string name="clock_open_phone">Avaa ModernGym puhelimella</string>
     <string name="clock_waiting">Odotetaan puhelinta…</string>
     <string name="complication_desc">Tähänastiset sarjasi tai putkesi.</string>
     <string name="continue_workout">Jatka treeniä</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">Ei vielä sarjoja</string>
     <string name="no_workout">Ei treeniä käynnissä</string>
     <string name="none">Ei mitään</string>
-    <string name="not_a_watch_body">Se toimii vain Wear OS -kellossa. Pidä se toistaiseksi asennettuna: sen poistaminen poistaa tämän puhelimen treenit. Näin saat puhelinsovelluksen takaisin: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Se toimii vain Wear OS -kellossa. Pidä se toistaiseksi asennettuna: sen poistaminen poistaa tämän puhelimen treenit. Näin saat puhelinsovelluksen takaisin: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">Tämä on kellosovellus</string>
     <string name="not_now">Ei nyt</string>
     <string name="not_synced">Ei vielä synkronoitu</string>
     <string name="notif_running">Treeni käynnissä. Jatka napauttamalla.</string>
-    <string name="open_phone_once">Avaa openGym puhelimella kerran, niin ohjelmasi näkyvät täällä.</string>
+    <string name="open_phone_once">Avaa ModernGym puhelimella kerran, niin ohjelmasi näkyvät täällä.</string>
     <string name="overview">Yleiskatsaus</string>
     <string name="pause">Keskeytä</string>
     <string name="paused">Keskeytetty</string>

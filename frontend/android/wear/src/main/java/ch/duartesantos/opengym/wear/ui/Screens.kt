@@ -399,7 +399,7 @@ fun LogoMark() {
 @Composable
 fun VersionLine() {
     // Last on the list, where the round screen is narrowest: centred, and two lines rather than past the bezel.
-    Text("openGym ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", color = Og.Label3, fontSize = 12.sp,
+    Text("ModernGym ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", color = Og.Label3, fontSize = 12.sp,
         textAlign = TextAlign.Center, maxLines = 2,
         modifier = Modifier.padding(top = 6.dp, start = 16.dp, end = 16.dp).semantics { contentDescription = "" })
 }

@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">Skauda viską</string>
     <string name="checkin_sore_lo">Niekas neskauda</string>
     <string name="checkin_title">Kaip šiandien jautiesi?</string>
-    <string name="clock_open_phone">Atidaryk openGym telefone</string>
+    <string name="clock_open_phone">Atidaryk ModernGym telefone</string>
     <string name="clock_waiting">Laukiama telefono …</string>
     <string name="complication_desc">Tavo atlikti priėjimai arba serija.</string>
     <string name="continue_workout">Tęsti treniruotę</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">Dar nėra serijų</string>
     <string name="no_workout">Treniruotė nevyksta</string>
     <string name="none">Nėra</string>
-    <string name="not_a_watch_body">Ji veikia tik Wear OS laikrodyje. Kol kas jos nešalink: pašalinus ištrinamos šio telefono treniruotės. Kaip susigrąžinti telefono programėlę: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Ji veikia tik Wear OS laikrodyje. Kol kas jos nešalink: pašalinus ištrinamos šio telefono treniruotės. Kaip susigrąžinti telefono programėlę: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">Tai programėlė laikrodžiui</string>
     <string name="not_now">Ne dabar</string>
     <string name="not_synced">Dar nesinchronizuota</string>
     <string name="notif_running">Treniruotė vyksta. Bakstelėk, kad grįžtum.</string>
-    <string name="open_phone_once">Kartą atidaryk openGym telefone ir tavo rutinos atsiras čia.</string>
+    <string name="open_phone_once">Kartą atidaryk ModernGym telefone ir tavo rutinos atsiras čia.</string>
     <string name="overview">Apžvalga</string>
     <string name="pause">Pristabdyti</string>
     <string name="paused">Pristabdyta</string>

@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">Me duele todo</string>
     <string name="checkin_sore_lo">No me duele nada</string>
     <string name="checkin_title">¿Qué tal estás hoy?</string>
-    <string name="clock_open_phone">Abre openGym en tu móvil</string>
+    <string name="clock_open_phone">Abre ModernGym en tu móvil</string>
     <string name="clock_waiting">Esperando al móvil …</string>
     <string name="complication_desc">Tus series hasta ahora, o tu racha.</string>
     <string name="continue_workout">Continuar entrenamiento</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">Aún sin series</string>
     <string name="no_workout">Ningún entreno en curso</string>
     <string name="none">Ninguno</string>
-    <string name="not_a_watch_body">Solo funciona en un reloj Wear OS. Déjala instalada por ahora: desinstalarla borra los entrenamientos de este móvil. Cómo recuperar la app del móvil: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Solo funciona en un reloj Wear OS. Déjala instalada por ahora: desinstalarla borra los entrenamientos de este móvil. Cómo recuperar la app del móvil: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">Esta es la app del reloj</string>
     <string name="not_now">Ahora no</string>
     <string name="not_synced">Aún sin sincronizar</string>
     <string name="notif_running">Entreno en curso. Toca para volver.</string>
-    <string name="open_phone_once">Abre openGym una vez en tu móvil y tus rutinas aparecerán aquí.</string>
+    <string name="open_phone_once">Abre ModernGym una vez en tu móvil y tus rutinas aparecerán aquí.</string>
     <string name="overview">Resumen</string>
     <string name="pause">Pausar</string>
     <string name="paused">En pausa</string>
@@ -105,7 +105,7 @@
     <string name="phone_out_of_reach">Móvil fuera de alcance</string>
     <string name="previous_set">Serie anterior</string>
     <string name="prs">Récords</string>
-    <string name="quick_checkin">Chequeo rápido</string>
+    <string name="quick_checkin">Peso antes de entrenar</string>
     <string name="quick_start">Inicio rápido</string>
     <string name="records">Récords</string>
     <string name="reps">Reps</string>

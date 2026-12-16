@@ -78,10 +78,10 @@
 "Round %lld of %lld" = "Kierros %1$lld / %2$lld";
 "Round %lld" = "Kierros %lld";
 "Waiting for iPhone…" = "Odotetaan iPhonea…";
-"Open openGym on your iPhone" = "Avaa openGym iPhonella";
+"Open openGym on your iPhone" = "Avaa ModernGym iPhonella";
 "No workout running" = "Ei treeniä käynnissä";
 "Not synced yet" = "Ei vielä synkronoitu";
-"Open openGym on your iPhone once and your routines show up here." = "Avaa openGym kerran iPhonella, niin ohjelmasi näkyvät täällä.";
+"Open openGym on your iPhone once and your routines show up here." = "Avaa ModernGym kerran iPhonella, niin ohjelmasi näkyvät täällä.";
 "Start one on your iPhone and it shows up here." = "Aloita treeni iPhonella, niin se näkyy täällä.";
 "All sets done" = "Kaikki sarjat tehty";
 "measuring" = "mitataan";
@@ -105,7 +105,7 @@
 "Tap to change it." = "Muuta napauttamalla.";
 "Added weight" = "Lisäpaino";
 "Your rest, your next set, or today's workout." = "Taukosi, seuraava sarja tai päivän treeni.";
-"Opens openGym." = "Avaa openGymin.";
+"Opens openGym." = "Avaa ModernGymin.";
 "Hold to finish" = "Lopeta pitämällä";
 "iPhone out of reach" = "iPhone liian kaukana";
 "Phone away" = "Puhelin poissa";
@@ -119,7 +119,7 @@
 "No effort rated yet" = "Rasitusta ei vielä arvioitu";
 "max" = "max";
 "min" = "min";
-"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Ota Apple Terveys käyttöön iPhonella, niin openGym pysyy näytöllä taukojen ja pitojen ajan.";
+"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Ota Apple Terveys käyttöön iPhonella, niin ModernGym pysyy näytöllä taukojen ja pitojen ajan.";
 "No sets yet" = "Ei vielä sarjoja";
 "+%lld more" = "+%lld lisää";
 "On iPhone" = "iPhonessa";

@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">Болить усе</string>
     <string name="checkin_sore_lo">Нічого не болить</string>
     <string name="checkin_title">Як ти сьогодні?</string>
-    <string name="clock_open_phone">Відкрий openGym на телефоні</string>
+    <string name="clock_open_phone">Відкрий ModernGym на телефоні</string>
     <string name="clock_waiting">Чекаю на телефон …</string>
     <string name="complication_desc">Твої підходи досі або серія тижнів.</string>
     <string name="continue_workout">Продовжити тренування</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">Підходів ще немає</string>
     <string name="no_workout">Тренування не триває</string>
     <string name="none">Немає</string>
-    <string name="not_a_watch_body">Він працює лише на годиннику з Wear OS. Поки не видаляй його: видалення зітре тренування на цьому телефоні. Як повернути застосунок для телефона: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Він працює лише на годиннику з Wear OS. Поки не видаляй його: видалення зітре тренування на цьому телефоні. Як повернути застосунок для телефона: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">Це застосунок для годинника</string>
     <string name="not_now">Не зараз</string>
     <string name="not_synced">Ще не синхронізовано</string>
     <string name="notif_running">Тренування триває. Торкнись, щоб повернутися.</string>
-    <string name="open_phone_once">Відкрий openGym на телефоні один раз, і твої програми з’являться тут.</string>
+    <string name="open_phone_once">Відкрий ModernGym на телефоні один раз, і твої програми з’являться тут.</string>
     <string name="overview">Огляд</string>
     <string name="pause">Пауза</string>
     <string name="paused">На паузі</string>

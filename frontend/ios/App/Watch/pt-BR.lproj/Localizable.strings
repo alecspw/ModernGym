@@ -78,10 +78,10 @@
 "Round %lld of %lld" = "Rodada %1$lld de %2$lld";
 "Round %lld" = "Rodada %lld";
 "Waiting for iPhone…" = "Aguardando o iPhone …";
-"Open openGym on your iPhone" = "Abra o openGym no iPhone";
+"Open openGym on your iPhone" = "Abra o ModernGym no iPhone";
 "No workout running" = "Nenhum treino em andamento";
 "Not synced yet" = "Ainda não sincronizado";
-"Open openGym on your iPhone once and your routines show up here." = "Abra o openGym uma vez no iPhone e suas rotinas aparecem aqui.";
+"Open openGym on your iPhone once and your routines show up here." = "Abra o ModernGym uma vez no iPhone e suas rotinas aparecem aqui.";
 "Start one on your iPhone and it shows up here." = "Comece um no iPhone e ele aparece aqui.";
 "All sets done" = "Todas as séries feitas";
 "measuring" = "medindo …";
@@ -105,7 +105,7 @@
 "Tap to change it." = "Toque para mudar.";
 "Added weight" = "Peso adicional";
 "Your rest, your next set, or today's workout." = "Seu descanso, a próxima série ou o treino de hoje.";
-"Opens openGym." = "Abre o openGym.";
+"Opens openGym." = "Abre o ModernGym.";
 "Hold to finish" = "Segure para terminar";
 "iPhone out of reach" = "iPhone fora de alcance";
 "Phone away" = "Sem iPhone";
@@ -119,7 +119,7 @@
 "No effort rated yet" = "Nenhum esforço avaliado";
 "max" = "máx.";
 "min" = "mín.";
-"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Ative o Apple Saúde no iPhone e o openGym fica na tela durante descansos e isometrias.";
+"Turn on Apple Health on your iPhone and openGym stays on screen through rests and holds." = "Ative o Apple Saúde no iPhone e o ModernGym fica na tela durante descansos e isometrias.";
 "No sets yet" = "Nenhuma série ainda";
 "+%lld more" = "+%lld mais";
 "On iPhone" = "No iPhone";

@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">Allt värker</string>
     <string name="checkin_sore_lo">Inget värker</string>
     <string name="checkin_title">Hur mår du i dag?</string>
-    <string name="clock_open_phone">Öppna openGym på telefonen</string>
+    <string name="clock_open_phone">Öppna ModernGym på telefonen</string>
     <string name="clock_waiting">Väntar på telefonen …</string>
     <string name="complication_desc">Dina set hittills, eller din svit.</string>
     <string name="continue_workout">Fortsätt passet</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">Inga set än</string>
     <string name="no_workout">Inget pass pågår</string>
     <string name="none">Ingen</string>
-    <string name="not_a_watch_body">Den fungerar bara på en Wear OS-klocka. Låt den vara installerad tills vidare: avinstallerar du den raderas passen på den här telefonen. Så får du tillbaka telefonappen: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">Den fungerar bara på en Wear OS-klocka. Låt den vara installerad tills vidare: avinstallerar du den raderas passen på den här telefonen. Så får du tillbaka telefonappen: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">Det här är klockappen</string>
     <string name="not_now">Inte nu</string>
     <string name="not_synced">Inte synkat än</string>
     <string name="notif_running">Passet pågår. Tryck för att hoppa in igen.</string>
-    <string name="open_phone_once">Öppna openGym på telefonen en gång så dyker dina rutiner upp här.</string>
+    <string name="open_phone_once">Öppna ModernGym på telefonen en gång så dyker dina rutiner upp här.</string>
     <string name="overview">Översikt</string>
     <string name="pause">Paus</string>
     <string name="paused">Pausad</string>

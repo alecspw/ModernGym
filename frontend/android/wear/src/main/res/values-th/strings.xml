@@ -2,11 +2,11 @@
 <!-- openGym on Wear OS, th. Written by frontend/android/wear/wear-strings.mjs: change that, not this. -->
 <resources>
     <string name="add_birth_year">เพิ่มปีเกิดในแอปบนโทรศัพท์</string>
-    <string name="add_session_note">เพิ่มบันทึกประจำรอบ</string>
+    <string name="add_session_note">เพิ่มบันทึกเซสชัน</string>
     <string name="added_weight">น้ำหนักเพิ่ม</string>
     <string name="all_done_q">เสร็จแล้วหรือยัง</string>
     <string name="all_sets_done">ครบทุกเซ็ตแล้ว</string>
-    <string name="all_synced">ซิงค์ครบแล้ว</string>
+    <string name="all_synced">ซิงก์ครบแล้ว</string>
     <string name="allow">อนุญาต</string>
     <string name="archived_stay_on_phone">รูทีนที่เก็บถาวรจะอยู่บนโทรศัพท์ของคุณ</string>
     <string name="avg">เฉลี่ย</string>
@@ -30,7 +30,7 @@
     <string name="checkin_sore_hi">ปวดไปหมด</string>
     <string name="checkin_sore_lo">ไม่ปวดเลย</string>
     <string name="checkin_title">วันนี้เป็นยังไงบ้าง?</string>
-    <string name="clock_open_phone">เปิด openGym บนโทรศัพท์</string>
+    <string name="clock_open_phone">เปิด ModernGym บนโทรศัพท์</string>
     <string name="clock_waiting">กำลังรอโทรศัพท์ …</string>
     <string name="complication_desc">เซ็ตที่ทำแล้ว หรือสถิติต่อเนื่องของคุณ</string>
     <string name="continue_workout">ออกกำลังกายต่อ</string>
@@ -39,7 +39,7 @@
     <string name="discard_workout_q">ทิ้งการออกกำลังกายนี้?</string>
     <string name="done">เสร็จแล้ว</string>
     <string name="edit">แก้ไข</string>
-    <string name="edit_session_note">แก้ไขบันทึกประจำรอบ</string>
+    <string name="edit_session_note">แก้ไขบันทึกเซสชัน</string>
     <string name="effort">ความหนัก</string>
     <string name="ended_on_phone">จบบนโทรศัพท์แล้ว</string>
     <string name="exercises">ท่าออกกำลังกาย</string>
@@ -60,7 +60,7 @@
     <string name="keep_going">ทำต่อ</string>
     <string name="last_time">ครั้งก่อน: %1$s</string>
     <string name="left">ซ้าย</string>
-    <string name="left_ends_at">จบการฝึกตอนนี้เลยไหม? ไม่งั้นจะจบเองเวลา %1$s</string>
+    <string name="left_ends_at">จบการออกกำลังกายตอนนี้เลยไหม? ไม่งั้นจะจบเองเวลา %1$s</string>
     <string name="left_gym">ดูเหมือนคุณออกจากยิมแล้ว</string>
     <string name="less">น้อย</string>
     <string name="log_on_phone">อันนี้บันทึกบนโทรศัพท์</string>
@@ -89,12 +89,12 @@
     <string name="no_sets_yet">ยังไม่มีเซ็ต</string>
     <string name="no_workout">ไม่มีการฝึกที่กำลังทำอยู่</string>
     <string name="none">ไม่มี</string>
-    <string name="not_a_watch_body">แอปนี้ใช้ได้บนนาฬิกา Wear OS เท่านั้น อย่าเพิ่งถอนการติดตั้ง เพราะจะลบการออกกำลังกายในโทรศัพท์เครื่องนี้ วิธีเอาแอปโทรศัพท์กลับมา: github.com/DuarteSantos8/openGym/issues/1359</string>
+    <string name="not_a_watch_body">แอปนี้ใช้ได้บนนาฬิกา Wear OS เท่านั้น อย่าเพิ่งถอนการติดตั้ง เพราะจะลบการออกกำลังกายในโทรศัพท์เครื่องนี้ วิธีเอาแอปโทรศัพท์กลับมา: github.com/DuarteSantos8/ModernGym/issues/1359</string>
     <string name="not_a_watch_title">นี่คือแอปสำหรับนาฬิกา</string>
     <string name="not_now">ไม่ใช่ตอนนี้</string>
     <string name="not_synced">ยังไม่ได้ซิงค์</string>
     <string name="notif_running">กำลังฝึกอยู่ แตะเพื่อกลับไป</string>
-    <string name="open_phone_once">เปิด openGym บนโทรศัพท์สักครั้ง แล้วรูทีนของคุณจะแสดงที่นี่</string>
+    <string name="open_phone_once">เปิด ModernGym บนโทรศัพท์สักครั้ง แล้วรูทีนของคุณจะแสดงที่นี่</string>
     <string name="overview">ภาพรวม</string>
     <string name="pause">หยุดชั่วคราว</string>
     <string name="paused">หยุดชั่วคราว</string>
@@ -105,7 +105,7 @@
     <string name="phone_out_of_reach">โทรศัพท์อยู่นอกระยะ</string>
     <string name="previous_set">เซ็ตก่อนหน้า</string>
     <string name="prs">สถิติใหม่</string>
-    <string name="quick_checkin">เช็คอินด่วน</string>
+    <string name="quick_checkin">เช็กอินด่วน</string>
     <string name="quick_start">เริ่มด่วน</string>
     <string name="records">สถิติสูงสุด</string>
     <string name="reps">ครั้ง</string>
@@ -143,12 +143,12 @@
     <string name="up_next">ถัดไป</string>
     <string name="up_next_set">%1$s เซ็ต %2$d/%3$d</string>
     <string name="volume">ปริมาณงาน</string>
-    <string name="waiting_sync">รอซิงค์</string>
+    <string name="waiting_sync">รอซิงก์</string>
     <string name="warmup">วอร์มอัพ</string>
     <string name="week_streak">ต่อเนื่องรายสัปดาห์</string>
     <string name="weight">น้ำหนัก</string>
     <string name="work">ออกแรง</string>
-    <string name="workout">การฝึก</string>
+    <string name="workout">ออกกำลังกาย</string>
     <string name="workout_saved">บันทึกการฝึกแล้ว</string>
     <string name="zone_current">ปัจจุบัน</string>
     <string name="zone_n">โซน %1$d</string>
