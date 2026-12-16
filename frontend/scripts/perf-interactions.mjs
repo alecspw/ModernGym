@@ -28,7 +28,7 @@ for (let r = 0; r < RUNS; r++) {
   await p.getByRole('button', { name: 'Start without weighing in' }).click({ timeout: 3000 }).catch(() => {})
   await p.waitForTimeout(2500)
   for (let i = 1; i <= 4; i++) {
-    res.tick.push(await t(() => p.locator(`[aria-label="Set ${i} done"]`).click()))
+    res.tick.push(await t(() => p.locator(`[aria-label="Set ${i} done"]`).click({ timeout: 8000 }).catch(async (e) => { console.log(await p.evaluate(() => location.hash + ' ' + document.body.innerText.slice(0, 600))); throw e })))
     await p.waitForTimeout(400)
   }
   await p.evaluate(() => { location.hash = '#/home' })
