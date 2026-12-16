@@ -34,10 +34,11 @@ describe('exercise animations default', () => {
     expect(freshState().gifSize).toBe('mini')
   })
 
-  it('DEF keeps Full, so an existing profile without the key is not changed under it', () => {
-    expect(DEF.gifSize).toBe('full')
-    const S = restoredStateFor({ workouts: [], routines: [], bodyweight: [], customEx: [] }, { workouts: [{ id: 'w1' }], routines: [] })
-    expect(S.gifSize).toBe('full')
+  it('DEF is Small too, and a profile that saved Full keeps it', () => {
+    expect(DEF.gifSize).toBe('mini')
+    const bare = { workouts: [], routines: [], bodyweight: [], customEx: [] }
+    expect(restoredStateFor(bare, { workouts: [{ id: 'w1' }], routines: [] }).gifSize).toBe('mini')
+    expect(restoredStateFor(bare, { workouts: [{ id: 'w1' }], routines: [], gifSize: 'full' }).gifSize).toBe('full')
   })
 })
 
