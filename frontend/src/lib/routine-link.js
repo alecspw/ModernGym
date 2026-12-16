@@ -166,12 +166,14 @@ export const linkFor = (payload, server = '') => (server ? `${server}#/r/${paylo
 
 /**
  * The server a web app's links point at (#1337): its own address with the subpath it is served
- * under (lib/app-base.js), or '' for opengym.ch/r. '' in the phone apps (the friend's phone opens
- * an opengym.ch link in the app, a server's address only in the browser), in the demo (no server
+ * under (lib/app-base.js), or '' for opengym.ch/r. A paired phone app names its server (`paired`, the pairing's base);
+ * '' for an unpaired phone, in the demo (no server
  * behind it), and on opengym.ch itself.
  */
-export function ownServer(loc = globalThis.location, { mobile = false, demo = false } = {}) {
-  if (mobile || demo || !loc) return ''
+export function ownServer(loc = globalThis.location, { mobile = false, demo = false, paired = '' } = {}) {
+  // A phone paired to a server links to that server too (#1978); unpaired it has none.
+  if (mobile && !demo) { const b = String(paired || '').replace(/\/+$/, ''); return /^https?:\/\//i.test(b) ? b + '/' : '' }
+  if (demo || !loc) return ''
   try {
     const u = new URL(loc.href)
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return ''

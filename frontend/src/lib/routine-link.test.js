@@ -160,6 +160,12 @@ describe('routine links: a self-hosted server links to itself (#1337)', () => {
     expect(ownServer(at('https://example.com/myGym/index.html#/plan'))).toBe('https://example.com/myGym/')
     expect(ownServer(at('http://192.168.1.10:8080/'))).toBe('http://192.168.1.10:8080/')
   })
+  it('a paired phone names its server, an unpaired one keeps opengym.ch/r (#1978)', () => {
+    expect(ownServer(at('capacitor://localhost/'), { mobile: true, paired: 'https://gym.example.com' })).toBe('https://gym.example.com/')
+    expect(ownServer(at('capacitor://localhost/'), { mobile: true, paired: 'https://x.org/gym/' })).toBe('https://x.org/gym/')
+    expect(ownServer(at('capacitor://localhost/'), { mobile: true })).toBe('')
+    expect(ownServer(at('capacitor://localhost/'), { mobile: true, paired: 'nonsense' })).toBe('')
+  })
   it('the phone apps, the demo and opengym.ch itself keep opengym.ch/r', () => {
     expect(ownServer(at('https://gym.example.com/'), { mobile: true })).toBe('')
     expect(ownServer(at('https://someone.github.io/openGym/'), { demo: true })).toBe('')
