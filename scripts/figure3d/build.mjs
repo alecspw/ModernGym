@@ -39,6 +39,12 @@ export const NAME_RULES = [
   R(/\bstretch(es)?\b|\bbreathing|\bmeditation|\brelaxation/, 'stretch_static'),
   R(/\bneck\b/, 'neck', null, (n) => !/behind (the )?neck|pulldown|press|row|snatch|curl/.test(n)),
   R(/\b(circles?|circumduction|windmill|cars|rotations?)\b|\barm swings?\b|\bleg swings?\b|\bshoulder dislocate|\bfigure 8|\baround the world|\bhalo\b|\bswirls?\b|\bwring/, 'mobility_circle', null, (n) => !/kettlebell|dumbbell|russian|twist|woodchop|deadlift|anti rotation|dead bug|chop|pallof|press|row\b|curl|raise|crunch|kickback/.test(n)),
+  // whole-body lifts and holds the generic words below would send to the wrong movement (checked against the catalogue clips)
+  R(/\bhandstand|\bwall walks?\b/, 'handstand'),
+  R(/\btire flip|\batlas stones?|\bstrongman loading|\bsandbag shouldering/, 'deadlift'),
+  R(/\bkettlebell (one arm |single arm |two arm |double )?swing/, 'romanian_deadlift'),
+  R(/\bplate pinch|\bhercules hold|\bfarmer.?s? hold/, 'carry', { variant: 'static' }),
+  R(/\bski ?erg|\bski ergometer/, 'pulldown', { position: 'standing' }),
   R(/\bbattl(e|ing) ropes?|\bslams?\b/, 'woodchop'),
   R(/\bjump rope|\bskip rope|\bjumping rope|\bskipping\b/, 'jump'),
   R(/\bjack ?knife/, 'leg_raise'),
@@ -124,6 +130,14 @@ function inferParams(n, e, textLow, pattern) {
   // 'lever'/'machine' only mean seated for seat-based patterns: a lever hack/belt squat or deadlift is stood
   const STOOD = ['squat', 'split_squat', 'lunge', 'deadlift', 'romanian_deadlift', 'good_morning', 'calf_raise'].includes(pattern);
   if (/\b(seated|sitting|preacher|concentration)\b/.test(n) || !STOOD && /\b(machine|lever|leverage)\b/.test(n)) { if (p.position !== 'lying') p.position = 'seated'; }
+  // movement variants patterns.js draws on their own (classifier contract: params.variant)
+  const variant = pattern === 'biceps_curl' && /\bconcentration/.test(n) ? 'concentration'
+    : pattern === 'biceps_curl' && /\bpreacher|\bscott curl/.test(n) ? 'preacher'
+    : pattern === 'split_squat' && /\bbulgarian|\brear foot elevated/.test(n) ? 'bulgarian'
+    : pattern === 'squat' && /\bpistol/.test(n) ? 'pistol'
+    : pattern === 'chest_fly' && /\blow\b/.test(n) && !/\bhigh\b/.test(n) ? 'low'
+    : pattern === 'handstand' && /\bpush|\bpress/.test(n) ? 'press' : null;
+  if (variant) p.variant = variant;
   if (pattern === 'squat' && /machine/.test(e.equipment)) { // hack squat sled vs pendulum / belt squat (patterns.js squat)
     const mk = e.machineKind || '';
     const m = /pendulum/.test(n) || mk === 'squat-machine' ? 'pendulum' : /\bbelt\b/.test(n) || mk === 'belt-squat' ? 'belt' : /hack/.test(n) || mk === 'hack-squat' ? 'hack' : null;
@@ -246,7 +260,7 @@ export function classify(e) {
   const n = e.name.toLowerCase().replace(/[-–_/]/g, ' ').replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
   const text = [e.description || '', ...(e.instructions || [])].join(' ').toLowerCase().replace(/[-–]/g, ' ');
   const out = (pattern, confidence) => ({ pattern, confidence, params: inferParams(n, e, text, pattern) });
-  for (const r of rulesPlain) if (r.re.test(n) && (!r.guard || r.guard(n, e))) return out(r.pattern, 'name');
+  for (const r of rulesPlain) if (r.re.test(n) && (!r.guard || r.guard(n, e))) { const o = out(r.pattern, 'name'); Object.assign(o.params, r.params); return o; }
   if (!FLAT.has(e.category) && !['cardio', 'isometric'].includes(e.category)) {
     const head = `${n} ${(e.description || '').toLowerCase().split(/(?<=\.)\s/)[0]}`; // name + first description sentence; instructions are too noisy
     const PRESS = { pectorals: 'bench_press', triceps: 'bench_press', 'front delts': 'overhead_press', 'side delts': 'overhead_press', 'rear delts': 'overhead_press', traps: 'overhead_press' };

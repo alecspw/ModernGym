@@ -38,6 +38,22 @@ function groundTexture() {
  * Returns { setActive(bool), setPlates(list), dispose() }. setPlates puts the real per-side plates
  * (heaviest first) on a barbell / EZ bar, an empty list shows the bare bar, null the decorative plates. `reduced` holds one mid-rep pose and never auto-rotates.
  */
+// How the hands look for an exercise: a fist round whatever they hold, a hook on a hang bar, otherwise left
+// to poseAt (flat on the floor, else relaxed); and the forearm rotation of the grip.
+function handsFor(pattern, params, spec) {
+  const shape = { L: null, R: null }, put = (n, v) => { if (n === 'hands') shape.L = shape.R = v; else if (/^hand[LR]$/.test(n)) shape[n.slice(-1)] = v }
+  for (const h of spec.held || []) put(h.node, 'fist')
+  for (const l of spec.lines || []) { if (typeof l.to === 'string') put(l.to, 'fist'); if (typeof l.from === 'string') put(l.from, 'fist') }
+  const props = (spec.props || []).map(p => p[0])
+  if (props.includes('dipBars')) shape.L = shape.R = 'fist'
+  if (props.includes('pullupBar') && params.position === 'hanging' && !(spec.held || []).length) shape.L = shape.R = 'hook'
+  const curl = pattern === 'biceps_curl' || pattern === 'wrist_curl'
+  const bar = (spec.held || []).some(h => h.node === 'hands' && /barbell|ezbar|bar/.test(h.name))
+  const press = ['bench_press', 'overhead_press', 'pull_up', 'pulldown', 'bent_over_row', 'deadlift', 'romanian_deadlift', 'upright_row', 'shrug', 'triceps_pushdown'].includes(pattern)
+  const grip = params.grip || (curl ? 'underhand' : bar || (press && (spec.held || []).length) ? 'overhand' : 'neutral')
+  return { shape, grip }
+}
+
 export function createFigure(host, { pattern, params, reduced = false, freeze = null, az }) {
   if (reduced && freeze == null) freeze = 0.5
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
@@ -94,11 +110,14 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
         rig.chest.getWorldQuaternion(tmpQ)
         const Y = tmpW.copy(Y1)
         if (!h.grav) Y.applyQuaternion(o.quaternion)
-        else if (dtNow > 0) { // hangs from the hand like a pendulum, so it swings on after the hand stops
-          const t = tmpX.copy(o.position); t.y -= 0.16
-          if (!warm) { h.bob.copy(t); h.vel.set(0, 0, 0) }
-          chase(h.bob, h.vel, t, 9, 0.18, dtNow)
-          Y.subVectors(o.position, h.bob); if (Y.y > 0.05) Y.normalize(); else Y.copy(Y1)
+        else {
+          // A kettlebell hangs straight down from the hand. A ring (h.aim = its strap's anchor) is pulled taut
+          // up its strap and sags a little under its own weight. Both ride a spring, so they swing on.
+          const t = tmpX.copy(o.position)
+          if (h.aim) { t.fromArray(h.aim).sub(o.position).normalize().multiplyScalar(0.16).add(o.position); t.y -= 0.025 } else t.y -= 0.16
+          if (dtNow > 0) { if (!warm) { h.bob.copy(t); h.vel.set(0, 0, 0) } chase(h.bob, h.vel, t, 9, 0.18, dtNow) } else h.bob.copy(t)
+          Y.subVectors(h.bob, o.position); if (!h.aim) Y.negate()
+          if (Y.lengthSq() > 1e-6 && (h.aim || Y.y > 0.05)) Y.normalize(); else Y.copy(Y1)
         }
         const Xa = tmpV.copy(h.axis === 'x' ? X1 : Z1).applyQuaternion(tmpQ)
         Xa.addScaledVector(Y, -Xa.dot(Y)).normalize()
@@ -114,6 +133,8 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   function poseAt(u, time, idle, dt = 0) {
     dtNow = dt
     track.sample(u, cur)
+    for (const s of ['L', 'R']) rig.handShape[s] = hands.shape[s] // a free hand drops flat once it reaches the floor (previous frame's height)
+      || (rig.hand[s].y > 0 && rig.hand[s].y < 0.14 ? 'flat' : 'open')
     rig.apply(cur, spec.frames, time, idle)
     if (dt > 0) {
       rig.neck.getWorldPosition(tmpP)
@@ -172,6 +193,8 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   spec = fn(params || {})
   spec.frames = { hL: 'c', hR: 'c', fL: 'w', fR: 'w', ...spec.frames }
   track = new Track(spec.keys)
+  const hands = handsFor(pattern, params || {}, spec)
+  rig.handGrip.L = rig.handGrip.R = hands.grip
   period = spec.period || 3.2
   staticGroup = buildStatic([...(spec.props || []), ...(spec.hprops || [])])
   scene.add(staticGroup)

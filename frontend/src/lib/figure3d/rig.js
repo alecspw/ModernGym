@@ -1,5 +1,6 @@
 // Toon mannequin: lathe-built rounded parts, inverted-hull outlines, two-bone IK.
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const COL = {
   upper: 0x8e9197, head: 0x8e9197, lower: 0x3a3c41, light: 0xadb0b7, hand: 0x3a3c41,
@@ -65,9 +66,18 @@ const PROF = {
   hand: capsuleProfile(-0.03, 0.058, 0.02, 0.058, 8),
   thigh: capsuleProfile(-0.35, 0.078, -0.01, 0.1, 8),
   shin: capsuleProfile(-0.34, 0.06, -0.01, 0.077, 8),
-  shoe: capsuleProfile(-0.05, 0.065, 0.12, 0.07, 8),
+  shoe: capsuleProfile(-0.05, 0.065, 0.05, 0.07, 8),
+  toe: capsuleProfile(0.0, 0.066, 0.07, 0.066, 8),
 };
 const ZS = 0.72; // torso depth squash
+// hand pieces (shared): fingers hang from the knuckles toward -Y, the thumb from its base
+const HAND = {
+  palm: new RoundedBoxGeometry(0.084, 0.084, 0.042, 2, 0.016),
+  fingers: new RoundedBoxGeometry(0.078, 0.074, 0.03, 2, 0.013),
+  thumb: new RoundedBoxGeometry(0.03, 0.058, 0.028, 2, 0.012).translate(0, -0.026, 0),
+};
+for (const g of Object.values(HAND)) g.userData.shared = true;
+const HAND_CURL = { fist: 1.85, hook: 1.4, open: 0.4, flat: 0.05 }; // finger fold at the knuckles, radians
 
 // ---------- scratch (no per-frame allocation) ----------
 const _v = Array.from({ length: 12 }, () => new THREE.Vector3());
@@ -100,18 +110,29 @@ export class Mannequin {
     add('chest', this.chest, PROF.chest, COL.upper, [1, 1, ZS]);
     add('neck', this.neck, PROF.neck, COL.upper, [1, 1, 0.95]);
     add('head', this.head, PROF.head, COL.head, [1, 1, 0.97]);
-    this.limb = {};
+    this.limb = {}; this.grip = {}; this.fing = {}; this.thumb = {}; this.toe = {};
+    this.handShape = { L: 'open', R: 'open' }; this.handGrip = { L: 'neutral', R: 'neutral' }; // set by scene.js per exercise
     for (const s of ['L', 'R']) {
       const limb = s === 'L' ? COL.lower : COL.light; // near and far limbs read apart, as in a drawing
       const node = (n) => { const o = new THREE.Object3D(); R.add(o); this.limb[n + s] = o; return o; };
       add('upper', node('upper'), PROF.upper, limb).userData.side = s;
       add('fore', node('fore'), PROF.fore, limb).userData.side = s;
-      add('hand', node('hand'), PROF.hand, COL.hand, [0.95, 1, 0.75]).userData.side = s;
+      // Hand: palm, fingers and thumb under a grip group that turns with the forearm (prone / neutral / supine);
+      // the hand node itself keeps the forearm frame, which held implements read.
+      const g = new THREE.Group(); node('hand').add(g); this.grip[s] = g;
+      const palm = outlined(HAND.palm, toon(limb)); palm.position.y = 0.006; g.add(palm);
+      const fing = new THREE.Group(); fing.position.y = -0.036; g.add(fing); this.fing[s] = fing;
+      const fm = outlined(HAND.fingers, toon(limb)); fm.position.y = -0.036; fing.add(fm);
+      const th = new THREE.Group(); g.add(th); this.thumb[s] = th;
+      th.add(outlined(HAND.thumb, toon(limb)));
       add('thigh', node('thigh'), PROF.thigh, limb).userData.side = s;
       add('shin', node('shin'), PROF.shin, limb).userData.side = s;
       const shoe = add('shoe', node('foot'), PROF.shoe, limb, [1.05, 0.62, 0.78]);
       shoe.userData.side = s;
       shoe.rotation.x = Math.PI / 2; shoe.position.set(0, -0.028, 0.01); // capsule axis -> +z (toes)
+      // toe box, hinged at the ball of the foot so it stays on the floor when the heel comes up
+      const ball = new THREE.Group(); ball.position.set(0, -0.028, 0.041); this.limb['foot' + s].add(ball); this.toe[s] = ball;
+      const toe = add('shoe', ball, PROF.toe, limb, [1.05, 0.62, 0.78]); toe.rotation.x = Math.PI / 2;
     }
     this.side = {};
     for (const s of ['L', 'R']) this.side[s] = { upper: this.limb['upper' + s], fore: this.limb['fore' + s], hand: this.limb['hand' + s], thigh: this.limb['thigh' + s], shin: this.limb['shin' + s], foot: this.limb['foot' + s] };
@@ -175,6 +196,7 @@ export class Mannequin {
     H.quaternion.copy(L.fore.quaternion);
     if (wrist) { _q[1].setFromAxisAngle(AX, wrist * D2R); H.quaternion.multiply(_q[1]); }
     this.hand[s].copy(_v[4]);
+    this.shapeHand(s, sx, H);
   }
 
   leg(s, sx, c, ti, pi, frame, pitch, ground, turnout) { // turnout: toes out, degrees (aux[1])
@@ -208,6 +230,31 @@ export class Mannequin {
     F.quaternion.copy(_q[2]).slerp(_q[1], ground);
     _q[3].setFromAxisAngle(AX, pitch * D2R);
     F.quaternion.multiply(_q[3]);
+    // heel up on a planted foot: the toes stay flat on the floor
+    this.toe[s].rotation.x = pitch > 0 && ground > 0.5 ? -Math.min(pitch, 70) * D2R * ground : 0;
+  }
+
+  // Hand shape and forearm rotation. Hand-local axes: +Y toward the elbow, +Z the side the elbow bends to,
+  // so a supinated palm faces +Z, a pronated one -Z, a neutral one the body's midline. 'flat' lays the
+  // palm on the floor with the fingers pointing the way the body faces (push-ups, planks).
+  shapeHand(s, sx, H) {
+    const shape = this.handShape[s], G = this.grip[s], th = this.thumb[s];
+    if (shape === 'flat') {
+      this.chest.getWorldQuaternion(_q[1]);
+      const F = _v[5].set(0, 0, 1).applyQuaternion(_q[1]); F.y = 0;
+      const U = _v[6].set(0, 1, 0).applyQuaternion(_q[1]); U.y = 0; F.add(U);
+      if (F.lengthSq() < 1e-6) F.set(0, 0, 1);
+      const Y = F.normalize().negate(), Z = _v[6].set(0, -1, 0), X = _v[7].crossVectors(Y, Z);
+      basisQ(H.quaternion, X, Y, Z);
+      G.quaternion.identity(); G.position.set(0, -0.03, 0);
+    } else {
+      const g = this.handGrip[s];
+      G.quaternion.setFromAxisAngle(UP, g === 'underhand' ? 0 : g === 'overhand' ? Math.PI : -sx * Math.PI / 2);
+      G.position.set(0, 0, 0);
+    }
+    this.fing[s].rotation.x = -(HAND_CURL[shape] ?? 0.4);
+    if (shape === 'fist') { th.position.set(sx * 0.02, -0.012, 0.034); th.rotation.set(0, 0, -sx * 1.25); }
+    else { th.position.set(sx * 0.042, 0.004, shape === 'flat' ? 0 : 0.012); th.rotation.set(0, 0, sx * (shape === 'flat' ? 0.8 : 0.55)); }
   }
 
   // Two-bone IK. side -1: segment front faces away from pole (arm), +1: toward pole (leg).
@@ -215,11 +262,7 @@ export class Mannequin {
   solve(A, T, pole, l1, l2, side, upper, lower) {
     const dir = _v[3].subVectors(T, A);
     const dist = dir.length();
-    // Soft lockout: the last few percent of reach are eased, so a knee or elbow glides straight; a hard
-    // clamp makes the joint angle race as the limb locks, which reads as a snap.
-    const L = l1 + l2, soft = 0.035 * L, hard = L - soft;
-    const eased = dist > hard ? hard + soft * (1 - Math.exp(-(dist - hard) / soft)) : dist;
-    const d = Math.min(Math.max(eased, Math.abs(l1 - l2) + 1e-3), L - 1e-4);
+    const d = Math.min(Math.max(dist, Math.abs(l1 - l2) + 1e-3), l1 + l2 - 1e-4);
     dir.multiplyScalar(1 / Math.max(dist, 1e-6));
     const perp = _v[8].copy(pole).addScaledVector(dir, -pole.dot(dir));
     if (perp.lengthSq() < 1e-8) perp.set(0, 0, 1).addScaledVector(dir, -dir.z);

@@ -74,8 +74,8 @@ function onBench(y, pz, a, R = 0.135) {
 
 // Decline bench foot roller: one pad under the ankles, one over the shins, on posts that run back to the bench frame.
 function legHooks(z, zb, y = 0.3) {
-  const p = [['rod', { a: [-0.3, y - 0.12, z], c: [0.3, y - 0.12, z], r: 0.045, k: 'pad' }], ['rod', { a: [-0.3, y + 0.14, z], c: [0.3, y + 0.14, z], r: 0.045, k: 'pad' }]];
-  for (const s of [1, -1]) p.push(['rod', { a: [s * 0.3, 0.03, z], c: [s * 0.3, y + 0.2, z], r: 0.025 }], ['rod', { a: [s * 0.3, 0.03, z], c: [s * 0.3, 0.03, zb], r: 0.025 }]);
+  const p = [['rod', { a: [-0.3, y - 0.12, z], c: [0.3, y - 0.12, z], r: 0.045, k: 'pad' }], ['rod', { a: [-0.3, y + 0.18, z], c: [0.3, y + 0.18, z], r: 0.045, k: 'pad' }]];
+  for (const s of [1, -1]) p.push(['rod', { a: [s * 0.3, 0.03, z], c: [s * 0.3, y + 0.24, z], r: 0.025 }], ['rod', { a: [s * 0.3, 0.03, z], c: [s * 0.3, 0.03, zb], r: 0.025 }]);
   return p;
 }
 
@@ -163,7 +163,7 @@ function hold(k, o = {}) {
         const shared = Math.abs(a[0]) <= 0.15 ? anchor(a, sides.length > 1 ? 'hands' : sides[0]) : null; // one central anchor serves both hands
         for (const n of sides) {
           const from = shared || anchor(n === 'handR' ? mir(a) : a, n);
-          r.held.push({ name: k === 'suspension' ? 'ring' : 'handle', node: n, axis: o.axis || 'x', grav: k === 'suspension' });
+          r.held.push({ name: k === 'suspension' ? 'ring' : 'handle', node: n, axis: o.axis || 'x', grav: k === 'suspension', aim: k === 'suspension' && Array.isArray(from) ? from : undefined });
           r.lines.push({ kind: lk, from, to: n });
         }
       } else {
@@ -192,6 +192,7 @@ function lowerFor(params) {
 // Upper-body rep on a standing/seated/kneeling base. f(s): arm pose along the rep. Unilateral: right arm stays at the start.
 function upper(params, f, o = {}) {
   const lo = o.lower || lowerFor(params);
+  if (HEAVY(o.kind || kind(params.equipment))) params = { ...params, unilateral: false }; // a bar is a two-hand implement
   const h = hold(o.kind || kind(params.equipment), { ...o.hold, uni: params.unilateral || o.hold?.uni, kneel: params.position === 'kneeling' && !o.base });
   const a0 = f(0);
   const g = (s) => {
@@ -228,18 +229,89 @@ function hackSquat() {
   return { keys: rep({ ...base, root: at(0.655) }, { ...base, root: at(0.37) }, { ecc: 'AB' }), cam: { az: 55 }, props, held: [{ name: 'hackSled', node: 'chest' }] };
 }
 
+// Superman: face down, chest and legs lift together.
+function superman() {
+  const f = (s) => ({ root: [0, 0.14, 0], rot: [90, 0, 0], spine: [-26 * s, 0, 0], neck: [-8 - 14 * s, 0, 0], ...arm(172, 14, 8, [1, 0, 0]), ...leg(-14 * s, 4), ground: 0 });
+  return { keys: arc(f, { ecc: 'BA', holdB: 0.14 }), frames: { fL: 'p', fR: 'p' }, cam: { az: 70 }, props: [['mat', { z0: -0.95, z1: 1.3 }]] };
+}
+// Bicycle crunch: on the back, shoulders curled up, the legs pedal while the torso turns toward the rising knee.
+function bicycle() {
+  const poses = [];
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2, L = leg(65 + 30 * Math.sin(a), 55 + 45 * Math.sin(a)), Rr = leg(65 - 30 * Math.sin(a), 55 - 45 * Math.sin(a));
+    poses.push({ ...LIE, spine: [24, 22 * Math.sin(a), 0], neck: [22, 0, 0], fL: L.fL, kL: L.kL, fR: mir(Rr.fL), kR: mir(Rr.kL), ground: 0, hL: [0.26, 0.5, 0.05], eL: [1, 0, 0.3] });
+  }
+  return { keys: loop(poses), frames: { fL: 'p', fR: 'p' }, period: 1.8, cam: { az: 60, el: 18 }, props: [MAT] };
+}
+// Supine leg curl (rings, sliders, ball): hips bridged off the floor, heels drawn in toward the hips.
+function heelCurl(params) {
+  const rings = kind(params.equipment) === 'suspension';
+  const f = (s) => pin({ rot: [lerp(-102, -122, s), 0, 0], spine: [10 + 14 * s, 0, 0], neck: [lerp(18, 30, s), 0, 0], fL: [0.13, rings ? 0.16 : 0.075, lerp(0.62, 0.4, s)], kL: [0.1, 0, 1], ground: rings ? 0.5 : 1, hL: [0.3, 0.05, -0.04], eL: [1, 0, 0] }, [0, 0.2, -0.14], [0, -0.42]);
+  const r = { keys: arc(f, { ecc: 'BA' }), frames: { hL: 'w', hR: 'w' }, cam: { az: 70 }, props: [MAT] };
+  if (rings) { r.props.push(['pullupBar', { y: 2.1, z: 0.5 }]); r.lines = [{ kind: 'strap', from: [0.13, 2.1, 0.5], to: 'footL' }, { kind: 'strap', from: [-0.13, 2.1, 0.5], to: 'footR' }]; }
+  return r;
+}
+
+// Concentration curl: sat on a bench end, leaning in, the working elbow braced on the inside of the thigh.
+function concentrationCurl(params) {
+  const k = kind(params.equipment), p = 32;
+  const base = { root: [0, SEAT_Y + 0.135, 0], rot: [p, 0, 0], neck: [-16, 0, 0], fL: [0.3, 0.075, 0.38], fR: [-0.3, 0.075, 0.38], kL: [0.7, 0.1, 1], kR: [-0.7, 0.1, 1],
+    hR: [-0.24, 0.56, 0.36], eR: [-1, 0, -0.3] };
+  const f = (s) => ({ ...base, ...arm(p - 6, -12, lerp(12, 135, s), [0, 0.4, 1]) });
+  return { keys: arc(f, { ecc: 'BA' }), frames: { hR: 'w' }, cam: { az: 40, el: 14 }, props: [['bench', { y: SEAT_Y, pz: 0.2, back: 0, z1: 0.3, len: 0.6 }]],
+    ...hold(SIDES(k) || k === 'none' ? 'dumbbell' : k, { uni: true, axis: 'x' }) };
+}
+// Preacher curl: the upper arms lie down a 45 degree pad in front of the chest; only the forearms move.
+function preacherCurl(params) {
+  const k = kind(params.equipment), uni = SIDES(k) && params.unilateral;
+  const base = { root: [0, SEAT_Y + 0.135, 0.02], rot: [10, 0, 0], neck: [-8, 0, 0], fL: [0.14, 0.075, 0.38], kL: [0.2, 0.2, 1] };
+  const fl = 42, sh = chestW(base, SH), d = [0, -cos(fl - 10), sin(fl - 10)], n = [0, -sin(fl - 10), -cos(fl - 10)];
+  const at = (t, o) => add(add([0, sh[1], sh[2]], mul(d, t)), mul(n, o));
+  const props = [['bench', { y: SEAT_Y, pz: 0, back: 0, z1: 0.18, len: 0.2 }], ['slab', { a: at(0.02, 0.105), c: at(0.33, 0.105), w: 0.62, t: 0.07 }],
+    ['rod', { a: [0, 0.05, at(0.25, 0.3)[2]], c: at(0.25, 0.14), r: 0.035 }], ['box', { h: 0.05, w: 0.5, d: 0.08, z: at(0.25, 0.3)[2], k: 'frame' }]];
+  const f = (s) => ({ ...base, ...arm(fl, 6, lerp(18, 128, s), [0, 1, 0.4]) });
+  return { keys: arc(f, { ecc: 'BA' }), cam: { az: 60, el: 12 }, props, ...hold(k === 'none' || k === 'machine' ? 'ez' : k, { axis: grip(params), uni }) };
+}
+// Bulgarian split squat: the top of the rear foot on a bench behind, all the movement in the front leg.
+function bulgarian(params) {
+  const k = kind(params.equipment), bar = HEAVY(k);
+  const arms = bar ? ON_BACK : SIDES(k) ? arm(2, 9, 8) : DOWN;
+  const feet = { fL: [0.12, 0.075, 0.32], fR: [-0.12, 0.5, -0.5], ground: [1, 0], pitch: [0, 0], kR: [0, -1, 0.3] };
+  const A = { root: [0, 0.72, -0.04], rot: [6, 0, 0], ...feet, ...arms }, B = { root: [0, 0.5, 0.0], rot: [12, 0, 0], ...feet, ...arms };
+  return { keys: rep(A, B, { ecc: 'AB' }), cam: { az: 70 }, props: [['crossBench', { y: 0.44, z: -0.58, d: 0.32, w: 0.6 }]], ...hold(bar ? 'barbell' : SIDES(k) ? k : 'none', { axis: 'z' }) };
+}
+// Pistol squat: down on one leg, the other held out straight in front, arms forward to balance.
+function pistol() {
+  const f = (s) => {
+    const p = lerp(2, 38, s);
+    return { root: [0, lerp(0.835, 0.4, s), 0.03 - 0.52 * sin(p)], rot: [p, 0, 0], neck: [-p * 0.6, 0, 0], aux: [0, 10], fL: [0.08, 0.075, -0.02], kL: [0.15, 0, 1],
+      ...(() => { const r = leg(lerp(22, 90 + p, s), lerp(12, 2, s)); return { fR: mir(r.fL), kR: mir(r.kL) }; })(), ground: [1, 0], ...arm(lerp(10, 88, s), 6, 6) };
+  };
+  return { keys: arc(f, { ecc: 'AB' }), frames: { fR: 'p' }, cam: { az: 70 } };
+}
+
 export const PATTERNS = {
+  // Handstand against a wall: hands on the floor, heels resting on the wall behind; the press variant lowers
+  // the head toward the floor and pushes back up, the hold breathes.
+  handstand(params) {
+    const legs = leg(4, 3), up = { root: [0, 0.99, 0.04], rot: [172, 0, 0], neck: [18, 0, 0], hL: [0.25, 0.05, -0.02], eL: [1, 0.2, 0], ...legs, ground: 0, pitch: -10 };
+    const down = { ...up, root: [0, 0.86, 0.06] };
+    const keys = params.variant === 'press' ? rep(up, down, { ecc: 'AB' }) : rep(up, { ...up, root: [0, 0.98, 0.04] }, { holdA: 0.25, holdB: 0.25 });
+    return { keys, frames: { hL: 'w', hR: 'w', fL: 'p', fR: 'p' }, period: params.variant === 'press' ? 3.2 : 4.5, props: [['wall', { z: 0.42 }], ['mat', { z0: -0.4, z1: 0.35 }]], cam: { az: 115, el: 10 } };
+  },
+
   // ======================= legs =======================
   squat(params) {
+    if (params.variant === 'pistol') return pistol();
     const k = kind(params.equipment);
     if (k === 'machine' && (!params.machine || params.machine === 'hack')) return hackSquat(); // pendulum / belt squats are stood
     const bar = HEAVY(k), goblet = k === 'kettlebell' || k === 'plate' || k === 'medball' || k === 'cable' || k === 'band';
     // the load stays over the feet: hips travel back as the torso leans in
     // knees travel forward over the toes (shins about 30 degrees), toes turned out, thighs to parallel
-    const p0 = bar ? 5 : 2, p1 = bar ? 32 : 28, bz = bar ? -0.13 : 0, z0 = bar ? -0.085 : 0.018, fwd = k === 'smith' ? 0 : 0.03, out = k === 'dumbbell' ? 8 : 18;
+    const p0 = bar ? 5 : 2, p1 = bar ? 35 : 30, bz = bar ? -0.13 : 0, z0 = bar ? -0.085 : 0.018, fwd = k === 'smith' ? 0 : 0.03, out = k === 'dumbbell' ? 8 : 18;
     const f = (s) => {
       const p = lerp(p0, p1, s);
-      const P = { root: [0, lerp(0.835, 0.45, s), z0 + fwd * s - 0.52 * sin(p) - bz * cos(p)], rot: [p, 0, 0], neck: [-p * 0.6, 0, 0], aux: [0, out],
+      const P = { root: [0, lerp(0.835, 0.4, s), z0 + fwd * s - 0.52 * sin(p) - bz * cos(p)], rot: [p, 0, 0], neck: [-p * 0.6, 0, 0], aux: [0, out],
         fL: [k === 'dumbbell' ? 0.13 : 0.17, 0.075, -0.02], kL: [sin(out), 0, cos(out)] }; // knees track over the toes
       if (bar) Object.assign(P, ON_BACK);
       else if (k === 'dumbbell') { P.hL = hangW(P, lerp(0.3, 0.37, s)); P.eL = [0.3, 0, -1]; }
@@ -257,11 +329,12 @@ export const PATTERNS = {
     const arms = bar ? ON_BACK : SIDES(k) ? arm(2, 9, 8) : DOWN;
     const A = { ...STAND, ...arms };
     const Mid = { root: [0, 0.8, 0.12], fL: [0.12, 0.22, 0.32], fR: [-0.11, 0.09, 0.0], pitch: [0, 10], ground: [0.4, 1], ...arms };
-    const B = { root: [0, 0.5, 0.2], rot: [4, 0, 0], fL: [0.12, 0.075, 0.55], fR: [-0.12, 0.145, -0.24], pitch: [0, 78], kL: [0.12, 0, 1], ...arms };
+    const B = { root: [0, 0.5, 0.2], rot: [10, 0, 0], fL: [0.12, 0.075, 0.55], fR: [-0.12, 0.145, -0.24], pitch: [0, 78], kL: [0.12, 0, 1], ...arms };
     return { keys: [{ t: 0, p: A }, { t: 0.08, p: A }, { t: 0.28, stop: false, p: Mid }, { t: 0.5, p: B }, { t: 0.58, p: B }, { t: 0.8, stop: false, p: Mid }], period: 3.6, cam: { az: 55 }, ...hold(bar ? 'barbell' : SIDES(k) ? k : 'none', { axis: 'z' }) };
   },
 
   split_squat(params) {
+    if (params.variant === 'bulgarian') return bulgarian(params);
     const k = kind(params.equipment), bar = HEAVY(k);
     const arms = bar ? ON_BACK : SIDES(k) ? arm(2, 9, 8) : DOWN;
     const feet = { fL: [0.12, 0.075, 0.3], fR: [-0.12, 0.145, -0.3], pitch: [0, 78] };
@@ -282,6 +355,7 @@ export const PATTERNS = {
 
   // Bar starts on the floor over the feet; the legs straighten first, then the hips come through.
   deadlift(params) {
+    if (params.position === 'lying') return superman(); // catalogue: supermans and floor back extensions
     const k = kind(params.equipment), db = SIDES(k);
     const f = (s) => {
       const p = 68 * (1 - smooth((s - 0.2) / 0.8)), shz = lerp(0.155, 0.02, smooth(s)), bz = db ? shz : lerp(0.135, 0.15, s); // clear of the shins at the floor, of the hips at lockout
@@ -297,8 +371,8 @@ export const PATTERNS = {
   romanian_deadlift(params) {
     const k = kind(params.equipment), db = SIDES(k), uni = params.unilateral;
     const f = (s) => {
-      const p = 65 * s, shz = lerp(0.02, 0.17, s), bz = db ? shz : 0.15;
-      const P = { root: [0, lerp(0.835, 0.77, s), shz - 0.46 * sin(p)], rot: [p, 0, 0], neck: [-p * 0.45, 0, 0], fL: [0.12, 0.075, 0], kL: [0.2, 0, 1], eL: [0.3, 0, -1] };
+      const p = 75 * s, shz = lerp(0.02, 0.22, s), bz = db ? shz : 0.15;
+      const P = { root: [0, lerp(0.835, 0.74, s), shz - 0.46 * sin(p)], rot: [p, 0, 0], neck: [-p * 0.45, 0, 0], fL: [0.12, 0.075, 0], kL: [0.2, 0, 1], eL: [0.3, 0, -1] };
       P.hL = hangW(P, db ? 0.3 : 0.27, bz - shz);
       if (uni) { const r = leg(0, 6); P.fR = mir(r.fL); P.kR = mir(r.kL); P.ground = [1, 1 - s]; }
       return P;
@@ -317,9 +391,8 @@ export const PATTERNS = {
   // Upper back on the bench edge, the torso swings about it until hips, shoulders and knees line up.
   hip_thrust(params) {
     const k = kind(params.equipment);
-    if (params.position === 'lying' && !HEAVY(k)) return PATTERNS.glute_bridge(params);
     const by = 0.34; // bench top; the back touches its front edge
-    const f = (s) => pin({ rot: [lerp(-36, -90, s), 0, 0], neck: [lerp(20, 28, s), 0, 0], fL: [0.15, 0.075, 0.47], kL: [0.3, 0, 1], hL: [0.3, 0.05, 0.15], eL: [1, -0.3, -0.5] }, [0, 0.12, -0.14], [by + 0.02, -0.28]);
+    const f = (s) => pin({ rot: [lerp(-36, -90, s), 0, 0], neck: [lerp(20, 28, s), 0, 0], fL: [0.15, 0.075, 0.47], kL: [0.3, 0, 1], hL: [0.3, 0.1, 0.155], eL: [1, -0.3, -0.5] }, [0, 0.12, -0.14], [by + 0.02, -0.28]);
     const h = HEAVY(k) ? hold('barbell') : k === 'dumbbell' || k === 'plate' ? hold(k, { both: true }) : hold('none');
     return { keys: arc(f, { ecc: 'BA' }), frames: { hL: 'p', hR: 'p' }, cam: { az: 70 }, props: [['crossBench', { y: by, z: -0.44 }]], ...h };
   },
@@ -362,6 +435,7 @@ export const PATTERNS = {
   },
 
   leg_curl(params) {
+    if (params.position !== 'seated' && kind(params.equipment) !== 'machine') return heelCurl(params); // rings, sliders, ball: on the back, heels drawn in
     if (params.position === 'seated') {
       const seat = onBench(0.52, -0.1, 78);
       const f = (s) => ({ ...seat, ...leg(102, lerp(8, 100, s)), ground: 0, hL: [0.3, -0.22, 0.1], eL: [0.3, 0, -1] });
@@ -395,6 +469,7 @@ export const PATTERNS = {
   // ======================= chest / push =======================
   bench_press(params) {
     const k = kind(params.equipment), db = SIDES(k);
+    if (k === 'none' && params.position !== 'seated' && params.position !== 'standing') return PATTERNS.push_up(params); // bodyweight presses are push-ups, not a bar on a bench
     if (params.position === 'seated' || params.position === 'standing') { // chest press machine / standing cable press
       const A = { hL: [0.3, 0.17, 0.16], eL: [1, -0.5, -0.6] }, B = { hL: [0.24, 0.2, 0.5], eL: [1, -0.5, -0.6] };
       return upper(params, (s) => mix(A, B, s), { ecc: 'AB', hold: { anchor: [0.55, 1.25, -0.6], attach: 'handle', uni: params.unilateral }, cam: { az: 55 },
@@ -423,6 +498,9 @@ export const PATTERNS = {
     const k = kind(params.equipment), IN = [-1, 0, 0.3];
     if (params.position === 'seated') // pec deck
       return upper(params, (s) => arm(90, lerp(82, 8, s), 20, IN), { ecc: 'BA', hold: { anchor: [0.85, 1.3, -0.3], attach: 'handle', axis: 'z' } });
+    if (params.variant === 'low' && (k === 'cable' || k === 'band')) // low fly: from low and wide up to meet in front of the upper chest
+      return upper(params, (s) => arm(lerp(18, 80, s), lerp(62, 8, s), 22, IN), { ecc: 'BA', base: { fL: [0.14, 0.075, 0] }, lower: { pose: STAND, props: [] },
+        hold: { anchor: [0.85, 0.15, -0.15], attach: 'handle', axis: 'z' } });
     if (params.position === 'standing' || k === 'cable') // cable crossover, high to low
       return upper(params, (s) => arm(lerp(20, 55, s), lerp(84, 10, s), 22, IN), { ecc: 'BA', base: { rot: [10, 0, 0], fL: [0.14, 0.075, 0] }, lower: { pose: STAND, props: [] },
         hold: { anchor: [0.85, 1.9, -0.15], attach: 'handle', axis: 'z' } });
@@ -455,7 +533,7 @@ export const PATTERNS = {
     const B = { ...A, root: [0, 0.87, 0.0], rot: [22, 0, 0] };
     const r = { keys: rep(A, B, { ecc: 'AB' }), frames: { hL: 'w', hR: 'w', fL: 'p', fR: 'p' }, cam: { az: 60 } };
     if (kind(params.equipment) === 'suspension') // ring dips: rings on straps from an overhead bar
-      return { ...r, props: [['pullupBar', { y: 2.5, z: 0.02 }]], held: ['handL', 'handR'].map((node) => ({ name: 'ring', node, axis: 'z', grav: true, off: [0, -0.085, 0] })),
+      return { ...r, props: [['pullupBar', { y: 2.5, z: 0.02 }]], held: ['handL', 'handR'].map((node, i) => ({ name: 'ring', node, axis: 'z', grav: true, aim: [i ? -0.27 : 0.27, 2.5, 0.02] })),
         lines: [{ kind: 'strap', from: [0.27, 2.5, 0.02], to: 'handL' }, { kind: 'strap', from: [-0.27, 2.5, 0.02], to: 'handR' }] };
     return { ...r, props: [['dipBars', { y: 1.12 }]] };
   },
@@ -468,7 +546,7 @@ export const PATTERNS = {
     const B = db ? { hL: [0.26, 0.75, 0.02], eL: [1, -0.8, 0.1], aux: [0.03] } : { hL: [0.24, 0.75, 0.02], eL: [0.4, -1, 0.6], aux: [0.04] };
     // a bar stays in front of the face until it is above the head, then finishes over the crown
     const f = (s) => { const P = mix({ aux: [0], ...A }, B, s); if (!db) P.hL[2] += 0.2 * Math.sin(Math.PI * Math.pow(s, 1.6)); return P; };
-    return upper(params, f, { ecc: 'BA', hold: { axis: grip(params), pivot: [0.35, 1.0, -0.3], anchor: [0, 0.1, -0.45] }, props: k === 'smith' ? [['smith', { z: 0.1 }]] : [] });
+    return upper(params, f, { ecc: 'BA', hold: { axis: grip(params), anchor: [0, 0.1, -0.45] }, props: k === 'smith' ? [['smith', { z: 0.1 }]] : [] });
   },
 
   lateral_raise(params) {
@@ -483,6 +561,10 @@ export const PATTERNS = {
   },
 
   rear_delt_fly(params) {
+    if (kind(params.equipment) === 'band') { // band pull-apart: standing tall, the band stretched between the hands
+      const r = upper({ ...params, unilateral: false }, (s) => arm(88, lerp(10, 84, s), 8, [-1, 0, 0.3]), { kind: 'none' });
+      return { ...r, lines: [{ kind: 'band', from: 'handL', to: 'handR' }] };
+    }
     if (params.position === 'seated' && kind(params.equipment) === 'machine') // reverse pec deck
       return upper(params, (s) => arm(90, lerp(10, 84, s), 12, [-1, 0, 0.3]), { hold: { axis: 'z' } });
     const p = 62, base = { root: [0, 0.79, -0.2], rot: [p, 0, 0], neck: [-28, 0, 0], fL: [0.13, 0.075, 0], kL: [0.2, 0, 1] };
@@ -504,7 +586,7 @@ export const PATTERNS = {
   // ======================= back / pull =======================
   bent_over_row(params) {
     const k = kind(params.equipment);
-    if (params.unilateral) { // one-arm row: right knee and hand on a bench, left arm rows
+    if (params.unilateral && !HEAVY(k)) { // one-arm row: right knee and hand on a bench, left arm rows
       const by = 0.4, p = 78;
       const base = { root: [0, 0.74, 0], rot: [p, 0, 0], neck: [-30, 0, 0], fL: [0.2, 0.075, -0.06], kL: [0.2, 0, 1],
         fR: [-0.12, by + 0.065, -0.03], kR: [0, 0, 1], ground: [1, 0], pitch: [0, 60], hR: [-0.2, by + 0.04, 0.74], eR: [-1, 0, -0.4] };
@@ -516,7 +598,7 @@ export const PATTERNS = {
     const p = 50, db = SIDES(k);
     const base = { root: [0, 0.78, -0.17], rot: [p, 0, 0], neck: [-26, 0, 0], fL: [0.13, 0.075, 0.02], kL: [0.2, 0, 1] };
     const hang = arm(p, db ? 7 : 4, 5), top = db ? { hL: [0.27, 0.04, 0.14], eL: [0.3, 0.4, -1] } : { hL: [0.22, 0.07, 0.205], eL: [0.3, 0.4, -1] };
-    return upper(params, (s) => mix(hang, top, s), { base, lower: { pose: {}, props: [] }, kind: k === 'none' || k === 'machine' ? 'barbell' : k, hold: { axis: grip(params, db ? 'z' : 'x'), anchor: [0, 0.08, 0.7] } });
+    return upper(params, (s) => mix(hang, top, s), { base, lower: { pose: {}, props: [] }, kind: k === 'machine' ? 'barbell' : k, hold: { axis: grip(params, db ? 'z' : 'x'), anchor: [0, 0.08, 0.7] } });
   },
 
   seated_row(params) {
@@ -534,7 +616,7 @@ export const PATTERNS = {
   pulldown(params) {
     if (params.position === 'standing') { // straight-arm pulldown: hinge a little, sweep long arms from overhead to the thighs
       const base = { root: [0, 0.82, -0.08], rot: [22, 0, 0], neck: [-12, 0, 0], fL: [0.13, 0.075, 0], kL: [0.2, 0, 1] };
-      return upper(params, (s) => arm(lerp(128, 14, s), 3, 10, [0, 1, 0.3]), { base, lower: { pose: {}, props: [] }, kind: kind(params.equipment) === 'band' ? 'band' : 'cable', hold: { anchor: [0, 1.95, 0.75], attach: 'bar' } });
+      return upper(params, (s) => arm(lerp(128, 14, s), 3, 10, [0, 1, 0.3]), { base, lower: { pose: {}, props: [] }, kind: ['band', 'suspension'].includes(kind(params.equipment)) ? kind(params.equipment) : 'cable', hold: { anchor: [0, 1.95, 0.75], attach: 'bar' } });
     }
     const base = { ...SEAT, root: [0, SEAT_Y + 0.135, 0], fL: [0.15, 0.075, 0.38] };
     const f = (s) => ({ ...base, rot: [lerp(-4, -16, s), 0, 0], neck: [lerp(-14, 4, s), 0, 0], hL: [0.36, lerp(0.72, 0.3, s), lerp(0.08, 0.19, s) + 0.1 * Math.sin(Math.PI * s)], eL: [0.6, -1, -0.3] });
@@ -553,7 +635,7 @@ export const PATTERNS = {
       const hz = 0.82, by = 0.95, at = (al) => ({ root: [0, 0.075 + 0.77 * sin(al), hz - 0.77 * cos(al)], rot: [al - 90, 0, 0] });
       const f = (s) => ({ ...at(lerp(23, 39, s)), hL: [0.3, by, 0], fL: [0.1, 0.075, hz], ground: 0, pitch: -50, eL: [1, -0.4, -0.3], kL: [0, 0, 1] });
       if (k === 'suspension') return { keys: arc(f, { ecc: 'BA' }), frames: { hL: 'w', hR: 'w' }, cam: { az: 70 }, props: [['pullupBar', { y: 2.1, z: 0 }]],
-        held: ['handL', 'handR'].map((node) => ({ name: 'ring', node, axis: 'x', grav: true })), lines: [{ kind: 'strap', from: [0.3, 2.1, 0], to: 'handL' }, { kind: 'strap', from: [-0.3, 2.1, 0], to: 'handR' }] };
+        held: ['handL', 'handR'].map((node, i) => ({ name: 'ring', node, axis: 'x', grav: true, aim: [i ? -0.3 : 0.3, 2.1, 0] })), lines: [{ kind: 'strap', from: [0.3, 2.1, 0], to: 'handL' }, { kind: 'strap', from: [-0.3, 2.1, 0], to: 'handR' }] };
       return { keys: arc(f, { ecc: 'BA' }), frames: { hL: 'w', hR: 'w' }, props: [['pullupBar', { y: by, z: 0, x: 0.6 }]], cam: { az: 70 } };
     }
     const under = params.grip === 'underhand', x = under ? 0.22 : 0.33, legs = leg(-8, 70);
@@ -562,7 +644,7 @@ export const PATTERNS = {
     const r = { keys: rep(A, B, { ecc: 'BA' }), frames: { hL: 'w', hR: 'w', fL: 'p', fR: 'p' }, cam: { az: 30, el: 8 } };
     if (k === 'suspension') { // rings on straps from a higher bar
       const top = BAR_Y + 0.55;
-      return { ...r, props: [['pullupBar', { y: top, z: 0.04 }]], held: ['handL', 'handR'].map((node) => ({ name: 'ring', node, axis: 'x', grav: true })),
+      return { ...r, props: [['pullupBar', { y: top, z: 0.04 }]], held: ['handL', 'handR'].map((node, i) => ({ name: 'ring', node, axis: 'x', grav: true, aim: [i ? -x : x, top, 0.04] })),
         lines: [{ kind: 'strap', from: [x, top, 0.04], to: 'handL' }, { kind: 'strap', from: [-x, top, 0.04], to: 'handR' }] };
     }
     return { ...r, props: [['pullupBar', { y: BAR_Y, z: 0.04 }]] };
@@ -570,12 +652,15 @@ export const PATTERNS = {
 
   pullover(params) {
     const k = kind(params.equipment);
+    if (params.position === 'standing' || k === 'suspension') return PATTERNS.pulldown({ ...params, position: 'standing' }); // standing straight-arm pull (ring pullover)
     const f = (s) => ({ ...LIE_BENCH, ...arm(lerp(92, 140, s), -17, 20, [0, 1, 0]) });
     return { keys: arc(f, { ecc: 'AB' }), cam: { az: 70, el: 16 }, props: [FLAT_BENCH], ...hold(k === 'none' || k === 'machine' ? 'dumbbell' : k, { both: true, anchor: [0, 0.4, -1.5] }) };
   },
 
   // ======================= arms =======================
   biceps_curl(params) {
+    if (params.variant === 'concentration') return concentrationCurl(params);
+    if (params.variant === 'preacher') return preacherCurl(params);
     const k = kind(params.equipment);
     const b0 = params.position === 'seated' && !SIDES(k) && k !== 'none' ? 62 : 12;
     return upper(params, (s) => arm(lerp(9, 16, s), HEAVY(k) ? 1 : 6, lerp(b0, 140, s)), { ecc: 'BA', hold: { axis: grip(params), anchor: [0, 0.1, 0.6], pivot: [0.2, 0.95, 0.35] } });
@@ -650,7 +735,7 @@ export const PATTERNS = {
     if (params.position === 'standing') {
       const A = { ...STAND, fL: [0.15, 0.075, 0], hL: [0.05, 0.05, 0.38], hR: [-0.05, 0.05, 0.38], eL: [0.3, -1, 0], spine: [0, 40, 0] };
       const B = { ...A, spine: [0, -40, 0] };
-      return { keys: rep(A, B), period: 3, ...hold(k, { both: true, anchor: [0.9, 1.2, 0.3] }) };
+      return { keys: rep(A, B), period: 3, ...hold(k === 'suspension' ? 'none' : k, { both: true, anchor: [0.9, 1.2, 0.3] }) };
     }
     const x = k === 'medball' ? 0.12 : 0.04;
     const A = { root: [0, 0.16, 0], rot: [-38, 0, 0], neck: [12, 0, 0], fL: [0.12, 0.16, 0.44], ground: 0, kL: [0.15, 0.3, 1], hL: [x, 0.08, 0.36], hR: [-x, 0.08, 0.36], eL: [0.6, -1, 0], spine: [0, 40, 0] };
@@ -699,17 +784,18 @@ export const PATTERNS = {
     const H = { hL: [0.24, 0.05, 0.5], eL: [0.6, -0.4, -0.6] }, K = [0.9, 0.93, 0.37];
     const stand = { ...STAND, hL: [0.25, 0.79, 0.07], eL: [0.6, -0.5, -0.6] };
     const squat = { root: [0, 0.38, -0.06], rot: [58, 0, 0], spine: [20, 0, 0], neck: [-20, 0, 0], fL: [0.12, 0.075, 0.02], kL: [0.2, 0, 1], ...H };
-    const hop = { root: [0, 0.43, 0.03], rot: [62, 0, 0], spine: [10, 0, 0], neck: [-18, 0, 0], fL: [0.11, 0.32, -0.33], ground: 0.2, pitch: 40, kL: K, ...H }; // hips up, feet kicked out behind
+    const hop = { root: [0, 0.395, 0.03], rot: [62, 0, 0], spine: [10, 0, 0], neck: [-18, 0, 0], fL: [0.11, 0.32, -0.33], ground: 0.2, pitch: 40, kL: K, ...H }; // hips up, feet kicked out behind
     const plank = { ...PUSH_TOP, ...H, hL: H.hL, kL: K };
     const air = { root: [0, 1.06, 0], fL: [0.11, 0.33, 0.0], pitch: 20, ground: 0.5, hL: [0.25, 1.78, 0.3], eL: [0.6, -0.5, -0.6] };
     const rise = { root: [0, 0.78, -0.04], rot: [18, 0, 0], neck: [-8, 0, 0], fL: [0.12, 0.1, 0.02], pitch: 20, ground: 0.8, kL: [0.2, 0, 1], hL: [0.24, 0.9, 0.38], eL: [0.6, -0.5, -0.6] };
     const reach = { root: [0, 0.62, -0.1], rot: [36, 0, 0], spine: [10, 0, 0], neck: [-12, 0, 0], fL: [0.12, 0.075, 0.02], kL: [0.2, 0, 1], hL: [0.24, 0.52, 0.34], eL: [0.4, -0.2, -0.8] };
-    return { keys: [{ t: 0, p: stand }, { t: 0.08, stop: false, p: reach }, { t: 0.15, p: squat }, { t: 0.205, stop: false, p: hop }, { t: 0.27, p: plank }, { t: 0.36, p: plank }, { t: 0.425, stop: false, p: { ...hop, root: [0, 0.43, 0.05] } },
-      { t: 0.49, p: squat }, { t: 0.56, stop: false, p: rise }, { t: 0.65, stop: false, p: air }, { t: 0.78, p: stand }],
+    return { keys: [{ t: 0, p: stand }, { t: 0.08, stop: false, p: reach }, { t: 0.15, p: squat }, { t: 0.22, stop: false, p: hop }, { t: 0.29, p: plank }, { t: 0.37, p: plank }, { t: 0.44, stop: false, p: { ...hop, root: [0, 0.395, 0.05] } },
+      { t: 0.51, p: squat }, { t: 0.58, stop: false, p: rise }, { t: 0.67, stop: false, p: air }, { t: 0.8, p: stand }],
       frames: { hL: 'w', hR: 'w' }, period: 3.6, cam: { az: 60 } };
   },
 
   cardio_machine(params) {
+    if (params.position === 'lying') return bicycle(); // "air bike": bicycle crunches on the floor
     const eq = String(params.equipment || '').toLowerCase();
     if (/elliptical|stepmill|skierg|treadmill/.test(eq)) return { ...PATTERNS.run(params, 0.145), props: [['treadmill', { z: 0 }]] };
     const keys = [];
@@ -739,6 +825,10 @@ export const PATTERNS = {
   },
 
   carry(params) {
+    if (params.variant === 'static') { // a standing hold: weights at the sides, the body still but breathing
+      const A = { ...STAND, ...arm(2, 10, 8) };
+      return { keys: rep(A, { ...A, root: [0, 0.825, 0] }, { holdA: 0.25, holdB: 0.25 }), period: 4, cam: { az: 50 }, ...hold('dumbbell', { axis: 'z' }) };
+    }
     const foot = [[0.15, 0.075, 1, -12], [0.06, 0.075, 1, 0], [-0.04, 0.075, 1, 0], [-0.13, 0.09, 1, 20], [-0.14, 0.16, 0.3, 15], [-0.02, 0.19, 0.2, 0], [0.11, 0.14, 0.5, -10], [0.16, 0.09, 1, -15]];
     const k = kind(params.equipment), a = arm(2, 10, 8);
     const poses = [];
@@ -769,9 +859,10 @@ export const PATTERNS = {
       return { ...breathe(A), frames: { hL: 'w', hR: 'w' }, cam: { az: 55, el: 28 }, props: [MAT] };
     }
     if (/adductor|groin|inner/.test(r)) return { ...breathe({ root: [0, 0.16, -0.05], rot: [-10, 0, 0], spine: [15, 0, 0], fL: [0.05, 0.08, 0.32], ground: 0, kL: [1, 0, 0.3], hL: [0.2, 0.26, 0.3], eL: [1, -0.5, 0] }), frames: { hL: 'w', hR: 'w' }, cam: { az: 20, el: 25 }, props: [['mat', { z0: -0.5, z1: 0.6 }]] };
-    if (/abs|^waist$|abdom/.test(r)) return { ...breathe({ root: [0, 0.14, 0], rot: [90, 0, 0], spine: [-45, 0, 0], neck: [-15, 0, 0], fL: [0.12, 0.08, -0.75], kL: [0, 0, -1], ground: 0, pitch: 90, hL: [0.24, 0.05, 0.42], eL: [0.2, -0.5, -1] }), frames: { hL: 'w', hR: 'w' }, cam: { az: 70 }, props: [['mat', { z0: -0.85, z1: 0.9 }]] };
+    // lying spine stretches are the sphinx / cobra too
+    if (/abs|^waist$|abdom/.test(r) || (/back|spine/.test(r) && params.position === 'lying')) return { ...breathe({ root: [0, 0.14, 0], rot: [90, 0, 0], spine: [-45, 0, 0], neck: [-15, 0, 0], fL: [0.12, 0.08, -0.75], kL: [0, 0, -1], ground: 0, pitch: 90, hL: [0.24, 0.05, 0.42], eL: [0.2, -0.5, -1] }), frames: { hL: 'w', hR: 'w' }, cam: { az: 70 }, props: [['mat', { z0: -0.85, z1: 0.9 }]] };
     if (/back|spine/.test(r)) { // child's pose: hips back on the heels, flat back folded over the thighs, arms reaching forward
-      const A = { root: [0, 0.2, -0.42], rot: [84, 0, 0], neck: [10, 0, 0], fL: [0.11, 0.08, -0.52], ground: 0, pitch: 90, kL: [0.2, 0.8, 0.7], hL: [0.2, 0.05, 0.52], eL: [0.4, -0.2, -0.8] };
+      const A = { root: [0, 0.2, -0.42], rot: [84, 0, 0], neck: [10, 0, 0], fL: [0.11, 0.08, -0.49], ground: 0, pitch: 90, kL: [0.2, 0.8, 0.7], hL: [0.2, 0.05, 0.52], eL: [0.4, -0.2, -0.8] };
       return { ...breathe(A), frames: { hL: 'w', hR: 'w' }, cam: { az: 55, el: 22 }, props: [['mat', { z0: -0.8, z1: 0.9 }]] };
     }
     if (/lat|oblique|waist|side/.test(r)) return breathe({ ...S, fL: [0.14, 0.075, 0.01], spine: [0, 0, -24], ...arm(10, 165, 25, [-1, 0, 0]), hR: [-0.25, -0.12, 0.08], eR: [-1, -0.3, -0.3] });
