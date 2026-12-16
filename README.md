@@ -1,5 +1,7 @@
 # ModernGym
 
+![ModernGym](assets/moderngym-banner.png)
+
 A self-hosted training log that plans your next lift and reads your progress back to you. ModernGym is a modified fork of [openGym](https://github.com/DuarteSantos8/openGym) by Duarte Santos.
 
 ## What's new in ModernGym
@@ -16,9 +18,18 @@ A self-hosted training log that plans your next lift and reads your progress bac
 - **Fatigue warning** before a session.
 - **Monthly report cards**: rep ranges, balance, and a comparison with last month.
 - **Form checks**: your latest set videos and notes beside the figure.
-- **Siri shortcut** "Log my last set again" (iOS 17+).
+- **Siri shortcut** "Log my last set again" (iOS 16+).
+- **Fixes and features from openGym pull requests** not yet merged upstream: assistance machines and band resistance read correctly in the summary, per-side weights kept, warm-up rests by load, history filters, burst entry for rest-pause, Strava upload, HIIT intervals on the watch, a sync icon in the header and a desktop sidebar (both in glass).
+- **Bug fixes from open openGym issues:** auto-start after a side switch in a superset, the lock-screen card showing the wrong side during a hold, and v-squat machines no longer listed as hack squats.
 
 The full list is in [docs/MODERNGYM.md](docs/MODERNGYM.md).
+
+### Coming next
+
+- Treadmill and indoor running: intervals with speed and incline, splits, records and goals.
+- Holds such as dead hangs and planks: a big hold timer whose countdown cues lower your music, plus records and progression.
+- A stopwatch and timer, and step counting during gym sessions.
+- A calmer, less crowded layout inspired by Lyfta's set table, and a cleaner look without seasonal decorations.
 
 ### Status
 
