@@ -1167,8 +1167,11 @@ struct WidgetLogSetIntent: LiveActivityIntent {
  * an event for the page (lib/live-activity.js repeatLast), so the tick goes the normal way: PRs,
  * rest timer, sync.
  */
-@available(iOS 17.0, *)
-struct RepeatLastSetIntent: LiveActivityIntent {
+// A plain AppIntent (iOS 16) so the iOS 16 AppShortcutsProvider can list it without an
+// `if #available` block, which the shortcuts result builder rejects ("ambiguous buildOptional").
+@available(iOS 16.0, *)
+struct RepeatLastSetIntent: AppIntent {
+    static let openAppWhenRun = false
     static let title: LocalizedStringResource = "Log last set again"
     static let description = IntentDescription("Logs your last set again: the same weight and reps, in the next set.")
     static let isDiscoverable = true

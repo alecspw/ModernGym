@@ -262,11 +262,9 @@ struct OpenGymShortcuts: AppShortcutsProvider {
             "How's my streak in \(.applicationName)",
             "What's my \(.applicationName) streak",
         ])
-        if #available(iOS 17.0, *) {
-            AppShortcut(intent: RepeatLastSetIntent(), phrases: [
-                "Log my last set again in \(.applicationName)",
-                "Repeat my last set in \(.applicationName)",
-            ])
-        }
+        AppShortcut(intent: RepeatLastSetIntent(), phrases: [
+            "Log my last set again in \(.applicationName)",
+            "Repeat my last set in \(.applicationName)",
+        ])
     }
 }
