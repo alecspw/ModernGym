@@ -411,6 +411,13 @@ const restKey = (userId, deviceId) => `${userId}:${deviceId || ''}`;
 // devices they train with. Each request with a new id used to leave another hour-long timer (and
 // its push to every id-less subscription) behind, without limit; past this many, the oldest goes.
 const MAX_REST_TIMERS_PER_USER = 5;
+// What a webhook that asked for rest.started / rest.finished hears (#2089): the timer above is
+// the one place the server sees a rest begin and end, whichever device started it.
+const restMeta = new Map(); // same keys -> { restId, startedAt, endsAt, totalSeconds }
+function emitRest(userId, type, m, at, reason) {
+  const rest = { restId: m.restId, startedAt: m.startedAt, endsAt: m.endsAt, totalSeconds: m.totalSeconds, remainingSeconds: Math.max(0, Math.round((m.endsAt - at) / 1000)), paused: false, reason };
+  try { integrations.emit(userId, { type, entity: m.restId, at, data: rest }, readStateCached(userId)); } catch (e) { console.error('integrations emit', e); }
+}
 function scheduleRestTimer(userId, deviceId, sec, lang, next = null) {
   const k = restKey(userId, deviceId);
   const t = restTimers.get(k);
@@ -418,17 +425,29 @@ function scheduleRestTimer(userId, deviceId, sec, lang, next = null) {
   restTimers.delete(k);                     // re-inserted below, so the map stays oldest first
   const mine = [...restTimers.keys()].filter(x => x.startsWith(userId + ':'));
   for (const old of mine.slice(0, Math.max(0, mine.length - MAX_REST_TIMERS_PER_USER + 1))) {
-    clearTimeout(restTimers.get(old)); restTimers.delete(old);
+    clearTimeout(restTimers.get(old)); restTimers.delete(old); restMeta.delete(old);
   }
+  const at = Date.now();
+  // A second call while one is pending is the rest being extended or restarted: the same rest.
+  const prev = t ? restMeta.get(k) : null;
+  const m = { restId: prev?.restId || crypto.randomBytes(9).toString('base64url'), startedAt: prev?.startedAt || at, endsAt: at + sec * 1000 };
+  m.totalSeconds = Math.round((m.endsAt - m.startedAt) / 1000);
+  restMeta.set(k, m);
+  if (!prev) emitRest(userId, 'rest.started', m, at, null);
   restTimers.set(k, setTimeout(() => {
-    restTimers.delete(k);
+    restTimers.delete(k); restMeta.delete(k);
+    emitRest(userId, 'rest.finished', m, m.endsAt, 'elapsed');
     sendPush(userId, restTimerPush(lang, next), deviceId);
   }, sec * 1000));
 }
 function cancelRestTimer(userId, deviceId) {
   // no device id: an older client — clear everything the account has pending, as it always did
   for (const [k, t] of restTimers) {
-    if (deviceId ? k === restKey(userId, deviceId) : k.startsWith(userId + ':')) { clearTimeout(t); restTimers.delete(k); }
+    if (deviceId ? k === restKey(userId, deviceId) : k.startsWith(userId + ':')) {
+      clearTimeout(t); restTimers.delete(k);
+      const m = restMeta.get(k); restMeta.delete(k);
+      if (m) emitRest(userId, 'rest.finished', m, Date.now(), 'ended');   // skipped, or done on the screen
+    }
   }
 }
 // A device id is what the browser made up for itself (lib/push.js): one short token per browser

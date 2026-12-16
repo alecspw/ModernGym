@@ -50,6 +50,7 @@ card says *Needs your server* there.
    - **Workout finished** (`workout.finished`)
    - **New personal record** (`workout.pr`)
    - **Weigh-in logged** (`weighin.logged`)
+   - **Rest started / Rest finished** (`rest.started`, `rest.finished`), through the API (the app's picker lists them in a later version)
 3. **Add webhook**. The next screen shows the **signing secret** once. Paste it into your tool if it
    checks signatures (below); ModernGym never shows it again. Lost it? Disconnect and add the URL
    again for a new one.
@@ -174,6 +175,18 @@ exercises with 50 sets each; `note` is cut at 500 characters.
 
 Sent for a new weigh-in and for a changed one (a second weigh-in on the same day replaces the first).
 Weigh-ins read in from Apple Health or Health Connect count too.
+
+**`rest.started`** and **`rest.finished`**
+
+```json
+{ "rest": { "restId": "kP3x9Qm2LdVq", "startedAt": 1797440000000, "endsAt": 1797440090000, "totalSeconds": 90, "remainingSeconds": 90, "paused": false, "reason": null } }
+```
+
+Sent from the server's rest timer, so they follow a rest started on any signed-in device that sets
+one (the app asks the server for the timer that rings the push alert). Times are Unix milliseconds.
+Extending a rest does not send another `rest.started`; its `endsAt` and `totalSeconds` are in the
+`rest.finished` that closes it. `reason` is `null` on start; on finish it is `elapsed` (the time ran
+out) or `ended` (skipped, or finished on the screen). Pause and resume are not reported.
 
 ### Checking the signature
 

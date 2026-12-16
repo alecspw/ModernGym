@@ -6220,12 +6220,15 @@ components:
   schemas:
     IntegrationEvent:
       type: string
-      enum: [workout.started, workout.finished, workout.pr, weighin.logged]
+      enum: [workout.started, workout.finished, workout.pr, weighin.logged, rest.started, rest.finished]
       description: >-
         `workout.started`: the workout running on a device reached the server, once per workout
         (since v1.4.6; only within six hours of its start). `workout.finished`: a workout reached the server (from any device). `workout.pr`: that
         workout set personal records. `weighin.logged`: a new or changed weigh-in. Only events
         from the last seven days that happened after the connection was made are sent.
+        `rest.started` / `rest.finished`: a rest timer began, and ended by running out (`reason: elapsed`)
+        or by the device skipping it (`reason: ended`); `data.rest` has `restId`, `startedAt`, `endsAt`
+        (Unix ms), `totalSeconds`, `remainingSeconds`, `paused`, `reason`.
 
     IntegrationConnection:
       type: object

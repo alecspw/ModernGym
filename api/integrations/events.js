@@ -9,6 +9,9 @@
  *   workout.finished  a workout id the old document did not have
  *   workout.pr        the same workout, when it set records (w.prs, the app's own judgement)
  *   weighin.logged    a body-weight entry the old document did not have, or whose weight changed
+ *   rest.started      not read off a document: the server's rest timer (POST /api/push/rest-timer)
+ *   rest.finished     started with no timer pending / ended by its timer running out or the device
+ *                     cancelling it; `data` is built by the server (restPayload), sent through hub.emit (#2089)
  *
  * Only what is recent counts (RECENT_MS, by the entry's own time): a backup restored over the
  * profile, a first sync of a phone that trained offline for months, or an import from another
@@ -16,7 +19,7 @@
  * than the connection itself. Pure, so the tests can feed it documents. */
 import { libraryName } from '../coach/core/library.js';
 
-export const EVENTS = ['workout.started', 'workout.finished', 'workout.pr', 'weighin.logged'];
+export const EVENTS = ['workout.started', 'workout.finished', 'workout.pr', 'weighin.logged', 'rest.started', 'rest.finished'];
 export const RECENT_MS = 7 * 86400_000;
 // A start is news for a few hours, not a week: a phone that comes back online with a session it
 // started yesterday and never finished is not starting a workout now.
@@ -172,6 +175,7 @@ export function eventData(ev, doc) {
   if (ev.type === 'workout.finished') return { workout: workoutPayload(ev.data, doc) };
   if (ev.type === 'workout.pr') return recordsPayload(ev.data, doc);
   if (ev.type === 'weighin.logged') return { weighin: weighinPayload(ev.data, doc) };
+  if (ev.type === 'rest.started' || ev.type === 'rest.finished') return { rest: ev.data };
   return {};
 }
 
@@ -182,6 +186,10 @@ export function envelope({ id, type, data, at = Date.now(), test = false }) {
 
 /** What a "Send test event" delivers: a small made-up workout, marked test: true. */
 export function testData(type, now = Date.now()) {
+  if (type === 'rest.started' || type === 'rest.finished') {
+    const done = type === 'rest.finished';
+    return { rest: { restId: 'test', startedAt: now - (done ? 90000 : 0), endsAt: now + (done ? 0 : 90000), totalSeconds: 90, remainingSeconds: done ? 0 : 90, paused: false, reason: done ? 'elapsed' : null } };
+  }
   if (type === 'weighin.logged') return { weighin: { date: new Date(now).toISOString().slice(0, 10), weight: 80, unit: 'kg' } };
   if (type === 'workout.started') {
     return { workout: { id: 'test', name: 'Test workout', date: new Date(now).toISOString().slice(0, 10), startedAt: new Date(now).toISOString(), routine: null, unit: 'kg', exercises: [{ id: '0025', name: 'barbell bench press' }] } };

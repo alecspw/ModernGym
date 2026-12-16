@@ -12,7 +12,7 @@ import { assertMode } from './helpers.mjs';
 const { deriveKey, seal, open, signature, verifySignature, newSecret } = await import('../integrations/crypto.js');
 const { createStore, LOG_MAX, capRecord } = await import('../integrations/store.js');
 const { createOutbox, createBuckets, backoffDelay, BASE_MS, CAP_MS, MAX_ATTEMPTS } = await import('../integrations/outbox.js');
-const { detectEvents, eventData, RECENT_MS } = await import('../integrations/events.js');
+const { detectEvents, eventData, testData, RECENT_MS } = await import('../integrations/events.js');
 const { outboundUrlError, outboundAddrOk, isLanAddr, outboundLookup } = await import('../net-guard.js');
 const { judge, maskUrl } = await import('../integrations/providers/webhook.js');
 const { createIntegrations, enabledIds } = await import('../integrations/index.js');
@@ -351,6 +351,19 @@ test('INTEGRATIONS decides what exists; unknown names are ignored', () => {
   assert.throws(() => off.connect('u1', 'webhook', { url: 'https://x.example.com/' }), e => e.status === 404);
   assert.equal(off.onStateWrite('u1', {}, { workouts: [W('a', 0)] }), 0);
   assert.equal(fs.existsSync(path.join(dataDir, 'integrations')), false, 'nothing on disk while off');
+});
+
+test('rest.started and rest.finished go only to a webhook that asked, and the test event has the same shape (#2089)', () => {
+  const r = hubRig();
+  r.hub.connect('u1', 'webhook', { url: 'https://hooks.example.com/api/webhook/opengym-1234567890', events: ['workout.finished'] });
+  const rest = r.hub.connect('u1', 'webhook', { url: 'https://hooks.example.com/api/webhook/opengym-0987654321', events: ['rest.started', 'rest.finished'] });
+  const ev = { type: 'rest.started', entity: 'abc', at: NOW + 1000, data: { restId: 'abc', startedAt: NOW, endsAt: NOW + 90000, totalSeconds: 90, remainingSeconds: 90, paused: false, reason: null } };
+  assert.equal(r.hub.emit('u1', ev), 1, 'one connection asked for it');
+  assert.equal(r.hub.emit('u1', ev), 0, 'the same rest is queued once');
+  assert.equal(r.hub.emit('u1', { ...ev, type: 'rest.finished' }, { modules: { integrations: false } }), 0);
+  assert.deepEqual(eventData(ev), { rest: ev.data });
+  assert.deepEqual(Object.keys(testData('rest.finished').rest), Object.keys(ev.data));
+  assert.ok(rest.connection.events.includes('rest.finished'));
 });
 
 test('connect, deliver signed, fail, retry and disconnect, end to end', async () => {

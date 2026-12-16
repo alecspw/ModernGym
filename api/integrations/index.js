@@ -138,6 +138,24 @@ export function createIntegrations({ dataDir, secret, env = process.env, now = D
   };
 
   /** A connection as the app gets it: never a secret, never the full URL. */
+  // Queues each event for every connection that asked for its type (and is not older than it).
+  function queueEvents(uid, conns, evs, doc) {
+    let n = 0;
+    for (const ev of evs) {
+      for (const c of conns) {
+        if (!c.events.includes(ev.type) || ev.at < c.createdAt) continue;
+        const eid = newId('evt');
+        const r = outbox.enqueue({
+          id: eid, key: `${c.provider}:${uid}:${c.id}:${ev.type}:${ev.entity}`, uid, conn: c.id, provider: c.provider, ev: ev.type,
+          payload: envelope({ id: eid, type: ev.type, data: eventData(ev, doc), at: ev.at }),
+        });
+        if (r === 'queued') n++;
+        else if (r === 'full') settle(uid, c.id, ev.type, { ok: false, msg: 'Too much waiting to be sent, this one was skipped.' }, false);
+      }
+    }
+    return n;
+  }
+
   function view(uid, rec) {
     const sealed = Object.keys(rec.secrets).length > 0 && Object.keys(rec.secrets).some(k => store.reveal(uid, rec, k) == null);
     const counts = outbox.counts(uid, rec.id);
@@ -270,21 +288,15 @@ export function createIntegrations({ dataDir, secret, env = process.env, now = D
       if (next?.modules?.integrations === false) return 0;
       const conns = store.list(uid).filter(r => providers[r.provider] && !r.paused);
       if (!conns.length) return 0;
-      const evs = detectEvents(prev, next, { now: now(), active: running });
-      let n = 0;
-      for (const ev of evs) {
-        for (const c of conns) {
-          if (!c.events.includes(ev.type) || ev.at < c.createdAt) continue;
-          const eid = newId('evt');
-          const r = outbox.enqueue({
-            id: eid, key: `${c.provider}:${uid}:${c.id}:${ev.type}:${ev.entity}`, uid, conn: c.id, provider: c.provider, ev: ev.type,
-            payload: envelope({ id: eid, type: ev.type, data: eventData(ev, next), at: ev.at }),
-          });
-          if (r === 'queued') n++;
-          else if (r === 'full') settle(uid, c.id, ev.type, { ok: false, msg: 'Too much waiting to be sent, this one was skipped.' }, false);
-        }
-      }
-      return n;
+      return queueEvents(uid, conns, detectEvents(prev, next, { now: now(), active: running }), next);
+    },
+
+    /** An event the server itself sees rather than reads off a document (rest.started and
+     *  rest.finished from the rest timer, #2089): `ev` is { type, entity, at, data }. */
+    emit(uid, ev, doc = null) {
+      if (!active || !store.has(uid)) return 0;
+      if (doc?.modules?.integrations === false) return 0;
+      return queueEvents(uid, store.list(uid).filter(r => providers[r.provider] && !r.paused), [ev], doc);
     },
 
     removeUser(uid) {
