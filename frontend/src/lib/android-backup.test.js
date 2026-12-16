@@ -1,3 +1,4 @@
+import { BACKUP_NAME } from './auto-backup.js'
 // Android's cloud backup (Auto Backup) skips an app's whole backup once it passes 25 MB. The
 // local copies of the photos and videos of custom exercises (lib/media-store-fs.js, the files
 // directory's opengym-media/) would take the state mirror down with them, so both rule files
@@ -77,7 +78,7 @@ describe('BackupFolderPlugin', () => {
   const src = readFileSync(new URL('../../android/app/src/main/java/ch/duartesantos/opengym/BackupFolderPlugin.java', import.meta.url), 'utf8')
   it('names the same backup files as lib/mobile.js, and checks the folder grant before writing or pruning', () => {
     const java = /BACKUP_NAME = Pattern\.compile\("(.+)"\);/.exec(src)[1].replace(/\\\\/g, '\\')
-    const js = /const AUTO_BACKUP_NAME = \/(.+)\//.exec(readFileSync(new URL('./mobile.js', import.meta.url), 'utf8'))[1]
+    const js = BACKUP_NAME.source  // mobile.js uses auto-backup.js's BACKUP_NAME
     expect('^' + java + '$').toBe(js)
     for (const m of ['write', 'prune']) {
       const body = src.slice(src.indexOf(`public void ${m}(`), src.indexOf('io.execute', src.indexOf(`public void ${m}(`)))
