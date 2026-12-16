@@ -38,6 +38,7 @@ public class AppleHealthPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "readWeights", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "readBody", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "readVitals", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "readSteps", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "readWorkouts", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "allowBirthDate", returnType: CAPPluginReturnPromise),
     ]
@@ -301,6 +302,39 @@ public class AppleHealthPlugin: CAPPlugin, CAPBridgedPlugin {
             let hrv = await self.points(.heartRateVariabilitySDNN, .secondUnit(with: .milli), predicate)
             let steps = await self.dailySteps(from: start, fmt: fmt)
             call.resolve(["sleep": sleepRows, "rhr": rhr, "hrv": hrv, "steps": steps, "hrvKind": "sdnn"])
+        }
+    }
+
+    /// Steps in each of the [fromMs, toMs] windows (a gym session minus its cardio rows, lib/gym-steps.js)
+    /// as { n: [count per window] }, summed the way Apple Health does (the iPhone and Watch counting
+    /// the same walk once). Not allowed reads 0, as everywhere else here.
+    @objc func readSteps(_ call: CAPPluginCall) {
+        guard let windows = call.getArray("windows") as? [[Any]], !windows.isEmpty, windows.count <= 50,
+              let type = HKObjectType.quantityType(forIdentifier: .stepCount) else {
+            call.reject("windows are needed", "failed")
+            return
+        }
+        guard HKHealthStore.isHealthDataAvailable() else { call.reject("Apple Health is not available", "unavailable"); return }
+        Task {
+            var counts: [Double] = []
+            for w in windows {
+                guard w.count == 2, let from = (w[0] as? NSNumber)?.doubleValue, let to = (w[1] as? NSNumber)?.doubleValue, to > from else {
+                    counts.append(0)
+                    continue
+                }
+                let predicate = HKQuery.predicateForSamples(withStart: Date(timeIntervalSince1970: from / 1000), end: Date(timeIntervalSince1970: to / 1000))
+                counts.append(await self.stepTotal(type, predicate))
+            }
+            call.resolve(["n": counts])
+        }
+    }
+
+    private func stepTotal(_ type: HKQuantityType, _ predicate: NSPredicate) async -> Double {
+        await withCheckedContinuation { cont in
+            let q = HKStatisticsQuery(quantityType: type, quantitySamplePredicate: predicate, options: .cumulativeSum) { _, stat, _ in
+                cont.resume(returning: (stat?.sumQuantity()?.doubleValue(for: .count()) ?? 0).rounded())
+            }
+            store.execute(q)
         }
     }
 

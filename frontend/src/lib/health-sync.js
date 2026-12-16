@@ -22,6 +22,8 @@ import { mergeHeartRate, mergeWeighIns, lacksHeartRate, mergeBodyComp } from './
 import { mergeVitals } from './vitals.js'
 import { mergeHealthActivities } from './activities.js'
 import { isoOf } from './format.ts'
+import { stampWorkout } from './sync-merge.ts'
+import { stepWindows } from './gym-steps.js'
 import { MOBILE, nativePlatform, readJsonFile, writeJsonFile } from './mobile.js'
 import { healthRecords, planSync, writtenIds, goneIds } from './health-connect.js'
 import { isOn } from './modules.js'
@@ -33,7 +35,7 @@ import { BODY_READS, VITAL_READS, ALL_CAPS, capsOf, canRead, readsFor, vitalsRea
 export const HEALTH_FILE = 'opengym-health.json'
 // How many ids of records the store refused are remembered (syncOnce, `refused`).
 export const REFUSED_MAX = 50
-const OFF = { on: false, kcalAsked: false, written: {}, at: 0, error: null, readHr: false, readWeight: false, wHistory: false, wCursor: 0, seen: {}, hrTried: {}, readError: null, readBody: false, body: {}, bCursor: 0, readVitals: false, vitals: {}, readSport: false, sCursor: 0 }
+const OFF = { on: false, kcalAsked: false, written: {}, at: 0, error: null, readHr: false, readWeight: false, wHistory: false, wCursor: 0, seen: {}, hrTried: {}, stepsTried: {}, readError: null, readBody: false, body: {}, bCursor: 0, readVitals: false, vitals: {}, readSport: false, sCursor: 0 }
 
 // Wrapped in an object, as in rest-alert.js: a Capacitor plugin proxy answers `then`, so a
 // promise resolved with the bare proxy never settles.
@@ -62,7 +64,7 @@ export async function loadHealth() {
   const f = await readJsonFile(HEALTH_FILE)
   const map = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {})
   if (!f || typeof f !== 'object') return { ...OFF }
-  cached = { ...OFF, ...f, written: map(f.written), seen: map(f.seen), hrTried: map(f.hrTried), body: map(f.body), vitals: map(f.vitals) }
+  cached = { ...OFF, ...f, written: map(f.written), seen: map(f.seen), hrTried: map(f.hrTried), stepsTried: map(f.stepsTried), body: map(f.body), vitals: map(f.vitals) }
   return cached
 }
 const saveHealth = h => { cached = h; return writeJsonFile(HEALTH_FILE, h) }
@@ -415,6 +417,36 @@ async function readOnce(getState, force, now, applyFn) {
       } catch (e) { fail(e); break }
     }
     h.hrTried = tried
+  }
+
+  // Steps of a gym session, without its cardio rows (lib/gym-steps.js): the same vitals permission as
+  // the daily steps. Read again each pass until they come (a watch may sync late), then kept as is.
+  if (h.readVitals && canRead(await healthCaps(), 'steps')) {
+    const S = getState()
+    const tried = {}
+    for (const [wid, at] of Object.entries(h.stepsTried || {})) if (now - Number(at) < HR_WINDOW_MS * 2) tried[wid] = at
+    for (const w of S?.workouts || []) {
+      const end = Number(w?.end), start = Number(w?.start)
+      if (!w?.id || !(start > 0) || !(end > start) || now - end > HR_WINDOW_MS || end > now) continue
+      if (w.steps?.src === src && w.steps.n?.length) continue
+      if (tried[w.id] && now - Number(tried[w.id]) < every) continue
+      const windows = stepWindows(w)
+      if (!windows.length) continue
+      try {
+        const res = await p.HC.readSteps({ windows })
+        tried[w.id] = now
+        const n = Array.isArray(res?.n) ? res.n.map(x => Math.max(0, Math.round(Number(x) || 0))) : []
+        if (n.length !== windows.length || !n.some(x => x > 0)) continue
+        apply(s => {
+          const t = (s?.workouts || []).find(x => x && x.id === w.id)
+          if (!t) return false
+          t.steps = { n, src }
+          stampWorkout(t, now)
+          return true
+        })
+      } catch (e) { fail(e); break }
+    }
+    h.stepsTried = tried
   }
 
   if (h.readWeight && (force ? now - lastWeightRead >= RESUME_EVERY_MS : now - lastWeightRead >= READ_EVERY_MS)) {

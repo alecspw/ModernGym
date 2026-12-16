@@ -49,6 +49,11 @@ vi.mock('@capacitor/core', () => ({
       if (h.fail) throw Object.assign(new Error('no'), { code: h.fail })
       return h.vitals || {}
     },
+    readSteps: async arg => {
+      h.calls.push(['readSteps', arg])
+      if (h.fail) throw Object.assign(new Error('no'), { code: h.fail })
+      return { n: arg.windows.map(() => h.stepN ?? 0) }
+    },
     write: async () => { h.calls.push(['write']) },
     remove: async () => {},
     openSettings: async () => {},
@@ -72,7 +77,7 @@ beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(NOW)
   vi.resetModules()
-  h.files.clear(); h.saves = 0; h.calls = []; h.platform = 'android'; h.granted = { heartRate: true, weight: true }; h.hr = []; h.weights = []; h.fail = null; h.available = null; h.body = null; h.vitals = null
+  h.files.clear(); h.saves = 0; h.calls = []; h.platform = 'android'; h.granted = { heartRate: true, weight: true }; h.hr = []; h.weights = []; h.fail = null; h.available = null; h.body = null; h.vitals = null; h.stepN = 0
   S = { unit: 'kg', workouts: [workout('w1')], bodyweight: [] }
   applied = 0
   hs = await import('./health-sync.js')
@@ -88,6 +93,32 @@ describe('switched off (the default)', () => {
     await hs.readHealth(getState, { force: true, now: NOW, apply })
     expect(h.calls).toEqual([])
     expect(applied).toBe(0)
+  })
+})
+
+describe('gym steps', () => {
+  it('reads the session windows once the vitals switch is on, and keeps them', async () => {
+    h.granted.vitals = true
+    h.stepN = 420
+    await hs.enableRead('vitals', getState, { apply })
+    expect(reads('readSteps')).toEqual([['readSteps', { windows: [[s(0), s(600)]] }]])
+    expect(S.workouts[0].steps).toEqual({ n: [420], src: 'hc' })
+    await hs.readHealth(getState, { force: true, now: NOW + 10 * 60e3, apply })
+    expect(reads('readSteps')).toHaveLength(1)
+  })
+
+  it('reads nothing with the vitals switch off', async () => {
+    await hs.enableRead('hr', getState, { apply })
+    expect(reads('readSteps')).toEqual([])
+  })
+
+  it('tries again later when nothing is counted yet', async () => {
+    h.granted.vitals = true
+    await hs.enableRead('vitals', getState, { apply })
+    expect(S.workouts[0].steps).toBeUndefined()
+    h.stepN = 50
+    await hs.readHealth(getState, { force: true, now: NOW + 10 * 60e3, apply })
+    expect(S.workouts[0].steps.n).toEqual([50])
   })
 })
 

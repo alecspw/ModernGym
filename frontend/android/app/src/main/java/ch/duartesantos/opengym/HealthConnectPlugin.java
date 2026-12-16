@@ -24,7 +24,9 @@ import androidx.health.connect.client.records.SleepSessionRecord;
 import androidx.health.connect.client.records.RestingHeartRateRecord;
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord;
 import androidx.health.connect.client.records.StepsRecord;
+import androidx.health.connect.client.aggregate.AggregationResult;
 import androidx.health.connect.client.aggregate.AggregationResultGroupedByPeriod;
+import androidx.health.connect.client.request.AggregateRequest;
 import androidx.health.connect.client.request.AggregateGroupByPeriodRequest;
 import androidx.health.connect.client.records.metadata.Metadata;
 import androidx.health.connect.client.request.ReadRecordsRequest;
@@ -87,6 +89,7 @@ import org.json.JSONException;
  *   await HC.readWeights({ since });        // { records: [{ t, kg, id, origin, clientId }] }
  *   await HC.readBody({ since });           // { records: [{ kind, t, v, id, origin, clientId }] } (v1.4.5)
  *   await HC.readVitals({ from: 'YYYY-MM-DD' });  // { sleep, rhr, hrv, steps, hrvKind } (v1.4.5, lib/vitals.js)
+ *   await HC.readSteps({ windows: [[fromMs, toMs]] });  // { n: [steps per window] } (gym session minus its cardio, lib/gym-steps.js)
  *   await HC.readWorkouts({ since });       // { records: [{ id, sport, start, end, title, origin, clientId }] } (v1.4.5, lib/activities.js)
  * Foreground only: no READ_HEALTH_DATA_IN_BACKGROUND. Without READ_HEALTH_DATA_HISTORY Health
  * Connect gives 30 days back from the first grant, plenty for the workout just done; weigh-ins
@@ -121,6 +124,8 @@ public class HealthConnectPlugin extends Plugin {
     // Records per page when reading, and pages at most: a few hours of heart rate fit easily.
     private static final int PAGE = 1000;
     private static final int MAX_PAGES = 50;
+    // Step windows one readSteps call takes: a session has a handful of cardio rows, not hundreds.
+    private static final int MAX_STEP_WINDOWS = 50;
     // Health Connect takes at most this many records in one insert.
     private static final int CHUNK = 500;
 
@@ -546,6 +551,51 @@ public class HealthConnectPlugin extends Plugin {
                 out.put("hrv", hrv);
                 out.put("steps", steps);
                 out.put("hrvKind", "rmssd");
+                call.resolve(out);
+            } catch (SecurityException e) {
+                call.reject(e.getMessage(), "permission");
+            } catch (Throwable e) {
+                call.reject(String.valueOf(e.getMessage()), "failed");
+            }
+        });
+    }
+
+    /**
+     * Steps in each of the [fromMs, toMs] windows, as Health Connect totals them (the aggregate
+     * leaves out two apps counting the same walk): { n: [count per window] }. Without the steps
+     * permission every count is 0.
+     */
+    @PluginMethod
+    public void readSteps(PluginCall call) {
+        if (!"available".equals(sdkStatus())) {
+            call.reject("Health Connect is not available", "unavailable");
+            return;
+        }
+        org.json.JSONArray windows = call.getData().optJSONArray("windows");
+        if (windows == null || windows.length() == 0 || windows.length() > MAX_STEP_WINDOWS) {
+            call.reject("windows are needed", "failed");
+            return;
+        }
+        worker.execute(() -> {
+            try {
+                boolean allowed = granted().contains(READ_STEPS);
+                JSArray n = new JSArray();
+                for (int i = 0; i < windows.length(); i++) {
+                    org.json.JSONArray w = windows.optJSONArray(i);
+                    long from = w == null ? 0 : w.optLong(0, 0), to = w == null ? 0 : w.optLong(1, 0);
+                    if (!allowed || from <= 0 || to <= from) {
+                        n.put(0);
+                        continue;
+                    }
+                    AggregateRequest req = new AggregateRequest(Collections.singleton(StepsRecord.COUNT_TOTAL),
+                            TimeRangeFilter.between(Instant.ofEpochMilli(from), Instant.ofEpochMilli(to)), Collections.emptySet());
+                    AggregationResult res = (AggregationResult) BuildersKt.runBlocking(
+                            EmptyCoroutineContext.INSTANCE, (scope, cont) -> client().aggregate(req, cont));
+                    Long steps = res.get(StepsRecord.COUNT_TOTAL);
+                    n.put(steps == null ? 0 : steps);
+                }
+                JSObject out = new JSObject();
+                out.put("n", n);
                 call.resolve(out);
             } catch (SecurityException e) {
                 call.reject(e.getMessage(), "permission");
