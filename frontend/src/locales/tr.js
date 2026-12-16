@@ -6280,4 +6280,16 @@ export default {
   "Pick a starter plan": "Bir başlangıç planı seç",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ve daha fazlası",
   "I’ll build my own": "Kendim oluşturacağım",
+  // --- First-run setup ---
+  "Units and week": "Birimler ve hafta",
+  "Where do you train?": "Nerede antrenman yapıyorsun?",
+  "Commercial gym": "Ticari spor salonu",
+  "Home gym": "Ev spor salonu",
+  "Bodyweight only": "Yalnızca vücut ağırlığı",
+  "Barbell": "Halter",
+  "Pull-up bar": "Barfiks barı",
+  "Start training": "Antrenmana başla",
+  "Pick a starter plan": "Bir başlangıç planı seç",
+  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ve daha fazlası",
+  "I’ll build my own": "Kendim oluşturacağım",
 }

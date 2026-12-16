@@ -6280,4 +6280,16 @@ export default {
   "Pick a starter plan": "एक स्टार्टर प्लान चुनें",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta और अन्य",
   "I’ll build my own": "मैं खुद बनाऊँगा",
+  // --- First-run setup ---
+  "Units and week": "इकाइयाँ और सप्ताह",
+  "Where do you train?": "आप कहाँ ट्रेनिंग करते हैं?",
+  "Commercial gym": "कमर्शियल जिम",
+  "Home gym": "होम जिम",
+  "Bodyweight only": "सिर्फ़ शरीर का वज़न",
+  "Barbell": "बारबेल",
+  "Pull-up bar": "पुल-अप बार",
+  "Start training": "ट्रेनिंग शुरू करें",
+  "Pick a starter plan": "एक स्टार्टर प्लान चुनें",
+  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta और अन्य",
+  "I’ll build my own": "मैं खुद बनाऊँगा",
 }

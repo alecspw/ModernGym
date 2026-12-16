@@ -6246,4 +6246,16 @@ export default {
   "Pick a starter plan": "Vyber startovací plán",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta a další",
   "I’ll build my own": "Postavím si vlastní",
+  // --- First-run setup ---
+  "Units and week": "Jednotky a týden",
+  "Where do you train?": "Kde cvičíš?",
+  "Commercial gym": "Komerční posilovna",
+  "Home gym": "Domácí posilovna",
+  "Bodyweight only": "Pouze vlastní váha",
+  "Barbell": "Činka",
+  "Pull-up bar": "Hrazda",
+  "Start training": "Začít trénovat",
+  "Pick a starter plan": "Vyber startovací plán",
+  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta a další",
+  "I’ll build my own": "Postavím si vlastní",
 }

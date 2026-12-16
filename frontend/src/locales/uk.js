@@ -6277,4 +6277,16 @@ export default {
   "Pick a starter plan": "Оберіть стартовий план",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta та інші",
   "I’ll build my own": "Складу сам",
+  // --- First-run setup ---
+  "Units and week": "Одиниці та тиждень",
+  "Where do you train?": "Де ви тренуєтесь?",
+  "Commercial gym": "Комерційний зал",
+  "Home gym": "Домашній зал",
+  "Bodyweight only": "Лише вага тіла",
+  "Barbell": "Штанга",
+  "Pull-up bar": "Турнік",
+  "Start training": "Почати тренування",
+  "Pick a starter plan": "Оберіть стартовий план",
+  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta та інші",
+  "I’ll build my own": "Складу сам",
 }
