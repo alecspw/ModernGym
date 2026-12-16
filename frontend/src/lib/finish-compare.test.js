@@ -213,9 +213,9 @@ describe('assisted exercises on the finish summary', () => {
   const at = (id, d, w) => ({ id, d, start: Date.parse(d + 'T10:00:00'), end: Date.parse(d + 'T11:00:00'),
     entries: [{ id: '0017', rid: 'r1', target: { ...cfg, weight: w }, sets: [set(w, 10)] }] })
   it('less assistance for the same reps is progress, more is a step back', () => {
-    expect(trendOf([set(25, 10)], [set(30, 10)], true)).toBe(1)
-    expect(trendOf([set(30, 10)], [set(25, 10)], true)).toBe(-1)
-    expect(trendOf([set(25, 10)], [set(25, 8)], true)).toBe(1)
+    expect(trendOf([set(25, 10)], [set(30, 10)], { assisted: true })).toBe(1)
+    expect(trendOf([set(30, 10)], [set(25, 10)], { assisted: true })).toBe(-1)
+    expect(trendOf([set(25, 10)], [set(25, 8)], { assisted: true })).toBe(1)
   })
   it('30 kg then 25 kg of help: the arrow is up and 20 kg next time is the step up', () => {
     const prev = at('w1', '2026-10-01', 30)
@@ -225,5 +225,26 @@ describe('assisted exercises on the finish summary', () => {
     expect(row.trend).toBe(1)
     expect(row.next.w).toBeLessThan(25)
     expect(row.next.kind).toBe('up')
+  })
+})
+
+describe('bands with a resistance in the summary trend (#1852)', () => {
+  const bands = [{ id: 'r', name: 'Red', kg: 10 }, { id: 'g', name: 'Green', kg: 15 }, { id: 'n', name: 'Plain' }]
+  const s = (r, id, w = 0) => ({ w, r, bands: [id] })
+  it('a heavier band for fewer reps is up', () => {
+    expect(trendOf([s(10, 'g')], [s(15, 'r')], { bands })).toBe(1)
+    expect(trendOf([s(15, 'r')], [s(10, 'g')], { bands })).toBe(-1)
+  })
+  it('where the band assists, more band is down', () => {
+    expect(trendOf([s(8, 'g')], [s(8, 'r')], { bands, helps: true })).toBe(-1)
+  })
+  it('a band without a resistance leaves it to the reps', () => {
+    expect(trendOf([s(10, 'n')], [s(15, 'r')], { bands })).toBe(-1)
+  })
+  it('the whole summary reads the profile bands', () => {
+    const of = (n, id, r) => ({ id: 'w' + n, d: '2026-10-0' + n, start: n, end: n + 1, entries: [{ id: '0005', target: { mode: 'reps' }, sets: [set(0, r, { bands: [id] })] }] })
+    const now = of(2, 'g', 10)
+    const [row] = finishCompare({ unit: 'kg', bands, routines: [], workouts: [of(1, 'r', 15), now] }, now)
+    expect(row.trend).toBe(1)
   })
 })

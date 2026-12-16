@@ -5,7 +5,7 @@
 import { isWarmupRow, isFailureSet, dropsOf } from './workout-model.ts'
 import { buildPlannedEntry } from './session-start.js'
 import { workoutAt, modeOf, burstRepsOf } from './history.ts'
-import { setBandsOf } from './bands.js'
+import { setBandsOf, setBandLoad, bandLoadUnknown, bandsHelp, bandsOf } from './bands.js'
 import { isAssisted } from './exercises.ts'
 
 const workSets = entry => (Array.isArray(entry?.sets) ? entry.sets : [])
@@ -44,14 +44,28 @@ const reps = sets => sets.reduce((n, s) => n + s.r, 0)
 // (#2066), the way set-trend.js and betterWeight read it.
 const refW = (sets, assisted) => (assisted ? sets.reduce((m, s) => Math.min(m, s.w), Infinity) : top(sets))
 
+// Both sessions with each set's band load on top of its weight, the way the set arrows count it
+// (set-trend.js): only when some set has bands and every band named has a resistance, else null
+// and the weights stay as logged.
+function withBandLoads(today, last, unit, list) {
+  const all = [...today, ...last]
+  if (!all.some(s => setBandsOf(s).length) || all.some(s => bandLoadUnknown(s, list))) return null
+  const add = sets => sets.map(s => ({ ...s, w: s.w + (setBandLoad(s, unit, list) || 0) }))
+  return [add(today), add(last)]
+}
+
 /**
- * -1, 0 or 1: today against last time, by the heaviest set first, then by total reps. On an
- * assisted exercise less help is the step up.
+ * -1, 0 or 1: today against last time, by the heaviest set first, then by total reps. Bands with a
+ * resistance count in that weight; where they assist (`helps`), more load is a step down. On an
+ * assisted exercise (`assisted`) less help is the step up.
  */
-export function trendOf(today, last, assisted = false) {
+export function trendOf(today, last, { unit = 'kg', bands, helps = false, assisted = false } = {}) {
   if (!last?.length) return null
-  const dw = (refW(today, assisted) - refW(last, assisted)) * (assisted ? -1 : 1)
-  if (Math.abs(dw) > 1e-9) return dw > 0 ? 1 : -1
+  const loaded = withBandLoads(today, last, unit, bands)
+  const [a, b] = loaded || [today, last]
+  const asst = assisted && !loaded
+  const dw = (refW(a, asst) - refW(b, asst)) * (asst ? -1 : 1)
+  if (Math.abs(dw) > 1e-9) return (dw > 0 ? 1 : -1) * (loaded && helps ? -1 : 1)
   const dr = reps(today) - reps(last)
   return dr ? Math.sign(dr) : 0
 }
@@ -171,7 +185,7 @@ export function finishCompare(st, w) {
       } catch { /* a routine the builder cannot read keeps its row without a "next" */ }
     }
     // Lifted and held in one session: the lift decides the arrow where it has a last time.
-    const trend = today.length && (last || !holds.length) ? trendOf(today, last, assisted) : holdTrendOf(holds, lastHolds)
+    const trend = today.length && (last || !holds.length) ? trendOf(today, last, { unit: st?.unit, bands: bandsOf(st), helps: bandsHelp(entry), assisted }) : holdTrendOf(holds, lastHolds)
     rows.push({ id: entry.id, today, last, trend, next, ...(holds.length ? { holds, lastHolds, nextHold } : {}) })
   }
   return rows
