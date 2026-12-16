@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { bestWeightFor, pinnedNoteFor } from '../history.ts'
 
 describe('history lookups on a ragged history', () => {
@@ -9,5 +9,20 @@ describe('history lookups on a ragged history', () => {
   it('pinnedNoteFor skips an empty entry', () => {
     const S = { workouts: [{ d: '2026-01-02', entries: [null, { id: '0025', note: 'Grip wide', notePin: true, sets: [] }] }] }
     expect(pinnedNoteFor(S, '0025')).toEqual({ note: 'Grip wide', d: '2026-01-02' })
+  })
+})
+
+describe('bestWeightFor cache', () => {
+  it('matches a fresh scan and reuses the per-workouts map', () => {
+    const set = w => ({ w, r: 5, done: true })
+    const S = { workouts: [{ entries: [{ id: 'a', sets: [set(50)] }, null, { id: 'b', sets: [set(20)] }] }, { entries: [{ id: 'a', sets: [set(60)] }] }] }
+    expect(bestWeightFor(S, 'a')).toBe(60)
+    expect(bestWeightFor(S, 'b')).toBe(20)
+    expect(bestWeightFor(S, 'zz')).toBe(0)
+    const spy = vi.spyOn(Array.prototype, 'forEach')
+    bestWeightFor(S, 'a')
+    expect(spy).not.toHaveBeenCalled()
+    spy.mockRestore()
+    expect(bestWeightFor({ workouts: [...S.workouts, { entries: [{ id: 'a', sets: [set(70)] }] }] }, 'a')).toBe(70)
   })
 })

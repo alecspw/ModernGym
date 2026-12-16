@@ -183,7 +183,23 @@ export function freestyleConfig(S: State, cfg: ExerciseCfg & { id: string }): Ex
     sets: Math.max(1, sets)
   }
 }
+// id -> best weight, built once per S.workouts array (replaced, never edited, on every change).
+const bestMaps = new WeakMap<object, Map<string, number>>()
 export function bestWeightFor(S: State, exId: string, as?: string | null): number {
+  if (!as && Array.isArray(S.workouts)) {
+    let m = bestMaps.get(S.workouts)
+    if (!m) {
+      m = new Map()
+      for (const w of S.workouts) for (const e of w?.entries || []) {
+        if (!e || typeof e.id !== 'string') continue
+        const eb = bestWeightForEntry(e)
+        const cur = m.get(e.id) || 0
+        if (eb > 0) m.set(e.id, cur > 0 ? betterWeight(e.id, cur, eb) : eb)
+      }
+      bestMaps.set(S.workouts, m)
+    }
+    return m.get(exId) || 0
+  }
   // `as`: the meaning of a dumbbell weight to compare in (lib/dumbbells.js) — the session's own
   // when a set is judged as a record — so a past "40 total" is the 20 each it was. Without one,
   // every weight counts as logged, as it always did.

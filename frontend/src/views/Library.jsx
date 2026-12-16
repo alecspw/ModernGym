@@ -9,6 +9,7 @@ import { MUSCLE_NAME } from '../lib/muscles.ts'
 import { activeProfile, exAvailable } from '../lib/equipment.js'
 import { NotHereButton } from '../components/MachinePicker.jsx'
 import { bestWeightFor } from '../lib/history.ts'
+import { aliasSnapshot } from '../lib/exercise-aliases.js'
 import { fmtNum, exCount, exerciseNameText, capFirst } from '../lib/format.ts'
 import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { said } from '../lib/a11y-name.js'
@@ -46,7 +47,11 @@ export default function Library() {
   // The search words of every exercise, built while the phone is idle before the first letter.
   useEffect(() => { warmSearch(allExercises(useStore.getState().S)) }, [])
   // By name, and by the machine brand you gave it at a gym (#1082, lib/brand-search.js).
-  const inPart = searchWithBrands(allExercises(S).filter(e => !bp || e.bp === bp), S, q)
+  // Searched on the deferred query so a keystroke never waits for it; memoised on what it reads.
+  const qLate = useDeferredValue(q)
+  const inPart = useMemo(() => searchWithBrands(allExercises(S).filter(e => !bp || e.bp === bp), S, qLate),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [qLate, bp, S.customEx, S.exGym, S.workouts, aliasSnapshot()])
   // Kind of exercise (strength, stretching, cardio...), the same fallback as equipment below: a
   // choice the search or body part has narrowed away is ignored for now, never a dead end.
   const { on: catOn, list: base } = byCategories(inPart, cat)
@@ -77,7 +82,6 @@ export default function Library() {
   // Close but not exact (a typo too many, most of the words, a similar name), under the results
   // once they are all on screen, so a search almost never ends on "No match".
   // Worked out a beat behind the typing (useDeferredValue): the list itself never waits for it.
-  const qLate = useDeferredValue(q)
   const [holdBind, holdUsed] = useHoldToPeek(e => exercisePeekSheet(e)) // long press: the quick look
   const similar = q.trim() && qLate === q && f.length <= shown
     ? similarExercises(allExercises(S).filter(e => (!bp || e.bp === bp) && (!profile || showAll || exAvailable(S, e))), q, f, f.length ? 12 : 30)
