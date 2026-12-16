@@ -6233,4 +6233,12 @@ export default {
   "No backups saved on this phone yet.": "Ainda não há cópias de segurança guardadas neste telemóvel.",
   "Backups on this phone": "Cópias de segurança neste telemóvel",
   "Could not read this backup.": "Não foi possível ler esta cópia de segurança.",
+  'Plateaus': 'Estagnações',
+  '{0} weeks without progress': '{0} semanas sem progresso',
+  'Deload for a week': 'Descarga durante uma semana',
+  'Change the rep range: try {0} reps instead of {1}': 'Muda o intervalo de repetições: experimenta {0} repetições em vez de {1}',
+  'Try a variation: {0}': 'Experimenta uma variante: {0}',
+  'Try a variation': 'Experimenta uma variante',
+  'Make next week a deload': 'Fazer da próxima semana uma descarga',
+  '{0} has stalled for {1} weeks': '{0} está estagnado há {1} semanas',
 }

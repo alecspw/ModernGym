@@ -6233,4 +6233,12 @@ export default {
   "No backups saved on this phone yet.": "इस फ़ोन पर अभी कोई बैकअप सहेजा नहीं गया है।",
   "Backups on this phone": "इस फ़ोन पर बैकअप",
   "Could not read this backup.": "यह बैकअप पढ़ा नहीं जा सका।",
+  'Plateaus': 'ठहराव',
+  '{0} weeks without progress': '{0} हफ़्ते से कोई प्रगति नहीं',
+  'Deload for a week': 'एक हफ़्ते का डीलोड करें',
+  'Change the rep range: try {0} reps instead of {1}': 'रेप रेंज बदलें: {1} की जगह {0} रेप आज़माएँ',
+  'Try a variation: {0}': 'कोई विकल्प आज़माएँ: {0}',
+  'Try a variation': 'कोई विकल्प आज़माएँ',
+  'Make next week a deload': 'अगले हफ़्ते को डीलोड बनाएँ',
+  '{0} has stalled for {1} weeks': '{0} {1} हफ़्तों से अटका है',
 }

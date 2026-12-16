@@ -6312,4 +6312,12 @@ export default {
   "No backups saved on this phone yet.": "এই ফোনে এখনও কোনো ব্যাকআপ সংরক্ষিত নেই।",
   "Backups on this phone": "এই ফোনের ব্যাকআপ",
   "Could not read this backup.": "এই ব্যাকআপ পড়া যায়নি।",
+  'Plateaus': 'স্থবিরতা',
+  '{0} weeks without progress': '{0} সপ্তাহ উন্নতি নেই',
+  'Deload for a week': 'এক সপ্তাহ হালকা করুন',
+  'Change the rep range: try {0} reps instead of {1}': 'রেপের পরিসর বদলান: {1}-এর বদলে {0} রেপ চেষ্টা করুন',
+  'Try a variation: {0}': 'একটি বিকল্প করুন: {0}',
+  'Try a variation': 'একটি বিকল্প করুন',
+  'Make next week a deload': 'আগামী সপ্তাহ ডিলোড করুন',
+  '{0} has stalled for {1} weeks': '{0} {1} সপ্তাহ ধরে থমকে আছে',
 }

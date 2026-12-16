@@ -6244,4 +6244,12 @@ export default {
   "No backups saved on this phone yet.": "ยังไม่มีข้อมูลสำรองที่บันทึกไว้ในโทรศัพท์เครื่องนี้",
   "Backups on this phone": "ข้อมูลสำรองในโทรศัพท์เครื่องนี้",
   "Could not read this backup.": "อ่านข้อมูลสำรองนี้ไม่ได้",
+  'Plateaus': 'ช่วงชะงัก',
+  '{0} weeks without progress': '{0} สัปดาห์ไม่มีความก้าวหน้า',
+  'Deload for a week': 'ดีโหลดหนึ่งสัปดาห์',
+  'Change the rep range: try {0} reps instead of {1}': 'เปลี่ยนช่วงจำนวนครั้ง: ลอง {0} ครั้งแทน {1}',
+  'Try a variation: {0}': 'ลองท่าแปรผัน: {0}',
+  'Try a variation': 'ลองท่าแปรผัน',
+  'Make next week a deload': 'ทำให้สัปดาห์หน้าเป็นสัปดาห์ดีโหลด',
+  '{0} has stalled for {1} weeks': '{0} ชะงักมา {1} สัปดาห์แล้ว',
 }

@@ -6230,4 +6230,12 @@ export default {
   "No backups saved on this phone yet.": "На цьому телефоні ще немає збережених резервних копій.",
   "Backups on this phone": "Резервні копії на цьому телефоні",
   "Could not read this backup.": "Не вдалося прочитати цю резервну копію.",
+  'Plateaus': 'Плато',
+  '{0} weeks without progress': '{0} тиж. без прогресу',
+  'Deload for a week': 'Тиждень розвантаження',
+  'Change the rep range: try {0} reps instead of {1}': 'Змініть діапазон повторень: спробуйте {0} повторень замість {1}',
+  'Try a variation: {0}': 'Спробуйте варіацію: {0}',
+  'Try a variation': 'Спробуйте варіацію',
+  'Make next week a deload': 'Зробити наступний тиждень розвантажувальним',
+  '{0} has stalled for {1} weeks': '{0} стоїть на місці вже {1} тиж.',
 }

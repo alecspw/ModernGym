@@ -6243,4 +6243,12 @@ export default {
   "No backups saved on this phone yet.": "Nessun backup salvato su questo telefono per ora.",
   "Backups on this phone": "Backup su questo telefono",
   "Could not read this backup.": "Impossibile leggere questo backup.",
+  'Plateaus': 'Stalli',
+  '{0} weeks without progress': '{0} settimane senza progressi',
+  'Deload for a week': 'Scarico per una settimana',
+  'Change the rep range: try {0} reps instead of {1}': 'Cambia il range di ripetizioni: prova {0} ripetizioni invece di {1}',
+  'Try a variation: {0}': 'Prova una variante: {0}',
+  'Try a variation': 'Prova una variante',
+  'Make next week a deload': 'Rendi la prossima settimana di scarico',
+  '{0} has stalled for {1} weeks': '{0} è fermo da {1} settimane',
 }

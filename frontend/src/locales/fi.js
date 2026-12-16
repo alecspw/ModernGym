@@ -6140,4 +6140,12 @@ export default {
   "No backups saved on this phone yet.": "Tähän puhelimeen ei ole vielä tallennettu varmuuskopioita.",
   "Backups on this phone": "Tämän puhelimen varmuuskopiot",
   "Could not read this backup.": "Tätä varmuuskopiota ei voitu lukea.",
+  'Plateaus': 'Tasanteet',
+  '{0} weeks without progress': '{0} viikkoa ilman edistymistä',
+  'Deload for a week': 'Kevennä viikko',
+  'Change the rep range: try {0} reps instead of {1}': 'Vaihda toistoalue: kokeile {0} toistoa {1} sijaan',
+  'Try a variation: {0}': 'Kokeile variaatiota: {0}',
+  'Try a variation': 'Kokeile variaatiota',
+  'Make next week a deload': 'Tee ensi viikosta kevennysviikko',
+  '{0} has stalled for {1} weeks': '{0} on junnannut {1} viikkoa',
 }

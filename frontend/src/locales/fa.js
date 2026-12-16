@@ -6199,4 +6199,12 @@ export default {
   "No backups saved on this phone yet.": "هنوز هیچ پشتیبانی روی این گوشی ذخیره نشده است.",
   "Backups on this phone": "پشتیبان‌ها روی این گوشی",
   "Could not read this backup.": "خواندن این پشتیبان ممکن نبود.",
+  'Plateaus': 'توقف پیشرفت',
+  '{0} weeks without progress': '{0} هفته بدون پیشرفت',
+  'Deload for a week': 'یک هفته سبک‌تر تمرین کنید',
+  'Change the rep range: try {0} reps instead of {1}': 'محدوده تکرار را عوض کنید: به‌جای {1} تکرار، {0} تکرار را امتحان کنید',
+  'Try a variation: {0}': 'یک حرکت جایگزین امتحان کنید: {0}',
+  'Try a variation': 'یک حرکت جایگزین امتحان کنید',
+  'Make next week a deload': 'هفته بعد را هفته سبک کنید',
+  '{0} has stalled for {1} weeks': '{0} به مدت {1} هفته متوقف مانده است',
 }

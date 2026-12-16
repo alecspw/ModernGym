@@ -6233,4 +6233,12 @@ export default {
   "No backups saved on this phone yet.": "这部手机上还没有保存任何备份。",
   "Backups on this phone": "这部手机上的备份",
   "Could not read this backup.": "无法读取此备份。",
+  'Plateaus': '平台期',
+  '{0} weeks without progress': '{0} 周没有进步',
+  'Deload for a week': '减量一周',
+  'Change the rep range: try {0} reps instead of {1}': '更改次数范围：试试 {0} 次，而不是 {1} 次',
+  'Try a variation: {0}': '试试变式动作：{0}',
+  'Try a variation': '试试变式动作',
+  'Make next week a deload': '将下周设为减量周',
+  '{0} has stalled for {1} weeks': '{0} 已停滞 {1} 周',
 }

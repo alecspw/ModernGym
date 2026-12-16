@@ -6226,4 +6226,12 @@ export default {
   "No backups saved on this phone yet.": "這支手機上還沒有儲存任何備份。",
   "Backups on this phone": "這支手機上的備份",
   "Could not read this backup.": "無法讀取此備份。",
+  'Plateaus': '停滯期',
+  '{0} weeks without progress': '{0} 週沒有進步',
+  'Deload for a week': '減量一週',
+  'Change the rep range: try {0} reps instead of {1}': '改變次數範圍：試試 {0} 次，而非 {1} 次',
+  'Try a variation: {0}': '試試變化動作：{0}',
+  'Try a variation': '試試變化動作',
+  'Make next week a deload': '將下週設為減量週',
+  '{0} has stalled for {1} weeks': '{0} 已停滯 {1} 週',
 }

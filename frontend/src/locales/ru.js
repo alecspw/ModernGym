@@ -6235,4 +6235,12 @@ export default {
   "No backups saved on this phone yet.": "На этом телефоне пока нет сохранённых резервных копий.",
   "Backups on this phone": "Резервные копии на этом телефоне",
   "Could not read this backup.": "Не удалось прочитать эту резервную копию.",
+  'Plateaus': 'Плато',
+  '{0} weeks without progress': '{0} нед. без прогресса',
+  'Deload for a week': 'Неделя разгрузки',
+  'Change the rep range: try {0} reps instead of {1}': 'Смените диапазон повторений: попробуйте {0} повторений вместо {1}',
+  'Try a variation: {0}': 'Попробуйте вариацию: {0}',
+  'Try a variation': 'Попробуйте вариацию',
+  'Make next week a deload': 'Сделать следующую неделю разгрузочной',
+  '{0} has stalled for {1} weeks': '{0} стоит на месте уже {1} нед.',
 }

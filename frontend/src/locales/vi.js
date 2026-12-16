@@ -6199,4 +6199,12 @@ export default {
   "No backups saved on this phone yet.": "Chưa có bản sao lưu nào được lưu trên điện thoại này.",
   "Backups on this phone": "Bản sao lưu trên điện thoại này",
   "Could not read this backup.": "Không đọc được bản sao lưu này.",
+  'Plateaus': 'Chững lại',
+  '{0} weeks without progress': '{0} tuần không tiến bộ',
+  'Deload for a week': 'Giảm tải một tuần',
+  'Change the rep range: try {0} reps instead of {1}': 'Đổi khoảng số lần lặp: thử {0} lần thay vì {1}',
+  'Try a variation: {0}': 'Thử một biến thể: {0}',
+  'Try a variation': 'Thử một biến thể',
+  'Make next week a deload': 'Biến tuần sau thành tuần giảm tải',
+  '{0} has stalled for {1} weeks': '{0} đã chững lại {1} tuần',
 };

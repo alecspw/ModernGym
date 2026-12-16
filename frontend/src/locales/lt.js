@@ -6229,4 +6229,12 @@ export default {
   "No backups saved on this phone yet.": "Šiame telefone dar nėra išsaugotų atsarginių kopijų.",
   "Backups on this phone": "Atsarginės kopijos šiame telefone",
   "Could not read this backup.": "Šios atsarginės kopijos nepavyko nuskaityti.",
+  'Plateaus': 'Sąstingis',
+  '{0} weeks without progress': '{0} sav. be progreso',
+  'Deload for a week': 'Savaitę sumažinkite krūvį',
+  'Change the rep range: try {0} reps instead of {1}': 'Pakeiskite kartojimų ribas: vietoj {1} išbandykite {0} kartojimų',
+  'Try a variation: {0}': 'Išbandykite variantą: {0}',
+  'Try a variation': 'Išbandykite variantą',
+  'Make next week a deload': 'Kitą savaitę paversti lengvąja',
+  '{0} has stalled for {1} weeks': '{0} stovi vietoje jau {1} sav.',
 }

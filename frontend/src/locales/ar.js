@@ -6288,4 +6288,12 @@ export default {
   "No backups saved on this phone yet.": "لا توجد نسخ احتياطية محفوظة على هذا الهاتف بعد.",
   "Backups on this phone": "النسخ الاحتياطية على هذا الهاتف",
   "Could not read this backup.": "تعذّرت قراءة هذه النسخة الاحتياطية.",
+  'Plateaus': 'هضاب التقدم',
+  '{0} weeks without progress': '{0} أسابيع بلا تقدم',
+  'Deload for a week': 'خفّف الحمل لأسبوع',
+  'Change the rep range: try {0} reps instead of {1}': 'غيّر نطاق التكرارات: جرّب {0} تكرارًا بدل {1}',
+  'Try a variation: {0}': 'جرّب تمرينًا بديلًا: {0}',
+  'Try a variation': 'جرّب تمرينًا بديلًا',
+  'Make next week a deload': 'اجعل الأسبوع القادم أسبوع تخفيف',
+  '{0} has stalled for {1} weeks': '{0} متوقف منذ {1} أسابيع',
 }

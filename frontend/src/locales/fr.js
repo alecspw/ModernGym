@@ -6233,4 +6233,12 @@ export default {
   "No backups saved on this phone yet.": "Aucune sauvegarde enregistrée sur ce téléphone pour l’instant.",
   "Backups on this phone": "Sauvegardes sur ce téléphone",
   "Could not read this backup.": "Impossible de lire cette sauvegarde.",
+  'Plateaus': 'Plateaux',
+  '{0} weeks without progress': '{0} semaines sans progrès',
+  'Deload for a week': 'Faire une semaine de décharge',
+  'Change the rep range: try {0} reps instead of {1}': 'Change la plage de répétitions : essaie {0} répétitions au lieu de {1}',
+  'Try a variation: {0}': 'Essaie une variante : {0}',
+  'Try a variation': 'Essaie une variante',
+  'Make next week a deload': 'Faire de la semaine prochaine une semaine de décharge',
+  '{0} has stalled for {1} weeks': '{0} stagne depuis {1} semaines',
 }

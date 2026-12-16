@@ -4545,6 +4545,12 @@ export const PT_BR_OVERRIDES = {
   "Download backup": "Baixar backup",
   "No backups saved on this phone yet.": "Ainda não há backups salvos neste celular.",
   "Backups on this phone": "Backups neste celular",
+  'Change the rep range: try {0} reps instead of {1}': 'Mude a faixa de repetições: experimente {0} repetições em vez de {1}',
+  'Try a variation: {0}': 'Experimente uma variação: {0}',
+  'Try a variation': 'Experimente uma variação',
+  'Plateaus': 'Platôs',
+  'Deload for a week': 'Faça um deload de uma semana',
+  'Make next week a deload': 'Tornar a próxima semana um deload',
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

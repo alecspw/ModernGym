@@ -6198,4 +6198,12 @@ export default {
   "No backups saved on this phone yet.": "Belum ada cadangan yang tersimpan di ponsel ini.",
   "Backups on this phone": "Cadangan di ponsel ini",
   "Could not read this backup.": "Cadangan ini tidak dapat dibaca.",
+  'Plateaus': 'Stagnasi',
+  '{0} weeks without progress': '{0} minggu tanpa kemajuan',
+  'Deload for a week': 'Lakukan deload seminggu',
+  'Change the rep range: try {0} reps instead of {1}': 'Ubah rentang repetisi: coba {0} repetisi, bukan {1}',
+  'Try a variation: {0}': 'Coba variasi: {0}',
+  'Try a variation': 'Coba variasi',
+  'Make next week a deload': 'Jadikan minggu depan minggu deload',
+  '{0} has stalled for {1} weeks': '{0} stagnan selama {1} minggu',
 };

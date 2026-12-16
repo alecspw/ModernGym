@@ -6233,4 +6233,12 @@ export default {
   "No backups saved on this phone yet.": "Bu telefonda henüz kayıtlı yedek yok.",
   "Backups on this phone": "Bu telefondaki yedekler",
   "Could not read this backup.": "Bu yedek okunamadı.",
+  'Plateaus': 'Plato',
+  '{0} weeks without progress': '{0} haftadır ilerleme yok',
+  'Deload for a week': 'Bir hafta hafiflet',
+  'Change the rep range: try {0} reps instead of {1}': 'Tekrar aralığını değiştir: {1} yerine {0} tekrar dene',
+  'Try a variation: {0}': 'Bir varyasyon dene: {0}',
+  'Try a variation': 'Bir varyasyon dene',
+  'Make next week a deload': 'Gelecek haftayı hafif hafta yap',
+  '{0} has stalled for {1} weeks': '{0} {1} haftadır duraksadı',
 }

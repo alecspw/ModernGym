@@ -6165,4 +6165,12 @@ export default {
   "No backups saved on this phone yet.": "このスマートフォンには保存されたバックアップがまだありません。",
   "Backups on this phone": "このスマートフォンのバックアップ",
   "Could not read this backup.": "このバックアップを読み込めませんでした。",
+  'Plateaus': '停滞',
+  '{0} weeks without progress': '{0}週間伸びなし',
+  'Deload for a week': '1週間デロードする',
+  'Change the rep range: try {0} reps instead of {1}': 'レップ範囲を変える：{1}回ではなく{0}回を試す',
+  'Try a variation: {0}': 'バリエーションを試す：{0}',
+  'Try a variation': 'バリエーションを試す',
+  'Make next week a deload': '来週をデロード週にする',
+  '{0} has stalled for {1} weeks': '{0}は{1}週間停滞しています',
 }

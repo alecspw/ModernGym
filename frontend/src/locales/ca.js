@@ -6262,4 +6262,12 @@ export default {
   "No backups saved on this phone yet.": "Encara no hi ha cap còpia desada en aquest telèfon.",
   "Backups on this phone": "Còpies en aquest telèfon",
   "Could not read this backup.": "No s’ha pogut llegir aquesta còpia.",
+  'Plateaus': 'Estancaments',
+  '{0} weeks without progress': '{0} setmanes sense progrés',
+  'Deload for a week': 'Descàrrega d’una setmana',
+  'Change the rep range: try {0} reps instead of {1}': 'Canvia el rang de repeticions: prova {0} repeticions en lloc de {1}',
+  'Try a variation: {0}': 'Prova una variant: {0}',
+  'Try a variation': 'Prova una variant',
+  'Make next week a deload': 'Fes de la setmana vinent una descàrrega',
+  '{0} has stalled for {1} weeks': '{0} porta {1} setmanes estancat',
 }

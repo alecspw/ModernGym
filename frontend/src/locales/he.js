@@ -6140,4 +6140,12 @@ export default {
   "No backups saved on this phone yet.": "עדיין אין גיבויים שמורים בטלפון הזה.",
   "Backups on this phone": "גיבויים בטלפון הזה",
   "Could not read this backup.": "לא ניתן לקרוא את הגיבוי הזה.",
+  'Plateaus': 'תקיעות',
+  '{0} weeks without progress': '{0} שבועות בלי התקדמות',
+  'Deload for a week': 'שבוע של הורדת עומס',
+  'Change the rep range: try {0} reps instead of {1}': 'שנו את טווח החזרות: נסו {0} חזרות במקום {1}',
+  'Try a variation: {0}': 'נסו וריאציה: {0}',
+  'Try a variation': 'נסו וריאציה',
+  'Make next week a deload': 'הפכו את השבוע הבא לשבוע הורדת עומס',
+  '{0} has stalled for {1} weeks': '{0} תקוע כבר {1} שבועות',
 }

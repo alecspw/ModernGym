@@ -6280,4 +6280,12 @@ export default {
   "No backups saved on this phone yet.": "Inga säkerhetskopior är sparade på den här telefonen ännu.",
   "Backups on this phone": "Säkerhetskopior på den här telefonen",
   "Could not read this backup.": "Den här säkerhetskopian kunde inte läsas.",
+  'Plateaus': 'Stagnation',
+  '{0} weeks without progress': '{0} veckor utan framsteg',
+  'Deload for a week': 'Varva ned en vecka',
+  'Change the rep range: try {0} reps instead of {1}': 'Byt repetitionsintervall: testa {0} repetitioner i stället för {1}',
+  'Try a variation: {0}': 'Testa en variant: {0}',
+  'Try a variation': 'Testa en variant',
+  'Make next week a deload': 'Gör nästa vecka till en nedvarvningsvecka',
+  '{0} has stalled for {1} weeks': '{0} har stått still i {1} veckor',
 }

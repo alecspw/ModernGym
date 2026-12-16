@@ -6233,4 +6233,12 @@ export default {
   "No backups saved on this phone yet.": "이 휴대폰에 저장된 백업이 아직 없습니다.",
   "Backups on this phone": "이 휴대폰의 백업",
   "Could not read this backup.": "이 백업을 읽을 수 없습니다.",
+  'Plateaus': '정체기',
+  '{0} weeks without progress': '{0}주째 발전 없음',
+  'Deload for a week': '1주 동안 디로드',
+  'Change the rep range: try {0} reps instead of {1}': '반복 범위 바꾸기: {1}회 대신 {0}회 시도',
+  'Try a variation: {0}': '변형 운동 시도: {0}',
+  'Try a variation': '변형 운동 시도',
+  'Make next week a deload': '다음 주를 디로드 주로 설정',
+  '{0} has stalled for {1} weeks': '{0}이(가) {1}주째 정체 중입니다',
 }

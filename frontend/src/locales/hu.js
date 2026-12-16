@@ -6236,4 +6236,12 @@ export default {
   "No backups saved on this phone yet.": "Ezen a telefonon még nincs mentett biztonsági másolat.",
   "Backups on this phone": "Mentések ezen a telefonon",
   "Could not read this backup.": "Ezt a mentést nem sikerült beolvasni.",
+  'Plateaus': 'Megtorpanások',
+  '{0} weeks without progress': '{0} hete nincs fejlődés',
+  'Deload for a week': 'Egy hét tehermentesítés',
+  'Change the rep range: try {0} reps instead of {1}': 'Változtass az ismétlések tartományán: {1} helyett próbálj {0} ismétlést',
+  'Try a variation: {0}': 'Próbálj egy variációt: {0}',
+  'Try a variation': 'Próbálj egy variációt',
+  'Make next week a deload': 'A jövő hét legyen tehermentesítő hét',
+  '{0} has stalled for {1} weeks': '{0} már {1} hete stagnál',
 }

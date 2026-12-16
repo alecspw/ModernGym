@@ -18,6 +18,8 @@ import { LB_KG } from '../lib/units.js'
 import CardioWeekCard from '../components/CardioWeek.jsx'
 import RunRecords from '../components/RunRecords.jsx'
 import HoldRecords, { holdList } from '../components/HoldRecords.jsx'
+import PlateauCard from '../components/PlateauCard.jsx'
+import { plateaus } from '../lib/plateau.js'
 import { runRecords } from '../lib/run-records.ts'
 import { distUnitOf } from '../lib/distance.js'
 import { bwSheet, goalSheet, calendarSheet, dayOverrideSheet, workoutDetailSheet, exerciseHistorySheet, WorkoutRow, bwDeltaColor, weighInsSheet } from '../sheets.jsx'
@@ -1106,6 +1108,7 @@ export default function Stats() {
       // Beginner to Elite for the main lifts (lib/strength-level.js); hidden without a weigh-in.
       { id: 'repzones', node: workouts.length > 0 && <RepZonesCard S={S} /> },
       { id: 'holdrecords', node: workouts.length > 0 && holdList(S).length > 0 && <HoldRecords S={S} /> },
+      { id: 'plateaus', node: workouts.length > 0 && plateaus(S).length > 0 && <PlateauCard S={S} /> },
       { id: 'strength', node: workouts.length > 0 && on('strength') && strengthLevels(S).length > 0 && <StrengthLevelsCard S={S} /> },
       { id: 'time', node: !effortOn && timeCard && <ExerciseTimeCard S={S} /> },
       { id: 'links', node: !bodyOn && statsLinks },

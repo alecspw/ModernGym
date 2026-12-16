@@ -50,6 +50,7 @@ export const PAGES = {
     { id: 'muscles', label: 'Sets per muscle', group: 'lifts' },
     { id: 'repzones', label: 'Rep ranges', group: 'lifts' },
     { id: 'holdrecords', label: 'Hold records', group: 'lifts' },
+    { id: 'plateaus', label: 'Plateaus', group: 'lifts' },
     { id: 'strength', label: 'Strength levels', group: 'lifts', needs: 'strength' },
     { id: 'effort', label: 'Effort', group: 'effort', needs: 'effort' },
     { id: 'time', label: 'Time per exercise', group: 'effort' },

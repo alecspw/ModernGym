@@ -10,7 +10,7 @@ import { setLabel, setsFromRows } from '../lib/history.ts'
 import { isWarmupRow } from '../lib/workout-model.ts'
 import { buildCombinedEntries, deriveSessionName } from '../lib/session-merge.js'
 import { daySessionsStatus } from '../lib/day-sessions.js'
-import { exOr } from '../lib/exercises.ts'
+import { exOr, EXIDX } from '../lib/exercises.ts'
 import { speedUnitOf } from '../lib/speed.js'
 import { glyphOf } from '../lib/glyphs.js'
 import { leftoversBefore } from '../lib/leftovers.js'
@@ -20,6 +20,7 @@ import MiniBodyMap from './MiniBodyMap.jsx'
 import { Thumb } from './Media.jsx'
 import { isOn } from '../lib/modules.js'
 import { overAndTired, fatigueWarningText } from '../lib/fatigue-warning.js'
+import { plateaus } from '../lib/plateau.js'
 import { activitySheet } from './ActivitySheet.jsx'
 import { recoverySheet } from './RecoverySheet.jsx'
 
@@ -149,6 +150,7 @@ function Preview({ ids, close }) {
   const name = built.routines.length ? deriveSessionName(built.routines.map(r => r.name)) : t('Freestyle')
   const speedUnit = speedUnitOf(st)
   const tired = useMemo(() => isOn(st, 'health') && st.recoveryHint !== false ? overAndTired(st, built.routines.flatMap(r => r.ex || [])) : [], [st, built])
+  const stalled = useMemo(() => plateaus(st).find(p => built.routines.some(r => (r.ex || []).some(x => x.id === p.exId))), [st, built])
   // A workout may have begun while the preview was open (the watch, another start): never replace it.
   const start = () => { close(); if (useStore.getState().S.active) navToWorkout(); else startFlow(built.routineIds) }
   const other = () => { close(); startPickerSheet() }
@@ -177,6 +179,7 @@ function Preview({ ids, close }) {
       </ol>
       : <div className="muted small" style={{ margin: '12px 0 16px' }}>{t('No exercises in it yet. You can add them once it runs.')}</div>}
     {tired.length > 0 && <div className="muted small" role="note" style={{ marginBottom: 12 }}>{fatigueWarningText(tired[0])}</div>}
+    {stalled && <div className="muted small" role="note" style={{ marginBottom: 12 }}>{t('{0} has stalled for {1} weeks', EXIDX[stalled.exId] ? exerciseNameFor(EXIDX[stalled.exId]) : stalled.exId, stalled.weeks)}</div>}
     <Button variant="primary" icon="play" onClick={start}>{t('Start {0}', name)}</Button>
     <div style={{ height: 8 }} />
     <Button variant="ghost" className="dim" icon="swap" onClick={other}>{t('Choose a different workout')}</Button>

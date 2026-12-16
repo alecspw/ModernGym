@@ -6173,4 +6173,12 @@ export default {
   "No backups saved on this phone yet.": "Der er endnu ingen sikkerhedskopier gemt på denne telefon.",
   "Backups on this phone": "Sikkerhedskopier på denne telefon",
   "Could not read this backup.": "Denne sikkerhedskopi kunne ikke læses.",
+  'Plateaus': 'Stilstand',
+  '{0} weeks without progress': '{0} uger uden fremgang',
+  'Deload for a week': 'Aflast i en uge',
+  'Change the rep range: try {0} reps instead of {1}': 'Skift gentagelsesinterval: prøv {0} gentagelser i stedet for {1}',
+  'Try a variation: {0}': 'Prøv en variation: {0}',
+  'Try a variation': 'Prøv en variation',
+  'Make next week a deload': 'Gør næste uge til en aflastningsuge',
+  '{0} has stalled for {1} weeks': '{0} har stået stille i {1} uger',
 }

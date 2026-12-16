@@ -6253,4 +6253,12 @@ export default {
   "No backups saved on this phone yet.": "Auf diesem Telefon sind noch keine Sicherungen gespeichert.",
   "Backups on this phone": "Sicherungen auf diesem Telefon",
   "Could not read this backup.": "Diese Sicherung konnte nicht gelesen werden.",
+  'Plateaus': 'Plateaus',
+  '{0} weeks without progress': '{0} Wochen ohne Fortschritt',
+  'Deload for a week': 'Eine Woche entlasten',
+  'Change the rep range: try {0} reps instead of {1}': 'Wiederholungsbereich ändern: statt {1} lieber {0} Wiederholungen',
+  'Try a variation: {0}': 'Variation ausprobieren: {0}',
+  'Try a variation': 'Variation ausprobieren',
+  'Make next week a deload': 'Nächste Woche zur Deload-Woche machen',
+  '{0} has stalled for {1} weeks': '{0} stagniert seit {1} Wochen',
 }

@@ -6199,4 +6199,12 @@ export default {
   "No backups saved on this phone yet.": "V tomto telefonu zatím nejsou uloženy žádné zálohy.",
   "Backups on this phone": "Zálohy v tomto telefonu",
   "Could not read this backup.": "Tuto zálohu se nepodařilo přečíst.",
+  'Plateaus': 'Stagnace',
+  '{0} weeks without progress': '{0} týdnů bez pokroku',
+  'Deload for a week': 'Týden odlehčení',
+  'Change the rep range: try {0} reps instead of {1}': 'Změň rozsah opakování: zkus {0} opakování místo {1}',
+  'Try a variation: {0}': 'Zkus variantu: {0}',
+  'Try a variation': 'Zkus variantu',
+  'Make next week a deload': 'Udělat z příštího týdne odlehčení',
+  '{0} has stalled for {1} weeks': '{0} stagnuje už {1} týdnů',
 }
