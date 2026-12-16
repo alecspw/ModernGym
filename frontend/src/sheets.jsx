@@ -4434,13 +4434,15 @@ function Calendar({ start, close, help = false }) {
 export const calendarSheet = (start, { help = false } = {}) => ui().openSheet(close => <Calendar start={start} close={close} help={help} />)
 
 /* shared small workout row (used in lists) */
+// History grows as it is scrolled; rows far off screen skip layout and paint (size remembered once seen).
+const OFFSCREEN_ROW = { contentVisibility: 'auto', containIntrinsicSize: 'auto 68px' }
 export function WorkoutRow({ w, onClick, tour }) {
   const st = useStore(s => s.S)
   const glyph = glyphOf((st.routines.find(r => r.id === w.routineId) || {}).emoji)
   const mediaN = workoutMediaCount(w)
   // The gym it was done at, with two gyms or more (#1097): the same house as the workout's gym chip.
   const gym = workoutGymLabel(st, w)
-  return <div className="item" data-tour={tour} {...tappable(onClick)}>
+  return <div className="item" data-tour={tour} style={OFFSCREEN_ROW} {...tappable(onClick)}>
     <span className="lrow-i" style={{ width: 34, height: 34, borderRadius: 8, fontSize: 19 }}><Icon name={glyph} /></span>
     <div className="grow"><div className="tt">{w.name}</div>
       <div className="ss">{[fmtDate(w.d, true), ...durPart(w.end - w.start), tn('{0} set', '{0} sets', setsDone(w)), fmtVol(sessionVolume(w, st), st.unit)].join(' · ')}</div>
