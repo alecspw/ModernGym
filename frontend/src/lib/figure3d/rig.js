@@ -4,7 +4,8 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 export const COL = {
   upper: 0x8e9197, head: 0x8e9197, lower: 0x3a3c41, light: 0xadb0b7, hand: 0x3a3c41,
-  frame: 0x979ba3, pad: 0xd3d6dc, blue: 0x84cc16, // 'blue' is the accent slot: scene.js sets it to the app's --acc dark: 0x4b4f58,
+  // 'blue' is the accent slot: scene.js sets it to the app's --acc
+  frame: 0x979ba3, pad: 0xd3d6dc, blue: 0x84cc16, dark: 0x4b4f58,
   line: 0x1b1d22,
 };
 
