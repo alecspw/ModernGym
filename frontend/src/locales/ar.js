@@ -6377,4 +6377,11 @@ export default {
   "Your basics": "أساسياتك",
   "Your training log. Your data.": "سجل تدريبك. بياناتك.",
   "~{0} min": "~{0} د",
+  "Machine settings": "إعدادات الجهاز",
+  "Machine settings at {0}": "إعدادات الجهاز في {0}",
+  "Seat height": "ارتفاع المقعد",
+  "Seat": "المقعد",
+  "Pin": "الدبوس",
+  "Handle": "المقبض",
+  "Anything else about this machine": "أي شيء آخر عن هذا الجهاز",
 }

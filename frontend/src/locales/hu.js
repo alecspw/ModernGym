@@ -6325,4 +6325,11 @@ export default {
   "Your basics": "Az alapadataid",
   "Your training log. Your data.": "Az edzésnaplód. Az adataid.",
   "~{0} min": "~{0} perc",
+  "Machine settings": "Gépbeállítások",
+  "Machine settings at {0}": "Gépbeállítások: {0}",
+  "Seat height": "Ülésmagasság",
+  "Seat": "Ülés",
+  "Pin": "Tüske",
+  "Handle": "Fogantyú",
+  "Anything else about this machine": "Bármi más erről a gépről",
 }

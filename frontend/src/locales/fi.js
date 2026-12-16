@@ -6229,4 +6229,11 @@ export default {
   "Your basics": "Perustietosi",
   "Your training log. Your data.": "Treenipäiväkirjasi. Sinun tietosi.",
   "~{0} min": "~{0} min",
+  "Machine settings": "Laitteen asetukset",
+  "Machine settings at {0}": "Laitteen asetukset: {0}",
+  "Seat height": "Istuimen korkeus",
+  "Seat": "Istuin",
+  "Pin": "Tappi",
+  "Handle": "Kahva",
+  "Anything else about this machine": "Muuta tästä laitteesta",
 }

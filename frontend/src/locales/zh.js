@@ -6322,4 +6322,11 @@ export default {
   "Your basics": "你的基本信息",
   "Your training log. Your data.": "你的训练记录，你的数据。",
   "~{0} min": "约 {0} 分钟",
+  "Machine settings": "器械设置",
+  "Machine settings at {0}": "{0} 的器械设置",
+  "Seat height": "座椅高度",
+  "Seat": "座椅",
+  "Pin": "插销",
+  "Handle": "握把",
+  "Anything else about this machine": "关于这台器械的其他备注",
 }

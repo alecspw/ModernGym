@@ -6254,4 +6254,11 @@ export default {
   "Your basics": "基本情報",
   "Your training log. Your data.": "あなたのトレーニング記録。あなたのデータ。",
   "~{0} min": "約{0}分",
+  "Machine settings": "マシン設定",
+  "Machine settings at {0}": "{0}のマシン設定",
+  "Seat height": "シートの高さ",
+  "Seat": "シート",
+  "Pin": "ピン",
+  "Handle": "ハンドル",
+  "Anything else about this machine": "このマシンのその他のメモ",
 }

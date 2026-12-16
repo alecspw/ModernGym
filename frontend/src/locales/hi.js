@@ -6322,4 +6322,11 @@ export default {
   "Your basics": "आपकी बुनियादी जानकारी",
   "Your training log. Your data.": "आपका ट्रेनिंग लॉग। आपका डेटा।",
   "~{0} min": "~{0} मिनट",
+  "Machine settings": "मशीन सेटिंग्स",
+  "Machine settings at {0}": "{0} पर मशीन सेटिंग्स",
+  "Seat height": "सीट की ऊँचाई",
+  "Seat": "सीट",
+  "Pin": "पिन",
+  "Handle": "हैंडल",
+  "Anything else about this machine": "इस मशीन के बारे में और कुछ",
 }

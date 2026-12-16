@@ -6288,4 +6288,11 @@ export default {
   "Your basics": "Tvé základní údaje",
   "Your training log. Your data.": "Tvůj tréninkový deník. Tvoje data.",
   "~{0} min": "~{0} min",
+  "Machine settings": "Nastavení stroje",
+  "Machine settings at {0}": "Nastavení stroje v {0}",
+  "Seat height": "Výška sedadla",
+  "Seat": "Sedadlo",
+  "Pin": "Kolík",
+  "Handle": "Rukojeť",
+  "Anything else about this machine": "Cokoli dalšího o tomto stroji",
 }

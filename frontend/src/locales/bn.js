@@ -6401,4 +6401,11 @@ export default {
   "Your basics": "আপনার মৌলিক তথ্য",
   "Your training log. Your data.": "আপনার ট্রেনিং লগ। আপনার ডেটা।",
   "~{0} min": "~{0} মিনিট",
+  "Machine settings": "মেশিন সেটিংস",
+  "Machine settings at {0}": "{0}-এ মেশিন সেটিংস",
+  "Seat height": "সিটের উচ্চতা",
+  "Seat": "সিট",
+  "Pin": "পিন",
+  "Handle": "হ্যান্ডেল",
+  "Anything else about this machine": "এই মেশিন সম্পর্কে অন্য কিছু",
 }

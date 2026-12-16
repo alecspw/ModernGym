@@ -6332,4 +6332,11 @@ export default {
   "Your basics": "I tuoi dati di base",
   "Your training log. Your data.": "Il tuo diario di allenamento. I tuoi dati.",
   "~{0} min": "~{0} min",
+  "Machine settings": "Impostazioni macchina",
+  "Machine settings at {0}": "Impostazioni macchina a {0}",
+  "Seat height": "Altezza del sedile",
+  "Seat": "Sedile",
+  "Pin": "Perno",
+  "Handle": "Maniglia",
+  "Anything else about this machine": "Qualsiasi altra cosa su questa macchina",
 }

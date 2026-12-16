@@ -6322,4 +6322,11 @@ export default {
   "Your basics": "Twoje podstawowe dane",
   "Your training log. Your data.": "Twój dziennik treningowy. Twoje dane.",
   "~{0} min": "~{0} min",
+  "Machine settings": "Ustawienia maszyny",
+  "Machine settings at {0}": "Ustawienia maszyny w {0}",
+  "Seat height": "Wysokość siedziska",
+  "Seat": "Siedzisko",
+  "Pin": "Kołek",
+  "Handle": "Uchwyt",
+  "Anything else about this machine": "Cokolwiek jeszcze o tej maszynie",
 }

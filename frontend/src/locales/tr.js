@@ -6322,4 +6322,11 @@ export default {
   "Your basics": "Temel bilgilerin",
   "Your training log. Your data.": "Antrenman günlüğün. Verilerin.",
   "~{0} min": "~{0} dk",
+  "Machine settings": "Makine ayarları",
+  "Machine settings at {0}": "{0} makine ayarları",
+  "Seat height": "Koltuk yüksekliği",
+  "Seat": "Koltuk",
+  "Pin": "Pim",
+  "Handle": "Tutamak",
+  "Anything else about this machine": "Bu makine hakkında başka bir şey",
 }

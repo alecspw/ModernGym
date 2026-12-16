@@ -185,6 +185,8 @@ export interface State {
   dumbbells?: Partial<Record<WeightUnit, { weights?: unknown; _ts?: number }>> & { none?: { on?: boolean; _ts?: number } }
   /** A machine's own weight stack per exercise, in the unit it was typed in (lib/dumbbells.ts stackOf). */
   stackWeights?: Record<string, { unit?: string; weights?: unknown; _ts?: number }>
+  /** Seat, pin, handle and a note per exercise at the gym in use, stamped (lib/machine-settings.ts). */
+  machineSettings?: Record<string, { seat?: string; pin?: string; handle?: string; note?: string; _ts?: number }>
   /** Exercises merged into another (lib/exercise-merge.js): by id, where each went. */
   exMerged?: Record<string, { into?: string; [key: string]: unknown } | null>
   /** The streak celebration already shown (lib/streak.ts streakCelebration). */

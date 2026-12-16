@@ -6229,4 +6229,11 @@ export default {
   "Your basics": "הפרטים הבסיסיים שלך",
   "Your training log. Your data.": "יומן האימונים שלך. הנתונים שלך.",
   "~{0} min": "~{0} דק׳",
+  "Machine settings": "הגדרות המכשיר",
+  "Machine settings at {0}": "הגדרות המכשיר ב-{0}",
+  "Seat height": "גובה המושב",
+  "Seat": "מושב",
+  "Pin": "פין",
+  "Handle": "ידית",
+  "Anything else about this machine": "כל דבר אחר על המכשיר הזה",
 }

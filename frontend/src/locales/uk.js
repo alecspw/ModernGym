@@ -6319,4 +6319,11 @@ export default {
   "Your basics": "Ваші основні дані",
   "Your training log. Your data.": "Ваш щоденник тренувань. Ваші дані.",
   "~{0} min": "~{0} хв",
+  "Machine settings": "Налаштування тренажера",
+  "Machine settings at {0}": "Налаштування тренажера в {0}",
+  "Seat height": "Висота сидіння",
+  "Seat": "Сидіння",
+  "Pin": "Штифт",
+  "Handle": "Рукоятка",
+  "Anything else about this machine": "Щось іще про цей тренажер",
 }

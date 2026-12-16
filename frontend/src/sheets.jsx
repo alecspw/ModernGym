@@ -102,6 +102,7 @@ import { StrengthLevelBlock } from './components/StrengthLevel.jsx'
 import { exerciseHistory } from './lib/exercise-history.js'
 import { relativeSeries } from './lib/relative-strength.js'
 import { isBellEx, dbLoadOf, dbLoadFor, withDbLoad, entryDbLoad, currentDbLoad, isOneArm, isGoblet, dumbbellsOf, ownsDumbbells, withDumbbells, ownsNoDumbbells, withNoDumbbells, presetWeights, cleanWeights, canHaveStack, stackOf, withStack, stackFromStep, stackCountTo, parseWeightList, ownedWeightsFor, stepOwned } from './lib/dumbbells.ts'
+import { machineOf, withMachine } from './lib/machine-settings.ts'
 import { nextStep } from './lib/weight-step.js'
 import { mergeSlotEdit } from './lib/slot-edit.ts'
 import { policyFor, profileRule, defaultIncrement, weightIncrement, POLICIES_FOR, POLICY_NAME, POLICY_DESC, MAX_BW_SETS, MAX_TRIPLE_SETS, DENSITY_FLOOR, dupReps } from './lib/progression.ts'
@@ -4833,6 +4834,28 @@ function ExerciseNote({ entryIdx, close }) {
   </>
 }
 export const exerciseNoteSheet = entryIdx => ui().openSheet(close => <ExerciseNote entryIdx={entryIdx} close={close} />)
+
+// Seat height, pin, handle and a note for one machine at the gym in use (lib/machine-settings.ts),
+// shown as a line under the exercise's name in the workout.
+function MachineSheet({ exId, close }) {
+  const ex = exOr(exId)
+  const live = useStore(s => s.S)
+  const gym = activeGym(live)
+  const [m, setM] = useState(() => machineOf(useStore.getState().S, exId))
+  const field = (k, label, ph) => <label className="small muted" style={{ display: 'block', marginBottom: 12 }}>{label}
+    <input className="input" maxLength={200} value={m[k] || ''} placeholder={ph} style={{ marginTop: 4 }}
+      onChange={e => setM(x => ({ ...x, [k]: e.target.value }))} /></label>
+  return <>
+    <h3 className={exerciseNameClass(ex)}>{exerciseNameFor(ex)}</h3>
+    <div className="small muted" style={{ marginBottom: 14 }}>{gym ? t('Machine settings at {0}', gymLabel(gym)) : t('Machine settings')}</div>
+    {field('seat', t('Seat height'), '4')}
+    {field('pin', t('Pin'), '7')}
+    {field('handle', t('Handle'), 'B')}
+    {field('note', t('Note'), t('Anything else about this machine'))}
+    <Button variant="primary" onClick={() => { update(s => { s.machineSettings = withMachine(s, exId, m) }); close() }}>{t('Save')}</Button>
+  </>
+}
+export const machineSheet = exId => ui().openSheet(close => <MachineSheet exId={exId} close={close} />)
 
 // A note on one set (lib/set-notes.js): the set menu's Note, or a tap on the note under the row.
 // Saved on the row, so it goes with the workout when it is finished, and with the set when the

@@ -6369,4 +6369,11 @@ export default {
   "Your basics": "Dina grunduppgifter",
   "Your training log. Your data.": "Din träningslogg. Din data.",
   "~{0} min": "~{0} min",
+  "Machine settings": "Maskininställningar",
+  "Machine settings at {0}": "Maskininställningar hos {0}",
+  "Seat height": "Sitthöjd",
+  "Seat": "Säte",
+  "Pin": "Pinne",
+  "Handle": "Handtag",
+  "Anything else about this machine": "Något annat om maskinen",
 }

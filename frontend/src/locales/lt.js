@@ -6318,4 +6318,11 @@ export default {
   "Your basics": "Jūsų pagrindiniai duomenys",
   "Your training log. Your data.": "Jūsų treniruočių žurnalas. Jūsų duomenys.",
   "~{0} min": "~{0} min.",
+  "Machine settings": "Įrenginio nustatymai",
+  "Machine settings at {0}": "Įrenginio nustatymai: {0}",
+  "Seat height": "Sėdynės aukštis",
+  "Seat": "Sėdynė",
+  "Pin": "Kaištis",
+  "Handle": "Rankena",
+  "Anything else about this machine": "Bet kas kita apie šį įrenginį",
 }

@@ -6342,4 +6342,11 @@ export default {
   "Your basics": "Deine Eckdaten",
   "Your training log. Your data.": "Dein Trainingslog. Deine Daten.",
   "~{0} min": "~{0} Min.",
+  "Machine settings": "Geräteeinstellungen",
+  "Machine settings at {0}": "Geräteeinstellungen in {0}",
+  "Seat height": "Sitzhöhe",
+  "Seat": "Sitz",
+  "Pin": "Pin",
+  "Handle": "Griff",
+  "Anything else about this machine": "Sonstiges zu diesem Gerät",
 }

@@ -6315,4 +6315,11 @@ export default {
   "Your basics": "你的基本資料",
   "Your training log. Your data.": "你的訓練記錄，你的資料。",
   "~{0} min": "約 {0} 分鐘",
+  "Machine settings": "器材設定",
+  "Machine settings at {0}": "{0} 的器材設定",
+  "Seat height": "座椅高度",
+  "Seat": "座椅",
+  "Pin": "插銷",
+  "Handle": "握把",
+  "Anything else about this machine": "關於這台器材的其他備註",
 }
