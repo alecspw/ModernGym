@@ -6204,4 +6204,11 @@ export default {
   "Drawing": "ציור",
   "3D figure": "דמות תלת־ממד",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "דמות התלת־ממד צורכת מעט יותר סוללה בטלפון בזמן ההכנה. חל מהאימון הבא.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "ביטול האימון",
+  "Cancel workout?": "לבטל את האימון?",
+  "Nothing is saved, and your plan and streak stay as they were.": "שום דבר לא נשמר, והתוכנית והרצף שלך נשארים כמו שהיו.",
+  "Nothing logged yet, so nothing is saved": "עוד לא נרשם כלום, אז שום דבר לא נשמר",
+  "“{0}” removed.": "״{0}״ הוסר.",
+  "You’ve logged sets, so use Finish or Discard.": "רשמת סטים, אז השתמש ב״סיום״ או ב״מחיקה״.",
 }

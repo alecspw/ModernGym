@@ -6297,4 +6297,11 @@ export default {
   "Drawing": "Çizim",
   "3D figure": "3D figür",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D figür hazırlanırken telefon pilini biraz daha fazla kullanır. Sonraki antrenmandan itibaren geçerlidir.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Antrenmanı iptal et",
+  "Cancel workout?": "Antrenman iptal edilsin mi?",
+  "Nothing is saved, and your plan and streak stay as they were.": "Hiçbir şey kaydedilmez, planın ve serin olduğu gibi kalır.",
+  "Nothing logged yet, so nothing is saved": "Henüz bir şey kaydedilmedi, bu yüzden hiçbir şey saklanmaz",
+  "“{0}” removed.": "“{0}” kaldırıldı.",
+  "You’ve logged sets, so use Finish or Discard.": "Set kaydettin, bu yüzden Bitir veya Sil seçeneğini kullan.",
 }

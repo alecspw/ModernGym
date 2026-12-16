@@ -6308,4 +6308,11 @@ export default {
   "Drawing": "ภาพวาด",
   "3D figure": "ฟิกเกอร์ 3D",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "ฟิกเกอร์ 3D ใช้แบตเตอรี่โทรศัพท์มากขึ้นเล็กน้อยขณะเตรียม มีผลกับการออกกำลังกายครั้งถัดไป",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "ยกเลิกการฝึก",
+  "Cancel workout?": "ยกเลิกการฝึกไหม?",
+  "Nothing is saved, and your plan and streak stay as they were.": "จะไม่มีอะไรถูกบันทึก และแผนกับสถิติต่อเนื่องของคุณจะคงเดิม",
+  "Nothing logged yet, so nothing is saved": "ยังไม่ได้บันทึกอะไร จึงไม่มีอะไรถูกบันทึก",
+  "“{0}” removed.": "ลบ “{0}” แล้ว",
+  "You’ve logged sets, so use Finish or Discard.": "คุณบันทึกเซ็ตไว้แล้ว ให้ใช้จบหรือทิ้งแทน",
 }

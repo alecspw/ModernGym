@@ -6229,4 +6229,11 @@ export default {
   "Drawing": "イラスト",
   "3D figure": "3Dフィギュア",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3Dフィギュアは準備中にiPhoneのバッテリーを少し多く使います。次のワークアウトから反映されます。",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "トレーニングをキャンセル",
+  "Cancel workout?": "トレーニングをキャンセルしますか？",
+  "Nothing is saved, and your plan and streak stay as they were.": "何も保存されず、プランとストリークはそのままです。",
+  "Nothing logged yet, so nothing is saved": "まだ何も記録されていないため、何も保存されません",
+  "“{0}” removed.": "「{0}」を削除しました。",
+  "You’ve logged sets, so use Finish or Discard.": "セットを記録済みです。「終了」か「破棄」を使ってください。",
 }

@@ -6290,4 +6290,11 @@ export default {
   "Drawing": "插圖",
   "3D figure": "3D 人偶",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D 人偶在準備時會多耗一點手機電量。從下次訓練開始套用。",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "取消訓練",
+  "Cancel workout?": "要取消訓練嗎？",
+  "Nothing is saved, and your plan and streak stay as they were.": "不會儲存任何內容，你的計畫和連續紀錄維持原樣。",
+  "Nothing logged yet, so nothing is saved": "尚未記錄任何內容，所以不會儲存",
+  "“{0}” removed.": "已移除「{0}」。",
+  "You’ve logged sets, so use Finish or Discard.": "你已記錄組數，請使用「完成」或「捨棄」。",
 }

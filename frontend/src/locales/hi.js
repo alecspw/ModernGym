@@ -6297,4 +6297,11 @@ export default {
   "Drawing": "ड्रॉइंग",
   "3D figure": "3D फ़िगर",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "तैयार होते समय 3D फ़िगर फ़ोन की थोड़ी ज़्यादा बैटरी लेता है। अगली वर्कआउट से लागू होगा।",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "वर्कआउट रद्द करें",
+  "Cancel workout?": "वर्कआउट रद्द करें?",
+  "Nothing is saved, and your plan and streak stay as they were.": "कुछ भी सहेजा नहीं जाएगा, और आपकी योजना व स्ट्रीक जैसी थी वैसी ही रहेगी।",
+  "Nothing logged yet, so nothing is saved": "अभी कुछ दर्ज नहीं हुआ, इसलिए कुछ सहेजा नहीं जाएगा",
+  "“{0}” removed.": "“{0}” हटा दिया गया।",
+  "You’ve logged sets, so use Finish or Discard.": "आपने सेट दर्ज किए हैं, इसलिए समाप्त करें या छोड़ें का उपयोग करें।",
 }

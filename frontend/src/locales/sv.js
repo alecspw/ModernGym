@@ -6344,4 +6344,11 @@ export default {
   "Drawing": "Teckning",
   "3D figure": "3D-figur",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D-figuren använder lite mer telefonbatteri medan den förbereds. Gäller från nästa pass.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Avbryt passet",
+  "Cancel workout?": "Avbryta passet?",
+  "Nothing is saved, and your plan and streak stay as they were.": "Inget sparas, och din plan och din svit förblir som förut.",
+  "Nothing logged yet, so nothing is saved": "Inget loggat ännu, så inget sparas",
+  "“{0}” removed.": "”{0}” borttagen.",
+  "You’ve logged sets, so use Finish or Discard.": "Du har loggat set, så använd Avsluta eller Kassera.",
 }

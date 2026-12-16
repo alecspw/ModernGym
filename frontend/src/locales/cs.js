@@ -6263,4 +6263,11 @@ export default {
   "Drawing": "Kresba",
   "3D figure": "3D figura",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Příprava 3D figury spotřebuje o trochu víc baterie telefonu. Platí od příštího tréninku.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Zrušit trénink",
+  "Cancel workout?": "Zrušit trénink?",
+  "Nothing is saved, and your plan and streak stay as they were.": "Nic se neuloží a váš plán i série zůstanou, jak byly.",
+  "Nothing logged yet, so nothing is saved": "Zatím nic nezapsáno, takže se nic neuloží",
+  "“{0}” removed.": "„{0}“ odebráno.",
+  "You’ve logged sets, so use Finish or Discard.": "Už máte zapsané série, použijte Dokončit nebo Zahodit.",
 }

@@ -6300,4 +6300,11 @@ export default {
   "Drawing": "Rajz",
   "3D figure": "3D figura",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "A 3D figura előkészítése kicsit több telefonakkut használ. A következő edzéstől él.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Edzés megszakítása",
+  "Cancel workout?": "Megszakítod az edzést?",
+  "Nothing is saved, and your plan and streak stay as they were.": "Semmi sem mentődik, a terved és a sorozatod úgy marad, ahogy volt.",
+  "Nothing logged yet, so nothing is saved": "Még semmit nem rögzítettél, így semmi sem mentődik",
+  "“{0}” removed.": "„{0}” eltávolítva.",
+  "You’ve logged sets, so use Finish or Discard.": "Rögzítettél szetteket, ezért használd a Befejezés vagy az Elvetés gombot.",
 }

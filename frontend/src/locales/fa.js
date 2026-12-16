@@ -6263,4 +6263,11 @@ export default {
   "Drawing": "طراحی",
   "3D figure": "فیگور سه‌بعدی",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "فیگور سه‌بعدی هنگام آماده‌سازی کمی بیشتر از باتری گوشی مصرف می‌کند. از تمرین بعدی اعمال می‌شود.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "لغو تمرین",
+  "Cancel workout?": "تمرین لغو شود؟",
+  "Nothing is saved, and your plan and streak stay as they were.": "چیزی ذخیره نمی‌شود و برنامه و رکورد پیاپی شما همان‌طور می‌ماند.",
+  "Nothing logged yet, so nothing is saved": "هنوز چیزی ثبت نشده، پس چیزی ذخیره نمی‌شود",
+  "“{0}” removed.": "«{0}» حذف شد.",
+  "You’ve logged sets, so use Finish or Discard.": "ست ثبت کرده‌اید، پس از پایان یا دور انداختن استفاده کنید.",
 }

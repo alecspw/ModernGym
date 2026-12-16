@@ -6262,4 +6262,11 @@ export default {
   "Drawing": "Gambar",
   "3D figure": "Figur 3D",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Figur 3D memakai sedikit lebih banyak baterai ponsel saat disiapkan. Berlaku untuk latihan berikutnya.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Batalkan latihan",
+  "Cancel workout?": "Batalkan latihan?",
+  "Nothing is saved, and your plan and streak stay as they were.": "Tidak ada yang disimpan, dan rencana serta rentetan harimu tetap seperti semula.",
+  "Nothing logged yet, so nothing is saved": "Belum ada yang dicatat, jadi tidak ada yang disimpan",
+  "“{0}” removed.": "“{0}” dihapus.",
+  "You’ve logged sets, so use Finish or Discard.": "Kamu sudah mencatat set, jadi gunakan Selesai atau Buang.",
 };

@@ -6376,4 +6376,11 @@ export default {
   "Drawing": "ড্রয়িং",
   "3D figure": "৩ডি ফিগার",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "প্রস্তুত করার সময় ৩ডি ফিগার ফোনের একটু বেশি ব্যাটারি খরচ করে। পরের ওয়ার্কআউট থেকে কার্যকর।",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "ওয়ার্কআউট বাতিল করুন",
+  "Cancel workout?": "ওয়ার্কআউট বাতিল করবেন?",
+  "Nothing is saved, and your plan and streak stay as they were.": "কিছুই সংরক্ষিত হবে না, আর আপনার প্ল্যান ও স্ট্রিক আগের মতোই থাকবে।",
+  "Nothing logged yet, so nothing is saved": "এখনও কিছু লগ হয়নি, তাই কিছুই সংরক্ষিত হবে না",
+  "“{0}” removed.": "“{0}” সরানো হয়েছে।",
+  "You’ve logged sets, so use Finish or Discard.": "আপনি সেট লগ করেছেন, তাই শেষ করুন বা বাদ দিন ব্যবহার করুন।",
 }

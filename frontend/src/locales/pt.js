@@ -6297,4 +6297,11 @@ export default {
   "Drawing": "Desenho",
   "3D figure": "Figura 3D",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "A figura 3D gasta um pouco mais de bateria do telemóvel enquanto é preparada. Aplica-se ao próximo treino.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Cancelar treino",
+  "Cancel workout?": "Cancelar o treino?",
+  "Nothing is saved, and your plan and streak stay as they were.": "Nada é guardado e o teu plano e a tua sequência ficam como estavam.",
+  "Nothing logged yet, so nothing is saved": "Ainda não registaste nada, por isso nada é guardado",
+  "“{0}” removed.": "“{0}” removido.",
+  "You’ve logged sets, so use Finish or Discard.": "Já registaste séries, por isso usa Terminar ou Descartar.",
 }

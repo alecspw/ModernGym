@@ -6326,4 +6326,11 @@ export default {
   "Drawing": "Dibuix",
   "3D figure": "Figura 3D",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "La figura 3D gasta una mica més de bateria del mòbil mentre es prepara. S’aplica a l’entrenament següent.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Cancel·la l’entrenament",
+  "Cancel workout?": "Vols cancel·lar l’entrenament?",
+  "Nothing is saved, and your plan and streak stay as they were.": "No es desa res i el pla i la ratxa es queden com estaven.",
+  "Nothing logged yet, so nothing is saved": "Encara no has registrat res, així que no es desa res",
+  "“{0}” removed.": "S’ha tret «{0}».",
+  "You’ve logged sets, so use Finish or Discard.": "Has registrat sèries; fes servir Acaba o Descarta.",
 }

@@ -6263,4 +6263,11 @@ export default {
   "Drawing": "Hình vẽ",
   "3D figure": "Hình 3D",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Hình 3D dùng thêm một chút pin điện thoại khi đang chuẩn bị. Áp dụng từ buổi tập kế tiếp.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Hủy buổi tập",
+  "Cancel workout?": "Hủy buổi tập?",
+  "Nothing is saved, and your plan and streak stay as they were.": "Sẽ không lưu gì cả, và kế hoạch cùng chuỗi ngày của bạn vẫn như cũ.",
+  "Nothing logged yet, so nothing is saved": "Chưa ghi gì nên sẽ không lưu gì",
+  "“{0}” removed.": "Đã xóa “{0}”.",
+  "You’ve logged sets, so use Finish or Discard.": "Bạn đã ghi các set, hãy dùng Kết thúc hoặc Bỏ.",
 };

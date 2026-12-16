@@ -6293,4 +6293,11 @@ export default {
   "Drawing": "Piešinys",
   "3D figure": "3D figūra",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Ruošiant 3D figūrą telefono baterija išsikrauna šiek tiek greičiau. Taikoma kitai treniruotei.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Atšaukti treniruotę",
+  "Cancel workout?": "Atšaukti treniruotę?",
+  "Nothing is saved, and your plan and streak stay as they were.": "Niekas neišsaugoma, o tavo planas ir serija lieka nepakitę.",
+  "Nothing logged yet, so nothing is saved": "Dar nieko neužregistravai, todėl niekas neišsaugoma",
+  "“{0}” removed.": "„{0}“ pašalinta.",
+  "You’ve logged sets, so use Finish or Discard.": "Užregistravai serijų, todėl naudok Baigti arba Atmesti.",
 }

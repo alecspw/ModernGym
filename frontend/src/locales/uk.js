@@ -6294,4 +6294,11 @@ export default {
   "Drawing": "Малюнок",
   "3D figure": "3D-фігура",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Під час підготовки 3D-фігура трохи більше розряджає телефон. Діє з наступного тренування.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "Скасувати тренування",
+  "Cancel workout?": "Скасувати тренування?",
+  "Nothing is saved, and your plan and streak stay as they were.": "Нічого не збережеться, а план і серія залишаться як були.",
+  "Nothing logged yet, so nothing is saved": "Ще нічого не записано, тож нічого не збережеться",
+  "“{0}” removed.": "«{0}» видалено.",
+  "You’ve logged sets, so use Finish or Discard.": "Ви вже записали підходи, тож скористайтеся «Завершити» або «Відкинути».",
 }

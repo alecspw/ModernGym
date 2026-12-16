@@ -6352,4 +6352,11 @@ export default {
   "Drawing": "رسم",
   "3D figure": "شكل ثلاثي الأبعاد",
   "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "يستهلك الشكل ثلاثي الأبعاد قدرًا أكبر قليلًا من بطارية الهاتف أثناء إعداده. يُطبَّق على التمرين التالي.",
+  // --- Undo and cancel (#2070) ---
+  "Cancel workout": "إلغاء التمرين",
+  "Cancel workout?": "إلغاء التمرين؟",
+  "Nothing is saved, and your plan and streak stay as they were.": "لن يُحفَظ شيء، وتبقى خطتك وسلسلتك كما كانتا.",
+  "Nothing logged yet, so nothing is saved": "لم تسجّل شيئًا بعد، لذا لن يُحفَظ شيء",
+  "“{0}” removed.": "تمت إزالة «{0}».",
+  "You’ve logged sets, so use Finish or Discard.": "لقد سجّلت مجموعات، لذا استخدم إنهاء أو تجاهل.",
 }
