@@ -642,7 +642,12 @@ export const useStore = create((set, get) => {
   // so a mirror write that failed, or a kill between the two writes, leaves a file that is never
   // taken. One write at a time, each of the copy in the store when its turn comes: a slow write
   // can never land after a later one.
-  const saveMirror = () => (mirrorQ = mirrorQ.then(async () => {
+  // Writes queued behind the one in flight share one write (a watch drain applying N events
+  // then saveNow was N+1 full writes). mirrorNext is cleared before live() is read, so a change
+  // made once that write started always gets another.
+  let mirrorNext = null
+  const saveMirror = () => mirrorNext || (mirrorNext = mirrorQ = mirrorQ.then(async () => {
+    mirrorNext = null
     const S = live()
     let owner = null
     try { owner = localStorage.getItem('gym_owner') } catch { /* unknown — the file is then nobody's */ }
@@ -655,7 +660,11 @@ export const useStore = create((set, get) => {
   const nativePersist = (now = false) => {
     clearTimeout(saveTm)
     saveTm = null
-    const write = () => { saveTm = null; syncReminder(live()); syncHealth(live()).catch(() => {}); readHealth(live).catch(() => {}); return saveMirror() }
+    const side = () => { syncReminder(live()); syncHealth(live()).catch(() => {}); readHealth(live).catch(() => {}) }
+    const write = () => { saveTm = null; side(); return saveMirror() }
+    // 'file': a set moved inside the running session. The file at once, the side effects
+    // (reminders, health) stay on the usual wait.
+    if (now === 'file') { saveTm = setTimeout(() => { saveTm = null; side() }, 800); return saveMirror() }
     if (now) return write()
     saveTm = setTimeout(write, 800)
     return null
@@ -784,7 +793,7 @@ export const useStore = create((set, get) => {
     // A copy that replaces the last one wholesale and keeps an older stamp — adopted from the
     // server — goes to the file at once. Until it does, the file holds the copy it replaced,
     // which looks newer, and a start in between would take that one back (restoreFromMirror).
-    if (MOBILE) nativePersist(!stamp || workoutMoved || entryDeleted)
+    if (MOBILE) nativePersist(!stamp || entryDeleted ? true : workoutMoved && prev?.active && prev.active.id === S.active?.id ? 'file' : workoutMoved)
     if (push && get().user) {
       // Before boot has pulled, the copy in hand may be older than the server's: a push now
       // would carry it with a stale (or no) baseRev. It waits for finishBoot.

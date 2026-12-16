@@ -57,6 +57,7 @@ async function localPhone() {
 }
 
 afterEach(async () => {
+  vi.restoreAllMocks()
   window.dispatchEvent(new Event('pagehide'))
   await tick()
   for (const s of stores) s.setState({ user: null, ready: false })
@@ -137,6 +138,81 @@ describe('a phone with no server', { timeout: 30000 }, () => {
     expect(readFile('opengym-state.json').restSec).not.toBe(75)
     await useStore.getState().saveNow()
     expect(readFile('opengym-state.json').restSec).toBe(75)
+  })
+
+  const nextWrites = fs => fs.mock.calls.filter(([o]) => o.path === 'opengym-state.next.json')
+  const tickSet = (useStore, i) => useStore.getState().update(s => { s.active.entries[0].sets[i].done = true })
+
+  it('a burst of changes in one turn is one file write', async () => {
+    await localPhone()
+    const useStore = await freshStore()
+    await useStore.getState().boot()
+    const writes = vi.spyOn((await import('@capacitor/filesystem')).Filesystem, 'writeFile')
+    tickSet(useStore, 0); tickSet(useStore, 1)
+    useStore.getState().update(s => { s.active.entries[0].sets[0].w = 70 })
+    await tick()
+    const f = readFile('opengym-state.json').active.entries[0].sets
+    expect(f.map(x => x.done)).toEqual([true, true])
+    expect(f[0].w).toBe(70)
+    expect(nextWrites(writes)).toHaveLength(1)
+  })
+
+  it('saveNow after a burst holds the last change, in at most 2 writes', async () => {
+    await localPhone()
+    const useStore = await freshStore()
+    await useStore.getState().boot()
+    const writes = vi.spyOn((await import('@capacitor/filesystem')).Filesystem, 'writeFile')
+    tickSet(useStore, 0); tickSet(useStore, 1)
+    useStore.getState().update(s => { s.restSec = 77 })
+    await useStore.getState().saveNow()
+    const file = readFile('opengym-state.json')
+    expect(file.restSec).toBe(77)
+    expect(file.active.entries[0].sets.map(x => x.done)).toEqual([true, true])
+    expect(nextWrites(writes).length).toBeLessThanOrEqual(2)
+  })
+
+  it('a write already in flight is never reused for a later change', async () => {
+    await localPhone()
+    const useStore = await freshStore()
+    await useStore.getState().boot()
+    const fs = (await import('@capacitor/filesystem')).Filesystem
+    const real = fs.writeFile
+    let release, first = true
+    const gate = new Promise(r => { release = r })
+    vi.spyOn(fs, 'writeFile').mockImplementation(async o => {
+      if (first && o.path === 'opengym-state.next.json') { first = false; await gate }
+      return real(o)
+    })
+    tickSet(useStore, 0)
+    await tick()                                   // write 1 started and is held
+    tickSet(useStore, 1)
+    release()
+    await tick(); await tick()
+    expect(readFile('opengym-state.json').active.entries[0].sets.map(x => x.done)).toEqual([true, true])
+  })
+
+  it('a ticked set defers the reminder work, a finished workout and a pause do not', async () => {
+    await localPhone()
+    const useStore = await freshStore()
+    await useStore.getState().boot()
+    await tick()
+    const { LocalNotifications } = await import('@capacitor/local-notifications')
+    const cancel = vi.spyOn(LocalNotifications, 'cancel')
+    tickSet(useStore, 0)
+    await tick()
+    expect(readFile('opengym-state.json').active.entries[0].sets[0].done).toBe(true)
+    expect(cancel).toHaveBeenCalledTimes(0)
+    await new Promise(r => setTimeout(r, 850))
+    expect(cancel).toHaveBeenCalledTimes(1)
+    cancel.mockClear()
+    tickSet(useStore, 1)
+    document.dispatchEvent(new Event('pause'))
+    await tick()
+    expect(cancel).toHaveBeenCalled()
+    cancel.mockClear()
+    useStore.getState().update(s => { s.workouts.push({ ...s.active, end: 9000 }); s.active = null })
+    await tick()
+    expect(cancel).toHaveBeenCalled()
   })
 
   it('going to the background (Capacitor\'s pause) writes a change still waiting', async () => {
