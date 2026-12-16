@@ -28,6 +28,19 @@ test('three full-body bodyweight routines with a schedule become one created pla
   assert.equal(r.proposal.summary, 'Here you go.');
 });
 
+test('a schedule action without a name takes the routine of the answer, or the one whose items it repeats (#2077)', () => {
+  const items = ids => ids.map(id => ({ id, sets: 3, reps: 10 }));
+  const one = ask([{ type: 'routine', name: 'A', items: items(['0662']) }, { type: 'schedule', day: 1, items: items(['0662']) }]);
+  assert.equal(one.ok, true, JSON.stringify(one.errors));
+  assert.deepEqual(one.proposal.bundle.week, { 1: 'r0' });
+  const two = ask([{ type: 'routine', name: 'A', items: items(['0662']) }, { type: 'routine', name: 'B', items: items(['2921']) },
+    { type: 'schedule', day: 3, items: items(['2921']) }]);
+  assert.deepEqual(two.proposal.bundle.week, { 3: 'r1' });
+  const lost = ask([{ type: 'routine', name: 'A', items: items(['0662']) }, { type: 'routine', name: 'B', items: items(['2921']) }, { type: 'schedule', day: 3 }]);
+  assert.equal(lost.ok, false);
+  assert.match(lost.errors[0], /takes "day" and the routine's "name"/);
+});
+
 test('a routine naming an exercise the library lacks, or off their equipment, goes back for repair', () => {
   const bad = ask([{ type: 'routine', name: 'X', items: [{ id: 'abcd', sets: 3, reps: 10 }] }]);
   assert.equal(bad.ok, false);

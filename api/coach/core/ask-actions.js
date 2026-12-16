@@ -96,10 +96,14 @@ export function sortActions(data, payload, answer, ctx = {}) {
     });
     const byName = new Map(routines.map(r => [r.name.toLowerCase(), r.id]));
     const week = {};
+    // A schedule action without a name (local models copy the routine's `items` into it, #2077):
+    // the one routine of the answer, or the one whose exercise list it repeats.
+    const sameItems = (a, r) => Array.isArray(a.items) && a.items.length === r.ex.length && a.items.every((it, i) => libId(it && it.id) === r.ex[i].id);
+    const implied = a => (routines.length === 1 ? routines[0] : routines.filter(r => sameItems(a, r)).length === 1 ? routines.find(r => sameItems(a, r)) : null);
     acts.filter(a => a.type === 'schedule').forEach(a => {
-      const rid = isStr(a.name) ? byName.get(cut(a.name, 40).toLowerCase()) : null;
+      const rid = isStr(a.name) ? byName.get(cut(a.name, 40).toLowerCase()) : !a.routineId && implied(a)?.id;
       if (!isInt(a.day, 0, 6)) errors.push(`actions[${a._i}].day must be a weekday number 0-6 (0 is Sunday)`);
-      else if (!rid) errors.push(`actions[${a._i}] schedules ${JSON.stringify(a.name)}, which is not the name of a routine action in this answer`);
+      else if (!rid) errors.push(`actions[${a._i}] schedules ${JSON.stringify(a.name)}, which is not the name of a routine action in this answer — a schedule action takes "day" and the routine's "name", not "items"`);
       else week[a.day] = rid;
     });
     if (errors.length) return { ok: false, errors };
