@@ -27,6 +27,17 @@ it('changes shading and legend by metric while retaining day actions and history
   expect(S).toEqual(before)
 })
 
+it('fills a day that only holds a logged activity (#1942)', () => {
+  const d = new Date(); d.setDate(d.getDate() - 2)
+  const day = isoOf(d)
+  const S = { workouts: [], unit: 'kg', activities: { a1: { d: day, sport: 'run', min: 30, src: 'manual', _ts: 1 } } }
+  host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
+  act(() => root.render(<Heatmap S={S} />))
+  const cell = [...host.querySelectorAll('.hm-c[title]')].find(e => e.title.startsWith(day))
+  expect(cell.className).not.toContain('l0')
+  expect(cell.title).toContain('Run')
+})
+
 it('uses the local session day and canonical completed volume', () => {
   const start = new Date(); start.setDate(start.getDate() - 1); start.setHours(8, 0, 0, 0)
   const day = isoOf(start)

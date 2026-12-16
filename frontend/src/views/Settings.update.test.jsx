@@ -218,6 +218,12 @@ describe('Settings: support links', () => {
     expect(row('Rate ModernGym on Google Play')).toBeTruthy()
     expect(host.textContent).not.toContain('A coffee keeps it that way')
   })
+  it('the iPhone app has no App Store rating row (not on the store)', async () => {
+    mocks.MOBILE = true
+    await mount()
+    expect(row('on the App Store')).toBeUndefined()
+    expect(row('Buy me a coffee')).toBeTruthy()
+  })
   it('the web keeps the donation links', async () => {
     await mount()
     expect(row('Buy me a coffee')).toBeTruthy()

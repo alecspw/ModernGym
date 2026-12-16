@@ -30,7 +30,7 @@ import { Button } from '../components/ui.jsx'
 import { tappable } from '../lib/use-sheet-keyboard.js'
 import { glyphOf } from '../lib/glyphs.js'
 import { dayNoteOf } from '../lib/day-notes.js'
-import { activityDays } from '../lib/activities.js'
+import { activityDays, activitiesOn, activityLine, SPORT_ICON } from '../lib/activities.js'
 import { recoveryDays } from '../lib/recovery-sessions.js'
 import { weighInAt } from '../lib/bodyweight.js'
 import WeightRate from '../components/WeightRate.jsx'
@@ -89,6 +89,8 @@ export default function Home() {
   const queueIds = queueOf(S)?.ids || []
   const coveredToday = id => !queueIds.includes(id) && loggedToday.some(w => (Array.isArray(w.routineIds) ? w.routineIds : [w.routineId]).includes(id))
   const doneToday = (todayRoutines.every(r => coveredToday(r.id)) && loggedToday.at(-1)) || null
+  // An activity logged today (#1942) is today's entry when no workout or plan is: not "Rest day".
+  const todayAct = !S.active && !doneToday && !routine ? activitiesOn(S, todayISO())[0] : null
   const strip = []
   for (let i = 0; i < 7; i++) {
     const d = new Date(wkStart); d.setDate(wkStart.getDate() + i)
@@ -225,7 +227,7 @@ export default function Home() {
             // the rest day's moon on the grey square: white on #e3e3e8 vanished in the light theme
             // lime is the live mark: the Start tag beside it is the action, the square stays neutral
             ...(!S.active ? { color: !doneToday && !routine ? 'var(--label-2)' : 'var(--label)' } : {}) }}>
-            <Icon name={S.active ? (editingSaved ? 'pencil' : 'play') : doneToday ? 'checkCircle' : routine ? glyphOf(routine.emoji) : 'moon'}
+            <Icon name={S.active ? (editingSaved ? 'pencil' : 'play') : doneToday ? 'checkCircle' : routine ? glyphOf(routine.emoji) : todayAct ? (SPORT_ICON[todayAct.sport] || 'flag') : 'moon'}
               style={doneToday && !S.active ? { color: 'var(--green)' } : undefined} />
           </span>
           <div style={{ minWidth: 0 }}>
@@ -234,12 +236,12 @@ export default function Home() {
             <div className="lbl2">{t('Today')}{todayOvr && routine && !doneToday ? ' · ' + t('rescheduled') : ''}</div>
             <div className="ttl">{S.active ? (editingSaved ? S.active.name : t('{0} (in progress)', S.active.name))
               : doneToday ? (doneToday.name ? t('{0} (done)', doneToday.name) : t('Workout done'))
-              : routine ? todayName : t('Rest day')}</div>
+              : routine ? todayName : todayAct ? activityLine(todayAct, t) : t('Rest day')}</div>
             {next && !doneToday && <div className="ss">{t('Next session: {0}, {1}', t(DAYN[next.weekday]), next.routine.name)}</div>}
           </div>
         </div>
         {S.active ? <span className="tag" style={{ color: 'var(--orange-ink)', background: 'color-mix(in srgb,var(--orange) 16%,transparent)' }}>{editingSaved ? t('Edit') : t('Resume')}</span>
-          : doneToday ? <span className="tag today-done-tag">{t('Done')}</span>
+          : doneToday || todayAct ? <span className="tag today-done-tag">{t('Done')}</span>
           : routine ? <span className="row" style={{ gap: 8 }}><MiniBodyMap routines={todayRoutines} body={S.body} /><span className="tag acc">{t('Start')}</span></span>
           : <Icon name="plus" className="chev" />}
       </div>}

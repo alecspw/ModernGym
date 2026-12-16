@@ -59,6 +59,18 @@ describe('Home: the today row once today is done', () => {
     expect(startOrPreview).toHaveBeenCalledWith(['r1'])
   })
 
+  it('a day with a logged activity shows it, not "Rest day" (#1942)', () => {
+    setS({ week: {}, activities: { a1: { d: todayISO(), sport: 'run', min: 42, src: 'manual', _ts: 1 } } })
+    act(() => root.render(<Home />))
+    const row = host.querySelector('.today-row')
+    expect(row.textContent).toContain('Run')
+    expect(row.textContent).toContain('42 min')
+    expect(row.textContent).not.toContain('Rest day')
+    setS({ week: {}, activities: {} })
+    act(() => root.render(<Home />))
+    expect(host.querySelector('.today-row').textContent).toContain('Rest day')
+  })
+
   it('lists every workout done today, in order, each opening its own (#1538)', () => {
     const now = Date.now()
     const a = { id: 'w1', name: 'Push', d: todayISO(), start: now - 7200e3, end: now - 5400e3, routineIds: ['r1'], entries: [] }

@@ -5,6 +5,7 @@ import { t, tn } from '../lib/i18n.js'
 import { tappable } from '../lib/use-sheet-keyboard.js'
 import { Segmented } from './ui.jsx'
 import { dayNoteOf, dayNoteLine } from '../lib/day-notes.js'
+import { activitiesOf, activityLine } from '../lib/activities.js'
 
 const normalizeMetric = value => value === 'vol' ? 'vol' : 'time'
 
@@ -42,6 +43,13 @@ export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChan
     a.vol += sessionVolume(w, S)
     a.min += Math.max(0, Math.round(workoutDuration(w) / 60000))
   })
+  // A day with a run or a match (#1942) is filled too: its minutes count for Time; Volume has none.
+  const actOn = {}
+  if (!counts) for (const a of activitiesOf(S)) {
+    const x = agg[a.d] = agg[a.d] || { n: 0, vol: 0, min: 0 }
+    x.min += a.min
+    ;(actOn[a.d] = actOn[a.d] || []).push(a)
+  }
   const values = Object.values(agg).map(a => a[metricValue]).filter(v => v > 0).sort((a, b) => a - b)
   const q = p => (values.length ? values[Math.min(values.length - 1, Math.floor(p * values.length))] : 0)
   const t1 = q(0.25), t2 = q(0.5), t3 = q(0.75)
@@ -75,7 +83,7 @@ export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChan
       const note = !counts && !a && dayNoteOf(S, key)
       const cls = 'hm-c l' + level(a) + (note ? ' noted' : '') + (key === todayISO() ? ' today' : '') + (day > today ? ' future' : '')
       cells.push(<div key={d} className={cls}
-        title={key + (a && counts ? ` · ${countLabel ? countLabel(a.n) : a.n}` : a ? ` · ${tn('{0} workout', '{0} workouts', a.n)} · ${t('{0} min', a.min)} · ${fmtVol(a.vol, S.unit)}` : note ? ` · ${dayNoteLine(note, t)}` : '')}
+        title={key + (a && counts ? ` · ${countLabel ? countLabel(a.n) : a.n}` : a ? ` · ${[a.n && `${tn('{0} workout', '{0} workouts', a.n)} · ${t('{0} min', a.min)} · ${fmtVol(a.vol, S.unit)}`, ...(actOn[key] || []).map(x => activityLine(x, t))].filter(Boolean).join(' · ')}` : note ? ` · ${dayNoteLine(note, t)}` : '')}
         {...tappable(a || note ? () => onDay?.(key) : undefined)} />)
     }
     cols.push(<div key={wk} className="hm-col">{cells}</div>)

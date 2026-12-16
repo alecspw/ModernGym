@@ -86,9 +86,9 @@ describe('guest footers', () => {
     expect(host.textContent).toContain('synced with your profile')
   })
 
-  it('Account says guest mode once for a web guest, and not to a signed-in user', () => {
+  it('the Account page no longer repeats the guest notice (the Settings account row says it once)', () => {
     act(() => root.render(<Settings page="account" />))
-    expect(footers().filter(f => f.includes('Guest mode'))).toHaveLength(1)
+    expect(footers().filter(f => f.includes('Guest mode'))).toEqual([])
     mocks.user = { id: 'u1' }
     act(() => root.render(<Settings key="in" page="account" />))
     expect(footers().filter(f => f.includes('Guest mode'))).toEqual([])

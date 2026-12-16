@@ -92,7 +92,9 @@
 
   /* geometry */
   --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:22px; --r-card:14px;
-  --pad:16px;
+  --pad:20px;       /* page edge and card padding */
+  --sect-gap:32px;  /* between top-level sections and cards */
+  --row-min:56px;   /* list and menu rows */
   --icon-stroke:1.7;
 
   /* type scale (redesign 1.4.5, P1): the iPhone's text styles, in rem so a browser's text size
@@ -560,12 +562,14 @@ h4.sec{
 /* ----------------------------------------------------------------- card -- */
 .card{
   background:var(--surface);border-radius:var(--r-card);
-  padding:16px;margin-bottom:12px;
+  padding:var(--pad);margin-bottom:12px;
 }
+/* Home and Stats cards (and the plain Recent-workouts block, #2027) sit a section apart. */
+.arr>.card,.arr>.stats-recent{margin-bottom:var(--sect-gap)}
 .card .big{font-size:1.875rem;font-weight:600;letter-spacing:-.026em;line-height:1.1}
 /* Arrange your own Home and Stats (components/PageLayout.jsx, #1119). A folded card is one line
    with its name; open, the line stays as the card's header so the same tap closes it. */
-.fold{margin-bottom:12px}
+.fold{margin-bottom:var(--sect-gap)}
 .fold-h{
   display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;
   padding:12px 16px;border:0;border-radius:var(--r-card);background:var(--surface);color:var(--label);
@@ -596,9 +600,10 @@ h4.sec{
 .lay-top{display:flex;align-items:center;gap:6px;margin-bottom:8px;min-height:36px}
 .lay-grip,.reorder-grip{flex:none;width:32px;height:36px;display:none;place-items:center;border-radius:10px;color:var(--label-3);
   touch-action:none;cursor:grab;transition:color .16s var(--ease),transform .16s var(--ease)}
-/* The grip shows where a mouse looks for it, like the routine editor's (#277); a finger holds the
-   row anywhere instead, on every list (lib/use-list-reorder.js). */
-@media (hover:hover) and (pointer:fine){.lay-grip,.reorder-grip{display:grid}.lay-grip:hover,.reorder-grip:hover{color:var(--label-2)}}
+/* The Customize sheet's grip shows on a touch screen too (#1980): it starts the drag at once, no
+   hold. The routine editor's keeps to a mouse (#277); a finger holds that row anywhere instead. */
+.lay-grip{display:grid}
+@media (hover:hover) and (pointer:fine){.reorder-grip{display:grid}.lay-grip:hover,.reorder-grip:hover{color:var(--label-2)}}
 .lay-grip:active,.lay-row.held .lay-grip,.reorder-grip:active,[data-held] .reorder-grip{color:var(--acc);cursor:grabbing;transform:scale(.94)}
 .lay-name{flex:1;font-weight:600;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}
 .lay-hint{font-weight:400;font-size:var(--fs-footnote);color:var(--label-2)}
@@ -644,6 +649,7 @@ h4.sec{
 
 /* ------------------------------------------------------ inset group list -- */
 .sect{margin-bottom:24px}
+#app .sect{margin-bottom:var(--sect-gap)}
 .sect-t{
   font-size:var(--fs-footnote);font-weight:400;color:var(--label-2);
   letter-spacing:-.004em;padding:0 4px 8px;display:block;
@@ -656,7 +662,7 @@ h4.sec{
 
 .lrow{
   display:flex;align-items:center;gap:12px;width:100%;text-align: start;
-  padding:12px 14px;min-height:46px;position:relative;color:var(--label);
+  padding:12px 14px;min-height:var(--row-min);position:relative;color:var(--label);
   background:none;
 }
 /* hairline starts after the icon rail so the list reads as one object */
@@ -2282,7 +2288,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .stp.plain .val{width:100%}
 .stp.plain .num{width:100%;text-align:center}
 /* --- menu sheet (the workout's "more" menus) --- */
-.menu-list .menu-item{min-height:52px;padding:8px 12px}
+.menu-list .menu-item{min-height:var(--row-min);padding:8px 12px}
 .menu-list .menu-item .lrow-i{width:32px;height:32px;font-size:var(--fs-callout);background:var(--surface-2);color:var(--label)}
 .menu-list .menu-item.danger .tt,.menu-list .menu-item.danger .lrow-i{color:var(--red)}
 .menu-list .menu-item.disabled{opacity:.4;pointer-events:none}
