@@ -107,6 +107,15 @@ describe('the preview (#976)', () => {
     click('Start Push')
     expect(started).toEqual([['push'], ['push']])
   })
+  it('notes a stalled lift of the routine in one line', () => {
+    const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10)
+    act(() => useStore.getState().update(s => {
+      s.previewStart = true
+      s.workouts = [40, 30, 15, 8, 2].map(n => ({ id: 'p' + n, d: day(n), start: n, entries: [{ id: '0025', sets: [{ w: 60, r: 5, done: true }] }] }))
+    }))
+    startOrPreview(['push']); renderTop()
+    expect([...host.querySelectorAll('[role="note"]')].some(e => /has stalled for \d+ weeks/.test(e.textContent))).toBe(true)
+  })
   // #1856: each exercise with its picture, as the library shows it; an unknown one the plain tile.
   it('shows each exercise’s picture beside it, and the plain tile for one without', () => {
     act(() => useStore.getState().update(s => {

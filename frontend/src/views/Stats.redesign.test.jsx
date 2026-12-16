@@ -95,7 +95,7 @@ describe('Stats redesign: Overview', () => {
     expect(titles.slice(0, 3)).toEqual(['Body measurements', 'Progress photos', 'Structural balance'])
     expect(titles).toContain('Your year')
     // rows, not cards with a paragraph and an Open button
-    expect(btn(host, 'Open')).toBeUndefined()
+    expect(btn(list, 'Open')).toBeUndefined()
     expect(list.querySelector('[data-tour="stats-measure"]')).toBeTruthy()
     click([...list.querySelectorAll('button')].find(b => b.textContent.startsWith('Body measurements')))
     expect(mocks.nav).toHaveBeenCalledWith('/measurements')

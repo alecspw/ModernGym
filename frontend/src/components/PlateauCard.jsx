@@ -1,6 +1,5 @@
 // Stats: lifts that have not improved for 3+ weeks (lib/plateau.js), each with one suggested fix.
 import { useMemo } from 'react'
-import { useUI } from '../store/useUI.js' // eslint-disable-line no-unused-vars -- load order: breaks the useStore/useUI cycle
 import { useStore } from '../store/useStore.js'
 import { t, exerciseNameFor } from '../lib/i18n.js'
 import { EXIDX } from '../lib/exercises.ts'
