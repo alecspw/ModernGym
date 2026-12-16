@@ -14,6 +14,7 @@ import BodyMap from './BodyMap.jsx'
 import Icon from './Icon.jsx'
 import { Segmented } from './ui.jsx'
 import ExerciseFigure3D from './ExerciseFigure3D.jsx'
+import { tempoOf } from '../lib/tempo.js'
 
 // The exercise's body map, one face at a time, turning between front and back: tap or swipe the
 // body, or use the button (the keyboard and a screen reader get the button). The target muscles
@@ -71,6 +72,8 @@ export default function ExerciseViews({ ex, ...media }) {
   const [failed, setFailed] = useState(false)
   const live = useStore(s => s.S)
   const plates = useMemo(() => livePlates(live, id), [live, id])
+  // in a live workout the figure lifts at the tempo of this exercise's next set
+  const tempo = useMemo(() => { const e = id && live?.active?.entries?.find(x => x?.id === id); return e ? tempoOf(e.target, e.sets?.find(x => !x.done)) : null }, [live, id])
   const view = useUI(s => s.exView)
   const setView = useUI(s => s.setExView)
   useEffect(() => {
@@ -85,7 +88,7 @@ export default function ExerciseViews({ ex, ...media }) {
       options={[{ value: 'move', label: t('Movement') }, { value: 'muscles', label: t('Muscles') }]} />
     <div className="fig-stage">
       <div className={'fig-layer' + (view === 'move' ? ' on' : '')} aria-hidden={view !== 'move' ? 'true' : undefined} inert={view !== 'move'}>
-        <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} active={view === 'move'} onError={() => setFailed(true)} />
+        <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} active={view === 'move'} onError={() => setFailed(true)} />
       </div>
       <div className={'fig-layer' + (view === 'muscles' ? ' on' : '')} aria-hidden={view !== 'muscles' ? 'true' : undefined} inert={view !== 'muscles'}>
         <TurningBodyMap ex={ex} />

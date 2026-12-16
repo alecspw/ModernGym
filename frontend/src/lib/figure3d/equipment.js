@@ -229,6 +229,13 @@ export const STATIC = {
     box(b, 'frame', 0.05, 0.05, arm, x, y + 0.03, z - face * arm / 2);
     rod(b, 'dark', [x - 0.025, y, z], [x + 0.025, y, z], 0.04);
   },
+  // weight stack tower for lever machines; the stack itself moves (scene.js, spec.stacks)
+  stackTower(b, { x = 0, z = -0.6, h = 1.3, face = 1 } = {}) {
+    box(b, 'frame', 0.08, h, 0.08, x, h / 2, z);
+    box(b, 'frame', 0.4, 0.05, 0.44, x, 0.025, z + face * 0.08);
+    for (const s of [1, -1]) rod(b, 'frame', [x + s * 0.075, 0.05, z + face * STACK_OFF], [x + s * 0.075, h - 0.04, z + face * STACK_OFF], 0.008, 8);
+    box(b, 'frame', 0.22, 0.04, 0.2, x, h - 0.02, z + face * 0.07);
+  },
   box(b, { h = 0.4, x = 0, z = 0.35, w = 0.5, d = 0.4, k = 'pad' } = {}) { box(b, k, w, h, d, x, h / 2, z); },
   mat(b, { z0 = -0.9, z1 = 0.9, w = 0.6, x = 0 } = {}) { box(b, 'pad', w, 0.016, z1 - z0, x, 0.008, (z0 + z1) / 2); },
   ball(b, { c = [0, 0.32, 0], r = 0.32 } = {}) { ball(b, 'blue', c, r); },

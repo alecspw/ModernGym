@@ -27,6 +27,14 @@ describe('figure3d patterns', () => {
     expect(bad).toEqual([])
   })
 
+  // scene.js stretches a rep to an exercise's tempo from these marks: they must be in order inside the rep
+  it('marks the parts of a rep for the tempo', () => {
+    for (const [pattern, params] of [['squat', {}], ['biceps_curl', { equipment: 'dumbbell' }], ['bench_press', { equipment: 'barbell' }]]) {
+      const t = PATTERNS[pattern](params).keys.tempo
+      expect(t && 0 < t.a && t.a < t.b && t.b < t.c && t.c < 1).toBe(true)
+    }
+  })
+
   // A flipped elbow or knee, or a foot turned backwards, shows as a joint spinning at an impossible speed or a
   // foot twisted against its shin. (Both happened: knee poles collapsing under a forward lean, feet reversing.)
   it('moves without flips or twisted feet', () => {

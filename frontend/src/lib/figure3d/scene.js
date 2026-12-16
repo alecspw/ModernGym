@@ -1,9 +1,10 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { Mannequin, outlineMat } from './rig.js'
+import { Mannequin, outlineMat, toon, COL } from './rig.js'
 import { Track, N } from './anim.js'
 import { buildStatic, held, lineMesh, setLine, stackMesh, plateRig, PLATED } from './equipment.js'
 import { PATTERNS } from './patterns.js'
+import { parseTempo } from '../tempo.js'
 
 // The 3D exercise figure: a toon mannequin doing one movement pattern on its equipment, with real
 // cast shadows, light spring physics (head bob, swinging rings and kettlebells, weight stacks that
@@ -54,8 +55,12 @@ function handsFor(pattern, params, spec) {
   return { shape, grip }
 }
 
-export function createFigure(host, { pattern, params, reduced = false, freeze = null, az }) {
+export function createFigure(host, { pattern, params, reduced = false, freeze = null, az, tempo = null }) {
   if (reduced && freeze == null) freeze = 0.5
+  // Plates, dumbbells, rings, bands and stacks wear the app's accent (the user's choice, lime by default).
+  // One shared material, so every figure follows; read where the figure mounts, so the theme applies.
+  const acc = typeof getComputedStyle === 'function' ? getComputedStyle(host).getPropertyValue('--acc').trim() : ''
+  try { toon(COL.blue).color.set(acc || '#84cc16') } catch { toon(COL.blue).color.set('#84cc16') }
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
   const PR = Math.min(window.devicePixelRatio || 1, 2)
   renderer.setPixelRatio(PR)
@@ -78,6 +83,11 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   ground.rotation.x = -Math.PI / 2; ground.renderOrder = -2; scene.add(ground)
 
   // the figure and equipment cast and receive shadows (rig.js outlined); the floor only catches them
+  // the low-quality stand-in for cast shadows: one soft disc under the body
+  const blobCanvas = document.createElement('canvas'); blobCanvas.width = blobCanvas.height = 64
+  { const g = blobCanvas.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(29,42,74,0.32)'); r.addColorStop(1, 'rgba(29,42,74,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64) }
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(blobCanvas), transparent: true, depthWrite: false }))
+  blob.visible = false; blob.renderOrder = -1; scene.add(blob)
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.ShadowMaterial({ color: 0x1d2a4a, opacity: 0.3, depthWrite: false }))
   floor.rotation.x = -Math.PI / 2; floor.position.y = 0.002; floor.receiveShadow = true; floor.renderOrder = -1; scene.add(floor)
 
@@ -145,9 +155,12 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     for (const h of helds) { placeHeld(h); h.rig?.step(dt) }
     for (const l of lines) {
       const a = Array.isArray(l.from) ? tmpW.fromArray(l.from) : nodePos(l.from, tmpW)
-      const c = nodePos(l.to, tmpX)
       if (l.fromOff) a.add(tmpV.fromArray(l.fromOff)) // world offsets: a band leaves from under the sole, not the ankle
-      if (l.toOff) c.add(tmpV.fromArray(l.toOff))
+      let c
+      if (l.along) { // a rigid lever arm that turns with a limb (machine arm on the shin or forearm): len metres down it
+        rig.nodeFrame(l.along, tmpX, tmpQ)
+        c = tmpX.set(0, -1, 0).applyQuaternion(tmpQ).multiplyScalar(l.len).add(a)
+      } else { c = nodePos(l.to, tmpX); if (l.toOff) c.add(tmpV.fromArray(l.toOff)) }
       setLine(l.mesh, a, c)
     }
     // a weight stack rises by exactly the cable its handle has drawn out
@@ -196,6 +209,26 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   const hands = handsFor(pattern, params || {}, spec)
   rig.handGrip.L = rig.handGrip.R = hands.grip
   period = spec.period || 3.2
+  // Tempo (lib/tempo.js, e.g. 3-1-1-0): each part of the rep takes its own seconds. Holds and moves keep a
+  // floor so a 0 still reads as a stop; a pattern that is not a two-ended rep (runs, circles) keeps its timing.
+  let warp = null
+  function setTempo(t) {
+    const meta = spec.keys.tempo, tp = t && parseTempo(t)
+    warp = null; period = spec.period || 3.2
+    if (!meta || !tp) return false
+    const low = meta.ecc === 'AB' // A to B is the lowering
+    const d = [Math.max(0.15, low ? tp.top : tp.bottom), Math.max(0.4, low ? tp.down : tp.up), Math.max(0.15, low ? tp.bottom : tp.top), Math.max(0.4, low ? tp.up : tp.down)]
+    period = d[0] + d[1] + d[2] + d[3]
+    const at = [0]; d.reduce((acc, x) => (at.push((acc + x) / period), acc + x), 0)
+    warp = { at, u: [0, meta.a, meta.b, meta.c, 1] }
+    return true
+  }
+  const uOf = p => {
+    if (!warp) return p
+    let i = 0; while (i < 3 && p >= warp.at[i + 1]) i++
+    return warp.u[i] + (warp.u[i + 1] - warp.u[i]) * (p - warp.at[i]) / Math.max(1e-6, warp.at[i + 1] - warp.at[i])
+  }
+  setTempo(tempo)
   staticGroup = buildStatic([...(spec.props || []), ...(spec.hprops || [])])
   scene.add(staticGroup)
   for (const h of spec.held || []) {
@@ -227,8 +260,9 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   let raf = 0, active = true, last = 0, time = 0, phase = 0.5, step = 0
   const draw = () => {
     if (freeze != null) poseAt(freeze, 0, 0)
-    else poseAt(phase, time, 1, step)
+    else poseAt(uOf(phase), time, 1, step)
     step = 0
+    if (blob.visible) { rig.pelvis.getWorldPosition(tmpP); blob.position.set(tmpP.x, 0.003, tmpP.z) }
     controls.update()
     renderer.render(scene, camera)
   }
@@ -237,7 +271,33 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now
     time += dt; step = dt; phase = (phase + dt / period) % 1
     draw()
+    watch(dt)
   }
+  // Phones: a small device starts lighter; frames that keep running long step the quality down (shadow map,
+  // then pixel ratio, then soft blob shadow instead of cast shadows); nothing is drawn while off-screen.
+  let tier = -1, slow = [], skip = 30
+  function setTier(t) {
+    if (t === tier) return
+    tier = t
+    renderer.setPixelRatio(t >= 2 ? 1 : t === 1 ? Math.min(PR, 1.5) : PR); resize()
+    const shadows = t < 2
+    if (renderer.shadowMap.enabled !== shadows) { renderer.shadowMap.enabled = shadows; scene.traverse(o => { if (o.material) o.material.needsUpdate = true }) }
+    sun.castShadow = shadows; floor.visible = shadows; blob.visible = !shadows
+    const size = t === 0 ? 1024 : 512
+    if (shadows && sun.shadow.mapSize.x !== size) { sun.shadow.mapSize.set(size, size); sun.shadow.map?.dispose(); sun.shadow.map = null }
+  }
+  function watch(dt) {
+    if (skip > 0) { skip--; return } // shader compiles and the first layout
+    slow.push(dt)
+    if (slow.length < 60) return
+    slow.sort((a, b) => a - b)
+    const median = slow[30]; slow = []
+    if (median > 0.026 && tier < 2) { setTier(tier + 1); skip = 30 } // under ~38 fps
+  }
+  setTier((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3 ? 1 : 0)
+  let onScreen = true
+  const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen && active) start(); else stop() }) : null
+  io?.observe(host)
   const start = () => { if (!raf) { last = performance.now(); warm = false; raf = requestAnimationFrame(frame) } }
   const stop = () => { cancelAnimationFrame(raf); raf = 0 }
   start()
@@ -275,9 +335,12 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
       if (freeze != null) draw()
       return bars
     },
-    setActive(on) { active = !!on; if (active) { resize(); start() } else stop() },
+    setActive(on) { active = !!on; if (active && onScreen) { resize(); start() } else stop() },
+    setTempo(t) { const on = setTempo(t); phase = 0; return on },
+    quality: () => tier,
     dispose() {
-      stop(); ro?.disconnect(); controls.dispose()
+      stop(); ro?.disconnect(); io?.disconnect(); controls.dispose()
+      blob.geometry.dispose(); blob.material.map.dispose(); blob.material.dispose()
       for (const h of helds) h.rig?.dispose()
       scene.traverse(o => { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose() })
       floor.material.dispose(); ground.material.dispose(); groundTex.dispose()

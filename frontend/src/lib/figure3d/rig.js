@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 export const COL = {
   upper: 0x8e9197, head: 0x8e9197, lower: 0x3a3c41, light: 0xadb0b7, hand: 0x3a3c41,
-  frame: 0x979ba3, pad: 0xd3d6dc, blue: 0x1c7cff, dark: 0x4b4f58,
+  frame: 0x979ba3, pad: 0xd3d6dc, blue: 0x84cc16, // 'blue' is the accent slot: scene.js sets it to the app's --acc dark: 0x4b4f58,
   line: 0x1b1d22,
 };
 
@@ -294,6 +294,8 @@ export class Mannequin {
       case 'footR': outP.copy(this.ankle.R); outQ.copy(l.footR.quaternion); break;
       case 'shinL': outP.copy(this.ankle.L); outQ.copy(l.shinL.quaternion); break;
       case 'shinR': outP.copy(this.ankle.R); outQ.copy(l.shinR.quaternion); break;
+      case 'kneeL': case 'kneeR': outP.copy(l['shin' + name.slice(-1)].position); outQ.copy(l['shin' + name.slice(-1)].quaternion); break;
+      case 'elbowL': case 'elbowR': case 'foreL': case 'foreR': outP.copy(l['fore' + name.slice(-1)].position); outQ.copy(l['fore' + name.slice(-1)].quaternion); break;
       case 'chest': this.chest.getWorldPosition(outP); this.chest.getWorldQuaternion(outQ); break;
       default: this.pelvis.getWorldPosition(outP); this.pelvis.getWorldQuaternion(outQ);
     }

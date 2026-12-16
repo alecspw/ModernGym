@@ -107,10 +107,17 @@ export class Track {
 export function rep(A, B, { ecc = 'AB', holdA = 0.1, holdB = 0.08 } = {}) {
   const move = 1 - holdA - holdB;
   const m1 = ecc === 'AB' ? move * 0.57 : move * 0.43;
-  return [
+  const keys = [
     { t: 0, p: A }, { t: holdA, p: A },
     { t: holdA + m1, p: B }, { t: holdA + m1 + holdB, p: B },
   ];
+  return withTempo(keys, holdA, m1, holdB, ecc);
+}
+// Where the rep's four parts start (hold at A, A to B, hold at B, B to A), so scene.js can stretch them to an
+// exercise's tempo. ecc 'AB': A to B is the lowering.
+function withTempo(keys, holdA, m1, holdB, ecc) {
+  keys.tempo = { a: holdA, b: holdA + m1, c: holdA + m1 + holdB, ecc };
+  return keys;
 }
 // Rep along a path: f(s) gives the pose at s in [0,1] (0 = start, 1 = end). Samples n pass-through keys each
 // way so joints driven by angles travel in arcs, with holds at both ends and a slower eccentric.
@@ -121,7 +128,7 @@ export function arc(f, { ecc = 'AB', holdA = 0.1, holdB = 0.08, n = 4 } = {}) {
   for (let i = 1; i < n; i++) keys.push({ t: holdA + m1 * i / n, stop: false, p: f(ease(i / n)) });
   keys.push({ t: holdA + m1, p: f(1) }, { t: holdA + m1 + holdB, p: f(1) });
   for (let i = 1; i < n; i++) keys.push({ t: holdA + m1 + holdB + m2 * i / n, stop: false, p: f(ease(1 - i / n)) });
-  return keys;
+  return withTempo(keys, holdA, m1, holdB, ecc);
 }
 // Continuous loop through poses (no stops), evenly spaced.
 export function loop(poses) { return poses.map((p, i) => ({ t: i / poses.length, stop: false, p })); }
