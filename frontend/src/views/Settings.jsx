@@ -855,6 +855,11 @@ export default function Settings({ page = null, find = null, via = null, entryKe
               { value: 'routine', label: t('This routine'), subtitle: t('Your last session of the exercise in the same routine. Heavy day and light day stay apart.') },
               { value: 'any', label: t('Any workout'), subtitle: t('The last time you did the exercise, whichever routine it was in.') },
             ]} />
+          <Row icon="timer" iconTint="var(--orange)" title={t('Count on after the rest ends')}
+            subtitle={t('A finished rest keeps counting under Ready (+0:23). Off shows plain Ready.')}>
+            <Switch aria-label={t('Count on after the rest ends')} checked={S.restOvertime !== false}
+              onChange={v => update(s => { s.restOvertime = v })} />
+          </Row>
           <Row icon="stopwatch" iconTint="var(--orange)" title={t('Keep timing after target')}
             subtitle={t('Timed sets continue up to 15 extra minutes. Tap Done to log the actual duration.')}>
             <Switch aria-label={t('Keep timing after target')} checked={!!S.timedSetOvertime}

@@ -66,6 +66,16 @@ describe('RestTimer Ready and overtime display', () => {
     expect(host.querySelector('#timer .t').textContent).toBe('+1:23')
   })
 
+  // #2063: the counter can be switched off; Ready then stands still at 0:00.
+  it('keeps a finished rest at plain Ready when the overtime counter is off', () => {
+    useStore.setState({ S: { ...useStore.getState().S, restOvertime: false } })
+    act(() => useUI.getState().startRest(1, 0))
+    mount()
+    act(() => vi.advanceTimersByTime(24_000))
+    expect(host.querySelector('#timer.ready .t').textContent).toBe('0:00')
+    expect(host.querySelector('#timer .lbl').textContent).toBe('Ready')
+  })
+
   it('shows a plus clock and an empty bar during opted-in overtime', () => {
     act(() => useUI.getState().startWork(2, 'Hold', vi.fn()))
     mount()

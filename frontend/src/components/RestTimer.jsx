@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useUI } from '../store/useUI.js'
+import { useStore } from '../store/useStore.js'
 import { t } from '../lib/i18n.js'
 import { REST_MAX } from '../lib/duration.js'
 import { durationSheet } from './DurationWheel.jsx'
@@ -99,6 +100,7 @@ export default function RestTimer() {
   const work = useUI(s => s.work)
   const countIn = useUI(s => s.countIn)
   const autoSay = useUI(s => s.autoSay)
+  const countOn = useStore(s => s.S.restOvertime !== false) // Settings > Workout: keep counting after Ready (#2063)
   const { addRest, skipRest, pauseRest, resumeRest, finishWorkEarly, stopWork, goNow, stopAuto } = useUI()
   const on = countIn || work || timer
   const actsRef = useRef(null)
@@ -112,7 +114,7 @@ export default function RestTimer() {
   // A rest that ran out counts on from its end (#1979): "+0:23" says how long you have been
   // standing around, Ready says it under the clock. Its own once-a-second tick, since the
   // rest's clock stops at Ready.
-  const readyAt = timer?.ready && !work && !countIn ? timer.endsAt : null
+  const readyAt = countOn && timer?.ready && !work && !countIn ? timer.endsAt : null
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     if (readyAt == null) return
@@ -179,7 +181,7 @@ export default function RestTimer() {
       <div className="bar" aria-hidden="true"><i style={{ transform: `scaleX(${pct / 100})` }} /></div>
       <button type="button" className="tclock" onClick={adjustRestSheet}
         aria-label={(timer.ready ? t('Ready') : clock(timer.left)) + '. ' + t('Change the time left')}>
-        <span className="t" aria-hidden={timer.ready ? 'true' : undefined} data-alt={timer.ready ? '0:00' : '+0:00'}>{timer.ready ? '+' + clock(over) : clock(timer.left)}</span>
+        <span className="t" aria-hidden={timer.ready ? 'true' : undefined} data-alt={timer.ready ? '0:00' : '+0:00'}>{timer.ready ? (countOn ? '+' + clock(over) : '0:00') : clock(timer.left)}</span>
         <span className="lbl" role={timer.ready ? 'status' : undefined}>{label}<Icon name="chevronDown" /></span>
       </button>
       <div className="acts" ref={actsRef}>
