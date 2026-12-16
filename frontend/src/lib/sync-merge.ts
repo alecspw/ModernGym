@@ -40,8 +40,6 @@
  *     have, the entry set last by its own `_ts`, a clear included (mergeStampedMap), the newer
  *     copy's on a tie. For plates and dumbbells the key is the unit, so the inventory of one unit
  *     is kept whole, as last edited; for dayNotes the key is the date, so each day's note is its own
- *   - advent: of the same year, the union of the doors opened and the challenges done (mergeAdvent)
- *   - prizes: the union of the presents given (mergePrizes)
  *   - challenges: per month, the picks made first and the union of the ones done (mergeChallenges)
  *   - `_ts`: the later of the two; `_rev` dropped (the server sets it); `active` left to the caller
  *
@@ -81,8 +79,6 @@ import { bestWeightForEntry } from './history.ts'
 import { convertStateUnit, convertBodyWeight } from './units.js'
 import { sanitizeAccent } from './accent.js'
 import { readDayNote as readNote } from './day-notes.js'
-import { mergeAdvent } from './advent.js'
-import { mergePrizes } from './prizes.js'
 import { mergeChallenges } from './challenges.js'
 import { mergeDay, dailyModeOf, settleAll } from './weigh-ins.js'
 import { applyExerciseMerges } from './exercise-merge.js'
@@ -728,7 +724,7 @@ const OWN_MERGE = new Set<string>([
 ])
 // Stamped per key instead of whole: one day of the plan, one exercise's note or bar, one programme
 // (lib/programmes.js; the running one, `programme`, is a plain setting).
-// `modules` (lib/modules.js): one switch per feature area, so Body off on the phone and Seasonal off
+// `modules` (lib/modules.js): one switch per feature area, so Body off on the phone and Community off
 // on the laptop both hold.
 // bandEx (lib/bands.js): which exercises use bands, per exercise like exNotes.
 // liftGoals (lib/lift-goals.js): an estimated-1RM goal per exercise.
@@ -992,13 +988,6 @@ export function mergeStates(a0: SyncDoc | null | undefined, b0: SyncDoc | null |
       if (isMap(other)) out.coach = mergeCoach(out.coach, other)
     }
   }
-  // The advent calendar (lib/advent.js): a door opened on either device stays open, and so does a
-  // ticked challenge, whichever copy changed the field last. A calendar of a later year wins.
-  const advent = mergeAdvent(n.advent, o.advent)
-  if (advent) out.advent = advent
-  // Presents kept for good (lib/prizes.js): one given on either device stays given.
-  const prizes = mergePrizes(n.prizes, o.prizes)
-  if (prizes) out.prizes = prizes
   // The monthly challenges (lib/challenges.js): a badge earned on either device stays earned.
   const challenges = mergeChallenges(n.challenges, o.challenges)
   if (challenges) out.challenges = challenges

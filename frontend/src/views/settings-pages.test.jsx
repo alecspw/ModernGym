@@ -276,14 +276,7 @@ describe('the search lands on a row', () => {
     reminderOn: !!mocks.S.reminder?.on, nudge: !!mocks.S.reminder?.nudge, autoBackup: !!mocks.S.autoBackup,
     synced: !!mocks.sync, installTip: !mocks.MOBILE, hasMedia: false, wakeOK: true,
   })
-  // Some rows exist only in their own weeks (lib/seasonal.js `hidden`), such as Christmas and its
-  // advent calendar in December. Each scenario runs on a day out of season and on one in it,
-  // whatever today is, through the season clock's QA hook (lib/season-clock.js).
-  const DAYS = { 'in June': '2026-06-15', 'in December': '2026-12-14' }
-  const onDay = day => localStorage.setItem('og_season_clock', day)
-  afterEach(() => localStorage.removeItem('og_season_clock'))
-  for (const [name, setUp] of Object.entries(scenarios)) for (const [season, day] of Object.entries(DAYS)) it(`${name}, ${season}`, async () => {
-    onDay(day)
+  for (const [name, setUp] of Object.entries(scenarios)) it(name, async () => {
     setUp()
     const ctx = ctxNow()
     const byPage = {}
@@ -308,15 +301,13 @@ describe('the search lands on a row', () => {
     'gym-find: Current location', // a search result, not a setting
     'voice: Try it', // plays a sample
     'zepp: Install the watch app', // a link to the install guide
-    'themes: Advent calendar', // opens the calendar; "advent" finds the Christmas row just above it
     'integrations: Strava', 'integrations: openNutrition', // brand names, not translated: the Integrations page's own words find them
     'live: Effort', // reads "Effort (RIR)" once effort is on; "Effort per set" answers the word
   ])
   // The other way round (#1105): every row a page shows can be found, so a new row cannot slip
   // past the search. A row that opens a page (a sub-page, or Zepp inside Watches) counts through
   // that page's own entry.
-  for (const [name, setUp] of Object.entries(scenarios)) for (const [season, day] of Object.entries(DAYS)) it(`${name}, ${season}: every row on a page is in the search`, async () => {
-    onDay(day)
+  for (const [name, setUp] of Object.entries(scenarios)) it(`${name}: every row on a page is in the search`, async () => {
     setUp()
     const ctx = ctxNow()
     const missing = []
@@ -455,7 +446,7 @@ describe('the pages', () => {
   it('each search entry is a row on its page (guest in a browser)', () => {
     const byPage = {}
     for (const e of SEARCH) if (pageVisible(PAGES[e.page].parent || e.page, guestWeb) && (!e.when || e.when(guestWeb))) (byPage[e.page] ||= []).push(e.title)
-    expect(Object.keys(byPage).sort()).toEqual(['about', 'account', 'advanced', 'alerts', 'data', 'equipment', 'integrations', 'live', 'look', 'modules', 'plan', 'themes', 'units', 'voice', 'workout'])
+    expect(Object.keys(byPage).sort()).toEqual(['about', 'account', 'advanced', 'alerts', 'data', 'equipment', 'integrations', 'live', 'look', 'modules', 'plan', 'units', 'voice', 'workout'])
     for (const [page, want] of Object.entries(byPage)) {
       mount(page)
       // A row, or a button with the same words (the "Works with" chips on Integrations).

@@ -12,11 +12,11 @@ const withData = { workouts: [{ id: 'w1', d: '2026-11-20', entries: [] }], routi
 const fresh = { workouts: [], routines: [] }
 
 describe('What\'s new', () => {
-  it('1.4.6 has five rows, each with an icon and words', () => {
+  it('1.4.6 has four rows, each with an icon and words', () => {
     const rows = notesFor('1.4.6')
-    expect(rows).toHaveLength(5)
+    expect(rows).toHaveLength(4)
     for (const r of rows) { expect(r.icon).toBeTruthy(); expect(r.text.length).toBeGreaterThan(10) }
-    expect(notesFor('v1.4.6+build.81')).toHaveLength(5)
+    expect(notesFor('v1.4.6+build.81')).toHaveLength(4)
   })
 
   it('1.4.7 has five rows too, every icon one the icon set draws', () => {

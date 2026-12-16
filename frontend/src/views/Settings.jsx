@@ -68,8 +68,6 @@ import { CUSTOM, accentKey, adjustedIn, applyAccent, cleanHex, inkOn, isGrey } f
 import { layoutSheet } from '../components/PageLayout.jsx'
 import { checkForUpdate, downloadAndInstall, fetchChecksum, forgetDownloadedUpdate, RELEASES_PAGE } from '../lib/update.js'
 import { APK_VARIANT, VARIANT_NAMES } from '../lib/apk-variant.js'
-import { APP_ICON_VARIANTS } from '../lib/app-icon-variants.js'
-import { hasPrize } from '../lib/prizes.js'
 import { openWhatsNew } from '../components/WhatsNew.jsx'
 import { BUILTIN_PX } from '../lib/anim-quality.js'
 import { getChannel, gymReminderBuilt } from '../lib/channel.js'
@@ -115,10 +113,6 @@ import { reportSheet } from '../components/ReportSheet.jsx'
 import { csvExportSheet } from '../components/CsvExportSheet.jsx'
 import GymReminderPage, { GymEditPage, GymFindPage } from './GymReminder.jsx'
 import { readGymConfig } from '../lib/gym-reminder.js'
-import { THEMES, shownThemes, inSeason, seasonChoice, activeSeason } from '../lib/seasonal.js'
-import { hasMotion, askMotion } from '../lib/shake.js'
-import { adventOf, adventOpenable } from '../lib/advent.js'
-import { openSeasonal } from '../components/Seasonal.jsx'
 import { useNfcSupported, nfcStickerSheet } from '../components/Nfc.jsx'
 import { dailyModeOf, settleAll } from '../lib/weigh-ins.js'
 import { voiceShortcutsSheet, voiceRowTitle } from '../components/VoiceShortcuts.jsx'
@@ -1155,7 +1149,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <span className="lrow-v">{accentLabel(S)}</span>
           <AccentSwatches S={S} update={update} />
         </div>
-        {/* The little pictures in the app (the streak flame, medals, freezes, the advent calendar):
+        {/* The little pictures in the app (the streak flame, medals, freezes):
             openGym's own icons by default, which follow the accent and the theme, or the phone's
             emoji for those who like them (components/Glyph.jsx). Synced like the theme. */}
         <Row icon="sparkles" iconTint="var(--orange)" title={t('Icons')} subtitle={t('The flame, the medals and friends.')}>
@@ -1184,7 +1178,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {/* Motion and text size (lib/display-prefs.js): this device only, like the app icon. */}
         <DisplayRows />
         {/* The home-screen icon: the phone's own, not synced; in the phone app only. */}
-        {MOBILE && platformNow() && <AppIconRow prizes={S.prizes} />}
+        {MOBILE && platformNow() && <AppIconRow />}
         {/* How the muscle map is drawn. The exercise drawings follow it until they are set below. */}
         <Row icon="figureStrength" iconTint="var(--teal)" title={t('Body diagram')}>
           <Segmented
@@ -1207,11 +1201,6 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           />
         </Row>
       </Section>
-      {/* Halloween and whatever comes after it (lib/seasonal.js), on a page of their own. */}
-      {on('seasonal') && <Section>
-        <Row icon="pumpkin" iconTint="var(--orange)" title={t('Seasonal themes')} subtitle={t('Little extras for the time of year.')}
-          value={activeSeasonTitle(S)} accessory="chevron" onClick={() => open('themes')} />
-      </Section>}
       <Section title={t('On Home')}>
         {/* The gym check-in's own switch moved to Settings → Modules (1.4.4, lib/modules.js). */}
         {/* NFC stickers (components/Nfc.jsx): only where the phone or the browser can write one. */}
@@ -1252,56 +1241,6 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <Switch aria-label={t('Monthly challenges')} checked={S.monthlyChallenges !== false} onChange={v => update(s => { s.monthlyChallenges = v; if (v) s.challengesHidden = null })} />
         </Row>}
       </Section>
-    </>,
-
-    // One section per seasonal theme (lib/seasonal.js). Auto shows it in its weeks; On keeps it
-    // all year, Off never. Synced like the rest of Look; once-a-day surprises stay per device.
-    themes: () => <>
-      {/* Only the themes that exist now: Christmas is there in December only (lib/seasonal.js
-          `hidden`), and since it only exists in its own weeks it is simply on or off. */}
-      {shownThemes().map(th => {
-        const choice = seasonChoice(S, th.id)
-        const set = (k, v) => update(s => { s.seasonal = { ...(s.seasonal || {}), [k]: v } })
-        const note = choice === 'off' ? t('Off, even in season. Fair enough.')
-          : th.hidden ? t(th.during)
-          : choice === 'on' ? t('On all year round. Bold choice.')
-          : inSeason(th) ? t(th.during) : t(th.back)
-        return <Section key={th.id} footer={note}>
-          <Row icon={th.icon} iconTint={th.tint} title={t(th.title)}>
-            {th.hidden
-              ? <Switch aria-label={t(th.title)} checked={choice !== 'off'} onChange={v => set(th.id, v ? 'auto' : 'off')} />
-              : <Segmented className="seg-inline"
-                options={[{ value: 'auto', label: t('Auto') }, { value: 'on', label: t('On') }, { value: 'off', label: t('Off') }]}
-                value={choice} onChange={v => set(th.id, v)} />}
-          </Row>
-          {th.colors && <Row icon="palette" iconTint="var(--purple)" title={t(th.colorsTitle)} subtitle={t(th.colorsNote)}>
-            <Switch aria-label={t(th.colorsTitle)} checked={S.seasonal?.[th.id + 'Colors'] === true}
-              onChange={v => set(th.id + 'Colors', v)} />
-          </Row>}
-          {/* On by default while the theme shows; nothing there is ever in the way of a set. */}
-          {th.workoutTitle && <Row icon="play" iconTint="var(--green)" title={t(th.workoutTitle)} subtitle={t(th.workoutNote)}>
-            <Switch aria-label={t(th.workoutTitle)} checked={S.seasonal?.[th.id + 'Workout'] !== false}
-              onChange={v => set(th.id + 'Workout', v)} />
-          </Row>}
-          {/* The snow globe (lib/shake.js): only where there is a motion sensor to shake. iOS asks for
-              it from this tap; in the iPhone app that is granted without a prompt. */}
-          {th.shakeTitle && hasMotion() && <Row icon="snowflake" iconTint="var(--blue)" title={t(th.shakeTitle)} subtitle={t(th.shakeNote)}>
-            <Switch aria-label={t(th.shakeTitle)} checked={S.seasonal?.[th.id + 'Shake'] !== false}
-              onChange={v => { if (v) askMotion(); set(th.id + 'Shake', v) }} />
-          </Row>}
-        </Section>
-      })}
-      {/* Christmas: the advent calendar, for all of December (lib/advent.js), from the theme's chunk. */}
-      {activeSeason(S) === 'christmas' && adventOpenable() && <Section>
-        <Row icon="tree" iconTint="var(--green)" title={t('Advent calendar')}
-          subtitle={t('{0} of 24 doors open', adventOf(S).opened.length)} accessory="chevron"
-          onClick={() => openSeasonal('christmas', 'advent')} />
-      </Section>}
-      {/* While a theme with its own icon shows, a way to it in Look & Home (it is there all year). */}
-      {MOBILE && platformNow() && seasonWithIcon(S) && <Section>
-        <Row icon={seasonWithIcon(S).icon} iconTint={seasonWithIcon(S).tint} title={t(seasonWithIcon(S).appIconTitle)} accessory="chevron"
-          onClick={() => nav('/settings/look', { state: { find: 'App icon' } })} />
-      </Section>}
     </>,
 
     data: () => <>
@@ -1927,22 +1866,6 @@ function PushCard({ S, update, toast }) {
 // the Library, exercise picker, and flags routine entries that need something outside it
 // (see lib/equipment.js). Purely local/synced state — no server changes needed.
 // What the chosen accent is called: a preset's colour name, or the user's own.
-// The theme showing right now, by name, for the row that opens them.
-function activeSeasonTitle(S) {
-  const id = activeSeason(S)
-  const th = id && THEMES.find(x => x.id === id)
-  return th ? t(th.title) : null
-}
-
-// The showing theme, when it has a home-screen icon of its own to suggest. An icon that is a
-// present (Christmas 2026, lib/app-icon-variants.js `prize`) only to whoever was given it.
-function seasonWithIcon(S) {
-  const th = THEMES.find(x => x.id === activeSeason(S))
-  if (!th?.appIcon) return null
-  const prize = APP_ICON_VARIANTS.find(v => v.id === th.appIcon)?.prize
-  return prize && !hasPrize(S, prize) ? null : th
-}
-
 function accentLabel(S) {
   const k = accentKey(S)
   return k === CUSTOM ? t('Your own color') : t(ACCENT_NAMES[k] || 'Green')

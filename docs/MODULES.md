@@ -28,7 +28,6 @@ cannot be switched off.
 | **Motivation** | The streak card on Home and in Stats, monthly challenges and the trophy shelf, the week and month recap, Your year (its Home card, its Stats rows and its December notification), Share as image, the streak on the watch. With it off, Weekly sets on Home gets a small card of its own. |
 | **AI Coach** | The Coach button on Plan, Ask the Coach in a workout, the Coach screens, its Settings row and Integrations card, scheduled reviews. |
 | **Integrations** | The Webhooks and MCP server cards and search hits. Webhooks pause (see below). Imports and the CSV export are core and stay. |
-| **Seasonal themes** | Halloween, Christmas and the advent calendar, their colours and decorations, the Seasonal themes page. |
 
 A module that is off is gone everywhere it shows: Home, Stats and its index, Settings pages and
 rows, the Settings search, tour stops that point at it (they are passed over), notifications it
@@ -65,7 +64,7 @@ A module that is connected to something asks once before it goes off and says wh
 ## Sync
 
 The modules are a setting of your profile and sync between your devices like other settings, one
-module at a time: Body off on the phone and Seasonal themes off on the laptop both hold.
+module at a time: Body off on the phone and Community off on the laptop both hold.
 
 ## The Coach and the MCP server
 
@@ -82,7 +81,7 @@ advice you get or what your own assistant can answer.
 - `S.modules` is `{ [id]: boolean }` with only the choices made; a missing key is on. It is a
   per-key field in `lib/sync-merge.js` and `api/sync-stamps.js` (`PER_KEY`).
 - Central gates rather than checks in every view where a helper already decides: `effortOf`
-  (history.js), `warmupAutoOf` (warmup-ramp.js), `activeSeason` (seasonal.js), `challengesOn`,
+  (history.js), `warmupAutoOf` (warmup-ramp.js), `challengesOn`,
   `recapOn`, Wrapped `notifyOn`, `syncHealth` / `readHealth`, the watch snapshot, the Coach gate and
   schedule, `directory()` in lib/integrations.js, and the settings index (`mod` on `PAGES` and
   `SEARCH` entries in views/settings-pages.js).

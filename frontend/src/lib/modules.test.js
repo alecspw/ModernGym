@@ -52,22 +52,29 @@ describe('modules', () => {
     applyPreset(s, 'training')
     expect(isOn(s, 'effort')).toBe(true)
     expect(isOn(s, 'plates')).toBe(true)
-    for (const id of ['body', 'health', 'motivation', 'coach', 'seasonal', 'checkin']) expect(isOn(s, id)).toBe(false)
+    for (const id of ['body', 'health', 'motivation', 'coach', 'community', 'checkin']) expect(isOn(s, id)).toBe(false)
   })
 
   it('one switch away from a preset is Custom, and keeps the other keys', () => {
     const s = { modules: { foo: 1 } }
     applyPreset(s, 'body')
-    setModule(s, 'seasonal', true)
+    setModule(s, 'community', true)
     expect(presetOf(s)).toBe('custom')
     expect(s.modules.foo).toBe(1)
     setModule(s, 'nope', true)
     expect('nope' in s.modules).toBe(false)
-    expect(moduleStates(s).seasonal).toBe(true)
+    expect(moduleStates(s).community).toBe(true)
+  })
+
+  it('a saved profile that still has the removed seasonal module and its settings loads as before', () => {
+    const s = { modules: { seasonal: false, body: true }, seasonal: { halloween: 'on' }, advent: { year: 2025, opened: [1] }, prizes: ['festive-flame'] }
+    expect(moduleStates(s).seasonal).toBeUndefined()
+    expect(isOn(s, 'body')).toBe(true)
+    expect(presetOf(s)).toBe('all')
   })
 
   it('names what a change switches off', () => {
-    expect(turnedOff({}, presetModules('training')).sort()).toEqual(['body', 'checkin', 'coach', 'community', 'health', 'integrations', 'motivation', 'seasonal', 'strength', 'videos'])
+    expect(turnedOff({}, presetModules('training')).sort()).toEqual(['body', 'checkin', 'coach', 'community', 'health', 'integrations', 'motivation', 'strength', 'videos'])
     expect(turnedOff({ modules: { body: false } }, { body: false, coach: false })).toEqual(['coach'])
   })
 })

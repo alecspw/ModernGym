@@ -610,8 +610,8 @@ h4.sec{
 .lay-sub+.lay-sub{box-shadow:inset 0 .5px 0 var(--separator)}
 @media (hover:hover) and (pointer:fine){.lay-subs{margin-inline-start:38px}}
 .lay-move{display:contents}
-/* A whole card that opens something (check-in, the streak's calendar, the advent card) answers the
-   press the way a button does. A scale, not a fill: the seasonal cards bring their own ground. */
+/* A whole card that opens something (check-in, the streak's calendar) answers the
+   press the way a button does. A scale, not a fill. */
 .card.tappable{transition:transform var(--fast) var(--ease)}
 .card.tappable:active{transform:scale(var(--press-scale-card))}
 
@@ -3204,8 +3204,7 @@ body.no-tabbar.resting #toast{bottom:calc(100px + var(--sab))}
 /* --- back to top (components/ScrollTopButton.jsx) --- */
 /* Above the tab bar, at the end of the 560px column on a computer, and up over the rest bar while
    it is there. Only transform and opacity move: it pops in with a small overshoot and eases out
-   without one. Visibility goes last on the way out, so a hidden button takes no taps or focus.
-   The Halloween decorations live at the top of the screen and on the cards, never down here. */
+   without one. Visibility goes last on the way out, so a hidden button takes no taps or focus. */
 #totop{
   position:fixed;inset-inline-end:max(16px,calc(50vw - 264px));bottom:calc(80px + var(--sab));z-index:45;
   width:44px;height:44px;border-radius:50%;display:grid;place-items:center;

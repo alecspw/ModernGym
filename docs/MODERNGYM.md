@@ -19,6 +19,7 @@ ModernGym is a modified version of [openGym](https://github.com/DuarteSantos8/op
 - **Monthly report cards:** rep ranges, balance, and a comparison with last month.
 - **Form checks:** latest set videos and notes beside the figure.
 - **Siri shortcut:** "Log my last set again" (iOS 17+).
+- **Removed:** seasonal and holiday themes (Halloween, Christmas, the advent calendar and the holiday app icons).
 
 ## Status
 

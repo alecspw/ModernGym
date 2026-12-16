@@ -282,7 +282,7 @@ add(f'''<div style="display:flex;gap:12pt;align-items:flex-end;margin:6pt 0 10pt
 <div style="width:14mm">{svg('icons/opengym-icon-rounded.svg')}</div><div style="width:8mm">{svg('icons/opengym-icon-rounded.svg')}</div>
 <div style="width:44mm;margin-left:10pt">{svg('icons/opengym-icon-square.svg')}</div></div>
 <table><tr><th>Platform</th><th>Format</th><th>Notes</th></tr>
-<tr><td><b>iPhone</b></td><td>1024 × 1024 opaque, plus 9 alternate icons</td><td>Alternates (Light, Mono, Neon, Orange, Pink, Sky, Violet, seasonal) are the user's choice in the app.</td></tr>
+<tr><td><b>iPhone</b></td><td>1024 × 1024 opaque, plus 7 alternate icons</td><td>Alternates (Light, Mono, Neon, Orange, Pink, Sky, Violet) are the user's choice in the app.</td></tr>
 <tr><td><b>Android</b></td><td>Adaptive icon (foreground + background), monochrome layer</td><td>The mark sits inside the 66 dp safe zone.</td></tr>
 <tr><td><b>Apple Watch, Wear OS</b></td><td>Round, mark on ink</td><td>Same mark, brand green.</td></tr>
 <tr><td><b>Garmin</b></td><td>70 × 70 launcher, scaled per watch</td><td>Drawn pixel-exact from the mark.</td></tr>

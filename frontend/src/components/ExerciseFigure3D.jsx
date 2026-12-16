@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { reducedMotion } from '../lib/seasonal.js'
+import { reducedMotion } from '../lib/display-prefs.js'
 import { t } from '../lib/i18n.js'
 
 // One exercise as a 3D figure you can drag around. three.js and the scene load on first mount
