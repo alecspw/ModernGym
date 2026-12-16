@@ -516,6 +516,16 @@ jobs:
             | tee build/archive.log | grep -E "error:|BUILD|ARCHIVE" || true
           test -d build/App.xcarchive/Products/Applications/App.app
           cd build/App.xcarchive/Products/Applications
+          # Sideloading (docs/INSTALL-IPHONE.md): AltStore/SideStore re-sign these with the user's
+          # Apple ID, so they keep the repo's media. Full = app + Watch app + extensions; phone-only
+          # drops the Watch app (free Apple IDs often fail on it and have an app-ID limit).
+          rm -rf ../../../Sideload && mkdir -p ../../../Sideload/full ../../../Sideload/phone
+          cp -R App.app ../../../Sideload/full/ && cp -R App.app ../../../Sideload/phone/
+          rm -rf ../../../Sideload/phone/App.app/Watch
+          for v in full phone; do
+            (cd ../../../Sideload/$v && mkdir Payload && mv App.app Payload/ && zip -qry ../ModernGym-$( [ $v = full ] && echo full || echo phone-only ).ipa Payload)
+          done
+          ls -la ../../../Sideload; ls App.app/Watch App.app/PlugIns || true
           # The web assets are put back on the release machine; leave the repo's out of the zip.
           rm -rf App.app/public/exercise-media
           mkdir -p ../../../Payload && cp -R App.app ../../../Payload/
@@ -526,3 +536,10 @@ jobs:
           name: ios-unsigned-ipa
           path: frontend/ios/App/build/App-unsigned.ipa
           retention-days: 14
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: ModernGym-ipa
+          path: |
+            frontend/ios/App/build/Sideload/ModernGym-full.ipa
+            frontend/ios/App/build/Sideload/ModernGym-phone-only.ipa
+          retention-days: 30
