@@ -62,6 +62,7 @@ export default function TreadmillLive({ S, run, top }) {
   const next = nextWorkAfter(run.cfg, run.stations, run.i)
   const zone = heart ? hrZone(heart.bpm, S, now) : null
   const pace = fmtPace({ speed: step.speed, min: 60 }, distUnitOf(S))
+  const avg = st.km > 0 && st.sec > 0 ? fmtPace({ km: st.km, min: st.sec / 60 }, distUnitOf(S)) : ''
   const word = paused ? t('Paused') : prep ? t('Get ready') : segName(step.segK)
   const speedShown = toSpeed(step.speed, unit)
   const bumpSpeed = dir => c.adjustSeg({ speed: fromSpeed(Math.round((speedShown + dir * SPEED_STEP) * 100) / 100, unit) })
@@ -74,7 +75,7 @@ export default function TreadmillLive({ S, run, top }) {
     <div className="tl-time cp-num" role="timer" aria-live="off">{fmtClock(st.sec)}</div>
     <dl className="tl-stats">
       <div><dt>{t('Distance')}</dt><dd className="cp-num">{fmtDist(st.km, distUnitOf(S))}</dd></div>
-      <div><dt>{t('Pace')}</dt><dd className="cp-num">{pace || '-'}</dd></div>
+      <div><dt>{t('Pace')}</dt><dd className="cp-num">{pace || '-'}{avg && <span className="tl-avg">{t('{0} average', avg)}</span>}</dd></div>
       <div><dt>{t('Heart rate')}</dt><dd className="cp-num">{heart ? <>{heart.bpm}{zone && <span className="tl-zone">{t('Zone {0}', zone)}</span>}</> : '-'}</dd></div>
     </dl>
     {!prep && <>

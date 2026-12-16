@@ -6181,4 +6181,15 @@ export default {
   "Next segment": "次の区間",
   "Less incline": "傾斜を下げる",
   "More incline": "傾斜を上げる",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "スプリット",
+  "Fastest": "最速",
+  "Average pace": "平均ペース",
+  "Average speed": "平均速度",
+  "{0} average": "平均 {0}",
+  "Fastest {0}": "最速 {0}",
+  "Longest run": "最長ラン",
+  "Best pace": "ベストペース",
+  "New run records": "ランの新記録",
+  "Time in heart rate zones": "心拍ゾーンごとの時間",
 }

@@ -6215,4 +6215,15 @@ export default {
   "Next segment": "Đoạn tiếp theo",
   "Less incline": "Giảm độ dốc",
   "More incline": "Tăng độ dốc",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Chặng",
+  "Fastest": "Nhanh nhất",
+  "Average pace": "Tốc độ trung bình (pace)",
+  "Average speed": "Vận tốc trung bình",
+  "{0} average": "trung bình {0}",
+  "Fastest {0}": "Nhanh nhất {0}",
+  "Longest run": "Lần chạy dài nhất",
+  "Best pace": "Pace tốt nhất",
+  "New run records": "Kỷ lục chạy mới",
+  "Time in heart rate zones": "Thời gian theo vùng nhịp tim",
 };

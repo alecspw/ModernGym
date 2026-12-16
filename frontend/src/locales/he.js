@@ -6156,4 +6156,15 @@ export default {
   "Next segment": "הקטע הבא",
   "Less incline": "פחות שיפוע",
   "More incline": "יותר שיפוע",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "קטעי ביניים",
+  "Fastest": "הכי מהיר",
+  "Average pace": "קצב ממוצע",
+  "Average speed": "מהירות ממוצעת",
+  "{0} average": "ממוצע {0}",
+  "Fastest {0}": "הכי מהיר {0}",
+  "Longest run": "הריצה הארוכה ביותר",
+  "Best pace": "הקצב הטוב ביותר",
+  "New run records": "שיאי ריצה חדשים",
+  "Time in heart rate zones": "זמן באזורי דופק",
 }

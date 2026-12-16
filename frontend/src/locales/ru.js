@@ -6253,4 +6253,15 @@ export default {
   "Next segment": "Следующий отрезок",
   "Less incline": "Меньше наклон",
   "More incline": "Больше наклон",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Отрезки",
+  "Fastest": "Самый быстрый",
+  "Average pace": "Средний темп",
+  "Average speed": "Средняя скорость",
+  "{0} average": "в среднем {0}",
+  "Fastest {0}": "Быстрее всего {0}",
+  "Longest run": "Самая длинная пробежка",
+  "Best pace": "Лучший темп",
+  "New run records": "Новые рекорды бега",
+  "Time in heart rate zones": "Время в пульсовых зонах",
 }

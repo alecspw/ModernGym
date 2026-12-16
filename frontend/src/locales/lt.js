@@ -6245,4 +6245,15 @@ export default {
   "Next segment": "Kitas ruožas",
   "Less incline": "Mažesnis nuolydis",
   "More incline": "Didesnis nuolydis",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Tarpiniai laikai",
+  "Fastest": "Greičiausias",
+  "Average pace": "Vidutinis tempas",
+  "Average speed": "Vidutinis greitis",
+  "{0} average": "vidutiniškai {0}",
+  "Fastest {0}": "Greičiausias {0}",
+  "Longest run": "Ilgiausias bėgimas",
+  "Best pace": "Geriausias tempas",
+  "New run records": "Nauji bėgimo rekordai",
+  "Time in heart rate zones": "Laikas pulso zonose",
 }

@@ -6214,4 +6214,15 @@ export default {
   "Next segment": "Segmen berikutnya",
   "Less incline": "Kemiringan lebih kecil",
   "More incline": "Kemiringan lebih besar",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Split",
+  "Fastest": "Tercepat",
+  "Average pace": "Pace rata-rata",
+  "Average speed": "Kecepatan rata-rata",
+  "{0} average": "rata-rata {0}",
+  "Fastest {0}": "Tercepat {0}",
+  "Longest run": "Lari terjauh",
+  "Best pace": "Pace terbaik",
+  "New run records": "Rekor lari baru",
+  "Time in heart rate zones": "Waktu di zona detak jantung",
 };

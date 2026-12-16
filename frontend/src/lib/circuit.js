@@ -511,6 +511,9 @@ export function runStats(run, now = Date.now()) {
   return { sec: elapsedOf(run, now), km: Math.round(km * 1000) / 1000, speed: live ? step.speed : 0, incline: live ? step.incline : 0 }
 }
 
+/** The blocks a treadmill run really ran, as cardio rows (min, speed km/h, at) for lib/run-records.ts. */
+export const runRows = run => (run?.log || []).filter(x => !x.skipped && x.speed > 0).map(x => ({ min: (x.to - x.from) / 60000, speed: x.speed, incline: x.incline, at: x.to }))
+
 /** Stop here: the run ends now with what was logged. */
 export function stopRun(prev, now = Date.now()) {
   if (!prev || prev.ended) return { run: prev, events: [] }

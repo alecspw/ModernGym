@@ -20,6 +20,7 @@ import Media, { Thumb } from './Media.jsx'
 import Icon from './Icon.jsx'
 import { Button } from './ui.jsx'
 import TreadmillLive from './TreadmillLive.jsx'
+import RunSummary from './RunSummary.jsx'
 
 const nameOf = id => (EXIDX[id] ? exerciseNameText(EXIDX[id]) : String(id ?? ''))
 
@@ -142,6 +143,7 @@ function Result({ S, run, result, close }) {
     <div className="cp-score">{resultLine(result)}</div>
     {cmp && <p className="cp-ready-s">{cmp}</p>}
     {nextLevel && <p className="cp-ready-s cp-level-up" data-level-up={nextLevel}><Icon name="figureRun" /> {t('Level {0} next time', nextLevel)}</p>}
+    {result.mode === 'segments' && <RunSummary S={S} run={run} />}
     {result.roundTimes.length > 1 && result.mode !== 'segments' && <ol className="cp-rounds">{result.roundTimes.map((s, r) => <li key={r}>
       <span>{t('Round {0}', r + 1)}</span><span className="cp-num">{fmtClock(s)}</span></li>)}</ol>}
     {sugg.length > 0 && hasRoutine && <div className="cp-next">

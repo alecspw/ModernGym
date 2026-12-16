@@ -6215,4 +6215,15 @@ export default {
   "Next segment": "Další úsek",
   "Less incline": "Menší sklon",
   "More incline": "Větší sklon",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Úseky",
+  "Fastest": "Nejrychlejší",
+  "Average pace": "Průměrné tempo",
+  "Average speed": "Průměrná rychlost",
+  "{0} average": "průměr {0}",
+  "Fastest {0}": "Nejrychlejší {0}",
+  "Longest run": "Nejdelší běh",
+  "Best pace": "Nejlepší tempo",
+  "New run records": "Nové běžecké rekordy",
+  "Time in heart rate zones": "Čas v zónách tepové frekvence",
 }

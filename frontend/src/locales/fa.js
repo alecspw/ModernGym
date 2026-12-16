@@ -6215,4 +6215,15 @@ export default {
   "Next segment": "بخش بعدی",
   "Less incline": "شیب کمتر",
   "More incline": "شیب بیشتر",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "اسپلیت‌ها",
+  "Fastest": "سریع‌ترین",
+  "Average pace": "میانگین آهنگ",
+  "Average speed": "میانگین سرعت",
+  "{0} average": "میانگین {0}",
+  "Fastest {0}": "سریع‌ترین {0}",
+  "Longest run": "طولانی‌ترین دویدن",
+  "Best pace": "بهترین آهنگ",
+  "New run records": "رکوردهای جدید دویدن",
+  "Time in heart rate zones": "زمان در ناحیه‌های ضربان قلب",
 }

@@ -6328,4 +6328,15 @@ export default {
   "Next segment": "পরের সেগমেন্ট",
   "Less incline": "কম ঢাল",
   "More incline": "বেশি ঢাল",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "স্প্লিট",
+  "Fastest": "সবচেয়ে দ্রুত",
+  "Average pace": "গড় পেস",
+  "Average speed": "গড় গতি",
+  "{0} average": "গড় {0}",
+  "Fastest {0}": "সবচেয়ে দ্রুত {0}",
+  "Longest run": "দীর্ঘতম দৌড়",
+  "Best pace": "সেরা পেস",
+  "New run records": "নতুন দৌড়ের রেকর্ড",
+  "Time in heart rate zones": "হার্ট রেট জোনে সময়",
 }

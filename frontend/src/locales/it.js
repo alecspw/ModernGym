@@ -6259,4 +6259,15 @@ export default {
   "Next segment": "Tratto successivo",
   "Less incline": "Meno pendenza",
   "More incline": "Più pendenza",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Parziali",
+  "Fastest": "Più veloce",
+  "Average pace": "Passo medio",
+  "Average speed": "Velocità media",
+  "{0} average": "media {0}",
+  "Fastest {0}": "Più veloce {0}",
+  "Longest run": "Corsa più lunga",
+  "Best pace": "Miglior passo",
+  "New run records": "Nuovi record di corsa",
+  "Time in heart rate zones": "Tempo nelle zone cardio",
 }

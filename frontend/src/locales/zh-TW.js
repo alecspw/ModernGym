@@ -6242,4 +6242,15 @@ export default {
   "Next segment": "下一段",
   "Less incline": "減少坡度",
   "More incline": "增加坡度",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "分段",
+  "Fastest": "最快",
+  "Average pace": "平均配速",
+  "Average speed": "平均速度",
+  "{0} average": "平均 {0}",
+  "Fastest {0}": "最快 {0}",
+  "Longest run": "最長跑步",
+  "Best pace": "最佳配速",
+  "New run records": "新的跑步紀錄",
+  "Time in heart rate zones": "各心率區間時間",
 }

@@ -6296,4 +6296,15 @@ export default {
   "Next segment": "Nästa avsnitt",
   "Less incline": "Mindre lutning",
   "More incline": "Mer lutning",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Delsträckor",
+  "Fastest": "Snabbast",
+  "Average pace": "Genomsnittligt tempo",
+  "Average speed": "Medelhastighet",
+  "{0} average": "snitt {0}",
+  "Fastest {0}": "Snabbaste {0}",
+  "Longest run": "Längsta löpning",
+  "Best pace": "Bästa tempo",
+  "New run records": "Nya löprekord",
+  "Time in heart rate zones": "Tid i pulszoner",
 }

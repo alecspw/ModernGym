@@ -6252,4 +6252,15 @@ export default {
   "Next segment": "Következő szakasz",
   "Less incline": "Kisebb emelkedés",
   "More incline": "Nagyobb emelkedés",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Részidők",
+  "Fastest": "Leggyorsabb",
+  "Average pace": "Átlagtempó",
+  "Average speed": "Átlagsebesség",
+  "{0} average": "átlag {0}",
+  "Fastest {0}": "Leggyorsabb {0}",
+  "Longest run": "Leghosszabb futás",
+  "Best pace": "Legjobb tempó",
+  "New run records": "Új futórekordok",
+  "Time in heart rate zones": "Idő a pulzuszónákban",
 }

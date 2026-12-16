@@ -6249,4 +6249,15 @@ export default {
   "Next segment": "Sonraki bölüm",
   "Less incline": "Daha az eğim",
   "More incline": "Daha çok eğim",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Ara süreler",
+  "Fastest": "En hızlı",
+  "Average pace": "Ortalama tempo",
+  "Average speed": "Ortalama hız",
+  "{0} average": "ortalama {0}",
+  "Fastest {0}": "En hızlı {0}",
+  "Longest run": "En uzun koşu",
+  "Best pace": "En iyi tempo",
+  "New run records": "Yeni koşu rekorları",
+  "Time in heart rate zones": "Nabız bölgelerinde geçen süre",
 }

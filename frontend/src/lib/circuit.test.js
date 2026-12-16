@@ -3,7 +3,7 @@ import {
   cleanCircuit, defaultCircuit, circuitOf, setCircuit, roundsPerStation, stationsOf, stepAt, stepCount,
   startRun, tickRun, doneStep, skipStep, pauseRun, resumeRun, stopRun, leftOf, runStep, logStation,
   trimUnlogged, runResult, nextProgram, programAdvance, applyProgramAdvances, withoutAdvances, previousResult, compareResult, stationSuggestions, lockCues,
-  plannedLength, nextWorkAfter, PREP_SEC, RUNWALK, RUNWALK_WARM, rememberRegular, restoreRegular, adjustSeg, runStats, TREADMILL_PRESETS,
+  plannedLength, nextWorkAfter, PREP_SEC, RUNWALK, RUNWALK_WARM, rememberRegular, restoreRegular, adjustSeg, runStats, runRows, TREADMILL_PRESETS,
 } from './circuit.js'
 import { setSupersetMeta } from './superset-meta.js'
 import { cleanupSg } from './history.ts'
@@ -415,5 +415,12 @@ describe('treadmill segments', () => {
     const s = runStats(run, T0 + PREP_SEC * 1000 + 120_000)
     expect(s).toMatchObject({ sec: 120, speed: 9, incline: 1 })
     expect(s.km).toBeCloseTo(5 / 60 + 9 / 60, 3)
+  })
+})
+
+describe('runRows', () => {
+  it('turns the logged blocks into cardio rows and leaves the skipped ones out', () => {
+    const run = { log: [{ from: 0, to: 60_000, speed: 9, incline: 1 }, { from: 60_000, to: 90_000, speed: 5, skipped: true }, { from: 60_000, to: 180_000, speed: 6 }, { from: 0, to: 1, reps: 3 }] }
+    expect(runRows(run)).toEqual([{ min: 1, speed: 9, incline: 1, at: 60_000 }, { min: 2, speed: 6, incline: undefined, at: 180_000 }])
   })
 })

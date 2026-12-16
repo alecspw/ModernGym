@@ -6249,4 +6249,15 @@ export default {
   "Next segment": "다음 구간",
   "Less incline": "경사 낮추기",
   "More incline": "경사 높이기",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "구간 기록",
+  "Fastest": "가장 빠름",
+  "Average pace": "평균 페이스",
+  "Average speed": "평균 속도",
+  "{0} average": "평균 {0}",
+  "Fastest {0}": "최고 속도 {0}",
+  "Longest run": "최장 러닝",
+  "Best pace": "최고 페이스",
+  "New run records": "새 러닝 기록",
+  "Time in heart rate zones": "심박 구간별 시간",
 }

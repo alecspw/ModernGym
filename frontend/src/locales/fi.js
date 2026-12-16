@@ -6156,4 +6156,15 @@ export default {
   "Next segment": "Seuraava jakso",
   "Less incline": "Vähemmän kaltevuutta",
   "More incline": "Enemmän kaltevuutta",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Väliajat",
+  "Fastest": "Nopein",
+  "Average pace": "Keskivauhti",
+  "Average speed": "Keskinopeus",
+  "{0} average": "keskim. {0}",
+  "Fastest {0}": "Nopein {0}",
+  "Longest run": "Pisin juoksu",
+  "Best pace": "Paras vauhti",
+  "New run records": "Uudet juoksuennätykset",
+  "Time in heart rate zones": "Aika sykealueilla",
 }

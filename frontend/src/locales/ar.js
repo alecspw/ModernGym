@@ -6304,4 +6304,15 @@ export default {
   "Next segment": "المقطع التالي",
   "Less incline": "انحدار أقل",
   "More incline": "انحدار أكثر",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "الأجزاء",
+  "Fastest": "الأسرع",
+  "Average pace": "متوسط الوتيرة",
+  "Average speed": "متوسط السرعة",
+  "{0} average": "المتوسط {0}",
+  "Fastest {0}": "الأسرع {0}",
+  "Longest run": "أطول جري",
+  "Best pace": "أفضل وتيرة",
+  "New run records": "أرقام جري جديدة",
+  "Time in heart rate zones": "الوقت في مناطق معدل النبض",
 }

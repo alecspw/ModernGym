@@ -36,6 +36,7 @@ describe('TreadmillLive', () => {
     expect(text).toContain('10 km/h')
     expect(text).toContain('2%')
     expect(text).toContain('6:00 /km')
+    expect(text).toContain('6:00 /km average')
     expect(text).toContain('150')
     expect(text).toContain('Zone 4')
     expect(box.querySelector('[role="timer"]')).not.toBe(null)

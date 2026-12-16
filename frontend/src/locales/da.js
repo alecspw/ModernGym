@@ -6189,4 +6189,15 @@ export default {
   "Next segment": "Næste afsnit",
   "Less incline": "Mindre stigning",
   "More incline": "Mere stigning",
+  // --- Treadmill run result: splits, records, zones ---
+  "Splits": "Splits",
+  "Fastest": "Hurtigst",
+  "Average pace": "Gennemsnitlig pace",
+  "Average speed": "Gennemsnitlig hastighed",
+  "{0} average": "{0} i snit",
+  "Fastest {0}": "Hurtigste {0}",
+  "Longest run": "Længste løb",
+  "Best pace": "Bedste pace",
+  "New run records": "Nye løberekorder",
+  "Time in heart rate zones": "Tid i pulszoner",
 }

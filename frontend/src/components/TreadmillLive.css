@@ -21,3 +21,4 @@
   background:linear-gradient(var(--glass-tint),var(--glass-tint)) padding-box,var(--glass-rim) border-box;
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-shadow)}
 .tl-ctrl .cp-side{background:transparent;text-shadow:var(--glass-text-shadow)}
+.tl-avg{font-size:var(--fs-footnote);font-weight:500;color:var(--label-dim)}
