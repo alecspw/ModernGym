@@ -1012,7 +1012,7 @@ export function nextPrescription(S: State, cfg: ExerciseCfg, routine?: Routine |
   // never asked for (#1964). Less help is harder on an
   // assistance machine.
   const asked = Number(last.target?.weight)
-  const offPlan = asked > 0 && (assisted ? w < asked - 1e-9 : w > asked + 1e-9)
+  const offPlan = asked > 0 && last.low! < last.goal! && (assisted ? w < asked - 1e-9 : w > asked + 1e-9)
   return { policy, kind: 'hold', weight: offPlan ? asked : w, why: ['Missed reps last time. Same weight again ({0} of {1} to go).', deloadAt - stalls, deloadAt] }
 }
 
