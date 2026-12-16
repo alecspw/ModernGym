@@ -6,7 +6,6 @@ import { backupDue } from './auto-backup.js'
 import { DEMO } from './demo.js'
 import { t } from './i18n.js'
 import { todayISO } from './format.ts'
-import { useUI } from '../store/useUI.js'
 
 // Device-local on purpose: S syncs, and a copy made on one device says nothing about another.
 const KEY = 'gym_last_backup_at'
@@ -34,7 +33,8 @@ export function runBackupIfDue(getS, now = Date.now()) {
   if (MOBILE) { backupNow(S); return }
   if (now - (read(NUDGED) || 0) < 86400000) return   // asked today already
   try { localStorage.setItem(NUDGED, String(now)) } catch (e) { /* private mode */ }
-  useUI.getState().toast(t('Time for a backup of your data.'), { action: t('Download backup'), onAction: () => downloadBackup(getS()) })
+  // lazy: a static import closes the cycle useStore -> backup-schedule -> useUI -> useStore
+  import('../store/useUI.js').then(({ useUI }) => useUI.getState().toast(t('Time for a backup of your data.'), { action: t('Download backup'), onAction: () => downloadBackup(getS()) })).catch(() => {})
 }
 
 export function initBackupSchedule(getS) {
