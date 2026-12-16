@@ -323,6 +323,8 @@ button,.chip,.tile,.item,.wday,.cal-d,.swatch,.hm-c,.lrow,.seg button,.stp butto
 }
 
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* Home from the local copy while boot asks the server: a touch dimmer until it has answered. */
+.narrow[aria-busy="true"]{opacity:.88;transition:opacity .3s ease}
 
 /* A glyph (components/Glyph.jsx): openGym's icon by default, the system emoji with Settings →
    Icons on Emoji (data-icons on <html>, set by App.jsx). Both sit in the page, one shows. */
