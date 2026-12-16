@@ -74,7 +74,15 @@ final class OpenGymUITests: XCTestCase {
         if skip.exists && skip.isHittable { skip.tap() }
     }
 
+    /** First-run setup (components/FirstRun): a modal dialog on an empty profile; Skip leaves it. */
+    private func skipFirstRun() {
+        guard app.staticTexts["Your basics"].waitForExistence(timeout: 4) else { return }
+        let skip = app.buttons["Skip"].firstMatch
+        if skip.exists && skip.isHittable { skip.tap() }
+    }
+
     private func homeShows(_ timeout: TimeInterval) -> Bool {
+        skipFirstRun()
         if app.buttons["Log"].firstMatch.waitForExistence(timeout: timeout) { return true }
         skipTour()
         return app.buttons["Log"].firstMatch.waitForExistence(timeout: 5)
@@ -82,7 +90,7 @@ final class OpenGymUITests: XCTestCase {
 
     private func chooseLocal() {
         if homeShows(45) { return }   // chosen in an earlier test
-        let local = app.buttons["Use on this device"]
+        let local = app.buttons["Start on this device"]
         XCTAssertTrue(local.waitForExistence(timeout: 60), "the onboarding choice did not show up")
         for _ in 0..<5 {
             if systemAlertUp() { allowSystemAlert(within: 20) }
@@ -227,10 +235,10 @@ final class OpenGymUITests: XCTestCase {
         let finish = app.buttons["Finish"]
         let resume = app.buttons["Resume"]
         let home = app.buttons["Log"].firstMatch
-        let local = app.buttons["Use on this device"]
+        let local = app.buttons["Start on this device"]
         // One query for any of the four, waited on, rather than four polled every second: on a busy
         // simulator each poll is a whole snapshot of the app, and they ran past XCTest's limit (CI 10-13).
-        let anyScreen = app.buttons.matching(NSPredicate(format: "label IN %@", ["Finish", "Resume", "Log", "Use on this device"])).firstMatch
+        let anyScreen = app.buttons.matching(NSPredicate(format: "label IN %@", ["Finish", "Resume", "Log", "Start on this device"])).firstMatch
         XCTAssertTrue(anyScreen.waitForExistence(timeout: 120), "the app never showed a screen")
         if local.exists { chooseLocal() }
         if !finish.exists && resume.exists { resume.tap() }
