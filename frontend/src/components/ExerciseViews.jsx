@@ -66,7 +66,13 @@ function livePlates(live, id) {
 // Movement (3D figure) | Muscles (body map) in one fixed box, crossfaded. Both stay mounted, so
 // going back is instant and the figure keeps its angle. An exercise with no figure (your own, or
 // one the classifier does not know) keeps its picture, as does a device without WebGL.
-export default function ExerciseViews({ ex, ...media }) {
+// The figure's size in the detail sheet: compact by default (it leaves room for the rest of the sheet),
+// the expand button grows it; the choice is remembered per device.
+const BIG_KEY = 'gym_ex_fig_big'
+const readBig = () => { try { return localStorage.getItem(BIG_KEY) === '1' } catch { return false } }
+
+// peek: just the moving figure (the long-press quick look), without the Movement | Muscles switch or resize.
+export default function ExerciseViews({ ex, peek = false, ...media }) {
   const id = !ex || ex.missing || isCustomEx(ex) ? null : ex.id
   const [got, setGot] = useState({ id: null, spec: undefined })
   const [failed, setFailed] = useState(false)
@@ -75,6 +81,8 @@ export default function ExerciseViews({ ex, ...media }) {
   // in a live workout the figure lifts at the tempo of this exercise's next set
   const tempo = useMemo(() => { const e = id && live?.active?.entries?.find(x => x?.id === id); return e ? tempoOf(e.target, e.sets?.find(x => !x.done)) : null }, [live, id])
   const view = useUI(s => s.exView)
+  const [big, setBig] = useState(readBig)
+  const flipBig = () => setBig(b => { try { localStorage.setItem(BIG_KEY, b ? '0' : '1') } catch { /* private mode */ } return !b })
   const setView = useUI(s => s.setExView)
   useEffect(() => {
     let dead = false
@@ -83,12 +91,18 @@ export default function ExerciseViews({ ex, ...media }) {
   }, [id])
   const spec = got.id === id ? got.spec : null
   if (!spec || failed) return <Media ex={ex} {...media} />
-  return <div className="figbox">
+  if (peek) return <div className="fig-stage peek-stage">
+    <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} onError={() => setFailed(true)} />
+  </div>
+  return <div className={'figbox' + (!big && view === 'move' ? ' compact' : '')}>
     <Segmented className="fig-seg" value={view} onChange={setView}
       options={[{ value: 'move', label: t('Movement') }, { value: 'muscles', label: t('Muscles') }]} />
     <div className="fig-stage">
       <div className={'fig-layer' + (view === 'move' ? ' on' : '')} aria-hidden={view !== 'move' ? 'true' : undefined} inert={view !== 'move'}>
         <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} active={view === 'move'} onError={() => setFailed(true)} />
+        <button type="button" className="fig-size" aria-expanded={big} aria-label={big ? t('Show less') : t('Expand')} onClick={flipBig}>
+          <Icon name={big ? 'minimize' : 'expand'} />
+        </button>
       </div>
       <div className={'fig-layer' + (view === 'muscles' ? ' on' : '')} aria-hidden={view !== 'muscles' ? 'true' : undefined} inert={view !== 'muscles'}>
         <TurningBodyMap ex={ex} />

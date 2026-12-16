@@ -320,9 +320,10 @@ function leverMachine(params, { S, E, dir, R, base, seat, eL, hubX = 0.5, out = 
   for (const sx of [1, -1]) frame.push(['rod', { a: [sx * (hubX + 0.06), 0.03, lp.P[1]], c: [sx * (hubX + 0.06), lp.P[0], lp.P[1]], r: 0.035 }],
     ['rod', { a: [sx * (hubX - 0.03), lp.P[0], lp.P[1]], c: [sx * (hubX + 0.09), lp.P[0], lp.P[1]], r: 0.06, k: 'dark' }]);
   if (floorBar) frame.push(['box', { h: 0.05, w: 2 * hubX + 0.25, d: 0.1, z: lp.P[1], k: 'frame' }]);
-  const tz = Math.min(lp.P[1], S[2]) - 0.55;
+  // the weight stack is part of the machine: just behind the seat back, off-centre so it shows past the body
+  const sx = -0.3, tz = -0.55;
   return { keys: arc(f, { ecc }), frames: { hL: 'w', hR: 'w' }, held, lines, cam,
-    props: [seat, ...frame, ['stackTower', { x: -0.62, z: tz, h: 1.3, face: 1 }], ...props], stacks: [{ pulley: S, at: [-0.62, tz + STACK_OFF], top: 1.3, to: 'handL' }] };
+    props: [seat, ...frame, ['stackTower', { x: sx, z: tz, h: 1.3, face: 1 }], ...props], stacks: [{ pulley: S, at: [sx, tz + STACK_OFF], top: 1.3, to: 'handL' }] };
 }
 const MSEAT = { ...SEAT, fL: [0.15, 0.075, 0.4] }, msh = chestW(MSEAT, SH);
 function chestPress(params) {
@@ -478,7 +479,7 @@ export const PATTERNS = {
     const seat = onBench(0.52, -0.1, 78);
     const f = (s) => ({ ...seat, ...leg(102, lerp(88, 8, s)), ground: 0, hL: [0.3, -0.22, 0.1], eL: [0.3, 0, -1] });
     return { keys: arc(f, { ecc: 'BA' }), frames: { fL: 'p', fR: 'p' }, cam: { az: 70 },
-      props: [['bench', { y: 0.52, pz: -0.1, back: 78, z1: 0.3, len: 0.62, w: 0.4 }], ['column', { x: -0.52, z: -0.05, h: 1.0 }]],
+      props: [['bench', { y: 0.52, pz: -0.1, back: 78, z1: 0.3, len: 0.62, w: 0.4 }], ['column', { x: -0.4, z: -0.12, h: 1.0 }]],
       held: [{ name: 'pad', node: 'shinL', off: [-0.1, 0.06, 0.1] }], lines: [{ kind: 'lever', from: 'kneeL', fromOff: [0.17, 0, 0], along: 'shinL', len: 0.31 }] };
   },
 
@@ -488,7 +489,7 @@ export const PATTERNS = {
       const seat = onBench(0.52, -0.1, 78);
       const f = (s) => ({ ...seat, ...leg(102, lerp(8, 100, s)), ground: 0, hL: [0.3, -0.22, 0.1], eL: [0.3, 0, -1] });
       return { keys: arc(f, { ecc: 'BA' }), frames: { fL: 'p', fR: 'p' }, cam: { az: 70 },
-        props: [['bench', { y: 0.52, pz: -0.1, back: 78, z1: 0.3, len: 0.62, w: 0.4 }], ['column', { x: -0.52, z: -0.05, h: 1.0 }]],
+        props: [['bench', { y: 0.52, pz: -0.1, back: 78, z1: 0.3, len: 0.62, w: 0.4 }], ['column', { x: -0.4, z: -0.12, h: 1.0 }]],
         held: [{ name: 'pad', node: 'shinL', off: [-0.1, 0.06, -0.1] }], lines: [{ kind: 'lever', from: 'kneeL', fromOff: [0.17, 0, 0], along: 'shinL', len: 0.31 }] };
     }
     const y = 0.5; // prone on a bench, knees just past its end
@@ -549,8 +550,8 @@ export const PATTERNS = {
       const r = upper(params, (s) => arm(90, lerp(82, 8, s), 20, IN), { ecc: 'BA', kind: 'machine' }), sh = chestW(SEAT, SH), top = sh[1] + 0.55, hz = sh[2] - 0.02;
       for (const [n, sx] of [['handL', 1], ['handR', -1]]) r.lines.push({ kind: 'lever', from: [sx * 0.27, top, hz], to: n, toOff: [0, 0.55, 0] }, { kind: 'lever', from: n, fromOff: [0, 0.55, 0], to: n, toOff: [0, 0.05, 0] });
       r.props.push(['rod', { a: [0, 0.03, hz - 0.3], c: [0, top + 0.05, hz - 0.3], r: 0.045 }], ['rod', { a: [0, top + 0.05, hz - 0.3], c: [0, top, hz], r: 0.035 }], ['rod', { a: [-0.3, top, hz], c: [0.3, top, hz], r: 0.035 }],
-        ['stackTower', { x: -0.6, z: hz - 0.45, h: 1.3 }]);
-      r.stacks = [{ pulley: chestW(SEAT, arm(90, 82, 20, IN).hL), at: [-0.6, hz - 0.45 + STACK_OFF], top: 1.3, to: 'handL' }];
+        ['stackTower', { x: -0.16, z: hz - 0.44, h: 1.3 }]); // stack right behind the centre post
+      r.stacks = [{ pulley: chestW(SEAT, arm(90, 82, 20, IN).hL), at: [-0.16, hz - 0.44 + STACK_OFF], top: 1.3, to: 'handL' }];
       return r;
     }
     if (params.variant === 'low' && (k === 'cable' || k === 'band')) // low fly: from low and wide up to meet in front of the upper chest

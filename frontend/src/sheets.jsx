@@ -1694,6 +1694,47 @@ function ExerciseDetail({ ex, close }) {
 }
 export const exerciseDetailSheet = ex => ui().openSheet(close => <ExerciseDetail ex={ex} close={close} />)
 
+// Long press (or right-click) on an exercise row: a quick look, the figure moving with the name and its
+// equipment and muscle chips, and the main actions, without leaving the list.
+function ExercisePeek({ ex, close, onAdd }) {
+  const tags = detailTags(ex).filter(tg => !tg.other).slice(0, 4)
+  return <div className="peek">
+    <div className="peek-card">
+      <ExerciseViews ex={ex} peek />
+      <div className="row between" style={{ gap: 8, alignItems: 'flex-start', marginTop: 10 }}>
+        <h3 className={'exdetail-name ' + exerciseNameClass(ex)}>{exerciseNameFor(ex)}</h3>
+        <FavButton id={ex.id} />
+      </div>
+      <div className="peek-chips">{tags.map(tg => <span key={tg.key} className={'tag' + (tg.acc ? ' acc' : '')}>{tg.icon && <Icon name={tg.icon} />}{tg.label}</span>)}</div>
+    </div>
+    <div className="peek-menu">
+      {onAdd && <Button variant="primary" icon="plus" onClick={() => { close(); onAdd() }}>{t('Add')}</Button>}
+      <Button icon="info" onClick={() => { close(); exerciseDetailSheet(ex) }}>{t('Details')}</Button>
+      <Button icon="plusCircle" onClick={() => { close(); addToRoutineSheet(ex) }}>{t('Add to my plan')}</Button>
+    </div>
+  </div>
+}
+export const exercisePeekSheet = (ex, onAdd) => ui().openSheet(close => <ExercisePeek ex={ex} close={close} onAdd={onAdd} />)
+
+// Hold ~0.45 s (or right-click) to open the quick look. Moving the finger (a scroll) cancels it, and the tap
+// that ends a hold does not also open the row: consumed() says so once.
+export function useHoldToPeek(open) {
+  const s = useRef({ t: 0, x: 0, y: 0, fired: false })
+  const cancel = () => clearTimeout(s.current.t)
+  const bind = e => ({
+    onPointerDown: ev => {
+      if (ev.button > 0) return
+      Object.assign(s.current, { x: ev.clientX, y: ev.clientY, fired: false }); cancel()
+      s.current.t = setTimeout(() => { s.current.fired = true; try { vibrate(12) } catch { /* no buzzer */ } open(e) }, 450)
+    },
+    onPointerMove: ev => { if (Math.hypot(ev.clientX - s.current.x, ev.clientY - s.current.y) > 10) cancel() },
+    onPointerUp: cancel, onPointerCancel: cancel, onPointerLeave: cancel,
+    onContextMenu: ev => { ev.preventDefault(); cancel(); s.current.fired = true; open(e) },
+  })
+  const consumed = () => { const f = s.current.fired; s.current.fired = false; return f }
+  return [bind, consumed]
+}
+
 /** A copy of `ex` among your own exercises (lib/exercise-copy.ts), then its edit form to name it. */
 export function duplicateExercise(ex) {
   const copy = exerciseCopy(S(), ex, exerciseNameText(ex))
@@ -2169,12 +2210,13 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
   // results once you have scrolled to their end, so a search almost never ends on nothing.
   // Worked out a beat behind the typing (useDeferredValue): the list itself never waits for it.
   const qLate = useDeferredValue(q)
+  const [holdBind, holdUsed] = useHoldToPeek(e => exercisePeekSheet(e, () => onPick(e, true)))
   const similar = q.trim() && qLate === q && !special && f.length <= shown
     ? similarExercises((profile && !showAll ? all.filter(e => exAvailable(gymS, e)) : all).filter(e => bp === SAME || !bp || e.bp === bp), q, f, f.length ? 12 : 30)
     : []
   // The name opens the config sheet, stretched over the row; the quick add is its sibling (card dismiss pass).
   const pickRow = e => <div key={e.id} className="item tap-host">
-        <Thumb ex={e} /><button type="button" className="grow item-open tap-main" onClick={() => onPick(e)}><span className={`tt ${exerciseNameClass(e)}`}>{isFav(st, e.id) && <Icon name="starFill" className="fav-star" />}{exerciseNameFor(e)}</span><span className="ss capitalize">{t(MUSCLE_NAME[e.tg] || e.tg || e.bp)} · {t(e.eq)}</span></button>
+        <Thumb ex={e} /><button type="button" className="grow item-open tap-main" data-peek {...holdBind(e)} onClick={() => { if (!holdUsed()) onPick(e) }}><span className={`tt ${exerciseNameClass(e)}`}>{isFav(st, e.id) && <Icon name="starFill" className="fav-star" />}{exerciseNameFor(e)}</span><span className="ss capitalize">{t(MUSCLE_NAME[e.tg] || e.tg || e.bp)} · {t(e.eq)}</span></button>
         {/* Accent tag = already in a routine/log ("Chosen"); the yellow star by the name = favourite. */}
         {usage[e.id] && <span className="tag acc"><Icon name="starFill" /></span>}
         {/* "Not at my gym" (#923): takes this machine out of the gym the list is filtered for. */}

@@ -1566,9 +1566,19 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .figbox{margin-bottom:12px}
 .fig-seg{margin-bottom:8px}
 .fig-stage{position:relative;height:320px;border-radius:var(--r-lg);overflow:hidden;background:#fff}
+.figbox.compact .fig-stage{height:190px}
+.fig-stage{transition:height 280ms var(--ease)}
+.fig-size{position:absolute;inset-inline-end:8px;top:8px;z-index:2;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#3a3f47;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+/* long-press quick look (sheets.jsx ExercisePeek) */
+[data-peek]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.peek-card{border-radius:var(--r-lg);overflow:hidden}
+.peek-stage{height:300px}
+.peek-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.peek-menu{display:flex;flex-direction:column;gap:8px}
+@media (prefers-reduced-motion:reduce){.fig-stage{transition:none}}
 .fig-layer{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 200ms var(--ease),visibility 0s linear 200ms}
 .fig-layer.on{opacity:1;visibility:visible;transition-delay:0s}
-.fig3d{width:100%;height:100%;cursor:grab;background:radial-gradient(120% 90% at 15% 0%,#d6e6fb 0%,#f4f8fd 45%,#fff 75%)}
+.fig3d{width:100%;height:100%;cursor:grab;background:radial-gradient(120% 90% at 15% 0%,#d6e6fb 0%,#f4f8fd 45%,#fff 75%);background:radial-gradient(46% 38% at 50% 62%,color-mix(in srgb,var(--acc) 20%,transparent) 0%,transparent 100%),radial-gradient(120% 90% at 15% 0%,#d6e6fb 0%,#f4f8fd 45%,#fff 75%)}
 .fig3d:active{cursor:grabbing}
 .fig-flip{position:relative;width:100%;height:100%;perspective:900px;touch-action:pan-y;cursor:pointer;background:var(--surface-2)}
 .fig-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 450ms cubic-bezier(.4,0,.2,1)}
