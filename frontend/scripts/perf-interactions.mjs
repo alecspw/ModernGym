@@ -30,6 +30,8 @@ for (let r = 0; r < RUNS; r++) {
   else {
     await p.getByRole('button', { name: 'Choose a different workout' }).first().click()
     await p.getByText('Push Day').first().click()
+    // With a weigh-in already logged today the preview sheet opens instead.
+    await p.getByRole('button', { name: /^Start Push Day/ }).click({ timeout: 3000 }).catch(() => {})
   }
   // The weigh-in prompt only shows in some states; skip it when absent.
   await p.getByRole('button', { name: 'Start without weighing in' }).click({ timeout: 3000 }).catch(() => {})
