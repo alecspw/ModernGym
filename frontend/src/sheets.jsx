@@ -5103,6 +5103,10 @@ function routineChangeLine(st, c) {
   if (c.kind === 'add') return t('Add {0}', exNameOf(c.id))
   if (c.kind === 'order') return t('Do them in today’s order')
   if (c.kind === 'sets') return t('{0}: {1} → {2} sets', exNameOf(c.id), c.from, c.to)
+  if (c.kind === 'rest') {
+    const r = v => (v == null ? t('Default') : v === 0 ? t('No timer') : fmtRest(v))
+    return t('{0}: {1} → {2}', exNameOf(c.id) + ' · ' + t('Rest'), r(c.from), r(c.to))
+  }
   if (c.kind === 'weight') {
     const w = v => fmtNum(shownWeight(st, c.id, v)) + ' ' + exUnitOf(st, c.id)
     return t('{0}: {1} → {2}', exNameOf(c.id), w(c.from), w(c.to))

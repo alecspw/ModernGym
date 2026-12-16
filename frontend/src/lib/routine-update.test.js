@@ -157,7 +157,7 @@ describe('updatedRoutineEx: writing what was kept', () => {
   ])
   const entries = () => [
     entry('0043', three()),
-    entry('0025', [...three(), row(60, 8)], { target: { sets: 3, reps: 8 } }),
+    entry('0025', [...three(), row(60, 8)], { target: { sets: 3, reps: 8, restSec: 120 } }),
     entry('0334', three()),
     entry('0700', three()),
   ]
@@ -228,7 +228,7 @@ describe('updatedRoutineEx: writing what was kept', () => {
 
   it('refuses a routine edited since the offer was read, or deleted', () => {
     const r = routine([slot('0025')])
-    const offer = offerFor(r, [entry('0025', [...three(), row(60, 8)], { target: { sets: 3, reps: 8 } })])
+    const offer = offerFor(r, [entry('0025', [...three(), row(60, 8)], { target: { sets: 3, reps: 8, restSec: 120 } })])
     expect(offer.base).toBe(routineBase(r))
     const edited = clone(r)
     edited.ex[0].note = 'from the tablet'
@@ -240,7 +240,7 @@ describe('updatedRoutineEx: writing what was kept', () => {
 
   it('applyRoutineOffer writes the routine and says what it applied; twice is a no-op', () => {
     const r = routine([slot('0025')])
-    const offer = offerFor(r, [entry('0025', [...three(), row(60, 8)], { target: { sets: 3, reps: 8 } })])
+    const offer = offerFor(r, [entry('0025', [...three(), row(60, 8)], { target: { sets: 3, reps: 8, restSec: 120 } })])
     expect(applyRoutineOffer(r, offer, ['sets:0'], { swapSlot })).toMatchObject([{ kind: 'sets', to: 4 }])
     expect(r.ex[0].sets).toBe(4)
     expect(applyRoutineOffer(r, offer, ['sets:0'], { swapSlot })).toBeNull()
@@ -278,5 +278,28 @@ describe('routineOffers: rest-pause', () => {
     const r = routine([slot('0025')])
     const e = entry('0025', [rpRow], { target: { sets: 2, reps: 8, intensifier: rp }, planned: { sets: 2, reps: 8 } })
     expect(offerFor(r, [e]).changes).toContainEqual({ key: 'sets:0', kind: 'sets', at: 0, id: '0025', from: 3, to: 2 })
+  })
+})
+
+describe('a rest picked in the session (#2057)', () => {
+  const r = routine([slot('0025')])
+  const withTarget = t => entry('0025', three(), { target: { sets: 3, reps: 8, ...t } })
+  it('is offered from the exercise sheet and written to the slot', () => {
+    const offer = offerFor(r, [withTarget({ restSec: 150 })])
+    expect(offer.changes).toEqual([{ key: 'rest:0', kind: 'rest', at: 0, id: '0025', from: null, to: 150 }])
+    expect(updatedRoutineEx(r, offer, ['rest:0'], { swapSlot: s => s })[0]).toMatchObject({ restSec: 150 })
+    expect(offerFor(r, [withTarget({ restOff: true })]).changes[0]).toMatchObject({ to: 0 })
+  })
+  it('is offered when every work set got the same pick from its menu, not for one set', () => {
+    expect(offerFor(r, [entry('0025', three().map(s => ({ ...s, restSec: 120 })))]).changes[0]).toMatchObject({ kind: 'rest', to: 120 })
+    const one = three(); one[1].restSec = 120
+    expect(offerFor(r, [entry('0025', one)])).toBeUndefined()
+  })
+  it('going back to the default clears the slot', () => {
+    const rr = routine([slot('0025', { restSec: 90 })])
+    const offer = offerFor(rr, [withTarget({})])
+    expect(offer.changes[0]).toMatchObject({ from: 90, to: null })
+    const ex = updatedRoutineEx(rr, offer, ['rest:0'], { swapSlot: s => s })[0]
+    expect(ex.restSec).toBeUndefined()
   })
 })

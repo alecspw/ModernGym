@@ -43,7 +43,9 @@ export interface OrderChange extends Base { kind: 'order' }
 export interface SetsChange extends Base { kind: 'sets'; at: number; id: string; from: number; to: number }
 export interface RepsChange extends Base { kind: 'reps'; at: number; id: string; from: RepsPlan; to: RepsPlan }
 export interface WeightChange extends Base { kind: 'weight'; at: number; id: string; from: number; to: number }
-export type RoutineChange = AddChange | RemoveChange | SwapChange | OrderChange | SetsChange | RepsChange | WeightChange
+/** The rest after each set: null is the profile's default, 0 is no timer (#2057). */
+export interface RestChange extends Base { kind: 'rest'; at: number; id: string; from: number | null; to: number | null }
+export type RoutineChange = AddChange | RemoveChange | SwapChange | OrderChange | SetsChange | RepsChange | WeightChange | RestChange
 
 export interface RoutineOffer {
   routineId: string
@@ -164,6 +166,24 @@ function numberChanges(slot: RoutineSlot, e: Entry, at: number, routine: Routine
   return out
 }
 
+// The rest an exercise (or slot) asks for: null is the default, 0 no timer.
+const restOf = (x: Record<string, unknown> | null): number | null => (x?.restOff === true ? 0 : num(x?.restSec) > 0 ? Math.round(num(x?.restSec)) : null)
+
+/**
+ * The rest picked in the session: from the exercise's settings sheet (its target), or one pick on
+ * every work set from the set menu (#609). One set's own pick is that set's alone and no plan.
+ */
+function restChange(slot: RoutineSlot, e: Entry, at: number): RoutineChange[] {
+  const was = restOf(slot as unknown as Record<string, unknown>)
+  // A density rule (shorter rests) moves the target's rest itself: that is its prescription, not an edit.
+  let to = num(obj(e.plan)?.rest) > 0 ? was : restOf(obj(e.target))
+  if (to === was) {
+    const own = (e.sets || []).filter(r => !isWarmupRow(r)).map(r => (typeof r.restSec === 'number' && r.restSec >= 0 ? Math.round(r.restSec) : null))
+    if (own.length && own.every(x => x != null && x === own[0])) to = own[0]!
+  }
+  return to === was ? [] : [{ key: `rest:${at}`, kind: 'rest', at, id: slot.id, from: was, to: to === 0 ? 0 : to }]
+}
+
 /**
  * What a finishing session would change in each routine it was started from, read before the
  * session is gone (finishing clears `active`). One offer per routine with something to change.
@@ -213,6 +233,7 @@ export function routineOffers(active: { entries?: Entry[]; routineIds?: string[]
       if (!done(e)) return
       if (e.id !== slot.id) { changes.push({ key: `swap:${j}`, kind: 'swap', at: j, from: slot.id, to: e.id }); return }
       numbers.push(...numberChanges(slot, e, j, routine, ctx))
+      if (!e.sessionTarget) numbers.push(...restChange(slot, e, j))
     })
     // An exercise added with work done, once, and only one the routine does not have yet (a
     // replacement put in beside logged sets of the old one is one of these too).
@@ -282,6 +303,12 @@ export function updatedRoutineEx(routine: Routine | null | undefined, offer: Rou
     else if (c.kind === 'swap') items[c.at]!.cfg = swapSlot(items[c.at]!.cfg, c.to)
     else if (c.kind === 'sets') items[c.at]!.cfg.sets = c.to
     else if (c.kind === 'weight') items[c.at]!.cfg.weight = c.to
+    else if (c.kind === 'rest') {
+      const cfg = items[c.at]!.cfg
+      delete cfg.restSec; delete cfg.restOff
+      if (c.to === 0) cfg.restOff = true
+      else if (c.to != null) cfg.restSec = c.to
+    }
     else if (c.kind === 'reps') {
       const cfg = items[c.at]!.cfg
       for (const k of ['reps', 'repsMin', 'sec', 'm'] as const) {
