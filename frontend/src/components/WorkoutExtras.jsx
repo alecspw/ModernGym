@@ -11,6 +11,8 @@ import { StackBar } from './StatBars.jsx'
 import { prText } from './RunSummary.jsx'
 import './RunSummary.css'
 
+const fastest = splits => (splits.length > 1 ? splits.indexOf(Math.min(...splits)) : -1)
+
 export default function WorkoutExtras({ w, st }) {
   const unit = distUnitOf(st)
   const holds = holdPrs(st, w.entries || [], { skipId: w.id })
@@ -23,7 +25,7 @@ export default function WorkoutExtras({ w, st }) {
   return <div style={{ textAlign: 'start', marginBottom: 12 }} data-wx>
     {holds.map(p => <div key={p.exId} className="small accent" data-fin-hold>{t('New hold record:')} {EXIDX[p.exId] ? exerciseNameFor(EXIDX[p.exId]) : p.exId} {fmtClock(p.sec)}</div>)}
     {prs.map(p => { const [name, v] = prText(p, unit); return <div key={p.kind} className="small accent" data-fin-run-pr>{name} · {v}</div> })}
-    {runs.map((splits, k) => <ol key={k} className="rs-splits" data-fin-splits aria-label={t('Splits')}>{splits.map((s, i) => <li key={i}><span className="rs-n cp-num">{i + 1}</span><span className="cp-num">{fmtClock(s)}</span></li>)}</ol>)}
+    {runs.map((splits, k) => <ol key={k} className="rs-splits" data-fin-splits aria-label={t('Splits')}>{splits.map((s, i) => <li key={i} className={i === fastest(splits) ? 'is-fastest' : ''}><span className="rs-n cp-num">{i + 1}</span><span className="cp-num">{fmtClock(s)}</span>{i === fastest(splits) && <span className="rs-tag">{t('Fastest')}</span>}</li>)}</ol>)}
     {zoneTotal > 0 && <div data-fin-hrzones>
       <h4 className="sec">{t('Time in heart rate zones')}</h4>
       <StackBar parts={parts} ariaLabel={t('Time in heart rate zones')} fmtValue={p => (p.n ? fmtClock(p.n) + ' · ' + Math.round(p.share * 100) + '%' : '–')} />

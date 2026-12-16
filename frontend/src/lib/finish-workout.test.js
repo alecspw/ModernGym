@@ -490,3 +490,12 @@ describe('the zone a workout was finished in (#1594)', () => {
     expect(deviceZone()).toBe(Intl.DateTimeFormat().resolvedOptions().timeZone)
   })
 })
+
+describe('live heart-rate zones', () => {
+  it('keeps the zone seconds counted live as hrZones, and none without', () => {
+    const base = { id: 'a', d: '2026-09-18', start: 1000, entries: [{ id: 'row', sets: [{ done: true, w: 50, r: 8 }] }] }
+    expect(buildCompletedWorkout({ ...base, liveZones: [0, 60, 120, 0, 0] }, { end: 2000, prs: [] }).hrZones).toEqual([0, 60, 120, 0, 0])
+    expect(buildCompletedWorkout({ ...base, liveZones: [0, 0, 0, 0, 0] }, { end: 2000, prs: [] }).hrZones).toBeUndefined()
+    expect(buildCompletedWorkout(base, { end: 2000, prs: [] }).hrZones).toBeUndefined()
+  })
+})

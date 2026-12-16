@@ -18,7 +18,7 @@ import { cueWords, segLine } from '../lib/circuit-copy.js'
 import { cueCrossed } from '../lib/countdown-cues.ts'
 import { cueTone, sayCount } from '../lib/cue-tone.js'
 import { speedUnitOf } from '../lib/speed.js'
-import { addZoneSample } from '../lib/hr-zones.ts'
+import { addZoneSample, zoneSecondsOf } from '../lib/hr-zones.ts'
 import { liveHeartRate } from '../lib/phone-workout.js'
 import { supersetMeta } from '../lib/superset-meta.js'
 import { modeOf, supersetUnits } from '../lib/history.ts'
@@ -303,6 +303,9 @@ export const useCircuit = create((set, get) => ({
       const rid = run.cfg.program === 'runwalk' ? A.entries[run.unit[0]]?.rid || A.routineId || (A.routineIds || [])[0] : null
       const r = rid != null ? (s.routines || []).find(x => x.id === rid) : null
       const advance = r ? programAdvance(run.cfg, result, rid) : null
+      // Zone seconds counted live, kept for the saved workout (lib/finish-workout.ts) until Health sends its own.
+      const zs = zoneSecondsOf(run.hr)
+      if (zs.some(v => v > 0)) A.liveZones = zs.map((v, i) => v + (Number(A.liveZones?.[i]) || 0))
       A.circuits = [...(Array.isArray(A.circuits) ? A.circuits : []), { ...result, at: run.endedAt, ...(advance ? { advance } : {}) }]
     })
     set({ ask: null, result })

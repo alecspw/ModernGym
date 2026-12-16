@@ -4534,6 +4534,9 @@ export const PT_BR_OVERRIDES = {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Não está em uso numa tela de celular. Um celular dobrável muda quando você abre.",
   "Not in use here: this window is too narrow.": "Não está em uso aqui: esta janela é estreita demais.",
   "In use on this screen.": "Em uso nesta tela.",
+  "Stopwatch and timer": "Cronômetro e temporizador",
+  "Stopwatch": "Cronômetro",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "No app web o aviso toca por cima da sua música; os apps de celular baixam o volume dela por um instante.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

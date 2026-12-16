@@ -110,6 +110,7 @@ describe('finish summary extras', () => {
     expect(x.querySelector('[data-fin-run-pr]')).not.toBeNull()
     expect(x.querySelectorAll('[data-fin-splits] li').length).toBe(5)
     expect(x.querySelector('[data-fin-hrzones]')).not.toBeNull()
+    expect(x.querySelectorAll('.rs-tag').length).toBe(1)
   })
 
   it('shows none of it for a plain lift', async () => {

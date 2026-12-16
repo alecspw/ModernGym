@@ -226,6 +226,8 @@ export interface FinishActive extends Workout {
   /** Renamed by the lifter: the name no longer follows the routines. */
   customName?: unknown
   circuits?: unknown
+  /** Zone seconds counted live during treadmill runs. */
+  liveZones?: number[]
   gym?: { id?: unknown; name?: unknown } | null
   pauses?: unknown
 }
