@@ -20,13 +20,19 @@ A self-hosted training log that plans your next lift and reads your progress bac
 - **Form checks**: your latest set videos and notes beside the figure.
 - **Siri shortcut** "Log my last set again" (iOS 16+).
 - **Fixes and features from openGym pull requests** not yet merged upstream: assistance machines and band resistance read correctly in the summary, per-side weights kept, warm-up rests by load, history filters, burst entry for rest-pause, Strava upload, HIIT intervals on the watch, a sync icon in the header and a desktop sidebar (both in glass).
-- **Bug fixes from open openGym issues:** auto-start after a side switch in a superset, the lock-screen card showing the wrong side during a hold, and v-squat machines no longer listed as hack squats.
+- **Bug fixes from open openGym issues:**
+  - Shared routine links from a phone paired with your server point at your server, not opengym.ch.
+  - A changed rest time can be saved back to the routine from the workout summary.
+  - Going from 12 to 13 reps no longer triggers a deload suggestion.
+  - After a heavier-than-planned session with missed reps, "Next time" returns to the planned weight.
+  - Auto-start picks the right side after a side switch in a superset, and the lock-screen card shows the side you are holding.
+  - V-squat machines are no longer listed as hack squats.
 
 The full list is in [docs/MODERNGYM.md](docs/MODERNGYM.md).
 
 ### Coming next
 
-- Treadmill and indoor running: intervals with speed and incline, splits, records and goals.
+- Treadmill and indoor running: segments with speed and incline, a live screen, splits, records (fastest 1, 5 and 10 km, longest run, best pace), heart-rate zones and a weekly goal streak.
 - Holds such as dead hangs and planks: a big hold timer whose countdown cues lower your music, plus records and progression.
 - A stopwatch and timer, and step counting during gym sessions.
 - A calmer, less crowded layout inspired by Lyfta's set table, and a cleaner look without seasonal decorations.
