@@ -5,12 +5,18 @@
 // on a card (the licence keeps those inside the app, NOTICE.md).
 
 import { inkIn } from './accent.js'
+import { ownServer } from './routine-link.js'
+import { MOBILE } from './mobile.js'
+import { DEMO } from './demo.js'
 
 // 9:16 for Stories and Reels, 1:1 for a feed or a chat.
 export const FORMATS = { story: { width: 1080, height: 1920 }, square: { width: 1080, height: 1080 } }
 export const FORMAT_IDS = Object.keys(FORMATS)
 export const STYLE_IDS = ['dark', 'light']
-export const SITE = 'opengym.ch'
+// The footer's site: the user's own server host (#2087; same source as the share link, #1978), or nothing.
+let paired = ''
+if (MOBILE) import('./remote.js').then(m => m.loadRemote()).then(r => { paired = r?.base || '' }).catch(() => {})
+export const cardSite = () => ownServer(globalThis.location, { mobile: MOBILE, demo: DEMO, paired }).replace(/^https?:\/\//, '').replace(/\/+$/, '')
 
 /**
  * The colours of a card, the app's own (index.css) in a fixed light or dark look, whatever the
@@ -143,7 +149,7 @@ export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: 
   ctx.font = `600 ${Math.round(size * 0.72)}px ${family}`
   ctx.fillStyle = colors.label2
   ctx.textAlign = 'right'
-  ctx.fillText(SITE, x + width, y)
+  ctx.fillText(cardSite(), x + width, y)
   ctx.textAlign = 'left'
 }
 
