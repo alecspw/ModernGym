@@ -1171,7 +1171,6 @@ struct WidgetLogSetIntent: LiveActivityIntent {
 // `if #available` block, which the shortcuts result builder rejects ("ambiguous buildOptional").
 @available(iOS 16.0, *)
 struct RepeatLastSetIntent: AppIntent {
-    static let openAppWhenRun = false
     static let title: LocalizedStringResource = "Log last set again"
     static let description = IntentDescription("Logs your last set again: the same weight and reps, in the next set.")
     static let isDiscoverable = true
