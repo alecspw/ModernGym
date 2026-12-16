@@ -6273,23 +6273,6 @@ export default {
   "Pick a starter plan": "選擇入門計畫",
   "Strong, Hevy, Lyfta and more": "Strong、Hevy、Lyfta 等",
   "I’ll build my own": "我自己建立",
-  // --- First-run setup ---
-  "Units and week": "單位與週",
-  "Where do you train?": "你在哪裡訓練？",
-  "Commercial gym": "商業健身房",
-  "Home gym": "居家健身房",
-  "Bodyweight only": "僅徒手訓練",
-  "Barbell": "槓鈴",
-  "Pull-up bar": "單槓",
-  "Start training": "開始訓練",
-  "Pick a starter plan": "選擇入門計畫",
-  "Strong, Hevy, Lyfta and more": "Strong、Hevy、Lyfta 等",
-  "I’ll build my own": "我自己建立",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "手錶動畫",
-  "Drawing": "插圖",
-  "3D figure": "3D 人偶",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D 人偶在準備時會多耗一點手機電量。從下次訓練開始套用。",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "取消訓練",
   "Cancel workout?": "要取消訓練嗎？",
@@ -6297,4 +6280,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "尚未記錄任何內容，所以不會儲存",
   "“{0}” removed.": "已移除「{0}」。",
   "You’ve logged sets, so use Finish or Discard.": "你已記錄組數，請使用「完成」或「捨棄」。",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "手錶動畫",
+  "Drawing": "插圖",
+  "3D figure": "3D 人偶",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D 人偶在準備時會多耗一點手機電量。從下次訓練開始套用。",
 }

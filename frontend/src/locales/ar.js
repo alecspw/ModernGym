@@ -6335,23 +6335,6 @@ export default {
   "Pick a starter plan": "اختر خطة مبدئية",
   "Strong, Hevy, Lyfta and more": "Strong وHevy وLyfta وغيرها",
   "I’ll build my own": "سأبني خطتي بنفسي",
-  // --- First-run setup ---
-  "Units and week": "الوحدات والأسبوع",
-  "Where do you train?": "أين تتدرب؟",
-  "Commercial gym": "صالة رياضية تجارية",
-  "Home gym": "صالة منزلية",
-  "Bodyweight only": "وزن الجسم فقط",
-  "Barbell": "بار",
-  "Pull-up bar": "عقلة",
-  "Start training": "ابدأ التمرين",
-  "Pick a starter plan": "اختر خطة مبدئية",
-  "Strong, Hevy, Lyfta and more": "Strong وHevy وLyfta وغيرها",
-  "I’ll build my own": "سأبني خطتي بنفسي",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "رسوم الساعة المتحركة",
-  "Drawing": "رسم",
-  "3D figure": "شكل ثلاثي الأبعاد",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "يستهلك الشكل ثلاثي الأبعاد قدرًا أكبر قليلًا من بطارية الهاتف أثناء إعداده. يُطبَّق على التمرين التالي.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "إلغاء التمرين",
   "Cancel workout?": "إلغاء التمرين؟",
@@ -6359,4 +6342,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "لم تسجّل شيئًا بعد، لذا لن يُحفَظ شيء",
   "“{0}” removed.": "تمت إزالة «{0}».",
   "You’ve logged sets, so use Finish or Discard.": "لقد سجّلت مجموعات، لذا استخدم إنهاء أو تجاهل.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "رسوم الساعة المتحركة",
+  "Drawing": "رسم",
+  "3D figure": "شكل ثلاثي الأبعاد",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "يستهلك الشكل ثلاثي الأبعاد قدرًا أكبر قليلًا من بطارية الهاتف أثناء إعداده. يُطبَّق على التمرين التالي.",
 }

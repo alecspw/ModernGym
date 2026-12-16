@@ -6246,23 +6246,6 @@ export default {
   "Pick a starter plan": "Vyber startovací plán",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta a další",
   "I’ll build my own": "Postavím si vlastní",
-  // --- First-run setup ---
-  "Units and week": "Jednotky a týden",
-  "Where do you train?": "Kde cvičíš?",
-  "Commercial gym": "Komerční posilovna",
-  "Home gym": "Domácí posilovna",
-  "Bodyweight only": "Pouze vlastní váha",
-  "Barbell": "Činka",
-  "Pull-up bar": "Hrazda",
-  "Start training": "Začít trénovat",
-  "Pick a starter plan": "Vyber startovací plán",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta a další",
-  "I’ll build my own": "Postavím si vlastní",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Animace na hodinkách",
-  "Drawing": "Kresba",
-  "3D figure": "3D figura",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Příprava 3D figury spotřebuje o trochu víc baterie telefonu. Platí od příštího tréninku.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Zrušit trénink",
   "Cancel workout?": "Zrušit trénink?",
@@ -6270,4 +6253,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Zatím nic nezapsáno, takže se nic neuloží",
   "“{0}” removed.": "„{0}“ odebráno.",
   "You’ve logged sets, so use Finish or Discard.": "Už máte zapsané série, použijte Dokončit nebo Zahodit.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Animace na hodinkách",
+  "Drawing": "Kresba",
+  "3D figure": "3D figura",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Příprava 3D figury spotřebuje o trochu víc baterie telefonu. Platí od příštího tréninku.",
 }

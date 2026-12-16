@@ -6246,23 +6246,6 @@ export default {
   "Pick a starter plan": "یک برنامه شروع انتخاب کن",
   "Strong, Hevy, Lyfta and more": "Strong، Hevy، Lyfta و بیشتر",
   "I’ll build my own": "خودم می‌سازم",
-  // --- First-run setup ---
-  "Units and week": "واحدها و هفته",
-  "Where do you train?": "کجا تمرین می‌کنی؟",
-  "Commercial gym": "باشگاه تجاری",
-  "Home gym": "باشگاه خانگی",
-  "Bodyweight only": "فقط وزن بدن",
-  "Barbell": "هالتر",
-  "Pull-up bar": "بارفیکس",
-  "Start training": "شروع تمرین",
-  "Pick a starter plan": "یک برنامه شروع انتخاب کن",
-  "Strong, Hevy, Lyfta and more": "Strong، Hevy، Lyfta و بیشتر",
-  "I’ll build my own": "خودم می‌سازم",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "انیمیشن ساعت",
-  "Drawing": "طراحی",
-  "3D figure": "فیگور سه‌بعدی",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "فیگور سه‌بعدی هنگام آماده‌سازی کمی بیشتر از باتری گوشی مصرف می‌کند. از تمرین بعدی اعمال می‌شود.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "لغو تمرین",
   "Cancel workout?": "تمرین لغو شود؟",
@@ -6270,4 +6253,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "هنوز چیزی ثبت نشده، پس چیزی ذخیره نمی‌شود",
   "“{0}” removed.": "«{0}» حذف شد.",
   "You’ve logged sets, so use Finish or Discard.": "ست ثبت کرده‌اید، پس از پایان یا دور انداختن استفاده کنید.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "انیمیشن ساعت",
+  "Drawing": "طراحی",
+  "3D figure": "فیگور سه‌بعدی",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "فیگور سه‌بعدی هنگام آماده‌سازی کمی بیشتر از باتری گوشی مصرف می‌کند. از تمرین بعدی اعمال می‌شود.",
 }

@@ -6277,23 +6277,6 @@ export default {
   "Pick a starter plan": "Оберіть стартовий план",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta та інші",
   "I’ll build my own": "Складу сам",
-  // --- First-run setup ---
-  "Units and week": "Одиниці та тиждень",
-  "Where do you train?": "Де ви тренуєтесь?",
-  "Commercial gym": "Комерційний зал",
-  "Home gym": "Домашній зал",
-  "Bodyweight only": "Лише вага тіла",
-  "Barbell": "Штанга",
-  "Pull-up bar": "Турнік",
-  "Start training": "Почати тренування",
-  "Pick a starter plan": "Оберіть стартовий план",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta та інші",
-  "I’ll build my own": "Складу сам",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Анімація на годиннику",
-  "Drawing": "Малюнок",
-  "3D figure": "3D-фігура",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Під час підготовки 3D-фігура трохи більше розряджає телефон. Діє з наступного тренування.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Скасувати тренування",
   "Cancel workout?": "Скасувати тренування?",
@@ -6301,4 +6284,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Ще нічого не записано, тож нічого не збережеться",
   "“{0}” removed.": "«{0}» видалено.",
   "You’ve logged sets, so use Finish or Discard.": "Ви вже записали підходи, тож скористайтеся «Завершити» або «Відкинути».",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Анімація на годиннику",
+  "Drawing": "Малюнок",
+  "3D figure": "3D-фігура",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Під час підготовки 3D-фігура трохи більше розряджає телефон. Діє з наступного тренування.",
 }

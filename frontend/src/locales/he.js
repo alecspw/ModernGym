@@ -6187,23 +6187,6 @@ export default {
   "Pick a starter plan": "בחר תוכנית התחלה",
   "Strong, Hevy, Lyfta and more": "Strong,‏ Hevy,‏ Lyfta ועוד",
   "I’ll build my own": "אבנה בעצמי",
-  // --- First-run setup ---
-  "Units and week": "יחידות ושבוע",
-  "Where do you train?": "איפה אתה מתאמן?",
-  "Commercial gym": "חדר כושר מסחרי",
-  "Home gym": "חדר כושר ביתי",
-  "Bodyweight only": "משקל גוף בלבד",
-  "Barbell": "מוט",
-  "Pull-up bar": "מתח",
-  "Start training": "התחל להתאמן",
-  "Pick a starter plan": "בחר תוכנית התחלה",
-  "Strong, Hevy, Lyfta and more": "Strong,‏ Hevy,‏ Lyfta ועוד",
-  "I’ll build my own": "אבנה בעצמי",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "אנימציה בשעון",
-  "Drawing": "ציור",
-  "3D figure": "דמות תלת־ממד",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "דמות התלת־ממד צורכת מעט יותר סוללה בטלפון בזמן ההכנה. חל מהאימון הבא.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "ביטול האימון",
   "Cancel workout?": "לבטל את האימון?",
@@ -6211,4 +6194,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "עוד לא נרשם כלום, אז שום דבר לא נשמר",
   "“{0}” removed.": "״{0}״ הוסר.",
   "You’ve logged sets, so use Finish or Discard.": "רשמת סטים, אז השתמש ב״סיום״ או ב״מחיקה״.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "אנימציה בשעון",
+  "Drawing": "ציור",
+  "3D figure": "דמות תלת־ממד",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "דמות התלת־ממד צורכת מעט יותר סוללה בטלפון בזמן ההכנה. חל מהאימון הבא.",
 }

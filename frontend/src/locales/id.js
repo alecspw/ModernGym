@@ -6245,23 +6245,6 @@ export default {
   "Pick a starter plan": "Pilih rencana awal",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta, dan lainnya",
   "I’ll build my own": "Saya susun sendiri",
-  // --- First-run setup ---
-  "Units and week": "Satuan dan minggu",
-  "Where do you train?": "Di mana kamu berlatih?",
-  "Commercial gym": "Gym komersial",
-  "Home gym": "Gym rumahan",
-  "Bodyweight only": "Hanya berat badan",
-  "Barbell": "Barbel",
-  "Pull-up bar": "Palang pull-up",
-  "Start training": "Mulai latihan",
-  "Pick a starter plan": "Pilih rencana awal",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta, dan lainnya",
-  "I’ll build my own": "Saya susun sendiri",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Animasi jam tangan",
-  "Drawing": "Gambar",
-  "3D figure": "Figur 3D",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Figur 3D memakai sedikit lebih banyak baterai ponsel saat disiapkan. Berlaku untuk latihan berikutnya.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Batalkan latihan",
   "Cancel workout?": "Batalkan latihan?",
@@ -6269,4 +6252,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Belum ada yang dicatat, jadi tidak ada yang disimpan",
   "“{0}” removed.": "“{0}” dihapus.",
   "You’ve logged sets, so use Finish or Discard.": "Kamu sudah mencatat set, jadi gunakan Selesai atau Buang.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Animasi jam tangan",
+  "Drawing": "Gambar",
+  "3D figure": "Figur 3D",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Figur 3D memakai sedikit lebih banyak baterai ponsel saat disiapkan. Berlaku untuk latihan berikutnya.",
 };

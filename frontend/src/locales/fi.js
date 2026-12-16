@@ -6187,23 +6187,6 @@ export default {
   "Pick a starter plan": "Valitse aloitusohjelma",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ja muut",
   "I’ll build my own": "Teen oman",
-  // --- First-run setup ---
-  "Units and week": "Yksiköt ja viikko",
-  "Where do you train?": "Missä treenaat?",
-  "Commercial gym": "Kaupallinen kuntosali",
-  "Home gym": "Kotisali",
-  "Bodyweight only": "Vain kehonpaino",
-  "Barbell": "Tanko",
-  "Pull-up bar": "Leuanvetotanko",
-  "Start training": "Aloita treeni",
-  "Pick a starter plan": "Valitse aloitusohjelma",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ja muut",
-  "I’ll build my own": "Teen oman",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Kellon animaatio",
-  "Drawing": "Piirros",
-  "3D figure": "3D-hahmo",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D-hahmo kuluttaa hieman enemmän puhelimen akkua valmisteltaessa. Koskee seuraavaa treeniä.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Peruuta treeni",
   "Cancel workout?": "Peruutetaanko treeni?",
@@ -6211,4 +6194,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Mitään ei ole vielä kirjattu, joten mitään ei tallenneta",
   "“{0}” removed.": "”{0}” poistettu.",
   "You’ve logged sets, so use Finish or Discard.": "Olet kirjannut sarjoja, joten käytä Lopeta- tai Hylkää-valintaa.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Kellon animaatio",
+  "Drawing": "Piirros",
+  "3D figure": "3D-hahmo",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D-hahmo kuluttaa hieman enemmän puhelimen akkua valmisteltaessa. Koskee seuraavaa treeniä.",
 }

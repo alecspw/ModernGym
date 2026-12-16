@@ -6283,23 +6283,6 @@ export default {
   "Pick a starter plan": "Válassz kezdő tervet",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta és más",
   "I’ll build my own": "Magam építem fel",
-  // --- First-run setup ---
-  "Units and week": "Mértékegységek és hét",
-  "Where do you train?": "Hol edzel?",
-  "Commercial gym": "Kereskedelmi edzőterem",
-  "Home gym": "Otthoni edzőterem",
-  "Bodyweight only": "Csak testsúly",
-  "Barbell": "Rúd",
-  "Pull-up bar": "Húzódzkodórúd",
-  "Start training": "Edzés indítása",
-  "Pick a starter plan": "Válassz kezdő tervet",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta és más",
-  "I’ll build my own": "Magam építem fel",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Óra animáció",
-  "Drawing": "Rajz",
-  "3D figure": "3D figura",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "A 3D figura előkészítése kicsit több telefonakkut használ. A következő edzéstől él.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Edzés megszakítása",
   "Cancel workout?": "Megszakítod az edzést?",
@@ -6307,4 +6290,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Még semmit nem rögzítettél, így semmi sem mentődik",
   "“{0}” removed.": "„{0}” eltávolítva.",
   "You’ve logged sets, so use Finish or Discard.": "Rögzítettél szetteket, ezért használd a Befejezés vagy az Elvetés gombot.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Óra animáció",
+  "Drawing": "Rajz",
+  "3D figure": "3D figura",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "A 3D figura előkészítése kicsit több telefonakkut használ. A következő edzéstől él.",
 }

@@ -6246,23 +6246,6 @@ export default {
   "Pick a starter plan": "Chọn kế hoạch khởi đầu",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta và hơn thế",
   "I’ll build my own": "Tôi tự xây dựng",
-  // --- First-run setup ---
-  "Units and week": "Đơn vị và tuần",
-  "Where do you train?": "Bạn tập ở đâu?",
-  "Commercial gym": "Phòng gym thương mại",
-  "Home gym": "Phòng gym tại nhà",
-  "Bodyweight only": "Chỉ dùng trọng lượng cơ thể",
-  "Barbell": "Tạ đòn",
-  "Pull-up bar": "Xà đơn",
-  "Start training": "Bắt đầu tập",
-  "Pick a starter plan": "Chọn kế hoạch khởi đầu",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta và hơn thế",
-  "I’ll build my own": "Tôi tự xây dựng",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Hoạt ảnh trên đồng hồ",
-  "Drawing": "Hình vẽ",
-  "3D figure": "Hình 3D",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Hình 3D dùng thêm một chút pin điện thoại khi đang chuẩn bị. Áp dụng từ buổi tập kế tiếp.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Hủy buổi tập",
   "Cancel workout?": "Hủy buổi tập?",
@@ -6270,4 +6253,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Chưa ghi gì nên sẽ không lưu gì",
   "“{0}” removed.": "Đã xóa “{0}”.",
   "You’ve logged sets, so use Finish or Discard.": "Bạn đã ghi các set, hãy dùng Kết thúc hoặc Bỏ.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Hoạt ảnh trên đồng hồ",
+  "Drawing": "Hình vẽ",
+  "3D figure": "Hình 3D",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Hình 3D dùng thêm một chút pin điện thoại khi đang chuẩn bị. Áp dụng từ buổi tập kế tiếp.",
 };

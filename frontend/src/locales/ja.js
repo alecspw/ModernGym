@@ -6212,23 +6212,6 @@ export default {
   "Pick a starter plan": "スタータープランを選ぶ",
   "Strong, Hevy, Lyfta and more": "Strong、Hevy、Lyftaなど",
   "I’ll build my own": "自分で作る",
-  // --- First-run setup ---
-  "Units and week": "単位と週",
-  "Where do you train?": "どこでトレーニングしますか？",
-  "Commercial gym": "商業ジム",
-  "Home gym": "ホームジム",
-  "Bodyweight only": "自重のみ",
-  "Barbell": "バーベル",
-  "Pull-up bar": "懸垂バー",
-  "Start training": "トレーニングを始める",
-  "Pick a starter plan": "スタータープランを選ぶ",
-  "Strong, Hevy, Lyfta and more": "Strong、Hevy、Lyftaなど",
-  "I’ll build my own": "自分で作る",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "ウォッチのアニメーション",
-  "Drawing": "イラスト",
-  "3D figure": "3Dフィギュア",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3Dフィギュアは準備中にiPhoneのバッテリーを少し多く使います。次のワークアウトから反映されます。",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "トレーニングをキャンセル",
   "Cancel workout?": "トレーニングをキャンセルしますか？",
@@ -6236,4 +6219,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "まだ何も記録されていないため、何も保存されません",
   "“{0}” removed.": "「{0}」を削除しました。",
   "You’ve logged sets, so use Finish or Discard.": "セットを記録済みです。「終了」か「破棄」を使ってください。",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "ウォッチのアニメーション",
+  "Drawing": "イラスト",
+  "3D figure": "3Dフィギュア",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3Dフィギュアは準備中にiPhoneのバッテリーを少し多く使います。次のワークアウトから反映されます。",
 }

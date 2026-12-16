@@ -6280,23 +6280,6 @@ export default {
   "Pick a starter plan": "एक स्टार्टर प्लान चुनें",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta और अन्य",
   "I’ll build my own": "मैं खुद बनाऊँगा",
-  // --- First-run setup ---
-  "Units and week": "इकाइयाँ और सप्ताह",
-  "Where do you train?": "आप कहाँ ट्रेनिंग करते हैं?",
-  "Commercial gym": "कमर्शियल जिम",
-  "Home gym": "होम जिम",
-  "Bodyweight only": "सिर्फ़ शरीर का वज़न",
-  "Barbell": "बारबेल",
-  "Pull-up bar": "पुल-अप बार",
-  "Start training": "ट्रेनिंग शुरू करें",
-  "Pick a starter plan": "एक स्टार्टर प्लान चुनें",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta और अन्य",
-  "I’ll build my own": "मैं खुद बनाऊँगा",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "वॉच एनिमेशन",
-  "Drawing": "ड्रॉइंग",
-  "3D figure": "3D फ़िगर",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "तैयार होते समय 3D फ़िगर फ़ोन की थोड़ी ज़्यादा बैटरी लेता है। अगली वर्कआउट से लागू होगा।",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "वर्कआउट रद्द करें",
   "Cancel workout?": "वर्कआउट रद्द करें?",
@@ -6304,4 +6287,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "अभी कुछ दर्ज नहीं हुआ, इसलिए कुछ सहेजा नहीं जाएगा",
   "“{0}” removed.": "“{0}” हटा दिया गया।",
   "You’ve logged sets, so use Finish or Discard.": "आपने सेट दर्ज किए हैं, इसलिए समाप्त करें या छोड़ें का उपयोग करें।",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "वॉच एनिमेशन",
+  "Drawing": "ड्रॉइंग",
+  "3D figure": "3D फ़िगर",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "तैयार होते समय 3D फ़िगर फ़ोन की थोड़ी ज़्यादा बैटरी लेता है। अगली वर्कआउट से लागू होगा।",
 }

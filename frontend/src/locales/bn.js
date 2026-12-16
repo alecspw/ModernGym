@@ -6359,23 +6359,6 @@ export default {
   "Pick a starter plan": "একটি স্টার্টার প্ল্যান বেছে নিন",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ও আরও",
   "I’ll build my own": "আমি নিজে বানাব",
-  // --- First-run setup ---
-  "Units and week": "একক ও সপ্তাহ",
-  "Where do you train?": "কোথায় ব্যায়াম করেন?",
-  "Commercial gym": "কমার্শিয়াল জিম",
-  "Home gym": "হোম জিম",
-  "Bodyweight only": "শুধু শরীরের ওজন",
-  "Barbell": "বারবেল",
-  "Pull-up bar": "পুল-আপ বার",
-  "Start training": "ব্যায়াম শুরু করুন",
-  "Pick a starter plan": "একটি স্টার্টার প্ল্যান বেছে নিন",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ও আরও",
-  "I’ll build my own": "আমি নিজে বানাব",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "ওয়াচের অ্যানিমেশন",
-  "Drawing": "ড্রয়িং",
-  "3D figure": "৩ডি ফিগার",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "প্রস্তুত করার সময় ৩ডি ফিগার ফোনের একটু বেশি ব্যাটারি খরচ করে। পরের ওয়ার্কআউট থেকে কার্যকর।",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "ওয়ার্কআউট বাতিল করুন",
   "Cancel workout?": "ওয়ার্কআউট বাতিল করবেন?",
@@ -6383,4 +6366,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "এখনও কিছু লগ হয়নি, তাই কিছুই সংরক্ষিত হবে না",
   "“{0}” removed.": "“{0}” সরানো হয়েছে।",
   "You’ve logged sets, so use Finish or Discard.": "আপনি সেট লগ করেছেন, তাই শেষ করুন বা বাদ দিন ব্যবহার করুন।",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "ওয়াচের অ্যানিমেশন",
+  "Drawing": "ড্রয়িং",
+  "3D figure": "৩ডি ফিগার",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "প্রস্তুত করার সময় ৩ডি ফিগার ফোনের একটু বেশি ব্যাটারি খরচ করে। পরের ওয়ার্কআউট থেকে কার্যকর।",
 }

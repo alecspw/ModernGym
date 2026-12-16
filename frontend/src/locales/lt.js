@@ -6276,23 +6276,6 @@ export default {
   "Pick a starter plan": "Pasirink pradinį planą",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ir kiti",
   "I’ll build my own": "Susikursiu pats",
-  // --- First-run setup ---
-  "Units and week": "Vienetai ir savaitė",
-  "Where do you train?": "Kur treniruojiesi?",
-  "Commercial gym": "Komercinė sporto salė",
-  "Home gym": "Namų sporto salė",
-  "Bodyweight only": "Tik kūno svoris",
-  "Barbell": "Štanga",
-  "Pull-up bar": "Prisitraukimų skersinis",
-  "Start training": "Pradėti treniruotę",
-  "Pick a starter plan": "Pasirink pradinį planą",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ir kiti",
-  "I’ll build my own": "Susikursiu pats",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Laikrodžio animacija",
-  "Drawing": "Piešinys",
-  "3D figure": "3D figūra",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Ruošiant 3D figūrą telefono baterija išsikrauna šiek tiek greičiau. Taikoma kitai treniruotei.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Atšaukti treniruotę",
   "Cancel workout?": "Atšaukti treniruotę?",
@@ -6300,4 +6283,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Dar nieko neužregistravai, todėl niekas neišsaugoma",
   "“{0}” removed.": "„{0}“ pašalinta.",
   "You’ve logged sets, so use Finish or Discard.": "Užregistravai serijų, todėl naudok Baigti arba Atmesti.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Laikrodžio animacija",
+  "Drawing": "Piešinys",
+  "3D figure": "3D figūra",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Ruošiant 3D figūrą telefono baterija išsikrauna šiek tiek greičiau. Taikoma kitai treniruotei.",
 }

@@ -4584,18 +4584,7 @@ export const PT_BR_OVERRIDES = {
   "Pick a starter plan": "Escolha um plano inicial",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta e mais",
   "I’ll build my own": "Eu monto o meu",
-  // --- First-run setup ---
-  "Units and week": "Unidades e semana",
-  "Where do you train?": "Onde você treina?",
-  "Commercial gym": "Academia comercial",
-  "Home gym": "Academia em casa",
-  "Bodyweight only": "Só peso do corpo",
-  "Barbell": "Barra",
-  "Pull-up bar": "Barra fixa",
-  "Start training": "Começar a treinar",
-  "Pick a starter plan": "Escolha um plano inicial",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta e mais",
-  "I’ll build my own": "Eu monto o meu",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "A figura 3D gasta um pouco mais de bateria do celular enquanto é preparada. Vale a partir do próximo treino.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

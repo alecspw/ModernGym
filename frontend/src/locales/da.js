@@ -6220,23 +6220,6 @@ export default {
   "Pick a starter plan": "Vælg en startplan",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta og flere",
   "I’ll build my own": "Jeg bygger selv",
-  // --- First-run setup ---
-  "Units and week": "Enheder og uge",
-  "Where do you train?": "Hvor træner du?",
-  "Commercial gym": "Fitnesscenter",
-  "Home gym": "Hjemmetræning",
-  "Bodyweight only": "Kun kropsvægt",
-  "Barbell": "Stang",
-  "Pull-up bar": "Chinsstang",
-  "Start training": "Start træning",
-  "Pick a starter plan": "Vælg en startplan",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta og flere",
-  "I’ll build my own": "Jeg bygger selv",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Ur-animation",
-  "Drawing": "Tegning",
-  "3D figure": "3D-figur",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D-figuren bruger lidt mere telefonbatteri, mens den klargøres. Gælder fra næste træning.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Annuller træning",
   "Cancel workout?": "Annuller træningen?",
@@ -6244,4 +6227,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Intet logget endnu, så intet gemmes",
   "“{0}” removed.": "“{0}” er fjernet.",
   "You’ve logged sets, so use Finish or Discard.": "Du har logget sæt, så brug Afslut eller Kassér.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Ur-animation",
+  "Drawing": "Tegning",
+  "3D figure": "3D-figur",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D-figuren bruger lidt mere telefonbatteri, mens den klargøres. Gælder fra næste træning.",
 }

@@ -6300,23 +6300,6 @@ export default {
   "Pick a starter plan": "Startplan wählen",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta und mehr",
   "I’ll build my own": "Ich baue mir selbst einen",
-  // --- First-run setup ---
-  "Units and week": "Einheiten und Woche",
-  "Where do you train?": "Wo trainierst du?",
-  "Commercial gym": "Kommerzielles Fitnessstudio",
-  "Home gym": "Heimstudio",
-  "Bodyweight only": "Nur Körpergewicht",
-  "Barbell": "Langhantel",
-  "Pull-up bar": "Klimmzugstange",
-  "Start training": "Training starten",
-  "Pick a starter plan": "Startplan wählen",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta und mehr",
-  "I’ll build my own": "Ich baue mir selbst einen",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Uhr-Animation",
-  "Drawing": "Zeichnung",
-  "3D figure": "3D-Figur",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Die 3D-Figur braucht beim Vorbereiten etwas mehr Akku am Handy. Gilt ab dem nächsten Training.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Training abbrechen",
   "Cancel workout?": "Training abbrechen?",
@@ -6324,4 +6307,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Noch nichts erfasst, daher wird nichts gespeichert",
   "“{0}” removed.": "„{0}“ entfernt.",
   "You’ve logged sets, so use Finish or Discard.": "Du hast Sätze erfasst, nutze also Beenden oder Verwerfen.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Uhr-Animation",
+  "Drawing": "Zeichnung",
+  "3D figure": "3D-Figur",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Die 3D-Figur braucht beim Vorbereiten etwas mehr Akku am Handy. Gilt ab dem nächsten Training.",
 }

@@ -6280,23 +6280,6 @@ export default {
   "Pick a starter plan": "Bir başlangıç planı seç",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ve daha fazlası",
   "I’ll build my own": "Kendim oluşturacağım",
-  // --- First-run setup ---
-  "Units and week": "Birimler ve hafta",
-  "Where do you train?": "Nerede antrenman yapıyorsun?",
-  "Commercial gym": "Ticari spor salonu",
-  "Home gym": "Ev spor salonu",
-  "Bodyweight only": "Yalnızca vücut ağırlığı",
-  "Barbell": "Halter",
-  "Pull-up bar": "Barfiks barı",
-  "Start training": "Antrenmana başla",
-  "Pick a starter plan": "Bir başlangıç planı seç",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ve daha fazlası",
-  "I’ll build my own": "Kendim oluşturacağım",
-  // --- Watch animation (3D figure) ---
-  "Watch animation": "Saat animasyonu",
-  "Drawing": "Çizim",
-  "3D figure": "3D figür",
-  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D figür hazırlanırken telefon pilini biraz daha fazla kullanır. Sonraki antrenmandan itibaren geçerlidir.",
   // --- Undo and cancel (#2070) ---
   "Cancel workout": "Antrenmanı iptal et",
   "Cancel workout?": "Antrenman iptal edilsin mi?",
@@ -6304,4 +6287,9 @@ export default {
   "Nothing logged yet, so nothing is saved": "Henüz bir şey kaydedilmedi, bu yüzden hiçbir şey saklanmaz",
   "“{0}” removed.": "“{0}” kaldırıldı.",
   "You’ve logged sets, so use Finish or Discard.": "Set kaydettin, bu yüzden Bitir veya Sil seçeneğini kullan.",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Saat animasyonu",
+  "Drawing": "Çizim",
+  "3D figure": "3D figür",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D figür hazırlanırken telefon pilini biraz daha fazla kullanır. Sonraki antrenmandan itibaren geçerlidir.",
 }
