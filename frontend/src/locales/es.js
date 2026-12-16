@@ -6229,4 +6229,11 @@ export default {
   "Target hit": "Objetivo cumplido",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "Barra cargada con {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Diseño de escritorio",
+  "Beta": "Beta",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Barra lateral y páginas una al lado de otra en pantallas anchas. Solo para ordenador, móviles plegables y tabletas: la pantalla de un móvil mantiene su diseño de siempre.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "No se usa en una pantalla de móvil. Un móvil plegable cambia al abrirlo.",
+  "Not in use here: this window is too narrow.": "No se usa aquí: esta ventana es demasiado estrecha.",
+  "In use on this screen.": "En uso en esta pantalla.",
 }

@@ -6136,4 +6136,11 @@ export default {
   "Target hit": "Tavoite saavutettu",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "Tanko ladattu: {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Työpöytäasettelu",
+  "Beta": "Beta",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Sivupalkki ja sivut rinnakkain leveillä näytöillä. Vain tietokoneille, taittuville puhelimille ja tableteille: puhelimen näyttö pitää tavallisen asettelunsa.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Ei käytössä puhelimen näytöllä. Taittuva puhelin vaihtaa, kun avaat sen.",
+  "Not in use here: this window is too narrow.": "Ei käytössä tässä: ikkuna on liian kapea.",
+  "In use on this screen.": "Käytössä tällä näytöllä.",
 }

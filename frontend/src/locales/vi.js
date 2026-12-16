@@ -6195,4 +6195,11 @@ export default {
   "Target hit": "Đã đạt mục tiêu",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "Thanh tạ đã gắn {0}",
-}
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Bố cục máy tính",
+  "Beta": "Beta",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Thanh bên và các trang đặt cạnh nhau trên màn hình rộng. Chỉ dành cho máy tính, điện thoại gập và máy tính bảng: màn hình điện thoại giữ bố cục quen thuộc.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Không dùng trên màn hình điện thoại. Điện thoại gập sẽ chuyển khi bạn mở ra.",
+  "Not in use here: this window is too narrow.": "Không dùng ở đây: cửa sổ này quá hẹp.",
+  "In use on this screen.": "Đang dùng trên màn hình này.",
+};

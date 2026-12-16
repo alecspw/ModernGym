@@ -6226,4 +6226,11 @@ export default {
   "Target hit": "Мету досягнуто",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "На штанзі: {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Комп’ютерний макет",
+  "Beta": "Бета",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Бічна панель і сторінки поруч на широких екранах. Лише для комп’ютера, складаних телефонів і планшетів: екран телефона зберігає звичний макет.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Не використовується на екрані телефона. Складаний телефон перемкнеться, коли ти його розкриєш.",
+  "Not in use here: this window is too narrow.": "Тут не використовується: це вікно надто вузьке.",
+  "In use on this screen.": "Використовується на цьому екрані.",
 }

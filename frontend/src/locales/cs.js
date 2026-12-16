@@ -6195,4 +6195,11 @@ export default {
   "Target hit": "Cíl splněn",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "Činka naložená: {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Rozvržení pro počítač",
+  "Beta": "Beta",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Postranní panel a stránky vedle sebe na širokých obrazovkách. Jen pro počítače, skládací telefony a tablety: obrazovka telefonu si nechá obvyklé rozvržení.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Na obrazovce telefonu se nepoužívá. Skládací telefon se přepne, když ho otevřeš.",
+  "Not in use here: this window is too narrow.": "Tady se nepoužívá: okno je příliš úzké.",
+  "In use on this screen.": "Používá se na této obrazovce.",
 }

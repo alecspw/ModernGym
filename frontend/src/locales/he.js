@@ -6136,4 +6136,11 @@ export default {
   "Target hit": "היעד הושג",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "המוט טעון ב-{0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "פריסת מחשב",
+  "Beta": "בטא",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "סרגל צד ועמודים זה לצד זה במסכים רחבים. רק למחשב, לטלפונים מתקפלים ולטאבלטים: מסך של טלפון שומר על הפריסה הרגילה.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "לא בשימוש במסך של טלפון. טלפון מתקפל עובר כשפותחים אותו.",
+  "Not in use here: this window is too narrow.": "לא בשימוש כאן: החלון צר מדי.",
+  "In use on this screen.": "בשימוש במסך הזה.",
 }

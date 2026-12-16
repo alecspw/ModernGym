@@ -6229,4 +6229,11 @@ export default {
   "Target hit": "Hedefe ulaşıldı",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "Halter şu plakalarla yüklü: {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Masaüstü düzeni",
+  "Beta": "Beta",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Geniş ekranlarda kenar çubuğu ve yan yana sayfalar. Yalnızca masaüstü, katlanabilir telefonlar ve tabletler için: telefon ekranı alışılmış düzenini korur.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Telefon ekranında kullanılmıyor. Katlanabilir telefon açtığında geçiş yapar.",
+  "Not in use here: this window is too narrow.": "Burada kullanılmıyor: bu pencere çok dar.",
+  "In use on this screen.": "Bu ekranda kullanılıyor.",
 }

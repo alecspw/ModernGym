@@ -6229,4 +6229,11 @@ export default {
   "Target hit": "已达标",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "杠铃已装上 {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "桌面布局",
+  "Beta": "测试版",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "在宽屏上使用侧边栏和并排页面。仅适用于电脑、折叠屏手机和平板：手机屏幕保持原来的布局。",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "在手机屏幕上不使用。折叠屏手机展开后就会切换。",
+  "Not in use here: this window is too narrow.": "这里没有使用：窗口太窄。",
+  "In use on this screen.": "正在这个屏幕上使用。",
 }

@@ -4588,6 +4588,13 @@ export const PT_BR_OVERRIDES = {
   "Stay at {0} {1} and try again": "Fique em {0} {1} e tente de novo",
   "Same weight again. Deload after {0} missed sessions in a row.": "Mesmo peso de novo. Deload após {0} treinos seguidos sem bater a meta.",
   "Deload after a missed session": "Deload após um treino sem bater a meta",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Layout para computador",
+  "Beta": "Beta",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Barra lateral e páginas lado a lado em telas largas. Só para computador, celulares dobráveis e tablets: a tela de um celular mantém o layout de sempre.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Não está em uso numa tela de celular. Um celular dobrável muda quando você abre.",
+  "Not in use here: this window is too narrow.": "Não está em uso aqui: esta janela é estreita demais.",
+  "In use on this screen.": "Em uso nesta tela.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

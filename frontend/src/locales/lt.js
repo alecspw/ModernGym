@@ -6225,4 +6225,11 @@ export default {
   "Target hit": "Tikslas pasiektas",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "Štanga pakrauta: {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Kompiuterio išdėstymas",
+  "Beta": "Beta",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Šoninė juosta ir puslapiai greta plačiuose ekranuose. Tik kompiuteriams, sulankstomiems telefonams ir planšetėms: telefono ekranas išlaiko įprastą išdėstymą.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Telefono ekrane nenaudojama. Sulankstomas telefonas persijungia, kai jį atlenki.",
+  "Not in use here: this window is too narrow.": "Čia nenaudojama: šis langas per siauras.",
+  "In use on this screen.": "Naudojama šiame ekrane.",
 }

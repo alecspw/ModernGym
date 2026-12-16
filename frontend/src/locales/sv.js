@@ -6276,4 +6276,11 @@ export default {
   "Target hit": "Mål nått",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "Stången är lastad med {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "Datorlayout",
+  "Beta": "Beta",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "Sidofält och sidor bredvid varandra på breda skärmar. Bara för dator, vikbara telefoner och surfplattor: en telefonskärm behåller sin vanliga layout.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "Används inte på en telefonskärm. En vikbar telefon växlar när du fäller upp den.",
+  "Not in use here: this window is too narrow.": "Används inte här: fönstret är för smalt.",
+  "In use on this screen.": "Används på den här skärmen.",
 }

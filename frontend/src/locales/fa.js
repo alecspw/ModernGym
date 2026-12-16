@@ -6195,4 +6195,11 @@ export default {
   "Target hit": "به هدف رسیدی",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "هالتر بارگذاری‌شده با {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "چیدمان دسکتاپ",
+  "Beta": "بتا",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "نوار کناری و صفحه‌های کنار هم روی صفحه‌نمایش‌های عریض. فقط برای دسکتاپ، گوشی‌های تاشو و تبلت: صفحهٔ گوشی همان چیدمان همیشگی را نگه می‌دارد.",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "روی صفحهٔ گوشی فعال نیست. گوشی تاشو با باز کردنش عوض می‌شود.",
+  "Not in use here: this window is too narrow.": "اینجا فعال نیست: این پنجره خیلی باریک است.",
+  "In use on this screen.": "روی این صفحه فعال است.",
 }

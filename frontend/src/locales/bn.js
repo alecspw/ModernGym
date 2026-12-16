@@ -6308,4 +6308,11 @@ export default {
   "Target hit": "লক্ষ্য পূরণ হয়েছে",
   // --- Plates on the 3D bar ---
   "Bar loaded with {0}": "বারে লোড করা আছে {0}",
+  // --- Settings → Look & Home: Desktop layout (Beta), lib/desktop-layout.ts ---
+  "Desktop layout": "ডেস্কটপ লেআউট",
+  "Beta": "বেটা",
+  "Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.": "চওড়া স্ক্রিনে সাইডবার আর পাশাপাশি পেজ। শুধু ডেস্কটপ, ফোল্ডিং ফোন আর ট্যাবলেটের জন্য: ফোনের স্ক্রিনে আগের লেআউটই থাকে।",
+  "Not in use on a phone screen. A folding phone switches when you open it.": "ফোনের স্ক্রিনে চালু নেই। ফোল্ডিং ফোন খুললে বদলে যায়।",
+  "Not in use here: this window is too narrow.": "এখানে চালু নেই: এই উইন্ডোটা খুব সরু।",
+  "In use on this screen.": "এই স্ক্রিনে চালু আছে।",
 }
