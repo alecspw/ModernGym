@@ -1,17 +1,17 @@
 // What vite.config.js writes into the built public/sw.js. Kept here so the worker's tests can
 // stamp a copy exactly the way a build does.
 
-// Language, instruction and exercise-name packs: a few hundred kB each, seventeen of them, and
-// the worker already keeps the one in use once it has loaded. Everything else that is split off
-// and loaded on demand (the photo and video ingest, the QR reader, the local Coach) is small,
+// Language, instruction, exercise-name and exercise-description packs: a few hundred kB each, and
+// the worker already keeps the one in use once it has loaded (a pack is cached on first use by the
+// worker's network-first and hashed-asset rules). Everything else that is split off and loaded on
+// demand (the photo and video ingest, the QR reader, the local Coach) is small,
 // and offline it was simply missing until the page had needed it once with a network: the first
 // photo after an update, added at the gym, failed.
-const PACK = /[\\/]src[\\/](?:locales|instr|exercise-names)[\\/]/
-// …except the English steps: every language falls back to them, they are no longer in the main
-// bundle (i18n.js loads them on the first exercise opened), and left out, a phone that had not
-// opened one with a network showed no steps at all offline. exercise-desc/ is not a PACK and
-// stays in the list, English descriptions included.
-const KEEP = /[\\/]src[\\/]instr[\\/]en\.js$/
+const PACK = /[\\/]src[\\/](?:locales|instr|exercise-names|exercise-desc)[\\/]/
+// …except the English steps and descriptions: every language falls back to them, they are no
+// longer in the main bundle (i18n.js loads them on the first exercise opened), and left out, a
+// phone that had not opened one with a network showed no steps at all offline.
+const KEEP = /[\\/]src[\\/](?:instr|exercise-desc)[\\/]en\.js$/
 
 /** The built files the worker fetches at install besides what index.html names: every chunk and
  *  stylesheet but the packs, as './assets/…' the way index.html writes them. */
