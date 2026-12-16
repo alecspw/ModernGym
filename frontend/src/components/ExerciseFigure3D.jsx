@@ -22,13 +22,19 @@ export default function ExerciseFigure3D({ pattern, params, load = null, tempo =
     import('../lib/figure3d/scene.js').then(m => {
       if (dead) return
       fig.current = m.createFigure(host.current, { pattern, params, reduced: reducedMotion(), tempo: tempoRef.current })
-      fig.current.setActive(on.current)
+      fig.current.setActive(on.current && !document.hidden)
       setBars(fig.current.setPlates(loadRef.current))
     }).catch(() => { if (!dead) onError?.() })
     return () => { dead = true; fig.current?.dispose(); fig.current = null }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pattern, key])
   useEffect(() => { fig.current?.setActive(active) }, [active])
+  // App hidden (tab switched, phone locked): stop drawing; resume when visible and still `active`.
+  useEffect(() => {
+    const onVis = () => fig.current?.setActive(on.current && !document.hidden)
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [])
   // The figure moves at the exercise's tempo (3-1-1-0) when it has one.
   useEffect(() => { fig.current?.setTempo(tempo) }, [tempo])
   // Plates go in through the handle, not params: params rebuild the whole scene.
