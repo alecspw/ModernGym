@@ -33,7 +33,7 @@
 // Only lib/exercises.js is imported, so history.js, progression.js and plates.js can all use
 // this file without a cycle.
 
-import { exerciseOf as exOf, isBodyweightEq, isAssisted } from './exercises.ts'
+import { exerciseOf as exOf, isBodyweightEq } from './exercises.ts'
 import type { Entry, Millis, SetRow, State, WeightUnit, Workout } from '../types/model.ts'
 import type { ExerciseCfg } from '../types/training.ts'
 import type { DbLoad, ExOrId } from '../types/library.ts'
@@ -235,8 +235,8 @@ export const withNoDumbbells = (S: DbState, on: unknown, now: Millis = Date.now(
 export function ownedWeightsFor(S: DbState, cfg: ExerciseCfg | null | undefined): number[] | null {
   const bw = cfg?.bodyweight != null ? !!cfg.bodyweight : isBodyweightEq(cfg?.id)
   if (bw) return null
-  // An assistance machine's stack is help, not load, and its progression runs the other way.
-  const stack = isAssisted({ ...(cfg || {}) }) ? [] : stackOf(S, cfg?.id)
+  // An assistance machine's stack (#2067) lists help, not load: progression walks it the other way (progression.ts).
+  const stack = stackOf(S, cfg?.id)
   if (stack.length) return stack
   const ex = exOf(cfg?.id)
   if (ex?.eq !== 'dumbbell') return null
@@ -255,10 +255,10 @@ export function ownedKindFor(S: DbState, cfg: ExerciseCfg | null | undefined): '
 
 /** Equipment with a pin-selected stack of its own. Your own exercises can have one too. */
 export const STACK_EQ: Set<string | undefined> = new Set(['leverage machine', 'cable', 'sled machine'])
-/** Whether the exercise (object or id) gets the stack editor: a machine or cable, not assistance. */
+/** Whether the exercise (object or id) gets the stack editor: a machine or cable, assistance machines included. */
 export function canHaveStack(exOrId: ExOrId): boolean {
   const ex = typeof exOrId === 'string' ? exOf(exOrId) : exOrId
-  if (!ex || isAssisted(ex)) return false
+  if (!ex) return false
   return STACK_EQ.has(ex.eq) || ex.custom === true
 }
 

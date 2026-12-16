@@ -6,6 +6,7 @@ import { isAssisted, betterWeight, beatsWeight, EXIDX } from './exercises.ts'
 import { bestWeightFor, bestWeightForEntry } from './history.ts'
 import { readSession, nextPrescription } from './progression.ts'
 import { bestSetOf, e1rmSeries, is1RMRecord } from './onerm.ts'
+import { canHaveStack, ownedWeightsFor } from './dumbbells.ts'
 
 const ASSISTED = '0017'          // assisted pull-up, leverage machine
 const PLAIN = '0025'             // barbell bench press
@@ -131,5 +132,25 @@ describe('a sync does not hand the help back', () => {
     // and the other way round, so it does not depend on which copy is newer
     expect(mergeStates(server, phone).exWeights[ASSISTED].w).toBe(20)
     expect(mergeStates(server, phone).exWeights[PLAIN].w).toBe(100)
+  })
+})
+
+// #2067: an assistance machine can list its pins; harder is the next pin with less help.
+describe('assistance machine weight stack', () => {
+  const stackS = (weights, workouts) => ({ unit: 'kg', stackWeights: { [ASSISTED]: { unit: 'kg', weights, _ts: 1 } }, workouts })
+  const cfg = { id: ASSISTED, mode: 'reps', sets: 1, reps: 8, weight: 25, prog: 'linear' }
+  it('gets the stack editor', () => { expect(canHaveStack(ASSISTED)).toBe(true) })
+  it('walks the listed pins down for a clean session, not by the fixed step', () => {
+    const S = stackS([5, 10, 15, 25, 35], [workout('2026-11-01', ASSISTED, [set(25, 8)])])
+    expect(nextPrescription(S, cfg).weight).toBe(15)
+  })
+  it('takes the next pin up with more help after a stall, and holds at the lowest pin', () => {
+    const S = stackS([5, 10, 15, 25, 35], [workout('2026-11-01', ASSISTED, [set(5, 8)])])
+    const p = nextPrescription(S, { ...cfg, weight: 5 })
+    expect(p.weight).toBe(5)
+    expect(p.kind).toBe('hold')
+    expect(ownedWeightsFor(S, cfg)).toEqual([5, 10, 15, 25, 35])
+    const miss = stackS([5, 10, 15, 25, 35], [1, 2, 3].map(i => workout('2026-11-0' + i, ASSISTED, [set(15, 3)])))
+    expect(nextPrescription(miss, { ...cfg, weight: 15 }).weight).toBe(25)
   })
 })
