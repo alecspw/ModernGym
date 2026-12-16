@@ -72,6 +72,9 @@ describe('the cards', () => {
     const records = cards.find(c => c.id === 'records')
     expect(records.big).toBe('3')
     expect(cards.find(c => c.id === 'top').map).toBeTruthy()
+    expect(cards.find(c => c.id === 'zones').zones.total).toBeGreaterThan(0)
+    expect(cards.find(c => c.id === 'balance').radar.length).toBeGreaterThan(0)
+    expect(cards.find(c => c.id === 'volume').lines.join(' ')).toMatch(/% vs last month/)
     for (const c of cards) for (const line of [c.title, ...(c.lines || [])]) expect(line).not.toMatch(/—/)
   })
   it('goes out on a kind line', () => {

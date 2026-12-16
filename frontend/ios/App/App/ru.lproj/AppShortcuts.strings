@@ -7,3 +7,5 @@
 "What's planned today in ${applicationName}" = "Что запланировано на сегодня в ${applicationName}";
 "How's my streak in ${applicationName}" = "Как моя серия в ${applicationName}";
 "What's my ${applicationName} streak" = "Какая у меня серия в ${applicationName}";
+"Log my last set again in ${applicationName}" = "Запиши мой последний подход ещё раз в ${applicationName}";
+"Repeat my last set in ${applicationName}" = "Повтори мой последний подход в ${applicationName}";

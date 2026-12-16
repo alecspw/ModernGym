@@ -628,6 +628,11 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       </Section>}
       <Section title={t('Rest')} footer={t('Each exercise can have its own rest too. Set it in the exercise settings of a routine.')}>
         {restRow}
+        {/* lib/adaptive-rest.js: opt-in, the rest after a set leans on its reps and RIR. */}
+        <Row icon="timer" iconTint="var(--orange)" title={t('Adaptive rest')} subtitle={t('Longer after heavy sets, shorter after light ones')}>
+          <Switch aria-label={t('Adaptive rest')} checked={S.adaptiveRest === true}
+            onChange={v => update(s => { s.adaptiveRest = v })} />
+        </Row>
         {warmupRestRow}
         {nextRestRow}
         {restPauseRow}
@@ -1295,7 +1300,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       <Section title={t('Bring data in')}>
         <Row icon="download" iconTint="var(--teal)" title={t('Import backup')} accessory="chevron" onClick={() => fileRef.current.click()} tour="data-import" />
         <Row icon="download" iconTint="var(--teal)" title={t('Import from another app')}
-          subtitle={t('Strong, Hevy, FitNotes, Liftosaur, Fitbod, StrongLifts, JEFIT and more, or body weight from Apple Health')}
+          subtitle={t('Strong, Hevy, Lyfta, FitNotes, Liftosaur, Fitbod, StrongLifts, JEFIT and more, or body weight from Apple Health')}
           accessory="chevron" onClick={() => importRef.current.click()} tour="data-apps" />
         {!offline && <Row icon="key" iconTint="var(--teal)" title={t('Import from Hevy')}
           subtitle={t('Pull your history with a Hevy Pro API key')}

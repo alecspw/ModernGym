@@ -31,6 +31,7 @@ These exports work without any editing:
 | FitNotes 2 (iOS) | Export workouts as CSV |
 | Strong | Settings → Export Data |
 | Hevy | Profile → Settings → Export & Import Data |
+| Lyfta | Export your data as a CSV from the app's settings |
 | Anneal | Settings → Notifications & privacy → **CSV** under Your data ([format](https://anneal.fit/import/anneal-csv/)) |
 | Gravl | Profile → Export Data |
 | Liftosaur | Settings → **Export history to CSV file**, or **Export data to JSON file** (see [Liftosaur](#liftosaur)) |

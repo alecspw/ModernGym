@@ -10,10 +10,11 @@
 //   FitNotes 2 (iOS)   Date,Exercise,Category,Weight (kg),Weight (lbs),Reps,Distance,Distance Unit,Time,Notes,Kind
 //   Strong             Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds,Notes,Workout Notes,RPE
 //   Hevy               title,start_time,end_time,description,exercise_title,superset_id,exercise_notes,set_index,set_type,weight_kg,reps,distance_km,duration_seconds,rpe
+//   Lyfta              Title,Date,Duration,Exercise,Superset id,Weight,Reps,Distance,Time,Set Type
 //   openGym            our own CSV export, lib/export-csv.js WORKOUT_COLUMNS (#647)
 // Read from the header GymMane documents in its code (not from a real file yet, #647):
 //   GymMane            date,exercise,muscle,set,reps,weight_kg,volume_kg,est_1rm_kg,distance_km,duration_s,rpe
-// Anything else falls through to loose header matching, which covers Lyfta and the
+// Anything else falls through to loose header matching, which covers the
 // spreadsheet round-trips people actually have on disk, as long as the file has a
 // date, an exercise name and something measured.
 //
@@ -34,6 +35,7 @@ import {
 } from './measurements.js'
 import { isWarmupRow, completedVolumeOf, syncSideAggregate } from './workout-model.ts'
 import { HEVY_TITLE_MAP } from './hevy-id-map.js'
+import { LYFTA_NAME_MAP } from './lyfta-name-map.js'
 import { clampIncline, inclineFrom, clampLevel, levelFrom } from './incline.js'
 import { NOTE_MAX } from './history.ts'
 import { pickFor, inRange } from './import-choices.js'
@@ -169,6 +171,7 @@ export function detectSource(header) {
   if (h.includes('exercise') && h.includes('est 1rm kg')) return 'GymMane'
   if (h.includes('exercise title') && h.includes('set index')) return 'Hevy'
   if (h.includes('exercise name') && h.includes('set order')) return 'Strong'
+  if (h.includes('title') && h.includes('duration') && h.includes('time') && h.includes('superset id') && h.includes('set type')) return 'Lyfta'
   if (h.includes('exercise') && h.includes('kind')) return 'FitNotes (iOS)'
   if (h.includes('exercise') && h.includes('weight unit')) return 'FitNotes'
   if (h.includes('exercise') && h.includes('category')) return 'FitNotes'
@@ -444,6 +447,12 @@ export function matchHevyTitle(name) {
   return id && EXIDX[id] ? id : null
 }
 
+/** Lyfta's equipment-less names (lib/lyfta-name-map.js). Same shape as matchHevyTitle. */
+export function matchLyftaName(name) {
+  const id = LYFTA_NAME_MAP[String(name || '').trim().toLowerCase()]
+  return id && EXIDX[id] ? id : null
+}
+
 // Hevy exports no category column, so every invented exercise fell through to the
 // 'upper legs' default and a third of an imported history was attributed to the legs in
 // the muscle map. When there is no category, read the body part off the name instead.
@@ -693,6 +702,12 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
     delete map.durationSec
   }
 
+  // Lyfta: Duration is the whole workout (hh:mm:ss), Time is the set's own clock time; the
+  // generic aliases would hand both to one field. Set types are NORMAL/TOP/WARMUP/DROP/FAILURE_SET.
+  if (source === 'Lyfta') {
+    const hd = rows[0].map(norm)
+    map.workoutDuration = hd.indexOf('duration'); map.seconds = hd.indexOf('time'); delete map.time
+  }
   const resolved = new Map()          // exact title -> dataset id | null, resolved once
   const prior = new Map()             // exercise name -> the user's own custom exercise for it
   const byDate = new Map()           // session key -> the workout being built (see `sessionKey` below)
@@ -714,7 +729,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
   }
   const sessionKeyOf = (when, r) => map.session !== undefined
     ? when.d + '|' + cell(r, 'session')
-    : (source === 'Strong' || source === 'Hevy' || own) && when.t != null
+    : (source === 'Strong' || source === 'Hevy' || source === 'Lyfta' || own) && when.t != null
     ? when.d + '|' + when.t + '|' + (cell(r, 'workoutName') || '')
     : when.d
 
@@ -758,7 +773,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
     if (rowUnit === 'kg') sawKg = true
 
     let reps = Math.round(num(cell(r, 'reps')))
-    let secs = num(cell(r, 'seconds'))
+    let secs = source === 'Lyfta' ? clockSeconds(cell(r, 'seconds')) : num(cell(r, 'seconds'))
     // Anneal's Reps column holds seconds when Logging_Mode says the set was timed.
     if (cell(r, 'loggingMode').toLowerCase() === 'time' && !secs) { secs = reps; reps = 0 }
     // FitNotes keeps a hold (a plank, a dead hang) only in its Time column, "0:01:30": the set's
@@ -804,7 +819,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
         // stays custom: it was not in the catalogue on purpose.
         const alt = map.matchName !== undefined ? cell(r, 'matchName') : ''
         const byName = () => (alt ? matchExercise(alt) || (isNoMatch(alt) ? null : matchExercise(name)) : matchExercise(name))
-        const auto = mine ? mine.id : fileId ? null : canonicalExId((source === 'Hevy' ? matchHevyTitle(name) : null) || byName())
+        const auto = mine ? mine.id : fileId ? null : canonicalExId((source === 'Hevy' ? matchHevyTitle(name) : source === 'Lyfta' ? matchLyftaName(name) : null) || byName())
         autoOf.set(exact, auto)
         // Your pick for the name beats every guess; "keep it as your own" still finds the one an
         // earlier import made. Our own file names its exercises by id and has nothing to pick.
@@ -852,7 +867,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
     const ownCardio = own && cell(r, 'distanceKm') !== '' && !ownDistance
     // Liftosaur's set timer is the set's own time too (lib/import-apps.js).
     const timed = own ? secs > 0 && !reps && !ownCardio
-      : (secs > 0 && !km && !reps && !exCardio && (source === 'Strong' || source === 'Liftosaur' || source === 'Anneal' || !!nameBp))
+      : (secs > 0 && !km && !reps && !exCardio && (source === 'Strong' || source === 'Liftosaur' || source === 'Anneal' || source === 'Lyfta' || !!nameBp))
         || (fnSecs > 0 && !km && !reps && !exCardio)
     const isCardio = own ? ownCardio && !timed : !timed && (km > 0 || mins > 0) && !reps
     // `u` carries the row's own unit into the conversion pass below and is dropped there —
@@ -883,7 +898,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
     }
     // A "failure" set type (Hevy's CSV writes one) is the app's set taken to failure; not on
     // cardio, which has no effort to read it as.
-    if (!warmup && !isCardio && (/^(f|fail|failure)$/i.test(String(cell(r, 'setType') || '').trim()) || order === 'f')) set.failure = true
+    if (!warmup && !isCardio && (/^(f|fail|failure|failure_set)$/i.test(String(cell(r, 'setType') || '').trim()) || order === 'f')) set.failure = true
     // Timed holds have no effort field. Weighted reps can carry RIR or RPE; cardio can carry
     // RPE (not RIR) so the fatigue estimate can use the exported session effort. A set is kept
     // on one scale, so a file carrying both columns is read as RIR for reps work.
@@ -947,7 +962,8 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
     const list = entry.sets
     const prev = list[list.length - 1]
     // A drop is a row of its own in our file, under the set it belongs to (and its side).
-    if (own && /^drop$/i.test(cell(r, 'setType')) && prev && !isCardio && !timed) {
+    // Lyfta writes each drop as a DROP_SET row after its main set; same shape.
+    if (((own && /^drop$/i.test(cell(r, 'setType'))) || (source === 'Lyfta' && /^drop_set$/i.test(cell(r, 'setType')))) && prev && !isCardio && !timed) {
       const into = (side === 'L' || side === 'R') && prev.sides ? prev.sides[side] : prev
       into.type = 'dropset'
       into.drops = [...(into.drops || []), { w, r: reps || 0 }]

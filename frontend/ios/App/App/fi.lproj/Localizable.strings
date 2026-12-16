@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "Viikkoputki: %d. Yksi treeni tällä viikolla pitää sen käynnissä.";
 "That doesn’t sound like a weight. Try again?" = "Tuo ei kuulosta painolta. Yritetäänkö uudelleen?";
 "Logged %@." = "Kirjattu: %@.";
+"Log last set again" = "Toista viimeisin sarja";
+"Logs your last set again: the same weight and reps, in the next set." = "Kirjaa viimeisimmän sarjasi uudelleen: sama paino ja toistot, seuraavaan sarjaan.";
+"No workout running." = "Mitään treeniä ei ole käynnissä.";
+"Logged your last set again." = "Viimeisin sarja kirjattu uudelleen.";

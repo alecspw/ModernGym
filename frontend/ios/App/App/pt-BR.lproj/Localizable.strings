@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "Sequência: %d semanas. Um treino nesta semana mantém ela viva.";
 "That doesn’t sound like a weight. Try again?" = "Isso não parece um peso. Vamos tentar de novo?";
 "Logged %@." = "%@ registrado.";
+"Log last set again" = "Repetir última série";
+"Logs your last set again: the same weight and reps, in the next set." = "Registra de novo sua última série: mesmo peso e repetições, na série seguinte.";
+"No workout running." = "Nenhum treino em andamento.";
+"Logged your last set again." = "Última série registrada de novo.";

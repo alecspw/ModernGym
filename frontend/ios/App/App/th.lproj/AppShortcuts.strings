@@ -7,3 +7,5 @@
 "What's planned today in ${applicationName}" = "วันนี้มีแผนอะไรใน ${applicationName}";
 "How's my streak in ${applicationName}" = "สถิติต่อเนื่องของฉันใน ${applicationName} เป็นอย่างไร";
 "What's my ${applicationName} streak" = "สถิติ ${applicationName} ของฉันเท่าไร";
+"Log my last set again in ${applicationName}" = "บันทึกเซ็ตล่าสุดของฉันอีกครั้งใน ${applicationName}";
+"Repeat my last set in ${applicationName}" = "ทำเซ็ตล่าสุดของฉันซ้ำใน ${applicationName}";

@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "Heti sorozat: %d. Egy edzés ezen a héten életben tartja.";
 "That doesn’t sound like a weight. Try again?" = "Ez nem hangzik súlynak. Újra?";
 "Logged %@." = "%@ rögzítve.";
+"Log last set again" = "Utolsó sorozat ismétlése";
+"Logs your last set again: the same weight and reps, in the next set." = "Újra rögzíti az utolsó sorozatod: ugyanazt a súlyt és ismétlést, a következő sorozatban.";
+"No workout running." = "Nincs futó edzés.";
+"Logged your last set again." = "Az utolsó sorozat újra rögzítve.";

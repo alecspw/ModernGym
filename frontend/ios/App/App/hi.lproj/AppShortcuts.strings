@@ -7,3 +7,5 @@
 "What's planned today in ${applicationName}" = "${applicationName} में आज क्या प्लान है";
 "How's my streak in ${applicationName}" = "${applicationName} में मेरी स्ट्रीक कैसी है";
 "What's my ${applicationName} streak" = "मेरी ${applicationName} स्ट्रीक कितनी है";
+"Log my last set again in ${applicationName}" = "${applicationName} में मेरा आख़िरी सेट फिर से दर्ज करो";
+"Repeat my last set in ${applicationName}" = "${applicationName} में मेरा आख़िरी सेट दोहराओ";

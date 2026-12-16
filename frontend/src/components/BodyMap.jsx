@@ -74,9 +74,10 @@ function View({ view, levels, onMuscle, selected, silent, label, hide }) {
  * to keep their semantic bands stable); omitting it preserves the balance behavior. `levels`
  * hands over ready-made steps instead (the live session map, lib/muscles.js sessionLevels).
  * `hits` is the muscle list the picture stands for, most-worked first (`rankOf(load).worked`).
+ * `view` ('both' | 'front' | 'back') draws one face alone, for a box that turns between them.
  * Only a read-only map reads it out; a tappable one already names every muscle as its own button.
  */
-export default function BodyMap({ load = {}, thresholds, levels: given, body = 'male', onMuscle, selected, hits, className = '' }) {
+export default function BodyMap({ load = {}, thresholds, levels: given, body = 'male', onMuscle, selected, hits, view = 'both', className = '' }) {
   const paths = useBodyPaths()
   const levels = given || levelsOf(load, thresholds)
   const g = paths && (paths[body] || paths.male)
@@ -86,9 +87,11 @@ export default function BodyMap({ load = {}, thresholds, levels: given, body = '
   return (
     <div className={'bodymap ' + className}>
       {g ? <>
-        <View view={g.front} levels={levels} onMuscle={onMuscle} selected={selected} label={named || undefined} hide={!onMuscle && !named} />
+        {view !== 'back' && <View view={g.front} levels={levels} onMuscle={onMuscle} selected={selected} label={named || undefined} hide={!onMuscle && !named} />}
         {/* One body, not two loads: the back view adds shapes, never muscles the front lacks. */}
-        <View view={g.back} levels={levels} onMuscle={onMuscle} selected={selected} silent={slug => !!g.front.p[slug]?.length} hide={!onMuscle} />
+        {view !== 'front' && <View view={g.back} levels={levels} onMuscle={onMuscle} selected={selected}
+          silent={view === 'both' ? slug => !!g.front.p[slug]?.length : undefined}
+          label={view === 'back' ? named || undefined : undefined} hide={view === 'back' ? !onMuscle && !named : !onMuscle} />}
       </> : <div className="bm-ph" aria-hidden="true" />}
     </div>
   )

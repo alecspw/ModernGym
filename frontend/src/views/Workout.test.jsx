@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => {
     workoutCompleteSheet: vi.fn(),
     exercisePicker: vi.fn(),
     exConfigSheet: vi.fn(),
+    whySheet: vi.fn(),
     toast: vi.fn(),
     scrollCalls: [],
     headerHeight: 0,
@@ -130,6 +131,7 @@ vi.mock('../components/WorkoutThumb.jsx', () => ({
   default: ({ onExpand }) => React.createElement('button', { className: 'wthumb', 'aria-label': 'Expand', onClick: onExpand }),
   hasWorkoutMedia: () => true,
 }))
+vi.mock('../components/ProgressionWhySheet.jsx', () => ({ progressionWhySheet: mocks.whySheet }))
 vi.mock('../components/DurationWheel.jsx', () => ({ durationSheet: mocks.durationSheet }))
 vi.mock('../components/WorkoutSettingsSheet.jsx', () => ({ workoutSettingsSheet: mocks.workoutSettingsSheet }))
 // api.js reads navigator.userAgent at module scope. This file installs its own DOM inside the
@@ -224,7 +226,10 @@ const click = async element => {
 async function pressProgression(index = 0) {
   const button = container.querySelectorAll('.progline')[index]
   expect(button).toBeTruthy()
+  mocks.whySheet.mockClear()
   await act(async () => { button.dispatchEvent(new dom.Event('click', { bubbles: true })) })
+  // The line opens the "Why this weight?" sheet; its button goes on to the exercise's settings.
+  if (mocks.whySheet.mock.calls.length) await act(async () => { mocks.whySheet.mock.calls.at(-1)[0].onSettings() })
   return button
 }
 
@@ -1149,7 +1154,9 @@ describe('progression guidance', () => {
     expect(button.tagName).toBe('BUTTON')
     expect(button.getAttribute('type')).toBe('button')
     // In a superset the name says which exercise's settings (P4).
-    expect(button.getAttribute('aria-label')).toMatch(/^Open exercise settings, \S/)
+    expect(button.getAttribute('aria-label')).toMatch(/^Why this weight\?, \S/)
+    expect(mocks.whySheet).toHaveBeenCalledOnce()
+    expect(mocks.whySheet.mock.calls[0][0].explained.rule.label).toBe('Linear progression')
     expect(mocks.exConfigSheet).toHaveBeenCalledOnce()
     // An entry with no stamped plan opens at its target.
     expect(mocks.exConfigSheet.mock.calls[0][1]).toEqual(second.target)

@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "Haftalık seri: %d. Bu hafta bir antrenman seriyi sürdürür.";
 "That doesn’t sound like a weight. Try again?" = "Bu bir kilo gibi durmuyor. Tekrar dener misin?";
 "Logged %@." = "%@ kaydedildi.";
+"Log last set again" = "Son seti tekrar kaydet";
+"Logs your last set again: the same weight and reps, in the next set." = "Son setini tekrar kaydeder: aynı ağırlık ve tekrar, bir sonraki sette.";
+"No workout running." = "Süren bir antrenman yok.";
+"Logged your last set again." = "Son set tekrar kaydedildi.";

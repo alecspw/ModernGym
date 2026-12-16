@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Exercise 3D prototype</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; color: #1c2230; }
+  body { background: radial-gradient(120% 90% at 50% 35%, #ffffff 0%, #eef4fd 55%, #dfeaf9 100%); }
+  [hidden] { display: none !important; }
+  #stage canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  #card { position: fixed; top: 16px; left: 16px; width: 300px; padding: 16px 18px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); border-radius: 20px; box-shadow: 0 6px 24px rgba(30,50,90,.12); }
+  #card h1 { margin: 0 0 2px; font-size: 19px; text-transform: capitalize; }
+  #card .eq { font-size: 13px; color: #566073; margin-bottom: 8px; }
+  #card .lbl { font-size: 12px; color: #5f697a; margin: 8px 0 4px; }
+  .chip { display: inline-block; padding: 4px 10px; margin: 0 4px 4px 0; border-radius: 999px; font-size: 13px; }
+  .chip.t { background: #ff5a36; color: #fff; }
+  .chip.s { background: #ffb199; color: #4a2a20; }
+  #pick { position: fixed; top: 16px; right: 16px; bottom: 16px; width: 270px; display: flex; flex-direction: column; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); border-radius: 20px; box-shadow: 0 6px 24px rgba(30,50,90,.12); overflow: hidden; }
+  #q { margin: 12px; padding: 9px 12px; border: 1px solid #d9dee8; border-radius: 12px; font: inherit; font-size: 14px; background: #fff; }
+  #list { overflow-y: auto; flex: 1; padding: 0 8px 8px; }
+  #list button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 10px; font: inherit; cursor: pointer; color: inherit; }
+  #list button:hover { background: #eef2f8; }
+  #list button.on { background: #1f6fff; color: #fff; }
+  #list b { display: block; font-size: 13.5px; font-weight: 600; text-transform: capitalize; }
+  #list small { font-size: 12px; opacity: .7; }
+  #fps { position: fixed; left: 16px; bottom: 16px; padding: 6px 10px; border-radius: 10px; background: rgba(20,24,32,.78); color: #fff; font: 12px ui-monospace, monospace; }
+  @media (max-width: 760px) { #pick { top: auto; height: 34vh; left: 16px; width: auto; } #card { width: auto; right: 16px; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="card"><h1 id="name">Loading</h1><div class="eq" id="eq"></div>
+  <div class="lbl">Target</div><div id="tg"></div>
+  <div class="lbl">Secondary</div><div id="sec"></div></div>
+<div id="pick"><input id="q" type="search" placeholder="Search exercises" aria-label="Search exercises"><div id="list"></div></div>
+<div id="fps" hidden></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

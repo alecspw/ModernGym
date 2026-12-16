@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>figure3d debug</title>
+<style>html,body{margin:0;height:100%;background:#eef3fb}#h{width:100vw;height:100vh}</style>
+<script type="importmap">{ "imports": { "three": "../../frontend/node_modules/three/build/three.module.js", "three/addons/": "../../frontend/node_modules/three/examples/jsm/" } }</script>
+<div id="h"></div>
+<script>addEventListener('error', e => document.body.insertAdjacentHTML('beforeend', '<pre style="position:fixed;top:0;color:red">' + e.message + '</pre>'))</script>
+<script type="module">
+// Debug harness for the real app code: ?pattern=squat&params={"equipment":"leverage machine"}&u=0..1&az=deg
+// Without u the figure animates. window.__diag() reports IK misses and sole heights.
+import { createFigure } from '../../frontend/src/lib/figure3d/scene.js'
+import { PATTERNS } from '../../frontend/src/lib/figure3d/patterns.js'
+const Q = new URLSearchParams(location.search)
+const fig = createFigure(document.getElementById('h'), {
+  pattern: Q.get('pattern') || 'squat', params: JSON.parse(Q.get('params') || '{}'),
+  freeze: Q.has('u') ? +Q.get('u') : null, az: Q.get('az') ? +Q.get('az') : undefined,
+})
+window.__fig = fig; window.__diag = (n) => fig.diag(n); window.__patterns = Object.keys(PATTERNS)
+if (Q.has('diag')) document.body.insertAdjacentHTML('beforeend', '<pre id=d>' + JSON.stringify(fig.diag(+Q.get('diag') || 40)) + '</pre>')
+fig.render(); document.body.dataset.ready = '1'
+</script>

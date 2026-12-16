@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "每週連續紀錄：%d。本週練一次就能保持。";
 "That doesn’t sound like a weight. Try again?" = "這聽起來不像體重。再試一次？";
 "Logged %@." = "已記錄 %@。";
+"Log last set again" = "重複上一組";
+"Logs your last set again: the same weight and reps, in the next set." = "再記錄一次你的上一組：相同的重量和次數，記在下一組。";
+"No workout running." = "沒有正在進行的訓練。";
+"Logged your last set again." = "已再記錄一次你的上一組。";

@@ -7,3 +7,5 @@
 "What's planned today in ${applicationName}" = "${applicationName}에서 오늘 계획 알려 줘";
 "How's my streak in ${applicationName}" = "${applicationName}에서 내 연속 기록 어때";
 "What's my ${applicationName} streak" = "내 ${applicationName} 연속 기록 몇 주야";
+"Log my last set again in ${applicationName}" = "${applicationName}에서 마지막 세트 다시 기록해 줘";
+"Repeat my last set in ${applicationName}" = "${applicationName}에서 마지막 세트 반복해 줘";

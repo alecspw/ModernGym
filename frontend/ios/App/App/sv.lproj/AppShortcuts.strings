@@ -7,3 +7,5 @@
 "What's planned today in ${applicationName}" = "Vad är planerat i dag i ${applicationName}";
 "How's my streak in ${applicationName}" = "Hur går min svit i ${applicationName}";
 "What's my ${applicationName} streak" = "Hur lång är min ${applicationName}-svit";
+"Log my last set again in ${applicationName}" = "Logga mitt senaste set igen i ${applicationName}";
+"Repeat my last set in ${applicationName}" = "Upprepa mitt senaste set i ${applicationName}";

@@ -7,3 +7,5 @@
 "What's planned today in ${applicationName}" = "Mi van ma tervben az ${applicationName} appban";
 "How's my streak in ${applicationName}" = "Hogy áll a sorozatom az ${applicationName} appban";
 "What's my ${applicationName} streak" = "Mekkora az ${applicationName} sorozatom";
+"Log my last set again in ${applicationName}" = "Rögzítsd újra az utolsó sorozatom az ${applicationName} appban";
+"Repeat my last set in ${applicationName}" = "Ismételd meg az utolsó sorozatom az ${applicationName} appban";

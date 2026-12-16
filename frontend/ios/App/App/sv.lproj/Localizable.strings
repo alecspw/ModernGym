@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "Veckosvit: %d. Ett pass den här veckan håller den vid liv.";
 "That doesn’t sound like a weight. Try again?" = "Det låter inte som en vikt. Försöka igen?";
 "Logged %@." = "%@ loggat.";
+"Log last set again" = "Upprepa senaste setet";
+"Logs your last set again: the same weight and reps, in the next set." = "Loggar ditt senaste set igen: samma vikt och reps, i nästa set.";
+"No workout running." = "Inget pass pågår.";
+"Logged your last set again." = "Senaste setet loggades igen.";

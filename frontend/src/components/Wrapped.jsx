@@ -25,6 +25,8 @@ import { setOverlayBack } from '../lib/back.js'
 import { t, useLang, dateLocale } from '../lib/i18n.js'
 import Icon from './Icon.jsx'
 import BodyMap from './BodyMap.jsx'
+import RepZones from './RepZones.jsx'
+import MuscleRadar from './MuscleRadar.jsx'
 import ShareCardSheet from './ShareCard.jsx'
 import './Wrapped.css'
 
@@ -80,6 +82,8 @@ function Card({ card, index, total, still, st, body, onHideBody }) {
       {card.title && <div className={card.bigKind === 'none' ? 'wr-title wr-title-lg' : 'wr-title'} style={{ '--d': 2 }}>{card.title}</div>}
       {(card.lines || []).map((line, i) => <div key={i} className="wr-line" style={{ '--d': 3 + i }}>{line}</div>)}
       {card.map && <div className="wr-map" style={{ '--d': 4 }} aria-hidden="true"><BodyMap load={st.load} body={body} /></div>}
+      {card.zones && <div className="wr-zones" style={{ '--d': 4 }}><RepZones amounts={card.zones.sets} total={card.zones.total} /></div>}
+      {card.radar && <div className="wr-radar" style={{ '--d': 4 }}><MuscleRadar groups={card.radar} /></div>}
       {card.bars && <div className="wr-bars" style={{ '--d': 4 }} aria-hidden="true">
         {card.bars.map((n, i) => {
           const max = Math.max(1, ...card.bars)

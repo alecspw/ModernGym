@@ -15,6 +15,10 @@ import { COUNT_IN_SEC, chainCues, heldSec, phaseLeft, resumedEnd, shouldWait } f
 import { cues, bindCueState } from '../lib/spoken-cues.js'
 import { restNextLine, restOverTitle } from '../lib/rest-next.js'
 
+// The exercise detail's Movement/Muscles tab comes back next launch: per device, never synced.
+export const EX_VIEW_KEY = 'gym_ex_view'
+const readExView = () => { try { return localStorage.getItem(EX_VIEW_KEY) === 'muscles' ? 'muscles' : 'move' } catch { return 'move' } }
+
 // Timed holds that run themselves (lib/auto-holds.js): the workout screen hands in what comes
 // next and how to start it (bindAuto, views/Workout.jsx), this store runs the clocks. Without the
 // workout screen nothing starts by itself: a rest ends the way it always did.
@@ -310,6 +314,8 @@ function endTone(enabled, kind, at = 0) {
 export const useUI = create((set, get) => ({
   sheets: [],          // { id, render:(close)=>JSX, kind:'sheet'|'center', locked, wide }
   toastMsg: '',
+  exView: readExView(), // the exercise detail's last tab: 'move' (3D figure) or 'muscles' (body map), remembered per device
+  setExView: v => { try { localStorage.setItem(EX_VIEW_KEY, v) } catch { /* private mode */ } set({ exView: v }) },
   toastAction: null,   // { label, run, id } while the toast offers an action (Undo)
   swipeHint: null,     // { idx, i, id }: the set row showing the one-time swipe hint (Workout.jsx)
   setFlash: null,      // { idx, i, id }: the set row a copy or an undo just brought, flashed once

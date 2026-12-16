@@ -7,3 +7,5 @@
 "What's planned today in ${applicationName}" = "${applicationName} bugün ne planlı";
 "How's my streak in ${applicationName}" = "${applicationName} serim nasıl gidiyor";
 "What's my ${applicationName} streak" = "${applicationName} serim kaç hafta";
+"Log my last set again in ${applicationName}" = "${applicationName} içinde son setimi tekrar kaydet";
+"Repeat my last set in ${applicationName}" = "${applicationName} içinde son setimi tekrarla";

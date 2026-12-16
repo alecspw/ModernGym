@@ -16,6 +16,7 @@ import { nextOpenSet } from './workout-keys.js'
 import { isWarmupRow } from './workout-model.ts'
 import { ownSetRest, restSecFor, sideRestFor, warmupRestSecFor } from './supersetFlow.js'
 import { pyramidRestFor } from './pyramid.js'
+import { adaptedRestFor } from './adaptive-rest.js'
 import { supersetUnits } from './history.ts'
 
 /** The count-in before a hold that starts by itself, in seconds: 3, 2, 1, go. */
@@ -116,7 +117,7 @@ const restAfterRow = (S, entries, idx, i) => {
   const rows = e.sets
   const rest = restSecFor(entries, [idx], S.restSec, { idx, sec: pyramidRestFor(e.target, rows, i) })
   const own = ownSetRest(rows[i])
-  return own ?? warmupRestSecFor(e, i, rest, S.warmupRestSec)
+  return own ?? adaptedRestFor(S, e, i, warmupRestSecFor(e, i, rest, S.warmupRestSec))
 }
 
 /**

@@ -1088,6 +1088,21 @@ enum WidgetLogger {
         return event
     }
 
+    /// Siri's "Log my last set again": queues {type: 'repeatLast'} for the page, which copies the
+    /// last done set into the next one and ticks it. False when no workout is running.
+    static func queueRepeatLast(now: Date = Date()) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        guard let lg = logger() else { return false }
+        var list = events()
+        list.append([
+            "id": UUID().uuidString, "type": "repeatLast", "src": "siri", "wid": (lg["wid"] as? String) ?? "",
+            "at": (now.timeIntervalSince1970 * 1000).rounded(),
+        ])
+        if list.count > eventsMax { list.removeFirst(list.count - eventsMax) }
+        writeEvents(list)
+        return true
+    }
+
     static func events() -> [[String: Any]] {
         guard let data = OpenGymGroup.defaults.data(forKey: eventsKey),
               let list = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return [] }
@@ -1144,6 +1159,28 @@ struct WidgetLogSetIntent: LiveActivityIntent {
         }
         WidgetLogger.reloadWidgets()
         return .result()
+    }
+}
+
+/**
+ * Siri and Shortcuts: "Log my last set again". Like WidgetLogSetIntent it runs in the app and queues
+ * an event for the page (lib/live-activity.js repeatLast), so the tick goes the normal way: PRs,
+ * rest timer, sync.
+ */
+@available(iOS 17.0, *)
+struct RepeatLastSetIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Log last set again"
+    static let description = IntentDescription("Logs your last set again: the same weight and reps, in the next set.")
+    static let isDiscoverable = true
+
+    init() {}
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        guard WidgetLogger.queueRepeatLast() else {
+            return .result(dialog: IntentDialog(stringLiteral: NSLocalizedString("No workout running.", comment: "")))
+        }
+        NotificationCenter.default.post(name: WidgetLogger.didChange, object: nil)
+        return .result(dialog: IntentDialog(stringLiteral: NSLocalizedString("Logged your last set again.", comment: "")))
     }
 }
 

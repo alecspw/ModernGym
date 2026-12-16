@@ -117,6 +117,7 @@ describe('charts data', () => {
     expect(R.streak.longestDays).toBe(2)           // 8 and 9 Oct
     expect(R.streak.longestWeeks).toBe(3)          // weeks of 28 Sep, 5 Oct, 12 Oct
     expect(R.muscles.worked[0].slug).toBe('chest')
+    expect(R.zones.total).toBeGreaterThan(0)
     expect(R.muscles.missed.length).toBeGreaterThan(0)
   })
 })

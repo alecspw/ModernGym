@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "สัปดาห์ต่อเนื่อง: %d ฝึกสักครั้งในสัปดาห์นี้เพื่อรักษาไว้";
 "That doesn’t sound like a weight. Try again?" = "ฟังดูไม่เหมือนน้ำหนัก ลองอีกครั้งไหม";
 "Logged %@." = "บันทึก %@ แล้ว";
+"Log last set again" = "ทำเซ็ตล่าสุดซ้ำ";
+"Logs your last set again: the same weight and reps, in the next set." = "บันทึกเซ็ตล่าสุดอีกครั้ง น้ำหนักและจำนวนครั้งเท่าเดิม ในเซ็ตถัดไป";
+"No workout running." = "ไม่มีการฝึกที่กำลังทำอยู่";
+"Logged your last set again." = "บันทึกเซ็ตล่าสุดอีกครั้งแล้ว";

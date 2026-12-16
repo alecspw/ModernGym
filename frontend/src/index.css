@@ -31,6 +31,36 @@
   --surface-raised: #2c2c2e;
   --raised-line: rgba(255,255,255,.09);
 
+  /* Liquid Glass (DESIGN.md): the one material of the navigation layer, never of content (lists,
+     set rows, cards, charts, text). A translucent tint (55%) over a strong blur that carries the
+     colour of what is underneath (saturate, a touch of brightness), a gradient rim brightest at the
+     top-left corner (the lensing edge), an inner light line along the top and left, and a soft
+     highlight band inside the top edge (a pseudo-element). Chromium also bends the backdrop through
+     one SVG displacement filter (#lg in index.html, :root[data-refract]). Text on glass is kept
+     legible the way the iPhone does it, not with opacity: heavier weight, a soft text shadow, a
+     stronger secondary label (--glass-label-2), and a scrim that fades content out before it
+     slides under a bar (--scrim-*). --glass-fill is the opaque stand-in for Reduce Transparency,
+     Increase Contrast and a WebView without backdrop-filter. a11y-contrast-transparency.test.js
+     measures the text on it. */
+  --glass-tint: rgba(30,30,32,.55);
+  --glass-fill: #1c1c1e;
+  --glass-blur: blur(20px) saturate(190%) brightness(.94);
+  --glass-rim: linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.2));
+  --glass-inner: inset 0 1px 0 rgba(255,255,255,.22),inset 1px 0 0 rgba(255,255,255,.1);
+  --glass-shadow: 0 8px 24px rgba(0,0,0,.45);
+  --glass-band: radial-gradient(120% 70% at 30% -10%,rgba(255,255,255,.16),transparent 55%);
+  --glass-pill: rgba(255,255,255,.14);
+  --glass-label-2: rgba(235,235,245,.8);
+  --glass-text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  --glass-ink: var(--acc-ink);
+  /* the scroll-edge scrim: the page colour, strongest at the bar */
+  --scrim-strong: rgba(0,0,0,.6);
+  --scrim-soft: rgba(0,0,0,.5);
+  --bar-solid: rgba(0,0,0,.9);
+  /* a 1px darker-lime edge where lime is the only sign of a thing (a progress fill): the dark
+     theme's lime is 13.9:1 on the page and needs none */
+  --acc-edge: transparent;
+
   /* text */
   --label:     #ffffff;
   --label-2:   rgba(235,235,245,.60);
@@ -120,6 +150,22 @@
   --surface-3: #e3e3e8;
   --surface-raised: #ffffff;
   --raised-line: rgba(60,60,67,.10);
+  --glass-tint: rgba(255,255,255,.55);
+  --glass-fill: #ffffff;
+  --glass-blur: blur(20px) saturate(190%) brightness(1.06);
+  --glass-rim: linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.45) 35%,rgba(255,255,255,.25) 65%,rgba(255,255,255,.75));
+  --glass-inner: inset 0 1px 0 rgba(255,255,255,.9),inset 1px 0 0 rgba(255,255,255,.5);
+  --glass-shadow: 0 0 0 .5px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.1);
+  --glass-band: radial-gradient(120% 70% at 30% -10%,rgba(255,255,255,.55),transparent 55%);
+  /* the selected tab's lens: near-white, lifted by its shadow (a grey one took the ink under 4.5:1) */
+  --glass-pill: rgba(255,255,255,.9);
+  --glass-label-2: rgba(60,60,67,.9);
+  --glass-text-shadow: 0 0 2px rgba(255,255,255,.6);
+  --glass-ink: color-mix(in srgb,var(--acc-ink) 82%,#000);
+  --scrim-strong: rgba(242,242,247,.6);
+  --scrim-soft: rgba(242,242,247,.5);
+  --bar-solid: rgba(242,242,247,.92);
+  --acc-edge: var(--acc-ink);
 
   --label:     #000000;
   /* .75, not the system's .60: at .60 the secondary text was 3.5:1 on a white card and 3.2:1 on
@@ -139,14 +185,20 @@
   --acc-2:#248a3d;
   --on-acc:#ffffff;
 }
+/* Old Safari without color-mix(): the ink on glass is the plain ink. */
+@supports not (color: color-mix(in srgb, red 50%, blue)){
+  :root[data-theme="light"]{--glass-ink:var(--acc-ink)}
+}
 
 /* The brand's own green, the logo's #a3e635 (1.4.5, the default for a new profile). Far lighter than
    the system colours, so everything filled with it carries the brand's near-black (#0c0e12, 12.8:1)
    and a switch's white knob gets its hairline ring. With this accent the status green (a done day,
    a tick, the green settings tiles) is the same green, so the screen shows one green, not two; a
    glyph on a green tile turns dark with it (--on-green, below). In the light theme the fill steps to
-   #84cc16, the next shade of the same lime, which still reads on white, and text takes #4a7a0e
-   (4.6:1 on the page, 5.2:1 on a card). */
+   #84cc16, the next shade of the same lime. A labelled control on it (Finish, Skip, Start) is
+   named by its near-black label (9.8:1), so its fill needs no 3:1 against the page (WCAG 1.4.11).
+   Where lime is the only sign of a thing (a progress fill) it takes a 1px edge in the ink shade,
+   --acc-edge. Text takes #4a7a0e (4.6:1 on the page, 5.2:1 on a card). */
 :root[data-accent="brand"] { --acc:#a3e635; --acc-2:#84cc16; --on-acc:#0c0e12; --knob-ring:rgba(0,0,0,.28); --green:#a3e635; --on-green:#0c0e12 }
 :root[data-theme="light"][data-accent="brand"] { --acc:#84cc16; --acc-2:#65a30d; --green:#84cc16; --green-ink:#4a7a0e; --win-ink:#4a7a0e }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
@@ -205,6 +257,8 @@ input,textarea,[contenteditable]{caret-color:var(--acc-ink)}
     --label-2:rgba(235,235,245,.78); --label-3:rgba(235,235,245,.55); --label-4:rgba(235,235,245,.36);
     --label-dim:rgba(235,235,245,.66);
     --sep:rgba(84,84,88,.95); --sep-op:rgba(84,84,88,.8);
+    /* glass goes solid, and its outline firms up, so nothing behind it competes with its text */
+    --glass-tint:var(--glass-fill); --glass-rim:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)); --glass-label-2:var(--label-2); --glass-text-shadow:none;
   }
   :root:not([data-theme="light"]){ --on-acc:#000 }
   :root[data-theme="light"]{
@@ -214,6 +268,7 @@ input,textarea,[contenteditable]{caret-color:var(--acc-ink)}
     --label-2:rgba(60,60,67,.82); --label-3:rgba(60,60,67,.6); --label-4:rgba(60,60,67,.4);
     --label-dim:var(--label-2);
     --sep:rgba(60,60,67,.6); --sep-op:rgba(60,60,67,.5);
+    --glass-tint:var(--glass-fill); --glass-rim:linear-gradient(rgba(60,60,67,.5),rgba(60,60,67,.5)); --glass-label-2:var(--label-2); --glass-text-shadow:none; --glass-ink:var(--acc-ink);
   }
   /* The brand's green keeps its own shades; its words go one step deeper (7:1 on white). */
   :root[data-theme="light"][data-accent="brand"]{ --green-ink:#3f6212; --acc-ink:#3f6212; --win-ink:#3f6212 }
@@ -309,12 +364,20 @@ button,.chip,.tile,.item,.wday,.cal-d,.swatch,.hm-c,.lrow,.seg button,.stp butto
 .nocap,.tag.nocap,.chip.nocap{text-transform:none}
 
 /* ---------------------------------------------------------------- layout -- */
-/* The status bar sits on the page's frosted ground, as the pinned headers do (Apple: obscure what is
-   under the status bar, prefer a blur): what scrolls up passes under it, never behind the clock
-   (1.4.5, owner). Over the pinned headers (20), under the connection bar (45) and sheets. */
-body::before{content:'';position:fixed;inset-inline:0;top:0;height:var(--sat);z-index:30;pointer-events:none;
-  background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px)}
+/* The status bar: a scroll-edge scrim, the page colour fading out below the clock, so what scrolls
+   up never sits behind it (1.4.5, owner). No blur: the glass is kept for the controls. Over the
+   pinned headers (20), under the connection bar (45) and sheets. */
+body::before{content:'';position:fixed;inset-inline:0;top:0;height:calc(var(--sat) + 16px);z-index:30;pointer-events:none;
+  background:linear-gradient(var(--bar-solid) calc(100% - 16px),transparent)}
+/* The same scrim at the bottom edge, under the floating tab bar and the rest timer: content fades
+   before it passes under the glass, which keeps the bar's words legible without making it opaque. */
+body::after{content:'';position:fixed;inset-inline:0;bottom:0;height:calc(var(--sab) + 132px);z-index:49;pointer-events:none;
+  background:linear-gradient(to top,var(--scrim-strong),var(--scrim-soft) calc(var(--sab) + 44px),transparent)}
+/* Where the connection bar already covers the status bar, this strip steps aside. The
+   :has() is anchored to body's own children (SyncBanner renders the bar straight into #root), so
+   it is not re-checked on every change deep in the page; a deep :has() measured up to 10% more
+   style recalculation on the workout screen. */
+body:has(> #root > .conn-bar)::before{display:none}
 #app{
   padding:calc(var(--sat) + var(--conn) + 8px) var(--pad) calc(88px + var(--sab));
   max-width:560px;margin:0 auto;
@@ -371,12 +434,11 @@ body.no-tabbar.resting #app{padding-bottom:calc(96px + var(--sab))}
 .conn-bar{
   position:fixed;inset-inline-start:0;inset-inline-end:0;top:0;z-index:45;
   padding:var(--sat) var(--pad) 0;
-  background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+  background:var(--bar-solid);
 }
 .conn-row{max-width:560px;margin:0 auto;padding:6px 0}
 .conn{
-  display:flex;align-items:center;gap:9px;width:100%;text-align:start;min-height:34px;
+  display:flex;align-items:center;gap:8px;width:100%;text-align:start;min-height:34px;
   padding-block:6px;padding-inline:12px 8px;border-radius:var(--r);
   background:linear-gradient(rgba(255,214,10,0.16),rgba(255,214,10,0.16)),var(--surface);background:color-mix(in srgb,var(--yellow) 16%,var(--surface));color:var(--label);font-size:var(--fs-footnote);line-height:1.3;
 }
@@ -391,7 +453,7 @@ button.conn:active{filter:brightness(1.12)}
 .conn-bar.quiet .conn-row{padding:2px 0 4px}
 .conn-bar.quiet .conn{min-height:26px;padding-block:2px;padding-inline:4px 2px;background:none;color:var(--label-2);font-size:var(--fs-caption);gap:6px}
 .conn-bar.quiet .conn .icn{font-size:var(--fs-footnote);color:var(--label-3)}
-.conn-bar.quiet .conn-a{padding:2px 9px;font-size:var(--fs-caption);color:var(--acc-ink);background:var(--acc-soft)}
+.conn-bar.quiet .conn-a{padding:2px 8px;font-size:var(--fs-caption);color:var(--acc-ink);background:var(--acc-soft)}
 /* light: the green ink on its own 16% tint was 4.1:1; a shade darker is 5.7:1 */
 :root[data-theme="light"] .conn-bar.quiet .conn-a{color:color-mix(in srgb,var(--acc-ink) 80%,#000)}
 @supports not (color: color-mix(in srgb, red 50%, blue)){:root[data-theme="light"] .conn-bar.quiet .conn-a{color:var(--acc-ink)}}
@@ -400,11 +462,8 @@ button.conn:active{filter:brightness(1.12)}
 .conn-x{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:99px;color:var(--label-3);font-size:var(--fs-caption)}
 .conn-x:active{background:var(--surface-2)}
 :root[data-theme="light"] .conn-bar:not(.quiet) .conn-a{background:var(--surface)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .conn-bar{background:var(--bg)}
-}
 /* large title, the way a nav bar does it */
-.hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 0 16px}
 /* The title block gives way, the button on the right never does: a flex item will not shrink
    below its longest word, so "Упражнения" at 34px or "Hi Bartholomew_Jones" used to push the
    gear / "By muscle" past the screen edge. Two things follow from letting it shrink. Below 420px
@@ -419,7 +478,7 @@ button.conn:active{filter:brightness(1.12)}
 .hdr>div{min-width:0}
 .hdr>.btn{flex:none}
 .hdr>.hdr-actions{display:flex;align-items:center;gap:8px;flex:none}
-.hdr h1{font-size:var(--fs-large);line-height:var(--lh-tight);font-weight:700;letter-spacing:var(--ls-large);overflow-wrap:break-word}
+.hdr h1{font-size:var(--fs-large);line-height:var(--lh-tight);font-weight:600;letter-spacing:var(--ls-large);overflow-wrap:break-word}
 /* the page title drops a step on phone widths (the Library's header leaves it the least room) */
 @media (max-width:420px){:root{--fs-large:1.875rem}}
 .hdr .sub{color:var(--label-2);font-size:var(--fs-subhead);letter-spacing:-.006em;margin-top:4px}
@@ -471,7 +530,7 @@ button.conn:active{filter:brightness(1.12)}
 
 h4.sec{
   font-size:var(--fs-footnote);font-weight:400;letter-spacing:-.004em;color:var(--label-2);
-  text-transform:none;margin:22px 0 8px;padding:0 4px;
+  text-transform:none;margin:24px 0 8px;padding:0 4px;
 }
 .card h2{
   font-size:var(--fs-footnote);font-weight:400;letter-spacing:-.004em;color:var(--label-2);
@@ -596,20 +655,20 @@ h4.sec{
 :where(.wd-ex .item-open)>span{display:block}
 
 /* ------------------------------------------------------ inset group list -- */
-.sect{margin-bottom:22px}
+.sect{margin-bottom:24px}
 .sect-t{
   font-size:var(--fs-footnote);font-weight:400;color:var(--label-2);
-  letter-spacing:-.004em;padding:0 4px 7px;display:block;
+  letter-spacing:-.004em;padding:0 4px 8px;display:block;
 }
 .sect-b{background:var(--surface);border-radius:var(--r-card);overflow:hidden}
-.sect-f{font-size:var(--fs-footnote);color:var(--label-2);padding:7px 4px 0;line-height:1.38}
+.sect-f{font-size:var(--fs-footnote);color:var(--label-2);padding:8px 4px 0;line-height:1.38}
 /* A full-width button straight above a grouped list (Programmes: "New programme", then "Starter
    programmes") kept 4px from the list's heading, which made the two read as one block. */
-.btn+.sect{margin-top:22px}
+.btn+.sect{margin-top:24px}
 
 .lrow{
   display:flex;align-items:center;gap:12px;width:100%;text-align: start;
-  padding:11px 14px;min-height:46px;position:relative;color:var(--label);
+  padding:12px 14px;min-height:46px;position:relative;color:var(--label);
   background:none;
 }
 /* hairline starts after the icon rail so the list reads as one object */
@@ -634,6 +693,8 @@ h4.sec{
 :root{--on-green:#fff}
 .lrow-i:where(:not([style]),[style*="var(--acc)"]){color:var(--on-acc)}
 .lrow-i:where([style*="var(--green)"]){color:var(--on-green)}
+/* a neutral tile (the starter plans, a rest day) carries the label colour: white vanished on the light grey */
+.lrow-i:where([style*="var(--surface-3)"],[style*="var(--surface-2)"]){color:var(--label)}
 /* The title column never shrinks below its own longest word. With a basis of 0 and min-width:0 it
    only got what a capped value left over, and on a 320px phone "Progression" (96px) was painted over
    by "Linear progression" in a 37px box; min-width:auto — the flex default — is exactly the floor
@@ -667,7 +728,7 @@ h4.sec{
 .text-big .lrow-v{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;text-wrap:balance}
 /* …and a picker row's value goes under its title, the way iOS lays out rows at large text sizes,
    instead of leaving "New exercises start with" a column a word wide. */
-.text-big .lrow.tap:has(>.lrow-i):has(>.lrow-v){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:3px}
+.text-big .lrow.tap:has(>.lrow-i):has(>.lrow-v){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:4px}
 .text-big .lrow.tap:has(>.lrow-i):has(>.lrow-v)>.lrow-i{grid-column:1;grid-row:1 / span 2}
 .text-big .lrow.tap:has(>.lrow-i):has(>.lrow-v)>.lrow-m{grid-column:2;grid-row:1}
 .text-big .lrow.tap:has(>.lrow-i):has(>.lrow-v)>.lrow-v{grid-column:2;grid-row:2;max-width:none;text-align:start}
@@ -678,7 +739,7 @@ h4.sec{
    (.sp-root-row below); Row adds .lrow-vlong only to rows with an icon, a subtitle and a long
    worded value. Wider screens keep it beside the title. */
 @media (max-width:440px){
-  .lrow.lrow-vlong{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:3px}
+  .lrow.lrow-vlong{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:4px}
   .lrow.lrow-vlong>.lrow-i{grid-column:1;grid-row:1 / span 2}
   .lrow.lrow-vlong>.lrow-m{grid-column:2;grid-row:1}
   .lrow.lrow-vlong>.lrow-v{grid-column:2;grid-row:2;max-width:none;text-align:start;font-size:var(--fs-subhead);color:var(--label)}
@@ -690,10 +751,10 @@ h4.sec{
 /* A routine slot's backup (#978): the name and plan open its own settings, the cross beside it
    removes it. Two buttons side by side, since a button may not hold another. */
 .backup-row{padding-block:0;gap:4px}
-.backup-open{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:46px;padding:11px 0;
+.backup-open{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:46px;padding:12px 0;
   background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .backup-open:active{opacity:.6}
-.backup-open:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.backup-open:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px;border-radius:6px}
 /* A warning under a settings row reads at subtitle size: a sentence, not a row title. */
 .lrow.backup-lost .lrow-t{font-size:var(--fs-footnote);line-height:1.3;color:var(--label-2);letter-spacing:0}
 /* The Stats exercise name gets its own line so long names cannot run into the title.
@@ -713,14 +774,14 @@ h4.sec{
    hit area back under the row's own 12px gap instead of adding to it. */
 .helpbtn{
   color:var(--label-3);font-size:var(--fs-callout);background:none;line-height:0;flex:none;
-  margin-block:-11px;margin-inline:-4px -2px;padding:11px 4px;
+  margin-block:-11px;margin-inline:-4px -2px;padding:12px 4px;
 }
 .helpbtn:active{color:var(--label)}
 
 /* -------------------------------------------------------------- buttons -- */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;
-  padding:14px 18px;border-radius:var(--r);font-size:var(--fs-body);font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:14px 16px;border-radius:var(--r);font-size:var(--fs-body);font-weight:600;
   letter-spacing:-.012em;background:var(--surface-2);color:var(--label);
   transition:transform var(--fast) var(--ease),background var(--fast),opacity var(--fast);
 }
@@ -728,7 +789,10 @@ h4.sec{
 .btn:active{transform:scale(var(--press-scale))}
 .btn.primary{background:var(--acc);color:var(--on-acc)}
 .btn.primary:active{background:var(--acc-2)}
-.btn.tinted{background:var(--acc-soft);color:var(--acc-ink)}
+/* the secondary button: a grey fill and the label colour. It used to be a lime wash, which put
+   lime on every secondary action (By muscle, Ladders, Add photo); lime is kept for the live mark. */
+.btn.tinted{background:var(--surface-2);color:var(--label)}
+:root[data-theme="light"] .btn.tinted{background:rgba(118,118,128,.12)}   /* the segmented track's grey: reads on the page and on a card */
 .btn.danger{background:rgba(255,69,58,0.15);background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
 .btn.ghost,.btn.plain{background:none;color:var(--acc-ink);font-weight:400}
 /* a ghost or plain button is a control: it scales like the others, no fill flash (P13) */
@@ -738,32 +802,34 @@ h4.sec{
    them. Secondary grey, not the tertiary .dim: these are still words to read (design review 1.4.5). */
 .btn.ghost.dim,.btn.plain.dim{color:var(--label-2)}
 .btn.ghost.dim{text-wrap:balance}   /* no lone last word: "Übungen" under "Training vorzeitig beenden" */
-.btn.sm{padding:8px 14px;width:auto;font-size:var(--fs-subhead);border-radius:var(--r-sm);gap:5px}
+.btn.sm{padding:8px 14px;width:auto;font-size:var(--fs-subhead);border-radius:var(--r-sm);gap:4px}
 .btn.sm .icn{font-size:var(--fs-callout)}
-.btn.xs{padding:5px 10px;width:auto;font-size:var(--fs-footnote);border-radius:7px;gap:4px}
+.btn.xs{padding:4px 10px;width:auto;font-size:var(--fs-footnote);border-radius:7px;gap:4px}
 .btn:disabled{opacity:.32;pointer-events:none}
 .weekly-volume-toggle{padding-block:0}
 
 /* ----------------------------------------------------------- tab bar ----- */
-/* Nearly opaque, and deliberately so. At the old 72% the page read straight through the bar
-   and the labels had to compete with whatever was scrolling behind them — nobody needs to read
-   the content under a navigation bar. 94% keeps a hint of movement behind the glass without
-   letting text through. The blur is also down from 24px to 10px: this is a fixed element, so
-   the WebView recomposites the blurred region on every scroll frame, and on Android that is
-   the single most expensive thing on the screen. See @supports below for the no-blur case. */
+/* A floating glass capsule (the material: "Liquid Glass" near the end of this file), inset from
+   the sides and from the home indicator. The selected tab sits on a glass pill that slides from tab
+   to tab (.tab-pill, transform only). Opaque fallbacks: end of this file. */
 #tabbar{
-  position:fixed;inset-inline-start:0;inset-inline-end:0;bottom:0;z-index:50;
-  display:flex;justify-content:space-around;align-items:flex-end;
-  padding:7px 6px calc(6px + var(--sab));
-  background:var(--bg-el);background:color-mix(in srgb,var(--bg-el) 94%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
-  border-top:var(--hair) solid var(--sep-op);
+  position:fixed;inset-inline:12px;bottom:calc(8px + var(--sab));z-index:50;
+  max-width:520px;margin:0 auto;
+  display:flex;justify-content:space-around;align-items:center;
+  padding:6px;border-radius:32px;
 }
-:root[data-theme="light"] #tabbar{background:rgba(249,249,251,.94)}
+.tab-pill{
+  position:absolute;z-index:0;top:6px;bottom:6px;inset-inline-start:6px;width:calc((100% - 12px) / 5);
+  border-radius:26px;background:var(--glass-pill);box-shadow:var(--glass-inner),0 1px 6px rgba(0,0,0,.14);
+  transform:translateX(calc(100% * var(--i)));transition:transform var(--med) var(--ease);pointer-events:none;
+}
+[dir="rtl"] .tab-pill{transform:translateX(calc(-100% * var(--i)))}
+#tabbar>button{position:relative;z-index:1}
 /* 11px: the minimum text size Apple's HIG gives for iOS (11 pt) */
 #tabbar button{
-  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
-  color:var(--label-2);font-size:var(--fs-caption2);font-weight:500;letter-spacing:.005em;padding-top:3px;
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:48px;justify-content:center;
+  color:var(--glass-label-2);font-size:var(--fs-caption2);font-weight:600;letter-spacing:.005em;padding:4px 0;
+  text-shadow:var(--glass-text-shadow);
   transition:color var(--fast);
 }
 /* The inactive tint is semi-transparent, so wherever two strokes cross inside an
@@ -772,7 +838,7 @@ h4.sec{
    fade on the <svg> instead of in the stroke colour flattens the icon first and
    fades it as one shape — and it does that for every icon, not just this one. */
 #tabbar button .icn{font-size:1.5625rem;--icon-stroke:1.65;color:var(--label)}
-#tabbar button.on{color:var(--acc-ink)}
+#tabbar button.on{color:var(--glass-ink)}
 #tabbar button.on .icn{--icon-stroke:2;color:inherit;opacity:1}
 /* A connection problem while the banner is switched off (Settings → Show connection status):
    a dot on the Home tab and on the Settings gear. */
@@ -782,23 +848,24 @@ h4.sec{
   background:var(--orange);box-shadow:0 0 0 2px var(--bg-el);pointer-events:none;
 }
 .iconbtn .tab-dot{top:5px;right:5px;box-shadow:0 0 0 2px var(--bg)}
-#tabbar button.start{margin-top:-24px}
+#tabbar button.start{margin-top:-20px}
 #tabbar button.start .cir{
   width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--on-acc);
   display:flex;align-items:center;justify-content:center;position:relative;
-  box-shadow:0 6px 18px -4px var(--acc);box-shadow:0 6px 18px -4px color-mix(in srgb,var(--acc) 55%,transparent);
+  /* a neutral lift, not a coloured glow: the disc is the next action, the lime says that alone */
+  box-shadow:0 4px 12px -4px rgba(0,0,0,.35);
   transition:transform var(--fast) var(--ease);
 }
 #tabbar button.start:active .cir{transform:scale(.93)}
 #tabbar button.start .cir .icn{font-size:1.625rem;--icon-stroke:2;color:inherit;opacity:1}
-#tabbar button.start span{color:var(--acc-ink);font-weight:600}
+#tabbar button.start span{color:var(--glass-ink);font-weight:600}
 #tabbar button.start .tab-time{font-variant-numeric:tabular-nums}
 /* `.cir` is itself a <span>, so the label rules above and below reach it too and
    outrank the `.cir` block — which is how the running state ended up painting an
    orange play glyph onto an orange disc. Both states restate their own colour.
    The disc is orange in either theme, so its glyph is black, not `--on-acc`. */
 #tabbar button.start .cir{color:var(--on-acc)}
-#tabbar button.start.rec .cir{background:var(--orange);color:#000;box-shadow:0 6px 18px -4px var(--orange);box-shadow:0 6px 18px -4px color-mix(in srgb,var(--orange) 55%,transparent)}
+#tabbar button.start.rec .cir{background:var(--orange);color:#000}
 #tabbar button.start.rec span{color:var(--orange-ink)}   /* the running clock is read: #ff9500 was 2.1:1 on the light bar */
 /* Three pings when a workout starts, then still (review 1.4.6): an endless ring kept the phone's
    compositor busy for the whole workout, the biggest battery cost the Android pass measured.
@@ -819,7 +886,7 @@ h4.sec{
 /* ------------------------------------------------------------ week strip -- */
 .week{display:flex;justify-content:space-between;gap:4px}
 .wday{
-  flex:1;text-align:center;padding:8px 2px 9px;border-radius:10px;
+  flex:1;text-align:center;padding:8px 2px 8px;border-radius:10px;
   background:none;border:none;transition:background var(--fast);
 }
 /* The weekday initials in the readable grey and in their own case (Mo, Tu), as the Plan list writes
@@ -868,7 +935,7 @@ h4.sec{
 .re-rail .iconbtn.on-ss{background:var(--acc-soft);color:var(--acc-ink)}
 /* the routine's actions (P4): a grouped list, then Delete apart, red, saying what it removes */
 .re-acts{margin-top:14px}
-.re-acts+.re-acts{margin-top:22px}
+.re-acts+.re-acts{margin-top:24px}
 .re-act-i{flex:none;font-size:var(--fs-title3);color:var(--acc-ink)}
 .re-danger .re-act-i{color:var(--red)}
 .re-acts .lrow+.lrow::before{inset-inline-start:46px}
@@ -927,8 +994,8 @@ h4.sec{
 .item .item-open>span{display:block}
 .chev{color:var(--label);flex:none;font-size:var(--fs-subhead);--icon-stroke:2.4}
 .tag{
-  display:inline-flex;align-items:center;gap:3px;background:var(--surface-2);
-  color:var(--label-2);border-radius:6px;padding:3px 7px;font-size:var(--fs-caption);
+  display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);
+  color:var(--label-2);border-radius:6px;padding:4px 8px;font-size:var(--fs-caption);
   font-weight:500;
 }
 .tag.acc{background:var(--acc-soft);color:var(--acc-ink)}
@@ -954,11 +1021,11 @@ h4.sec{
   .setrow.timed>.sidepill{width:20px}
 }
 @media (max-width:340px){
-  .setrow.timed:has(>.sidepill){gap:3px}
+  .setrow.timed:has(>.sidepill){gap:4px}
 }
 /* favourite marker (issue #6): a small yellow star glued to the exercise name — distinct from
    the accent "chosen" tag at the row's end, which means "already in a routine or the log" */
-.fav-star{color:var(--gold-ink);font-size:var(--fs-caption);display:inline-block;margin-inline-end:5px;vertical-align:-1px}
+.fav-star{color:var(--gold-ink);font-size:var(--fs-caption);display:inline-block;margin-inline-end:4px;vertical-align:-1px}
 .fav-btn{margin-top:-4px;flex:none}
 /* One long word (a German custom name) wraps instead of pushing the star off the screen. */
 .exdetail-name{min-width:0;overflow-wrap:anywhere}
@@ -977,7 +1044,7 @@ h4.sec{
    picker's "+" carries an inline padding/margin that widens its hit area in a row; on a card it
    sits on the picture, so those give way here. */
 .ex-grid .item>.tag{position:absolute;top:14px;inset-inline-start:14px}
-.ex-grid .item:not(.ex-new)>.chev{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;margin:0 !important;padding:7px !important;border-radius:50%;background:var(--surface)}
+.ex-grid .item:not(.ex-new)>.chev{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;margin:0 !important;padding:8px !important;border-radius:50%;background:var(--surface)}
 .ex-grid .item>.btn{width:100%}
 /* "Create your own exercise" stays a row across the top of the grid */
 .ex-grid .item.ex-new{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:10px 12px}
@@ -993,7 +1060,7 @@ h4.sec{
 
 /* ---------------------------------------------------------------- chips -- */
 .chips{
-  display:flex;gap:7px;overflow-x:auto;padding:4px 4px 6px;   /* room for a chip's focus outline inside a sheet (#162) */
+  display:flex;gap:8px;overflow-x:auto;padding:4px 4px 6px;   /* room for a chip's focus outline inside a sheet (#162) */
   scrollbar-width:none;
 }
 .chips::-webkit-scrollbar{display:none}
@@ -1021,7 +1088,7 @@ h4.sec{
 .chips.fit{overflow:visible;flex-wrap:wrap}
 .chips.fit .chip::before{top:-7px;bottom:-7px}
 .chip{
-  flex:none;padding:6px 13px;border-radius:99px;background:var(--surface);
+  flex:none;padding:6px 12px;border-radius:99px;background:var(--surface);
   font-size:.875rem;font-weight:400;color:var(--label);
   letter-spacing:-.006em;transition:background var(--fast),color var(--fast),transform var(--fast) var(--ease);
 }
@@ -1040,7 +1107,7 @@ h4.sec{
 .lib-filters .chip.ichip .icn{font-size:var(--fs-caption);--icon-stroke:2.2}
 .lib-filters .chip.on .icn{color:var(--label-2)}
 .lib-fbtn .icn{font-size:var(--fs-subhead)!important;--icon-stroke:1.9!important}
-.lib-fn{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--label);color:var(--bg);font-size:var(--fs-caption);font-weight:600;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.lib-fn{min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--label);color:var(--bg);font-size:var(--fs-caption);font-weight:600;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
 .chips.wrap{flex-wrap:wrap;overflow:visible;touch-action:auto}
 .lib-fsheet .chip.on{background:var(--surface-3);color:var(--label)}
 /* the row's "add to my plan": a quiet trailing icon button instead of a tinted "+ Plan" on every row */
@@ -1062,7 +1129,7 @@ body.chips-dragging *{cursor:inherit}
 /* --- text field --- */
 .field,.input{
   width:100%;background:var(--surface);border:none;border-radius:var(--r);
-  padding:13px 15px;font-size:var(--fs-body);letter-spacing:-.012em;outline:none;
+  padding:12px 16px;font-size:var(--fs-body);letter-spacing:-.012em;outline:none;
   transition:box-shadow var(--fast);
 }
 .field::placeholder,.input::placeholder{color:var(--label-3)}
@@ -1079,22 +1146,22 @@ body.chips-dragging *{cursor:inherit}
 .bw-when>.measure-date{flex:1;min-width:0;margin-bottom:0}
 .bw-when>.bw-time{flex:0 0 auto;display:flex;flex-direction:column}
 .bw-time .timef{display:flex;flex:1;min-height:44px;width:100%;box-sizing:border-box;background:var(--surface-2)}
-.bw-row{padding:9px 2px;border-bottom:1px solid var(--sep)}
+.bw-row{padding:8px 2px;border-bottom:1px solid var(--sep)}
 .bw-row.bw-sub{padding-inline-start:14px}
 .bw-when-btn{background:none;border:0;padding:4px 0;font:inherit;color:inherit;text-align:start;cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
 .bw-src{font-size:var(--fs-caption2);color:var(--pink)}
 .bw-src.mute{color:inherit}
 /* where a weigh-in came from and how long ago (#1647): one muted line under its date */
-.bw-src-line{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-caption2);color:var(--label-2)}
+.bw-src-line{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-caption2);color:var(--label-2)}
 .bw-day{padding:10px 2px 2px}
-.measure-form{display:grid;grid-template-columns:1fr 1fr;gap:11px 10px}
+.measure-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
 .measure-field{min-width:0}
 .measure-input{height:47px;background:var(--surface-2);border-radius:var(--r);display:flex;align-items:center;padding:0 12px;gap:6px}
 .measure-input .num{width:100%;min-width:0;background:transparent;border:0;outline:none;font-size:1.125rem;font-weight:500;color:var(--label);padding:0}
 .measure-input i{font-style:normal;color:var(--label-3);font-size:var(--fs-footnote)}
 .measure-options{margin:12px 0 16px}
 .measure-select{margin-bottom:10px;background:var(--surface-2)}
-.measure-preview{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:11px;padding-top:10px;border-top:1px solid var(--sep);font-size:var(--fs-caption);color:var(--label-2)}
+.measure-preview{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--sep);font-size:var(--fs-caption);color:var(--label-2)}
 .measure-preview b{color:var(--label);font-weight:500}
 /* Body measurements on Home (components/MeasurementsCard.jsx): two tiles a row, each a name, its
    last reading and a line of how it went. The tiles let a tap through to the card's own button. */
@@ -1119,12 +1186,12 @@ body.chips-dragging *{cursor:inherit}
 .dfc-row{margin-bottom:12px}
 .dfc-q{display:flex;align-items:center;gap:8px;font-size:var(--fs-subhead);font-weight:600;color:var(--label);margin-bottom:6px}
 .dfc-q .ico,.dfc-q svg{width:18px;height:18px;color:var(--label-2)}
-.dfc-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--surface-2);border-radius:12px;padding:3px}
+.dfc-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--surface-2);border-radius:12px;padding:4px}
 .dfc-pip{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--label-2);font:inherit;font-size:var(--fs-body);font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;
   transition:background-color var(--fast,160ms) var(--ease,ease-out),color var(--fast,160ms) var(--ease,ease-out),transform 120ms ease-out;touch-action:manipulation}
 .dfc-pip:active{transform:scale(.95)}
 .dfc-pip.on{background:var(--acc);color:var(--on-acc)}
-.dfc-pip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dfc-pip:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 .dfc-ends{display:flex;justify-content:space-between;gap:12px;margin-top:4px;font-size:var(--fs-caption);color:var(--label-2)}
 .dfc-ends span:last-child{text-align:end}
 .dfc-hint{margin:-6px 0 12px}
@@ -1139,7 +1206,7 @@ body.chips-dragging *{cursor:inherit}
 .dfc-vital-s{font-size:var(--fs-caption);color:var(--label-2)}
 .dfc-src{margin-top:8px}
 .dfc-ins{display:flex;flex-direction:column;margin-top:12px;background:var(--surface-2);border-radius:var(--r);overflow:hidden}
-.dfc-in{display:flex;align-items:center;gap:12px;padding:11px 14px}
+.dfc-in{display:flex;align-items:center;gap:12px;padding:12px 14px}
 .dfc-in+.dfc-in{box-shadow:inset 0 .5px 0 var(--sep)}
 .dfc-in-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .dfc-in-t{font-size:var(--fs-subhead);color:var(--label);font-weight:500}
@@ -1149,7 +1216,7 @@ body.chips-dragging *{cursor:inherit}
 .dfc-note{margin-top:10px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){.dfc-pip{transition:background-color 120ms ease,color 120ms ease}.dfc-pip:active{transform:none}}
 .exnote{
-  background:var(--surface);border-radius:var(--r);padding:13px 15px;
+  background:var(--surface);border-radius:var(--r);padding:12px 16px;
   line-height:1.45;white-space:pre-wrap;font-size:var(--fs-subhead);margin-bottom:10px;color:var(--label-2);
 }
 
@@ -1224,7 +1291,7 @@ body.chips-dragging *{cursor:inherit}
    padding box, which is what the thumb needs. */
 .seg{
   position:relative;display:flex;
-  background:var(--surface-3);border-radius:9px;padding:2px;isolation:isolate;
+  background:var(--surface-3);border-radius:10px;padding:2px;isolation:isolate;
 }
 .seg>button{flex:1 1 0;min-width:0}
 :root[data-theme="light"] .seg{background:rgba(118,118,128,.12)}
@@ -1232,7 +1299,7 @@ body.chips-dragging *{cursor:inherit}
   position:absolute;z-index:0;top:2px;bottom:2px;inset-inline-start:2px;
   width:calc((100% - 4px)/var(--n));
   transform:translateX(calc(100% * var(--i)));
-  background:var(--surface);border-radius:7px;
+  background:var(--surface);border-radius:8px;
   box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.06);
   transition:transform var(--med) var(--ease);
 }
@@ -1245,7 +1312,7 @@ body.chips-dragging *{cursor:inherit}
 .seg button{
   position:relative;z-index:1;padding:6px 8px;font-size:.875rem;font-weight:500;
   letter-spacing:-.006em;color:var(--label);display:flex;align-items:center;
-  justify-content:center;gap:5px;min-height:32px;transition:opacity var(--fast),transform var(--fast) var(--ease);
+  justify-content:center;gap:4px;min-height:32px;transition:opacity var(--fast),transform var(--fast) var(--ease);
 }
 .seg button .icn{font-size:var(--fs-callout)}
 .seg button:not(.on){color:var(--label-2);font-weight:400}
@@ -1275,7 +1342,7 @@ body.chips-dragging *{cursor:inherit}
    thumb (100%/n) still lines up; the sliding thumb is absolutely positioned with no grid
    placement, so its box is the track's padding box, as in the flex version. */
 .seg-inline{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
-.seg-inline button{padding:5px 12px;font-size:var(--fs-footnote);min-height:28px}
+.seg-inline button{padding:4px 12px;font-size:var(--fs-footnote);min-height:28px}
 .seg-inline button span{white-space:nowrap}
 .seg-inline button .icn{font-size:.875rem}
 
@@ -1310,7 +1377,7 @@ body.chips-dragging *{cursor:inherit}
 .stp button:active{transform:scale(var(--press-scale-sm))}
 .stp button:focus-visible{outline-offset:-2px}   /* .stp clips, so an outside ring was cut off */
 .stp .val{
-  flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:3px;padding:0 2px;
+  flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:4px;padding:0 2px;
   align-self:stretch;
 }
 .stp .num:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px;border-radius:8px}
@@ -1374,27 +1441,27 @@ body.chips-dragging *{cursor:inherit}
    edge, held under the status bar; each part keeps its heading clear of it when jumped to. */
 .stats-index{
   position:sticky;top:calc(var(--sat) + var(--conn));z-index:20;
-  margin:-6px calc(-1 * var(--pad)) 10px;padding:6px var(--pad) 8px;
-  background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+  margin:-6px calc(-1 * var(--pad)) 10px;padding:6px var(--pad) 12px;
+  background:linear-gradient(var(--bar-solid) 30%,transparent);
 }
+/* Its segmented control is a glass capsule; the thumb is the glass pill. */
+:root .stats-index .seg{border-radius:22px;padding:3px}
+:root .stats-index .seg-sel{top:3px;bottom:3px;inset-inline-start:3px;width:calc((100% - 6px)/var(--n));border-radius:19px;background:var(--glass-pill);box-shadow:var(--glass-inner),0 2px 6px rgba(0,0,0,.12)}
+:root .stats-index .seg button{font-weight:600;text-shadow:var(--glass-text-shadow)}
+:root .stats-index .seg button:not(.on){color:var(--glass-label-2)}
 /* A jump to a part, and a control reached by Tab, stop clear of the sticky index. One root
    padding does both; a scroll-margin on the parts as well would add up to twice the gap. */
 :root:has(.stats-index){scroll-padding-top:calc(var(--sat) + var(--conn) + 62px)}
-.stats-sect+.stats-sect{margin-top:26px}
-.stats-sect-h{font-size:var(--fs-title3);font-weight:700;letter-spacing:var(--ls-title);line-height:var(--lh-title);margin:0 2px 12px}
+.stats-sect+.stats-sect{margin-top:24px}
+.stats-sect-h{font-size:var(--fs-title3);font-weight:600;letter-spacing:var(--ls-title);line-height:var(--lh-title);margin:0 2px 12px}
 .whdr.stick{
   position:sticky;top:0;z-index:20;
   margin:calc(-1 * (var(--sat) + var(--conn) + 8px)) calc(-1 * var(--pad)) 6px;
   padding:calc(var(--sat) + var(--conn) + 8px) var(--pad) 0;
-  background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+  background:linear-gradient(var(--bar-solid) 75%,transparent);
 }
 .whdr.stick .hdr{margin-bottom:12px}
 .whdr.stick .wprog{margin-bottom:10px}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .whdr.stick{background:var(--bg)}
-}
 /* The workout's own header (v1.3.11): ⌄ (or the editor's ✕), the name with the clock and set
    count, ⋯, and a labelled Finish pill. The name block takes what is left and truncates; the pill
    never shrinks. */
@@ -1467,7 +1534,7 @@ body.chips-dragging *{cursor:inherit}
    one-line ellipsis cut exactly the 0/19 the line is there for. */
 .whdr-mid .sub{font-size:var(--fs-footnote);margin-top:1px;font-variant-numeric:tabular-nums;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;text-wrap:balance}
 /* The gym the session is at (#808): small, in the clock line, a tap switches it. */
-.whdr-gym{display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-caption);line-height:1.3;color:var(--label-2);background:none;border:0;padding:0;margin-top:1px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whdr-gym{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-caption);line-height:1.3;color:var(--label-2);background:none;border:0;padding:0;margin-top:1px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .whdr-gym .icon,.whdr-gym svg{width:13px;height:13px;flex:none}
 .gym-of-list .icon,.gym-of-list svg{width:13px;height:13px;vertical-align:-2px}
@@ -1487,7 +1554,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 }
 .exhd{align-items:center}
 .wprog{height:4px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:16px}
-.wprog i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width var(--med) var(--ease)}
+.wprog i{display:block;height:100%;background:var(--acc);box-shadow:inset 0 0 0 1px var(--acc-edge);border-radius:99px;transition:width var(--med) var(--ease)}
 /* The bar with the session's volume at its end (#774): 12 px tall where the bar is 4, so it takes
    8 px less margin and the header keeps the exact height it has without it. */
 .wprog-row{display:flex;align-items:center;gap:8px;height:12px;margin-bottom:8px}
@@ -1504,13 +1571,30 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .wprog-row .wprog,.whdr.stick .wprog-row .wprog{flex:1;min-width:0;margin-bottom:0}
 .whdr.stick .wprog-row{margin-bottom:2px}
 .wvol{flex:none;font-size:var(--fs-caption);line-height:12px;color:var(--label-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Exercise detail: Movement (3D figure) | Muscles (body map) in one fixed box (components/ExerciseViews.jsx) */
+.figbox{margin-bottom:12px}
+.fig-seg{margin-bottom:8px}
+.fig-stage{position:relative;height:320px;border-radius:var(--r-lg);overflow:hidden;background:#fff}
+.fig-layer{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 200ms var(--ease),visibility 0s linear 200ms}
+.fig-layer.on{opacity:1;visibility:visible;transition-delay:0s}
+.fig3d{width:100%;height:100%;cursor:grab;background:radial-gradient(120% 90% at 15% 0%,#d6e6fb 0%,#f4f8fd 45%,#fff 75%)}
+.fig3d:active{cursor:grabbing}
+.fig-flip{position:relative;width:100%;height:100%;perspective:900px;touch-action:pan-y;cursor:pointer;background:var(--surface-2)}
+.fig-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 450ms cubic-bezier(.4,0,.2,1)}
+.fig-card[data-side="back"]{transform:rotateY(180deg)}
+.fig-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0 32px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fig-face.b{transform:rotateY(180deg)}
+.fig-face .bodymap{width:100%;justify-content:center}
+.fig-face .bm-v{flex:none;height:250px;max-height:none;width:auto}
+.fig-side{position:absolute;inset-inline-start:12px;bottom:9px;font-size:var(--fs-footnote);color:#6b7280}
+.fig-turn{position:absolute;inset-inline-end:9px;bottom:9px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.06);color:#3a3f47}
+@media (prefers-reduced-motion:reduce){.fig-layer,.fig-card{transition:none}}
 .exmedia{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#fff;margin-bottom:12px}
 .exmedia img{width:100%;height:320px;object-fit:contain;display:block}
 .exmedia .gifhint,.exmedia .giftoggle{
   position:absolute;bottom:9px;display:inline-flex;align-items:center;gap:4px;
-  background:rgba(0,0,0,.45);color:#fff;border-radius:99px;padding:5px 11px;
+  background:rgba(0,0,0,.62);color:#fff;border-radius:99px;padding:4px 12px;
   font-size:var(--fs-caption);font-weight:500;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
 }
 .exmedia .gifhint{inset-inline-end:9px}
 .exmedia .giftoggle{inset-inline-start:9px}
@@ -1520,7 +1604,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .own-wrap{position:relative}
 .own-wrap .own-flip{
   position:absolute;top:9px;inset-inline-end:9px;z-index:2;display:inline-flex;align-items:center;gap:4px;
-  min-height:32px;background:rgba(0,0,0,.62);color:#fff;border:none;border-radius:99px;padding:5px 11px;
+  min-height:32px;background:rgba(0,0,0,.62);color:#fff;border:none;border-radius:99px;padding:4px 12px;
   font-size:var(--fs-caption);font-weight:500;cursor:pointer;
   transition:transform var(--fast),background var(--fast);
 }
@@ -1610,7 +1694,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .wmedia-add .icn{font-size:var(--fs-title3)}
 .wmedia-add:disabled{opacity:.5;cursor:default}
 .wmedia-note{margin:6px 2px 0;line-height:1.35}
-.wrow-media{display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-caption);color:var(--label-2);flex:none}
+.wrow-media{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-caption);color:var(--label-2);flex:none}
 .wrow-gym{display:flex;align-items:center;gap:4px;min-width:0}
 .wrow-gym .icn{flex:none;font-size:var(--fs-caption)}
 /* A set's own form video (SetVideo.jsx): the film sheet, the badge under a set row, the player
@@ -1620,8 +1704,8 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .fv-private{display:flex;gap:6px;align-items:flex-start}
 .fv-private .icn{flex:none;margin-top:2px}
 .fv-badge{
-  display:inline-flex;align-items:center;gap:5px;margin-block:2px 4px;margin-inline-start:32px;
-  border:0;border-radius:99px;padding:3px 10px;font:inherit;font-size:var(--fs-caption);font-weight:500;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;margin-block:2px 4px;margin-inline-start:32px;
+  border:0;border-radius:99px;padding:4px 10px;font:inherit;font-size:var(--fs-caption);font-weight:500;cursor:pointer;
   background:var(--surface-2);background:color-mix(in srgb,var(--acc) 14%,var(--surface-2));color:var(--acc-ink);
 }
 .fv-badge .icn{font-size:var(--fs-caption)}
@@ -1675,7 +1759,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .pp-grip{flex:none;width:36px;height:36px;border-radius:99px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
 .pp-label{
   position:absolute;bottom:14px;font-size:var(--fs-caption);font-weight:600;color:#fff;
-  background:rgba(0,0,0,.55);padding:4px 9px;border-radius:99px;pointer-events:none;
+  background:rgba(0,0,0,.55);padding:4px 8px;border-radius:99px;pointer-events:none;
 }
 .pp-label-before{inset-inline-start:10px}
 .pp-label-after{inset-inline-end:10px}
@@ -1697,8 +1781,8 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .pp-nudge{display:flex;align-items:center;gap:8px;margin:0 2px 14px;font-size:var(--fs-footnote);color:var(--label-2);line-height:var(--lh-small)}
 .pp-nudge .icn{flex:none;color:var(--acc-ink)}
 .pp-nudge.done{color:var(--label)}
-.pp-activity{margin-bottom:18px}
-.pp-month{margin-bottom:18px}
+.pp-activity{margin-bottom:16px}
+.pp-month{margin-bottom:16px}
 .pp-month .sec{margin:0 2px 8px}
 .pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .pp-tile{aspect-ratio:3/4;border-radius:12px;scroll-margin-block:96px;transition:transform var(--fast) var(--ease)}
@@ -1706,8 +1790,8 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .pp-tile .thumb{object-fit:cover}
 .pp-pill{
   position:absolute;font-size:var(--fs-caption2);font-weight:600;color:#fff;font-variant-numeric:tabular-nums;
-  background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  padding:3px 8px;border-radius:99px;pointer-events:none;white-space:nowrap;line-height:1.3;
+  background:rgba(0,0,0,.62);
+  padding:4px 8px;border-radius:99px;pointer-events:none;white-space:nowrap;line-height:1.3;
 }
 .pp-tile-date{inset-inline-start:5px;bottom:5px}
 .pp-flash{animation:pp-flash .9s var(--ease)}
@@ -1733,7 +1817,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .pcmp-slider{flex:none;border-radius:16px}
 .pcmp-slider .pp-img{object-fit:cover}
 .pcmp-slider .pp-pill{bottom:12px;font-size:var(--fs-caption)}
-.pcmp-slider:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.pcmp-slider:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .pcmp-foot{flex:none;padding:8px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .pcmp-foot .seg{width:min(100%,320px)}
 /* The progress-photo camera: the live view with the earlier photo over it (components/PhotoCamera.jsx). */
@@ -1766,8 +1850,8 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .pp-cam-choose::-webkit-scrollbar{display:none}
 .pp-cam-none,.pp-cam-pick{position:relative;flex:none;width:64px;aspect-ratio:3/4;border:0;padding:0;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px}
 .pp-cam-pick .thumb{width:100%;height:100%;border-radius:0;display:block;object-fit:cover}
-.pp-cam-date{position:absolute;inset-inline-start:3px;bottom:3px;padding:1px 5px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;font-weight:600;line-height:1.3;pointer-events:none}
-.pp-cam-none.on,.pp-cam-pick.on{outline:2px solid var(--acc);outline-offset:-2px}
+.pp-cam-date{position:absolute;inset-inline-start:3px;bottom:3px;padding:1px 4px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;font-weight:600;line-height:1.3;pointer-events:none}
+.pp-cam-none.on,.pp-cam-pick.on{outline:2px solid var(--acc-ink);outline-offset:-2px}
 @media (prefers-reduced-motion: reduce){.pp-flash{animation:none;outline:3px solid var(--acc)}.pp-tile{transition:none}}
 .mviewer{
   position:absolute;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;
@@ -1800,10 +1884,10 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .sethead .r-sp{flex:1;text-align:center}
 /* Cardio's second heading switches Speed and Distance (#887): it reads as the heading it is,
    with a small swap glyph, and a hit area as tall as the row of headings. */
-.sethead .hd-swap{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+.sethead .hd-swap{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;
   min-height:24px;padding:0 4px;border-radius:6px;color:inherit;font:inherit;text-decoration:underline dotted;text-underline-offset:3px}
 .sethead .hd-swap svg{font-size:.85em;opacity:.7}
-.sethead .hd-swap:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.sethead .hd-swap:focus-visible{outline:2px solid var(--acc-ink);outline-offset:1px}
 .sethead .eff-sp{text-align:center}
 .sethead .ck-sp{width:30px;flex:none}
 .setrow{display:flex;align-items:center;gap:8px;padding:6px 0;position:relative}
@@ -1812,7 +1896,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 }
 .setph{margin:8px 0 2px;font-size:var(--fs-caption);font-weight:500;color:var(--label-2);display:flex;align-items:center;gap:10px}
 .setph::after{content:'';flex:1;height:1px;background:var(--sep)}
-.setsep{height:1px;background:var(--sep);margin:9px 0}
+.setsep{height:1px;background:var(--sep);margin:8px 0}
 /* the per-side wrapper carries its own .n (the set number in front of the L/R rows) */
 .setrow .n,.setrow-side>.n{
   width:24px;height:24px;border-radius:50%;background:var(--surface-2);color:var(--label-2);
@@ -1977,7 +2061,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 @keyframes swflashr{0%,35%{background:linear-gradient(rgba(255,69,58,0.22),rgba(255,69,58,0.22)),var(--surface);background:color-mix(in srgb,var(--red) 22%,var(--surface))}100%{background:var(--surface)}}
 /* The first-use hint under the row it nudged. */
 .swhint{display:flex;justify-content:center;padding:4px 0 6px}
-.swhint button{display:inline-flex;align-items:center;gap:8px;background:var(--acc-soft);color:var(--acc-ink);border-radius:99px;padding:7px 12px;font-size:var(--fs-footnote);font-weight:600;animation:swhintin .3s var(--ease);text-align:start}
+.swhint button{display:inline-flex;align-items:center;gap:8px;background:var(--acc-soft);color:var(--acc-ink);border-radius:99px;padding:8px 12px;font-size:var(--fs-footnote);font-weight:600;animation:swhintin .3s var(--ease);text-align:start}
 .swhint .icn{font-size:var(--fs-subhead);flex:none}
 .swhint .icn:last-child{opacity:.7}
 @keyframes swhintin{from{opacity:0;transform:translateY(-4px)}}
@@ -2020,7 +2104,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
   /* the same squeeze on a plain row, where the list view's own inset costs the last pixels */
   .setrow.eff3 .stp.w button,.setrow.eff3 .stp.r button{width:21px}
   .setrow.eff3 .stp.r,.sethead.eff3 .r-sp{flex:1.25}
-  .setrow-side{gap:5px}
+  .setrow-side{gap:4px}
   /* and on every L/R row, with or without an effort column — the default profile (no effort,
      buttons on) lost the per-side reps number the same way at 320 and 368 px (QA C2, C3) */
   .setrow-side .setrow.side{gap:4px}
@@ -2101,8 +2185,8 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
    (issue: drop-sets & rest-pause) */
 /* Cardio's effort chip (Q5): a quiet pill under the row until rated, then the value in its effort
    colour. 28px tall to sit light under the row; the ::before lends it a 40px tap area. */
-.cardio-eff-line{display:flex;padding-inline:32px 0;margin:-3px 0 5px}
-.cardio-eff{position:relative;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 9px;border-radius:99px;
+.cardio-eff-line{display:flex;padding-inline:32px 0;margin:-3px 0 4px}
+.cardio-eff{position:relative;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px 0 8px;border-radius:99px;
   border:1px dashed var(--label-3);background:transparent;color:var(--label-2);font:inherit;font-size:var(--fs-caption);font-weight:500;
   font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:transform 160ms var(--ease),background-color 160ms ease}
 .cardio-eff::before{content:'';position:absolute;inset:-6px -2px}
@@ -2110,11 +2194,11 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .cardio-eff.on{border-style:solid;border-color:var(--eff);color:var(--eff);background:var(--surface-2);background:color-mix(in srgb,var(--eff) 16%,var(--surface-2));font-weight:600}
 .cardio-eff:active:not(:disabled){transform:scale(var(--press-scale))}
 .cardio-eff:disabled{opacity:.45;cursor:default}
-.cardio-eff:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cardio-eff:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 .focus-cardio-eff{display:flex;justify-content:center;margin-top:10px}
 .focus-cardio-eff .cardio-eff{height:34px;padding:0 14px 0 12px;font-size:var(--fs-subhead)}
 @media (prefers-reduced-motion:reduce){.cardio-eff{transition:none}}
-.subrow{display:flex;align-items:center;gap:6px;padding-block:3px;padding-inline:32px 0}
+.subrow{display:flex;align-items:center;gap:6px;padding-block:4px;padding-inline:32px 0}
 /* A done set's drops and bursts are done with it (Discord, dark._.ninja): greyed like the row. */
 .subrow.done>*{opacity:.6}
 /* Under an L/R row the set number already sits outside the .side-rows box, so the indent that
@@ -2144,7 +2228,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 }
 /* Plate line under a set row (Workout.jsx loadLine): the stack for this row's weight, what is
    missing from the inventory, and what to strip/add from the row above. */
-.plateline{display:flex;align-items:center;gap:6px;padding-block:0 5px;padding-inline:32px 0;font-size:var(--fs-caption);color:var(--label-2);line-height:1.3}
+.plateline{display:flex;align-items:center;gap:6px;padding-block:0 4px;padding-inline:32px 0;font-size:var(--fs-caption);color:var(--label-2);line-height:1.3}
 .plateline .icn{font-size:var(--fs-caption);flex:none;opacity:.8}
 .plateline .short{color:var(--orange)}
 .plateline .moves{margin-inline-start:auto;color:var(--label-3);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -2158,7 +2242,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
    green; the glyph in the status inks, never the bare system colours (1.4.5 features pass). */
 .setrow .n .settrend,.setrow-side>.n .settrend{position:absolute;bottom:-6px;inset-inline-end:-7px;min-width:15px;height:15px;padding:0 2px;border-radius:8px;
   background:var(--surface-raised);box-shadow:0 0 0 1px var(--raised-line);font-size:var(--fs-caption2);font-weight:700;line-height:15px;text-align:center;pointer-events:none}
-.settrend.inline{display:inline-block;margin-inline-start:3px;font-weight:700;font-size:.95em}
+.settrend.inline{display:inline-block;margin-inline-start:4px;font-weight:700;font-size:.95em}
 .settrend.up{color:var(--green-ink)}
 .settrend.same{color:var(--label-2)}
 .settrend.down{color:var(--orange-ink)}
@@ -2172,7 +2256,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .setnote-line .icn{flex:none;font-size:var(--fs-caption);color:var(--gold-ink)}
 .setnote-line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 @media (max-width:359px){.setnote-line{padding-inline-start:24px}}
-.setnote-mark{display:inline-block;margin-inline-start:3px;font-size:var(--fs-caption2);color:var(--gold-ink);vertical-align:-1px}
+.setnote-mark{display:inline-block;margin-inline-start:4px;font-size:var(--fs-caption2);color:var(--gold-ink);vertical-align:-1px}
 /* Records on the set (lib/set-records.js, components/SetRecord.jsx). The trophy line arrives once,
    the moment the set is ticked: a short rise from just under full size, then it sits still. Rare
    enough to earn a little motion; reduced motion keeps only the fade. The hint before a set is
@@ -2184,13 +2268,13 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .setrec span{min-width:0}
 .setrec-hint{display:flex;align-items:center;gap:6px;min-height:22px;margin:0 0 2px;padding-inline:32px 4px;font-size:var(--fs-caption);line-height:1.3;color:var(--label-2)}
 .setrec-hint .icn{flex:none;font-size:var(--fs-caption);opacity:.8}
-.setrec-mark{display:inline-block;margin-inline-start:3px;font-size:var(--fs-caption);color:var(--gold-ink);vertical-align:-1px}
+.setrec-mark{display:inline-block;margin-inline-start:4px;font-size:var(--fs-caption);color:var(--gold-ink);vertical-align:-1px}
 @keyframes setrec-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 @keyframes setrec-pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 @media (max-width:359px){.setrec,.setrec-hint{padding-inline-start:24px}}
 @media (prefers-reduced-motion:reduce){.setrec,.setrec .icn{animation:fade-only var(--fast) ease both}}
 @keyframes fade-only{from{opacity:0}to{opacity:1}}
-.setnote-hist{margin-top:3px;display:flex;gap:4px;align-items:baseline}
+.setnote-hist{margin-top:4px;display:flex;gap:4px;align-items:baseline}
 .setnote-hist .icn{flex:none;font-size:var(--fs-caption2);color:var(--gold-ink);transform:translateY(1px)}
 /* No +/- buttons: the number field takes the whole cell and is the tap target. */
 .stp.plain{grid-template-columns:1fr}
@@ -2225,9 +2309,10 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .setextra .chip.add:disabled{opacity:.35}
 /* why the next target is what it is (issue #17) */
 .progline{
-  width:100%;display:flex;align-items:flex-start;gap:7px;margin:6px 0 2px;padding:0;
-  text-align: start;font-size:var(--fs-footnote);line-height:1.38;color:var(--acc-ink);
+  width:100%;display:flex;align-items:flex-start;gap:8px;margin:6px 0 2px;padding:0;
+  text-align: start;font-size:var(--fs-footnote);line-height:1.38;color:var(--label-2);
 }
+.progline strong{color:var(--label);font-weight:600}
 .progline.warn{color:var(--gold-ink)}
 .progline svg{flex:none;margin-top:2px}
 /* Programmes (#159, views/Programmes.jsx): the running one on Home, in Plan and on its own screen.
@@ -2247,7 +2332,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .prog-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .prog-actions.col{flex-direction:column;margin-top:16px}
 .prog-lift .lrow-t{font-size:var(--fs-subhead)}
-.prog-pct{flex:none;display:flex;align-items:baseline;gap:3px;background:var(--surface-2);border-radius:10px;padding:0 10px}
+.prog-pct{flex:none;display:flex;align-items:baseline;gap:4px;background:var(--surface-2);border-radius:10px;padding:0 10px}
 .prog-pct .num{width:4ch;min-height:40px;text-align:end;background:none;border:none;outline:none;font-size:var(--fs-body);font-weight:500}
 .prog-pct i{font-style:normal;font-size:var(--fs-footnote);color:var(--label-2)}
 .lrow.prog-now .lrow-t{color:var(--acc-ink);font-weight:600}
@@ -2261,9 +2346,9 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .planline{min-width:0;overflow-wrap:anywhere}   /* one item in the tag row: wraps inside itself, never clips */
 .refline svg{flex:none;margin-top:2px;font-size:var(--fs-caption)}
 /* an exercise kept out of progression for this session, with its undo */
-.noprog{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:var(--fs-footnote);line-height:1.38;color:var(--orange)}
+.noprog{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:var(--fs-footnote);line-height:1.38;color:var(--orange)}
 .noprog svg{flex:none}
-.noprog .chip{margin-inline-start:auto;padding:3px 11px;font-size:var(--fs-footnote);color:var(--orange);background:rgba(255,159,10,0.14);background:color-mix(in srgb,var(--orange) 14%,transparent)}
+.noprog .chip{margin-inline-start:auto;padding:4px 12px;font-size:var(--fs-footnote);color:var(--orange);background:rgba(255,159,10,0.14);background:color-mix(in srgb,var(--orange) 14%,transparent)}
 
 /* start a timed set (issue #16) — sits where you'd otherwise reach for the checkbox */
 .setrow .setgo{
@@ -2304,19 +2389,15 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
    no tab bar (body.no-tabbar, App.jsx), the bar is docked to the bottom edge; anywhere else it
    sits just above the tab bar. */
 #timer{
-  position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:calc(88px + var(--sab));z-index:60;
-  /* nearly opaque: the set rows underneath were reading through the old 82% and made the
-     clock hard to pick out mid-set. The blur stays, so it still sits above the page. */
-  background:var(--surface-raised);background:color-mix(in srgb,var(--surface-raised) 97%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
-  border-radius:var(--r-lg);padding:12px 12px 10px;overflow:hidden;
-  display:flex;align-items:center;gap:10px;
-  box-shadow:inset 0 0 0 var(--hair) var(--raised-line),0 12px 34px -8px rgba(0,0,0,.55);
+  position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:calc(104px + var(--sab));z-index:60;
+  /* a glass capsule (the material near the end of this file) */
+  border-radius:28px;padding:12px 16px 8px;overflow:hidden;
+  display:flex;align-items:center;gap:8px;text-shadow:var(--glass-text-shadow);
   animation:slideup var(--med) var(--ease);
 }
 @keyframes slideup{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
-#timer .bar{position:absolute;top:0;inset-inline-start:0;inset-inline-end:0;height:3px;background:var(--surface-3)}
-#timer .bar i{display:block;height:100%;background:var(--acc);transform-origin:left center;transition:transform 1s linear;will-change:transform}
+#timer .bar{position:absolute;top:0;inset-inline-start:24px;inset-inline-end:24px;height:3px;border-radius:2px;overflow:hidden;background:var(--label-4)}
+#timer .bar i{display:block;height:100%;background:var(--acc);box-shadow:inset 0 0 0 1px var(--acc-edge);transform-origin:left center;transition:transform 1s linear;will-change:transform}
 [dir="rtl"] #timer .bar i{transform-origin:right center}
 /* The clock is what the bar is for, so it never gives up width: the buttons do (Skip is the one that
    gives: in a long language on a narrow phone it becomes an icon, RestTimer.jsx useSkipFits). The label under the
@@ -2332,13 +2413,14 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 #timer.rest.ready .t{color:var(--label-2)}
 #timer .lbl{
   font-size:var(--fs-caption);color:var(--label-2);width:0;min-width:100%;margin-top:1px;
-  display:inline-flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 #timer .lbl .icn{font-size:.625rem;flex:none;opacity:.8}
 #timer .acts{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1 1 auto;min-width:0}
-#timer .acts .btn{padding-top:11px;padding-bottom:11px}   /* sweaty hands, mid-set */
-#timer .acts .adj{padding-inline:9px;gap:2px}
-#timer .acts .btn.plain{background:var(--surface-2);color:var(--label)}
+#timer .acts .btn{padding-top:12px;padding-bottom:12px}   /* sweaty hands, mid-set */
+#timer .acts .adj{padding-inline:8px;gap:2px}
+#timer .acts .btn.plain{background:var(--glass-pill);color:var(--label);font-weight:600}
+:root[data-theme="light"] #timer .acts .btn.plain{background:rgba(118,118,128,.14)}   /* a white lens vanished on the white glass */
 #timer .acts .btn.plain:active{background:var(--surface-3)}
 #timer .acts .btn{flex:none}
 #timer .acts .skip{min-width:min(70px,100%);flex:0 1 auto}
@@ -2357,7 +2439,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 #timer.rest.paused .t,#timer.rest.paused .bar{opacity:.5}
 /* work timer (issue #16): the same bar doing the opposite job — outlined and tinted so a
    glance tells "you are holding this" apart from "you are recovering". */
-#timer.working{box-shadow:inset 0 0 0 var(--hair) var(--acc),0 12px 34px -8px rgba(0,0,0,.55)}
+#timer.working{box-shadow:var(--glass-inner),inset 0 0 0 1px var(--acc),var(--glass-shadow)}
 #timer.working .t{color:var(--acc-ink)}
 /* The label is the exercise name, handed in already cased (exerciseNameText): a capitalize here
    would title-case German's own casing too. */
@@ -2366,14 +2448,8 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
    buttons keep theirs; the time itself still never shrinks (the label adds no minimum). */
 #timer.working .tclock{flex:1 1 0;min-width:auto}
 #timer.working .acts{flex:none}
-/* Docked on the workout screen: edge to edge, flush with the bottom, the home indicator's inset
-   inside it. */
-body.no-tabbar #timer{
-  inset-inline-start:0;inset-inline-end:0;bottom:0;
-  border-radius:var(--r-xl) var(--r-xl) 0 0;padding:14px 14px calc(10px + var(--sab));
-  box-shadow:inset 0 var(--hair) 0 var(--raised-line),0 -10px 30px -14px rgba(0,0,0,.55);
-}
-body.no-tabbar #timer.working{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10px 30px -14px rgba(0,0,0,.55)}
+/* On the workout screen (no tab bar) the capsule floats just above the home indicator. */
+body.no-tabbar #timer{bottom:calc(8px + var(--sab));padding:14px 16px 12px}
 @media (max-width:399px){
   #timer .acts{gap:4px}
   #timer .acts .adj{padding-inline:6px;gap:1px}
@@ -2397,8 +2473,7 @@ body.no-tabbar #timer.working{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 #timer .autorow.next .up{flex:1 1 auto;min-width:0;font-size:var(--fs-footnote);color:var(--label-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #timer .autorow.next .btn{flex:none}
 /* The count-in: a big number in the accent, which pops on each second (still under reduced motion). */
-#timer.countin{box-shadow:inset 0 0 0 var(--hair) var(--acc),0 12px 34px -8px rgba(0,0,0,.55)}
-body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10px 30px -14px rgba(0,0,0,.55)}
+#timer.countin{box-shadow:var(--glass-inner),inset 0 0 0 1px var(--acc),var(--glass-shadow)}
 #timer.countin .tclock{flex:1 1 0;min-width:0}
 #timer.countin .t{font-size:2.5rem;color:var(--acc-ink);animation:countpop .35s var(--ease)}
 #timer.countin .lbl{display:block}
@@ -2407,7 +2482,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 @keyframes countpop{from{transform:scale(1.25)}to{transform:none}}
 @media (max-width:359px){
   #timer .autorow{gap:4px}
-  #timer .autorow .btn{padding-inline:6px;gap:3px}
+  #timer .autorow .btn{padding-inline:6px;gap:4px}
   #timer.countin .t{font-size:2.125rem}
 }
 
@@ -2418,13 +2493,12 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 .sheet:focus-visible,.center:focus-visible{outline:none}
 .mback{
   position:absolute;inset:0;background:rgba(0,0,0,.4);
-  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
   touch-action:none;overscroll-behavior:none;
 }
 .sheet{
   position:absolute;inset-inline-start:0;inset-inline-end:0;bottom:0;background:var(--bg-el);
   border-radius:var(--r-xl) var(--r-xl) 0 0;
-  padding:8px 18px calc(20px + var(--sab));
+  padding:8px 16px calc(20px + var(--sab));
   /* A tall sheet stops short of the status bar / Dynamic Island: every cap carries the top
      safe-area inset, which the layout viewport does not (viewport-fit=cover). */
   max-height:90vh;max-height:min(90vh,calc(100dvh - var(--sat) - 8px - var(--native-kb,0px)));
@@ -2451,9 +2525,18 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
   bottom:max(var(--picker-keyboard-bottom,0px),var(--native-kb,0px));
   padding-bottom:20px;scroll-padding-bottom:20px;
 }
-:root[data-theme="light"] .sheet{background:var(--bg)}
+/* The top of a sheet is glass (the page shows through, blurred, behind the grabber and the
+   title's first line); from 64px down it is the solid sheet, since the body is content. The
+   background does not scroll with the rows, so the glass stays at the top edge. */
+.sheet{
+  background:linear-gradient(var(--glass-tint),var(--sheet-body) 64px);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-inner);
+}
+:root{--sheet-body:var(--bg-el)}
+:root[data-theme="light"]{--sheet-body:var(--bg)}
 @keyframes sheetup{from{transform:translateY(100%)}to{transform:none}}
-.sheet .grab{width:36px;height:5px;border-radius:99px;background:var(--label-4);margin:6px auto 14px}
+.sheet .grab{width:36px;height:5px;border-radius:99px;background:var(--label-3);margin:6px auto 14px}
 .sheet h3{font-size:var(--fs-title3);font-weight:600;letter-spacing:-.021em;margin-bottom:14px}
 .picker-search{
   position:sticky;top:0;z-index:2;margin-bottom:0;padding-bottom:10px;
@@ -2479,7 +2562,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 }
 :root[data-theme="light"] .center{background:#fff}
 /* a dialog with real content in it (the workout summary) takes the width of the phone */
-.center.wide{width:min(94vw,440px);padding:18px}
+.center.wide{width:min(94vw,440px);padding:16px}
 .fin-x{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}
 .fin-x .iconbtn{margin:-6px -6px 0 0}
 /* a dialog with a field centres in what the Android 15 keyboard leaves */
@@ -2507,8 +2590,8 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 /* the header names the columns without competing with them */
 .efftbl .hd{background:var(--surface-2);padding-top:8px;padding-bottom:8px}
 .efftbl .hd .n,.efftbl .hd .f{
-  font-size:var(--fs-caption2);font-weight:600;letter-spacing:.05em;text-transform:uppercase;
-  color:var(--label-3);
+  font-size:var(--fs-caption);font-weight:600;
+  color:var(--label-2);
 }
 /* the row a working set usually lands on — the anchor the others are read against */
 .efftbl .r.on{background:var(--acc-soft)}
@@ -2516,7 +2599,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 .efftbl .r.on .f{color:var(--label)}
 
 /* --- glyph picker (replaces the emoji grid) --- */
-.glyph-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.glyph-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .glyph-cell{
   aspect-ratio:1;border-radius:13px;background:var(--surface);
   display:flex;align-items:center;justify-content:center;font-size:1.5rem;
@@ -2533,11 +2616,11 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 .sip-p-line{display:flex;align-items:center;gap:8px;font-size:var(--fs-callout)}
 .sip-p-line .flame{font-size:var(--fs-title2)}
 .sip-p-line .streak-freezes{margin-inline-start:auto;font-size:var(--fs-caption)}
-.sip-p-week{display:grid;grid-template-columns:repeat(7,1fr) 26px;gap:5px}
+.sip-p-week{display:grid;grid-template-columns:repeat(7,1fr) 26px;gap:4px}
 .sip-p-week .cal-d{aspect-ratio:1;font-size:var(--fs-footnote);color:var(--label-2)}
 .sip-p-week .cal-wk{font-size:var(--fs-subhead);cursor:default}
 .sip-cap{margin:8px 2px 0}
-.sip-h{margin:18px 2px 8px}
+.sip-h{margin:16px 2px 8px}
 .sip-cell{color:var(--sip-c,var(--label))}
 .sip-cell .icn{--icon-stroke:2}
 :root[data-theme="light"] .sip-cell{color:var(--sip-cl,var(--label))}
@@ -2550,7 +2633,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 /* --- machine cards (#923, components/MachinePicker.jsx) ---
    One card per kind of machine: an equipment icon, the name and how many exercises it opens.
    Picked is said twice, by the fill and by the check, never by colour alone. */
-.mk-gh{display:flex;align-items:center;gap:4px;margin:18px 0 8px}
+.mk-gh{display:flex;align-items:center;gap:4px;margin:16px 0 8px}
 .mk-gh h4.sec{flex:1;margin:0}
 .mk-gb{padding:6px 10px;border-radius:var(--r-sm);font-size:var(--fs-footnote);color:var(--acc-ink);position:relative}
 .mk-gb::before{content:'';position:absolute;inset:-6px -2px}
@@ -2562,7 +2645,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
   transition:background var(--fast),color var(--fast),transform var(--fast) var(--ease);
 }
 .mk-card:active{transform:scale(var(--press-scale-sm))}
-.mk-card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mk-card:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 .mk-ic{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:var(--surface-2);color:var(--label-2);font-size:1.125rem;transition:background var(--fast),color var(--fast)}
 .mk-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -2580,11 +2663,11 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 .iconbtn.mk-not{color:var(--label-3);padding:8px;margin:-8px 0}
 .iconbtn.mk-not:active{color:var(--label)}
 /* In the card view it sits on the picture, under the quick action (or in its place in the Library). */
-.ex-grid .item>.mk-not{position:absolute;top:54px;inset-inline-end:14px;width:32px;height:32px;margin:0;padding:7px;border-radius:50%;background:var(--surface);color:var(--label-2)}
+.ex-grid .item>.mk-not{position:absolute;top:54px;inset-inline-end:14px;width:32px;height:32px;margin:0;padding:8px;border-radius:50%;background:var(--surface);color:var(--label-2)}
 @media (prefers-reduced-motion:reduce){.mk-card,.mk-ic{transition:none}.mk-card:active{transform:none}}
 
 /* --- big weight readout --- */
-.bwstep{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 6px}
+.bwstep{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0 6px}
 .bw-pm{
   width:46px;height:46px;border-radius:50%;background:var(--surface);flex:none;
   color:var(--label);display:flex;align-items:center;justify-content:center;font-size:1.1875rem;
@@ -2622,14 +2705,14 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 /* --- activity heatmap --- */
 .hm-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
 .hm-wrap::-webkit-scrollbar{display:none}
-.hm-months{display:flex;margin-inline-start:28px;margin-bottom:5px}
+.hm-months{display:flex;margin-inline-start:28px;margin-bottom:4px}
 /* Month names and the legend are read, not decoration: --label-3 was 1.7:1 on a light card (QA 1.4.5). */
 .hm-months span{flex:none;width:14px;font-size:var(--fs-caption2);color:var(--label-2);white-space:nowrap;overflow:visible}
 .hm-body{display:flex}
-.hm-days{display:flex;flex-direction:column;gap:3px;flex:none;width:28px}
+.hm-days{display:flex;flex-direction:column;gap:4px;flex:none;width:28px}
 .hm-days span{height:11px;font-size:.625rem;color:var(--label-2);line-height:11px}
-.hm-grid{display:flex;gap:3px}
-.hm-col{display:flex;flex-direction:column;gap:3px}
+.hm-grid{display:flex;gap:4px}
+.hm-col{display:flex;flex-direction:column;gap:4px}
 .hm-c{width:11px;height:11px;border-radius:3px;background:var(--surface-2);flex:none}
 .hm-c.l1{background:linear-gradient(var(--acc-line),var(--acc-line)),var(--surface-2);background:color-mix(in srgb,var(--acc) 30%,var(--surface-2))}
 .hm-c.l2{background:var(--acc);background:color-mix(in srgb,var(--acc) 55%,var(--surface-2))}
@@ -2639,7 +2722,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 .hm-c.future{opacity:.3}
 .hm-c.noted{box-shadow:inset 0 0 0 1.5px var(--indigo)}
 .hm-legend{
-  display:flex;align-items:center;gap:4px;justify-content:flex-end;margin-top:9px;
+  display:flex;align-items:center;gap:4px;justify-content:flex-end;margin-top:8px;
   font-size:var(--fs-caption2);color:var(--label-2);
 }
 .hm-legend .hm-c{width:10px;height:10px}
@@ -2792,7 +2875,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
    outline path of its own, so without this the body reads as one flat blob. */
 .bm-v path{stroke:var(--surface);stroke-width:2.5;stroke-linejoin:round}
 
-.mrow{display:flex;align-items:center;gap:9px;padding:5px 0}
+.mrow{display:flex;align-items:center;gap:8px;padding:4px 0}
 .mrow .nm{flex:1;min-width:0;font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mrow .bar{width:74px;height:5px;border-radius:3px;background:var(--surface-2);flex:none;overflow:hidden}
 .mrow .bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
@@ -2805,7 +2888,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
    its marker, the 0–100% endpoints under it and each zone named beneath itself. Ready is
    the map's unshaded base, so the left zone stays neutral; margins leave room for the
    value bubble above the bar. */
-.fname{font-size:.875rem;padding:5px 0 0}
+.fname{font-size:.875rem;padding:4px 0 0}
 .fbarwrap{position:relative;height:8px;margin-top:20px}
 .fbar{position:relative;display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--surface-2)}
 .fbar .zone{height:100%}
@@ -2813,9 +2896,9 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 .fbar .zone.recovering{width:25%;background:var(--yellow)}
 .fbar .zone.fatigued{width:50%;background:var(--red)}
 .fbarwrap .knob{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:var(--label);box-shadow:0 0 0 1.5px var(--surface);pointer-events:none}
-.fbarwrap .fval{position:absolute;bottom:100%;margin-bottom:3px;transform:translateX(-50%);font-size:var(--fs-caption2);font-weight:600;color:var(--label);white-space:nowrap;pointer-events:none}
+.fbarwrap .fval{position:absolute;bottom:100%;margin-bottom:4px;transform:translateX(-50%);font-size:var(--fs-caption2);font-weight:600;color:var(--label);white-space:nowrap;pointer-events:none}
 [dir="rtl"] .fbarwrap .fval{transform:translateX(50%)}
-.fends{display:flex;justify-content:space-between;font-size:.625rem;color:var(--label-3);margin-top:3px}
+.fends{display:flex;justify-content:space-between;font-size:.625rem;color:var(--label-3);margin-top:4px}
 .fzones{display:flex;font-size:.625rem;color:var(--label-3);line-height:1.2}
 /* A zone is a quarter of the bar, 64px on a 320px phone: "Восстанавливается" or "En
    recuperación" don't fit and were cut to "Восстанав…". A name may spill past its zone instead,
@@ -2844,7 +2927,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 .imp-name.is-off .item-open{opacity:.5}
 .imp-name .imp-sets{flex:none;font-variant-numeric:tabular-nums}
 .imp-pick{margin-inline-start:6px;vertical-align:1px}
-.mchip{font-size:var(--fs-caption);padding:4px 9px;border-radius:99px;background:var(--surface-2);color:var(--label-2)}
+.mchip{font-size:var(--fs-caption);padding:4px 8px;border-radius:99px;background:var(--surface-2);color:var(--label-2)}
 /* Untrained muscles are an invitation, not an alarm (stats redesign): the chip in the quiet fill
    with the full ink, as any other chip; the words say what it is. */
 .mchip.miss{background:var(--surface-2);color:var(--label)}
@@ -2865,10 +2948,10 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .tile{background:var(--surface);border-radius:var(--r-card);padding:14px}
 .tile .l{
   color:var(--label-2);font-size:var(--fs-footnote);font-weight:400;letter-spacing:-.004em;
-  text-transform:none;display:flex;align-items:center;gap:5px;
+  text-transform:none;display:flex;align-items:center;gap:4px;
 }
 .tile .l .icn{font-size:.875rem;color:var(--label)}
-.tile .v{font-size:1.625rem;font-weight:600;letter-spacing:-.026em;margin-top:5px;line-height:1.1}
+.tile .v{font-size:1.625rem;font-weight:600;letter-spacing:-.026em;margin-top:4px;line-height:1.1}
 /* a tile that holds a count beside other counts (import summaries, the finish sheet, admin): the body size, not the headline figure */
 .tile .v.v-sm{font-size:var(--fs-body);letter-spacing:var(--ls-body)}
 .tile.tappable:active{background:var(--press-fill)}
@@ -2934,7 +3017,7 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 
 /* Freezes: a snowflake in a round chip, filled when banked, outlined while still to earn. */
 .streak-meta{display:inline-flex;align-items:center;gap:8px}
-.streak-freezes{display:inline-flex;gap:3px;vertical-align:middle;font-size:var(--fs-caption2)}
+.streak-freezes{display:inline-flex;gap:4px;vertical-align:middle;font-size:var(--fs-caption2)}
 .frz{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;color:var(--label-3);box-shadow:inset 0 0 0 1px var(--label-4)}
 .frz .icn{font-size:1.05em}
 .frz.on{color:var(--frost);background:var(--frost-soft);box-shadow:none;--icon-stroke:2}
@@ -3043,10 +3126,10 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .ch-body{flex:1;min-width:0}
 .ch-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:var(--fs-subhead);font-weight:500;letter-spacing:-.01em;line-height:1.3}
 .ch-name{min-width:0;text-wrap:pretty}
-.ch-n{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-footnote);font-weight:500;color:var(--label-2)}
+.ch-n{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-footnote);font-weight:500;color:var(--label-2)}
 .ch-row.done .ch-n{color:var(--win-ink)}
 .ch-ok{font-size:var(--fs-caption);--icon-stroke:2.6}
-.ch-bar{margin-top:7px}
+.ch-bar{margin-top:8px}
 .ch-row.done .pbar i,.ch-mini .done i{background:var(--win-ink)}
 .ch-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
 .ch-mini .pbar{height:5px}
@@ -3056,13 +3139,13 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .ch-party .streak-party-icon .ch-crown{font-size:1.5rem;--icon-stroke:2}
 .ch-shelf-h{margin:20px 0 8px;font-size:var(--fs-footnote);font-weight:600;letter-spacing:-.004em;color:var(--label)}
 .ch-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;padding-top:6px}
-.ch-month{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 4px 9px;border-radius:12px;background:var(--surface-2)}
+.ch-month{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 8px;border-radius:12px;background:var(--surface-2)}
 .ch-medals{display:inline-flex;align-items:center;gap:1px;min-height:22px;font-size:1.3125rem}
 .ch-slot{width:11px;height:11px;margin:0 4px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--label-3)}
 .ch-m{font-size:var(--fs-caption);font-weight:600;color:var(--label-2);white-space:nowrap}
 .ch-month.gold{background:rgba(255,214,10,0.12);background:color-mix(in srgb,var(--yellow) 12%,var(--surface-2))}
 .ch-month.gold .ch-m{color:var(--label)}
-.ch-month.gold>.ch-crown{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:2px 5px;border-radius:9px;background:var(--surface);font-size:var(--fs-body);box-sizing:content-box;--icon-stroke:2}
+.ch-month.gold>.ch-crown{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:2px 4px;border-radius:9px;background:var(--surface);font-size:var(--fs-body);box-sizing:content-box;--icon-stroke:2}
 .ch-shelf-empty{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2)}
 .ch-shelf-empty .ch-medals{font-size:var(--fs-title2);gap:2px}
 /* the workout summary: time and volume share the first row, sets get the wider cell of the second
@@ -3080,13 +3163,13 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .ex-hist-s{min-width:0;text-align:end;text-wrap:pretty}
 
 .ex-best{margin-bottom:6px;line-height:1.4}
-.ex-best>.icn{display:inline-block;vertical-align:-2px;margin-inline-end:5px}
+.ex-best>.icn{display:inline-block;vertical-align:-2px;margin-inline-end:4px}
 
 /* --- PR badge --- */
 .pr{
   display:inline-flex;align-items:center;gap:4px;
   background:rgba(255,214,10,0.18);background:color-mix(in srgb,var(--yellow) 18%,transparent);color:var(--gold-ink);
-  border-radius:6px;padding:3px 8px;font-size:var(--fs-caption);font-weight:500;
+  border-radius:6px;padding:4px 8px;font-size:var(--fs-caption);font-weight:500;
 }
 .pr .icn{font-size:var(--fs-footnote)}
 
@@ -3094,22 +3177,21 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 #toast{
   position:fixed;left:50%;transform:translateX(-50%) translateY(6px);
   bottom:calc(96px + var(--sab));z-index:200;
-  background:var(--surface-2);background:color-mix(in srgb,var(--surface-2) 88%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   /* 22px, not a pill radius: one line (about 41px high) still reads as a pill, and a toast that
      wraps to four lines is a rounded box instead of a circle over the page. */
-  border-radius:var(--r-xl);padding:11px 20px;font-size:var(--fs-subhead);font-weight:500;
-  box-shadow:0 10px 30px -6px rgba(0,0,0,.5);
+  border-radius:var(--r-xl);padding:12px 20px;font-size:var(--fs-subhead);font-weight:600;text-shadow:var(--glass-text-shadow);
   opacity:0;pointer-events:none;transition:opacity var(--med),transform var(--med) var(--ease);
   /* As wide as its text up to 88vw. Without a width, left:50% left it half the screen to wrap
      in, so a long message stood as a narrow column. */
   width:max-content;max-width:88vw;text-align:center;
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* hidden, it holds no blur: an invisible backdrop-filter still costs a composite every frame */
+#toast:not(.show){-webkit-backdrop-filter:none;backdrop-filter:none}
 /* With an action (Undo): the message, then the button at the end, and the toast takes taps. */
 #toast.has-action{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 6px;text-align:start}
-#toast.has-action .toast-msg{flex:1;min-width:0;padding:7px 0}
-#toast .toast-act{flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--acc-ink);font-weight:700;padding:8px 12px;border-radius:14px;min-height:36px}
+#toast.has-action .toast-msg{flex:1;min-width:0;padding:8px 0}
+#toast .toast-act{flex:none;display:inline-flex;align-items:center;gap:4px;color:var(--glass-ink);font-weight:700;padding:8px 12px;border-radius:14px;min-height:36px}
 #toast .toast-act:active{background:var(--label-4);background:color-mix(in srgb,var(--label) 10%,transparent)}
 #toast .toast-act .icn{font-size:var(--fs-callout)}
 #toast .toast-x{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--label-2)}
@@ -3126,16 +3208,15 @@ body.no-tabbar.resting #toast{bottom:calc(100px + var(--sab))}
 #totop{
   position:fixed;inset-inline-end:max(16px,calc(50vw - 264px));bottom:calc(80px + var(--sab));z-index:45;
   width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-  background:var(--surface-raised);color:var(--acc-ink);border:var(--hair) solid var(--raised-line);
-  box-shadow:0 8px 22px -8px rgba(0,0,0,.5);
+  /* a floating control: the glass material, and the label colour, since lime is kept for the live mark */
+  color:var(--label);
   opacity:0;transform:translateY(10px) scale(.6);visibility:hidden;pointer-events:none;
   transition:opacity var(--fast),transform var(--med) var(--ease),visibility 0s linear var(--med);
 }
 #totop.on{
   opacity:1;transform:none;visibility:visible;pointer-events:auto;
-  transition:opacity var(--fast),transform 380ms cubic-bezier(.3,1.5,.5,1),visibility 0s;
+  transition:opacity var(--fast),transform var(--med) var(--ease),visibility 0s;
 }
-:root[data-theme="light"] #totop{background:var(--surface)}
 #totop:active{transform:scale(var(--press-scale-sm))}
 #totop:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 #totop .icn{font-size:1.3125rem;--icon-stroke:2.1}
@@ -3150,25 +3231,25 @@ body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
 .empty .ico{font-size:2.125rem;color:var(--label-2);margin-bottom:12px;display:flex;justify-content:center}
 /* An empty list with its first action in place (components/EmptyState.jsx, P9): the sentence and
    the button together, centred in a quiet frame where the rows will appear. */
-.empty-state{background:var(--surface);border-radius:var(--r-card);padding:28px 20px 22px;margin-block:4px 16px}
-.empty-state.in-sect{background:none;margin:0;padding:22px 16px 18px}
+.empty-state{background:var(--surface);border-radius:var(--r-card);padding:28px 20px 24px;margin-block:4px 16px}
+.empty-state.in-sect{background:none;margin:0;padding:24px 16px 16px}
 .empty-state .ico{font-size:1.875rem;margin-bottom:10px}
 .empty-t{font-size:var(--fs-body);font-weight:600;color:var(--label);margin-bottom:4px}
 .empty-x{text-wrap:pretty}
 .empty-acts{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px}
 .empty-acts>.btn{width:auto;min-width:min(240px,100%);padding-inline:20px}
 .steps-list{
-  padding-inline-start:18px;color:var(--label-2);font-size:var(--fs-subhead);line-height:1.5;
-  display:flex;flex-direction:column;gap:9px;
+  padding-inline-start:16px;color:var(--label-2);font-size:var(--fs-subhead);line-height:1.5;
+  display:flex;flex-direction:column;gap:8px;
 }
 .steps-list::marker{color:var(--label-3)}
 
 /* --- month calendar --- */
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
 .cal-h{text-align:center;font-size:var(--fs-caption);color:var(--label-2);font-weight:500;padding:2px 0}
 .cal-d{
   aspect-ratio:1;border-radius:10px;background:var(--surface);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   font-weight:400;font-size:var(--fs-subhead);color:var(--label);transition:background var(--fast);
 }
 .cal-d:active{background:var(--press-fill)}
@@ -3190,7 +3271,7 @@ body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
 /* a routine's note at the top of its workout (#1742): name, then three lines, the rest a tap away */
 .wk-rnote{display:block;width:100%;box-sizing:border-box;border:0;text-align:start;font:inherit;font-size:var(--fs-subhead);color:var(--label-2);white-space:normal}
 button.wk-rnote{cursor:pointer}
-.wk-rnote-h{display:flex;align-items:center;gap:6px;margin-bottom:3px;color:var(--label);font-weight:600}
+.wk-rnote-h{display:flex;align-items:center;gap:6px;margin-bottom:4px;color:var(--label);font-weight:600}
 .wk-rnote-h .icn{flex:none;font-size:var(--fs-footnote);color:var(--label-2)}
 .wk-rnote-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk-rnote-b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -3210,7 +3291,7 @@ button.wk-rnote{cursor:pointer}
 .wk-ring.miss{width:.5em;height:.5em;box-shadow:inset 0 0 0 1.5px var(--label-2)}
 .wk-note-a{display:block;margin-top:6px;padding:0;border:0;background:none;color:var(--acc-ink);font:inherit;font-weight:500;cursor:pointer;min-height:24px}
 .cal-legend{display:flex;gap:14px;justify-content:center;margin-top:12px;font-size:var(--fs-caption);color:var(--label-3)}
-.cal-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:5px}
+.cal-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:4px}
 /* The streak in the calendar (components/StreakCalendar.jsx): an eighth column with each week's
    mark, a frozen week washed in the freeze's colour, one line on the tapped week. The marks are
    shapes as well as colours (flame, freeze, ring, dashed ring), so they read without colour. */
@@ -3229,7 +3310,7 @@ button.cal-wk:active{background:var(--press-fill)}
 .streak-excused{display:flex;align-items:flex-start;gap:6px;margin-top:6px}
 .streak-excused .wk-exc{flex:none;margin-top:2px}
 .wk-legend{flex-wrap:wrap;row-gap:6px;margin-top:8px}
-.wk-legend > span{display:inline-flex;align-items:center;gap:5px}
+.wk-legend > span{display:inline-flex;align-items:center;gap:4px}
 .wk-legend-g{display:inline-grid;place-items:center;flex:none;width:18px;font-size:.875rem}
 .wk-note{display:flex;align-items:flex-start;gap:8px;min-height:2.8em;margin-top:12px;padding:10px 12px;border-radius:var(--r);background:var(--surface);line-height:var(--lh-small);text-wrap:pretty}
 .wk-note b{font-weight:600}
@@ -3319,7 +3400,7 @@ button.cal-wk:active{background:var(--press-fill)}
 /* Settings → Apple Watch and → Wear OS watch: the status pill (components/WatchPill.jsx). Green tint when all is
    well, orange on trouble (with the next step under it), plain while it waits. Text stays --label/--label-2 on the
    tints; green and orange as glyphs use the -ink shades. The marks wrap under the words at large text sizes. */
-.wpill-w{margin-bottom:22px}
+.wpill-w{margin-bottom:24px}
 .wpill{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:60px;padding:10px 14px 10px 10px;border-radius:32px;background:var(--surface)}
 .wpill.ok{background:rgba(48,209,88,.14);background:color-mix(in srgb,var(--green) 14%,var(--surface))}
 .wpill.warn{background:rgba(255,159,10,.16);background:color-mix(in srgb,var(--orange) 16%,var(--surface))}
@@ -3350,12 +3431,12 @@ button.cal-wk:active{background:var(--press-fill)}
 .look.on .look-t{color:var(--label)}
 .look-k{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--label-2);display:flex;align-items:center;justify-content:center;font-size:14px;--icon-stroke:3}
 .look.on .look-k{background:var(--acc);color:var(--on-acc);box-shadow:none}
-.look:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:14px}
+.look:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px;border-radius:14px}
 
 /* --- supersets --- */
 .ss-label{
   font-size:var(--fs-caption);font-weight:600;letter-spacing:-.004em;text-transform:none;
-  color:var(--acc-ink);margin-block:8px 5px;margin-inline-start:4px;display:flex;align-items:center;gap:5px;
+  color:var(--acc-ink);margin-block:8px 4px;margin-inline-start:4px;display:flex;align-items:center;gap:4px;
 }
 .ss-label .icn{font-size:var(--fs-footnote)}
 /* The routine editor's label opens the superset's name and rest (#292). */
@@ -3364,7 +3445,7 @@ button.cal-wk:active{background:var(--press-fill)}
 .ss-label-btn .ss-label-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ss-label-btn .dim{font-weight:500;white-space:nowrap}
 /* A1, A2…: a member's place in the round (#293). */
-.ss-pos{flex:none;min-width:26px;height:22px;padding:0 5px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.7188rem;font-weight:700;color:var(--acc-ink);background:var(--acc-soft, var(--surface-2))}
+.ss-pos{flex:none;min-width:26px;height:22px;padding:0 4px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.7188rem;font-weight:700;color:var(--acc-ink);background:var(--acc-soft, var(--surface-2))}
 .item.in-ss{box-shadow:inset 3px 0 0 var(--acc)}
 /* A past workout's detail: each exercise opens its history, and a superset's exercises share the
    routine editor's label and bar. */
@@ -3377,7 +3458,7 @@ button.cal-wk:active{background:var(--press-fill)}
 .wd-ex .ss{font-size:var(--fs-subhead);line-height:1.35;color:var(--label-2);margin-top:2px}
 .wd-thumb{background:none;border:none;padding:0;cursor:pointer;display:block;flex:none}
 .wd-ex:not(.tap-host):active{background:var(--press-fill)}
-.wd-ss{box-shadow:inset 3px 0 0 var(--acc);padding-inline-start:11px;margin-bottom:12px}
+.wd-ss{box-shadow:inset 3px 0 0 var(--acc);padding-inline-start:12px;margin-bottom:12px}
 .wd-ss .ss-label{margin:0 0 8px}
 .wd-ss .wd-ex:last-child{margin-bottom:0}
 .ss-card{
@@ -3414,7 +3495,7 @@ button.cal-wk:active{background:var(--press-fill)}
 }
 .ss-hd{
   font-size:var(--fs-caption);font-weight:600;color:var(--acc-ink);margin-bottom:12px;
-  text-align:center;display:flex;align-items:center;justify-content:center;gap:5px;
+  text-align:center;display:flex;align-items:center;justify-content:center;gap:4px;
 }
 .ss-ex{position:relative}
 .ss-amp{text-align:center;font-size:var(--fs-subhead);font-weight:600;color:var(--acc-ink);margin:14px 0 8px}
@@ -3453,8 +3534,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
    chip is the same height whatever its state, and the row scrolls sideways (.chips), so nothing
    here can move the page while you type. 28px chips with the strip's own padding keep the row at
    about the height of the line it replaces. */
-.chips.wchips{gap:6px;padding:4px 5px 5px;margin-bottom:11px}   /* room for the current chip's ring: the strip clips; 11 + its 5px padding = 16px under the chips */
-.whdr.stick .chips.wchips{margin-bottom:5px}   /* the pinned header's own 6px margin is the rest of the 16 */
+.chips.wchips{gap:6px;padding:4px 4px 4px;margin-bottom:12px}   /* room for the current chip's ring: the strip clips; 11 + its 5px padding = 16px under the chips */
+.whdr.stick .chips.wchips{margin-bottom:4px}   /* the pinned header's own 6px margin is the rest of the 16 */
 .wchip{
   --ring:var(--sep);
   flex:none;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:2px;overflow:hidden;   /* own stacking context: WebKit lets the scaling fill ignore the rounded clip otherwise */
@@ -3541,7 +3622,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
   #tabbar{
     left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:520px;
     border:var(--hair) solid var(--sep-op);border-radius:var(--r-xl);
-    padding:7px 10px 9px;box-shadow:0 12px 40px -10px rgba(0,0,0,.5);
+    padding:8px 10px 8px;box-shadow:0 12px 40px -10px rgba(0,0,0,.5);
   }
   #tabbar button.start{margin-top:-26px}
   .sheet{left:50%;right:auto;margin-left:-320px;width:640px;border-radius:var(--r-xl) var(--r-xl) 0 0}
@@ -3570,7 +3651,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .ci-rail::-webkit-scrollbar{display:none}
 .ci-card{
   scroll-snap-align:center;flex:0 0 100%;box-sizing:border-box;
-  background:var(--surface);border-radius:var(--r-xl);padding:22px 18px;
+  background:var(--surface);border-radius:var(--r-xl);padding:24px 16px;
   display:flex;flex-direction:column;align-items:center;gap:14px;
   transition:transform var(--fast),box-shadow var(--fast),opacity var(--fast);
 }
@@ -3594,7 +3675,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* Typing a code by hand, only after a scan or photo found nothing */
 .ci-fallback{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:-4px 0 16px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:var(--fs-subhead);color:var(--label-2)}
 .ci-fallback>span{flex:1 1 180px;min-width:0}
-.ci-typedform{display:flex;flex-direction:column;gap:10px;margin:-4px 0 18px;padding:14px;border-radius:var(--r-card);background:var(--surface-2)}
+.ci-typedform{display:flex;flex-direction:column;gap:10px;margin:-4px 0 16px;padding:14px;border-radius:var(--r-card);background:var(--surface-2)}
 .ci-typed-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ci-typed-row .sect-t{margin:0}
 .ci-typed-in{font:600 var(--fs-title3)/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;font-variant-numeric:tabular-nums}
@@ -3620,7 +3701,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .ci-add .icn{font-size:2.5rem;--icon-stroke:1.8}
 .ci-add .ci-add-t{font-size:var(--fs-callout);font-weight:500}
 /* dots under the rail — which card you're on. Purely a hint; the rail itself is the control. */
-.ci-dots{display:flex;justify-content:center;gap:7px;margin-top:4px}
+.ci-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
 .ci-dot{width:7px;height:7px;border-radius:50%;background:var(--surface-3);transition:background var(--fast),transform var(--fast)}
 .ci-dot.on{background:var(--acc);transform:scale(1.15)}
 /* browser camera sheet (components/CameraScan.jsx): the video fills a portrait plate, a dashed
@@ -3630,7 +3711,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .cam-frame{position:absolute;inset:0;margin:auto;width:62%;aspect-ratio:1;border:2px dashed rgba(255,255,255,.75);border-radius:14px;pointer-events:none}
 /* ---------------------------------------------------------------- Plan -- */
 /* Schedule | Routines (views/Plan.jsx). A settings-like page, one column at every width. */
-.plan-views{margin-bottom:18px}
+.plan-views{margin-bottom:16px}
 .plan-views button{min-height:34px;font-size:var(--fs-subhead)}
 .plan .plan-mode .lrow-t{white-space:nowrap}
 /* The control takes the rest of the row when it fits, and a full line of its own when it does
@@ -3638,7 +3719,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .plan-mode .seg-inline{flex:1 1 200px;min-width:0}
 .plan-mode .seg-inline button{white-space:nowrap}
 .plan-mode-locked{margin-inline-start:auto;text-align:end}
-.plan-sec-h{margin:22px 0 8px;gap:8px;flex-wrap:wrap}
+.plan-sec-h{margin:24px 0 8px;gap:8px;flex-wrap:wrap}
 /* Long words (German "Hinzufügen") push the loop's buttons off a 320 px screen; they drop
    to their own line instead and stay on the trailing edge. */
 .plan-sec-h>.plan-sec-acts{margin-inline-start:auto}
@@ -3719,7 +3800,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
    over when the label needs the room. Only a label past half the screen is cut. */
 .sp-nav{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,max-content) minmax(0,1fr);align-items:center;column-gap:6px;
   min-height:44px;margin:4px -6px 10px}
-.sp-back{display:inline-flex;align-items:center;gap:2px;color:var(--acc-ink);font-size:var(--fs-body);padding:6px;border-radius:10px;
+.sp-back{display:inline-flex;align-items:center;gap:2px;color:var(--label);font-size:var(--fs-body);padding:6px;border-radius:10px;
   min-width:0;max-width:50vw;justify-self:start}
 .sp-back span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sp-back .icn{font-size:var(--fs-title2);--icon-stroke:2.2;flex:none}
@@ -3728,7 +3809,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .sp-title{text-align:center;font-weight:600;font-size:var(--fs-body);line-height:1.2;margin:0;overflow:hidden;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;text-wrap:balance}
 .sp-root-title{font-size:var(--fs-large);line-height:var(--lh-tight);font-weight:700;letter-spacing:var(--ls-large);margin:2px 0 10px}
-.sp-search{margin-bottom:18px}
+.sp-search{margin-bottom:16px}
 /* the account card on top of the root: a big round avatar, the name, one line under it */
 .lrow.sp-acct{padding-block:12px;gap:14px}
 .sp-avatar{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:1.875rem;
@@ -3807,14 +3888,14 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .module-row .lrow-s{text-wrap:pretty}
 .module-row .sw{flex:none;align-self:center}
 .lrow.intg-card{padding:0;gap:0}
-.intg-open{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:11px 14px;text-align:start;color:inherit;background:none;border-radius:0;
+.intg-open{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:12px 14px;text-align:start;color:inherit;background:none;border-radius:0;
   transition:background-color var(--fast) var(--ease)}
 .intg-open:active{background:var(--press-fill)}
 .intg-open .lrow-m{min-width:0}
 .intg-act{flex:none;margin-inline-end:12px;min-height:32px}
 /* A pill sits beside a value (app-screen rule): sentence case, a pale tint, its words in the ink of
    the same hue. The bare system green and orange were 2:1 as text in the light theme. */
-.intg-pill{display:inline-flex;align-self:flex-start;margin-top:5px;padding:2px 8px;border-radius:99px;font-size:var(--fs-caption);font-weight:600;
+.intg-pill{display:inline-flex;align-self:flex-start;margin-top:4px;padding:2px 8px;border-radius:99px;font-size:var(--fs-caption);font-weight:600;
   line-height:1.35;background:var(--surface-2);color:var(--label-2);white-space:nowrap}
 .intg-pill.connected{background:rgba(48,209,88,.16);background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green-ink)}
 .intg-pill.attention{background:rgba(255,159,10,.18);background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange-ink)}
@@ -3844,9 +3925,9 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .intg-does .icn{flex:none;font-size:var(--fs-body);margin-top:1px;color:var(--green-ink);--icon-stroke:2.2}
 /* The sheets' quiet actions: one grouped list, glyphs in the accent ink (as the routine editor's,
    P4). The destructive one comes last, apart, red. */
-.intg-acts{margin-bottom:22px}
+.intg-acts{margin-bottom:24px}
 .intg-acts .lrow+.lrow::before{inset-inline-start:46px}
-.intg-end{margin-top:22px}
+.intg-end{margin-top:24px}
 .intg-act-i{flex:none;font-size:var(--fs-title3);color:var(--acc-ink)}
 .intg-end .intg-act-i{color:var(--red)}
 .intg-hook .lrow-m{min-width:0}
@@ -3857,7 +3938,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .intg-log-i{flex:none;font-size:var(--fs-body)}
 .intg-log .ok .intg-log-i{color:var(--green-ink)}
 .intg-log .bad .intg-log-i{color:var(--orange-ink)}
-.intg-log .lrow-s{padding-inline-start:25px}
+.intg-log .lrow-s{padding-inline-start:24px}
 .intg-facts .lrow-t{font-weight:600;font-size:var(--fs-subhead)}
 /* The add form: a label you can see over each field, the problem right under the URL. */
 .intg-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
@@ -3893,7 +3974,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 [dir="rtl"] .chart-i svg{direction:ltr}
 /* Tight tracking is tuned for Latin; Arabic is a connected script and gets none. */
 [dir="rtl"] *{letter-spacing:0}
-.exfix-link{display:inline-flex;align-items:center;gap:5px;margin:14px 0 4px;color:var(--label-3);text-decoration:none}
+.exfix-link{display:inline-flex;align-items:center;gap:4px;margin:14px 0 4px;color:var(--label-3);text-decoration:none}
 .list .similar-label{margin:16px 2px 6px;grid-column:1/-1}
 
 /* The edge swipe back (lib/edge-swipe-back.js): the page follows the finger, the one it goes
@@ -3928,7 +4009,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gym-map{position:absolute;inset:0;z-index:0;background:var(--surface-2)}
 :root:not([data-theme="light"]) .gym-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7)}
 .gym-map.leaflet-container{font:inherit}
-.gym-map.leaflet-container .leaflet-control-attribution{font-size:.625rem;line-height:1.5;background:var(--surface);color:var(--label-2);opacity:.9;border-radius:8px 0 0 0;padding:1px 7px}
+.gym-map.leaflet-container .leaflet-control-attribution{font-size:.625rem;line-height:1.5;background:var(--surface);color:var(--label-2);opacity:.9;border-radius:8px 0 0 0;padding:1px 8px}
 .gym-map.leaflet-container .leaflet-control-attribution a{color:var(--label)}
 .gym-radius{stroke:var(--acc);fill:var(--acc);fill-opacity:.14;stroke-width:2}
 .gmap-pin{position:absolute;z-index:1000;left:50%;top:50%;width:30px;height:30px;margin:-30px 0 0 -15px;pointer-events:none;transition:transform var(--fast) var(--ease)}
@@ -3954,7 +4035,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gym-size b{font-weight:inherit}
 .gym-size small{font-size:var(--fs-caption2);color:var(--label-2);font-variant-numeric:tabular-nums}
 .gym-radius .seg button{min-height:42px}
-.gym-actions{display:flex;flex-direction:column;gap:10px;margin:0 0 22px}
+.gym-actions{display:flex;flex-direction:column;gap:10px;margin:0 0 24px}
 .gym-remove{justify-content:center}
 .gym-remove .lrow-m{flex:none;align-items:center}
 .youtube-video{width:100%;min-width:0;margin:8px 0}
@@ -3981,7 +4062,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
    1.4.5 features pass's inks, 4.5:1 in both themes); never a colour without the figure beside it.
    Rows divide with the list's hairline, between rows only. */
 .sbar-list{display:flex;flex-direction:column}
-.sbar-row{display:grid;grid-template-columns:minmax(0,1fr) 30% minmax(6.5em,max-content);align-items:center;column-gap:10px;min-height:36px;padding:5px 0}
+.sbar-row{display:grid;grid-template-columns:minmax(0,1fr) 30% minmax(6.5em,max-content);align-items:center;column-gap:10px;min-height:36px;padding:4px 0}
 .sbar-row+.sbar-row{border-top:var(--hair) solid var(--sep)}
 .sbar-row.tap{min-height:44px;margin-inline:-6px;padding-inline:6px;border-radius:8px;cursor:pointer;transition:background-color var(--fast) var(--ease)}
 .sbar-row.tap:active{background:var(--press-fill)}
@@ -4012,7 +4093,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
    the figure share the first line and the bar runs the full width under them, so no name is ever
    broken inside a word ("Should / ers") and every bar still starts on the same edge. */
 @media (max-width:400px){
-  .sbar-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "t t";row-gap:5px;padding:7px 0}
+  .sbar-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "t t";row-gap:4px;padding:8px 0}
   .sbar-n{grid-area:n}
   .sbar-v{grid-area:v}
   .sbar-t{grid-area:t}
@@ -4073,12 +4154,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* Strength level: five steps, the reached ones in the accent's ink (a bar that carries meaning
    keeps 3:1, as the streak's do). */
 .slevel-name{font-size:var(--fs-title3);font-weight:600;line-height:var(--lh-title);letter-spacing:var(--ls-title)}
-.slevel-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:6px 0}
+.slevel-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0}
 .slevel-bar span{height:6px;border-radius:3px;background:var(--surface-2)}
 .slevel-bar span.on{background:var(--acc-ink)}
 /* the Stats card: one line a lift (stats redesign): the lift, then its level and ratio at the end
    of the line; on a narrow phone or a long name the level wraps under it, never cut. */
-.slevel-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;padding:9px 0}
+.slevel-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;padding:8px 0}
 .slevel-row+.slevel-row{border-top:var(--hair) solid var(--sep)}
 .slevel-ex{flex:1 1 9em;font-size:var(--fs-subhead);font-weight:500;min-width:0;overflow-wrap:break-word}
 .slevel-meta{flex:none;margin-inline-start:auto;font-size:var(--fs-footnote);line-height:var(--lh-small);color:var(--label-2);font-variant-numeric:tabular-nums}
@@ -4087,7 +4168,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .slevel-about{padding:0;border:0;background:none;color:var(--acc-ink);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 /* About you: a field's label over it, the "not set" hint on one line with its icon */
 .about-lbl{margin:0 0 6px;font-size:var(--fs-footnote);line-height:var(--lh-small);color:var(--label-2)}
-.about-hint{display:flex;align-items:center;gap:5px;margin-top:6px}
+.about-hint{display:flex;align-items:center;gap:4px;margin-top:6px}
 .about-hint .icn{flex:none}
 .stp.unset .num{color:var(--label-3)}
 
@@ -4152,7 +4233,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* A phone under 360px: three cells of about 90px; the figure a step smaller so "-1.6 kg" stays on
    one line (it broke as "-1.6 / kg" at 320). */
 @media (max-width:360px){
-  .kpis .tile{padding:10px 11px}
+  .kpis .tile{padding:10px 12px}
   .kpis .tile .v{font-size:var(--fs-title3)}
 }
 
@@ -4161,7 +4242,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .own-snd{padding-block:6px}
 .own-snd-pick{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:34px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .own-snd-pick:active{opacity:.7}
-.own-snd-pick:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.own-snd-pick:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px;border-radius:8px}
 
 /* ---------------------------------------------------------- trainer -- */
 /* The trainer dashboard (views/Trainer.jsx, components/TrainerMember.jsx) and the member's inbox
@@ -4197,7 +4278,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tr-dots{flex:none;display:inline-flex;gap:4px;align-items:center}
 .tr-dots i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--label-3)}
 .tr-dots i.on{background:var(--acc);box-shadow:none}
-.tr-flags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tr-flags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .tr-flags-wide{margin:-4px 0 14px}
 .tr-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 6px;border-radius:99px;font-size:var(--fs-caption);font-weight:500;line-height:1.5;
   color:var(--pill);background:var(--surface-2);background:color-mix(in srgb,var(--pill) 14%,transparent)}
@@ -4206,9 +4287,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tr-pill.warn{--pill:var(--orange)}
 .tr-pill.info{--pill:var(--blue)}
 .tr-bulk{position:sticky;bottom:calc(96px + var(--sab));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 10px 10px 16px;
-  border-radius:var(--r-lg);background:var(--bg-el);background:color-mix(in srgb,var(--bg-el) 82%,transparent);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
-  box-shadow:0 8px 30px rgba(0,0,0,.28),inset 0 0 0 var(--hair) var(--raised-line);font-weight:600}
-.tr-hello{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 18px 32px;background:var(--surface);border-radius:var(--r-card)}
+  border-radius:28px;font-weight:600}
+.tr-hello{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 16px 32px;background:var(--surface);border-radius:var(--r-card)}
 .tr-hello>.icn{font-size:2.125rem;color:var(--acc-ink)}
 .tr-hello p{color:var(--label-2);max-width:32ch;text-wrap:balance;line-height:var(--lh-small)}
 .tr-hello .btn{width:auto}
@@ -4218,7 +4298,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tr-add{display:flex;gap:8px;padding:10px 12px}
 .tr-add .field,.tr-add input{flex:1;min-width:0}
 .tr-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
-.tr-placeholder{display:grid;place-items:center;gap:10px;text-align:center;padding:90px 30px;color:var(--label-3)}
+.tr-placeholder{display:grid;place-items:center;gap:10px;text-align:center;padding:90px 32px;color:var(--label-3)}
 .tr-placeholder .icn{font-size:2.75rem}
 .tr-placeholder p{max-width:34ch;color:var(--label-2);text-wrap:balance}
 
@@ -4249,7 +4329,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tr-line-i{color:var(--label-2);font-size:var(--fs-footnote)}
 .tr-pr{color:var(--yellow);font-size:var(--fs-footnote)}
 .tr-note{flex-basis:100%;font-size:var(--fs-footnote);color:var(--label-2);font-style:italic}
-.tr-badge{font-size:var(--fs-caption2);font-weight:600;padding:1px 7px;border-radius:99px;color:var(--acc-ink);background:var(--acc-soft)}
+.tr-badge{font-size:var(--fs-caption2);font-weight:600;padding:1px 8px;border-radius:99px;color:var(--acc-ink);background:var(--acc-soft)}
 .tr-by{font-size:var(--fs-caption);color:var(--label-2);margin-top:6px}
 .tr-x{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:0;background:var(--surface-2);color:var(--label-2);cursor:pointer;font-size:var(--fs-caption2)}
 .tr-x:active{transform:scale(var(--press-scale-sm))}
@@ -4266,7 +4346,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tr-weight .tr-spark{width:52%;margin:0}
 .tr-wo{padding:0}
 .tr-wo-h{display:grid;grid-template-columns:1fr auto;grid-template-areas:'d c' 'n c' 'm c' 'p c';align-items:center;width:100%;padding:12px 14px;background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:pointer;row-gap:1px}
-.tr-wo-h>.tr-pill{grid-area:p;justify-self:start;margin-top:5px}
+.tr-wo-h>.tr-pill{grid-area:p;justify-self:start;margin-top:4px}
 .tr-wo-d{grid-area:d;font-size:var(--fs-caption);color:var(--label-2)}
 .tr-wo-n{grid-area:n;font-size:var(--fs-body);font-weight:600;letter-spacing:var(--ls-body)}
 .tr-wo-m{grid-area:m;font-size:var(--fs-footnote);color:var(--label-2);font-variant-numeric:tabular-nums}
@@ -4274,7 +4354,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tr-wo-b{padding:0 14px 6px}
 .tr-wo-a{padding:4px 14px 14px;display:flex;gap:8px}
 .tr-card>.tr-wo-a{padding-inline:0;padding-bottom:0}
-.tr-comment{display:flex;gap:8px;align-items:flex-start;margin:0 14px 10px;padding:9px 12px;border-radius:12px;background:var(--acc-soft);font-size:var(--fs-subhead);line-height:var(--lh-small)}
+.tr-comment{display:flex;gap:8px;align-items:flex-start;margin:0 14px 10px;padding:8px 12px;border-radius:12px;background:var(--acc-soft);font-size:var(--fs-subhead);line-height:var(--lh-small)}
 .tr-comment .icn{flex:none;color:var(--acc-ink);margin-top:2px}
 .tr-comment span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
 .tr-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -4315,7 +4395,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tr-set-l{flex:1;min-width:0;font-size:var(--fs-subhead);overflow-wrap:anywhere}
 .tr-set .tr-num{flex:none}
 .tr-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tr-pick-i{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 12px;border:0;border-radius:99px;background:var(--surface-2);color:var(--label);font:inherit;font-size:var(--fs-subhead);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:start;transition:transform 160ms var(--ease)}
+.tr-pick-i{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 12px;border:0;border-radius:99px;background:var(--surface-2);color:var(--label);font:inherit;font-size:var(--fs-subhead);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:start;transition:transform 160ms var(--ease)}
 .tr-pick-i .icn{color:var(--acc-ink);flex:none}
 .tr-pick-i:active{transform:scale(var(--press-scale))}
 @media (max-width:360px){.tr-set .tr-num{width:60px}}
@@ -4329,12 +4409,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tr-inbox-h>span:nth-child(2){flex:1;min-width:0}
 .tr-inbox-i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#fff;background:var(--tint);font-size:var(--fs-subhead)}
 .tr-inbox-i:where([style*="var(--green)"]){color:var(--on-green)}
-.tr-inbox-l{margin:10px 0 0 40px;padding:0;list-style:none;font-size:var(--fs-subhead);display:flex;flex-direction:column;gap:3px}
+.tr-inbox-l{margin:10px 0 0 40px;padding:0;list-style:none;font-size:var(--fs-subhead);display:flex;flex-direction:column;gap:4px}
 .tr-inbox-p{margin:8px 0 0 40px;font-size:var(--fs-subhead);color:var(--label-2);line-height:var(--lh-small)}
-.tr-quote{margin:8px 0 0 40px;padding:8px 12px;border-inline-start:3px solid var(--acc);background:var(--surface);border-radius:0 10px 10px 0;font-size:var(--fs-subhead);line-height:var(--lh-small);overflow-wrap:anywhere}
+.tr-quote{margin:8px 0 0 40px;padding:8px 12px;border-inline-start:2px solid var(--label-4);background:var(--surface);border-radius:0 10px 10px 0;font-size:var(--fs-subhead);line-height:var(--lh-small);overflow-wrap:anywhere}
 .tr-inbox .tr-code-a{justify-content:flex-start;margin:12px 0 0 40px}
 .tr-inbox.new .tr-inbox-h b::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-inline-start:6px;vertical-align:middle}
-.tr-notice{display:flex;align-items:center;gap:12px;width:100%;margin:-6px 0 14px;padding:11px 14px;border:0;border-radius:var(--r-card);background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer;
+.tr-notice{display:flex;align-items:center;gap:12px;width:100%;margin:-6px 0 14px;padding:12px 14px;border:0;border-radius:var(--r-card);background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer;
   transition:transform var(--fast) var(--ease)}
 .tr-notice:active{transform:scale(var(--press-scale-card))}
 .tr-notice-t{flex:1;min-width:0;font-size:var(--fs-callout);font-weight:500;line-height:var(--lh-small)}
@@ -4362,7 +4442,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .cardio-bar.now.met{background:var(--acc)}
 .cardio-goal{position:absolute;inset-inline:0;bottom:calc(var(--g,0) * 100%);border-top:1.5px dashed var(--sep);border-top:1.5px dashed color-mix(in srgb,var(--label) 35%,transparent);pointer-events:none}
 .cardio-axis{margin-top:4px}
-.cardio-week .cardio-kind{display:flex;align-items:center;gap:5px;margin-top:2px}
+.cardio-week .cardio-kind{display:flex;align-items:center;gap:4px;margin-top:2px}
 .cardio-week .cardio-kind .icn{font-size:var(--fs-footnote)}
 /* The other goals: one small row each, the name and the numbers over a thin bar. */
 .cardio-goals{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
@@ -4393,7 +4473,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tag.tempo-tag{position:relative}
 .tag.tempo-tag::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
 .tempo-big{font-size:2.125rem;font-weight:700;letter-spacing:.04em;text-align:center;margin:4px 0 12px;font-variant-numeric:tabular-nums;color:var(--label)}
-.tempo-stage{display:grid;place-items:center;gap:2px;min-height:168px;margin:6px 0 14px;padding:18px 12px;border-radius:18px;
+.tempo-stage{display:grid;place-items:center;gap:2px;min-height:168px;margin:6px 0 14px;padding:16px 12px;border-radius:18px;
   background:var(--surface-2);text-align:center;transition:background-color .25s ease}
 .tempo-stage.ph-down,.tempo-stage.ph-back{background:var(--surface-2);background:color-mix(in srgb,var(--blue) 18%,var(--surface-2))}
 .tempo-stage.ph-up{background:var(--surface-2);background:color-mix(in srgb,var(--green) 20%,var(--surface-2))}
@@ -4419,7 +4499,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* Recovery in hours (Stats → Muscles → Fatigue): each tired muscle and when it is ready again.
    One line each, the wait and the clock time in tabular figures so the column reads down. */
 .rec-etas{margin-top:12px;border-top:var(--hair) solid var(--sep);padding-top:8px}
-.rec-etas-h{font-size:var(--fs-caption);font-weight:600;color:var(--label-2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.rec-etas-h{font-size:var(--fs-footnote);font-weight:600;color:var(--label-2);margin-bottom:4px}
 .rec-eta{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 4px;
   border:0;border-radius:var(--r-sm);background:none;color:var(--label);font:inherit;font-size:var(--fs-footnote);text-align:start;cursor:pointer;
   font-variant-numeric:tabular-nums;transition:background var(--fast) var(--ease)}
@@ -4463,11 +4543,11 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .jn-filters .chip.on .icn:last-child{color:inherit}
 .jn-kinds .chip .dim{font-variant-numeric:tabular-nums;margin-inline-start:2px}
 .jn-save{background:transparent;box-shadow:inset 0 0 0 1px var(--sep);color:var(--acc-ink)}
-.jn-group .sec{margin-top:18px}
+.jn-group .sec{margin-top:16px}
 .jn-row{align-items:flex-start}
 .jn-row .lrow-i{margin-top:2px}
 .jn-text{
-  font-size:var(--fs-subhead);line-height:var(--lh-small);color:var(--label);margin:2px 0 3px;white-space:pre-wrap;overflow-wrap:anywhere;
+  font-size:var(--fs-subhead);line-height:var(--lh-small);color:var(--label);margin:2px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
 .jn-media{color:var(--label-3);font-size:var(--fs-footnote);flex:none;margin-top:4px}
@@ -4479,7 +4559,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .jn-view-text{font-size:var(--fs-body);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;
   background:var(--surface);border-radius:12px;padding:12px 14px}
 /* Settings → Data → Delete workouts only: the count, said before anything happens. */
-.del-wk-count{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:12px;background:var(--surface)}
+.del-wk-count{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:var(--surface)}
 .del-wk-count b{font-size:var(--fs-body);font-weight:600}
 /* A check-in's blood pressure: two numbers and a slash in one row (views/Measurements.jsx). */
 .measure-bp .measure-input{gap:6px}
@@ -4631,7 +4711,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .kit-add .input{flex:1;min-width:0}
 
 /* Settings → About & updates → Network log (views/NetworkLog.jsx): the count first, big, then who. */
-.netlog-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:8px 16px 22px}
+.netlog-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:8px 16px 24px}
 .netlog-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(48,209,88,.16);background:color-mix(in srgb, var(--green) 16%, transparent);color:var(--green);font-size:1.625rem}
 .netlog-n{font-size:var(--fs-title2);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:6px}
 .netlog-lead{margin:0;max-width:34ch;font-size:var(--fs-subhead);color:var(--label-2);line-height:1.4;text-wrap:pretty}
@@ -4686,7 +4766,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .chip.band.on-band{background:var(--surface-3);background:color-mix(in srgb,var(--band) 22%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--band);font-weight:600}
 .bandchips .chip.add{display:inline-flex;align-items:center;gap:4px;color:var(--acc-ink)}
 .bandchips .chip.add svg{width:13px;height:13px}
-.settag{color:var(--tag);font-size:.72em;margin-inline-start:3px;line-height:1;vertical-align:.12em}
+.settag{color:var(--tag);font-size:.72em;margin-inline-start:4px;line-height:1;vertical-align:.12em}
 .wd-set .settag{margin-inline-start:6px}
 .settag.big{font-size:1.25rem;margin:0;vertical-align:0}
 .chip.band .band-lvl{color:var(--label-2);font-weight:500}
@@ -4694,7 +4774,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .focus-bands{margin:10px 0 2px}
 .banddot{width:10px;height:10px;border-radius:50%;background:var(--band);flex:none;box-shadow:inset 0 0 0 1px var(--sep);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--label) 18%,transparent)}
 .banddot.big{width:16px;height:16px}
-.banddots{display:inline-flex;gap:3px;vertical-align:middle;margin-left:4px}
+.banddots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:4px}
 .bandrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 8px;border-bottom:1px solid var(--sep);background:var(--surface)}
 .bandrow:last-child{border-bottom:0}
 .bandrow-main{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;min-width:0}
@@ -4710,7 +4790,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .bandcustom.on .bandcustom-sw{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--band)}
 /* the real input covers the row, invisible, so a tap anywhere on it opens the system picker */
 .bandcustom-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
-.bandcustom:focus-within .bandcustom-sw{outline:2px solid var(--acc);outline-offset:3px}
+.bandcustom:focus-within .bandcustom-sw{outline:2px solid var(--acc-ink);outline-offset:3px}
 @supports not (color: color-mix(in srgb, red 50%, blue)){.chip.band.on-band{background:var(--surface-3)}}
 /* ------------------------------------------------- the live widget (v1.4.5) -- */
 /* Settings > Workout > Live widget (components/LiveWidgetSettings.jsx) and its previews
@@ -4741,8 +4821,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gl-sticky-mark{height:1px;margin-bottom:-1px}
 .gl-sticky{position:sticky;top:calc(var(--sat) + var(--conn));z-index:15;display:flex;flex-direction:column;gap:10px;
   margin:0 calc(-1 * var(--pad)) 12px;padding:6px var(--pad) 10px;
-  background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px)}
+  background:linear-gradient(var(--bar-solid) 80%,transparent)}
 .gl-sticky.stuck{box-shadow:0 1px 0 var(--sep)}
 .gl-sticky.stuck .gl-wall-time{display:none}
 .gl-sticky.stuck .gl-stage{min-height:0;padding-top:8px}
@@ -4755,7 +4834,6 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* Keyboard focus and a search hit never land under the pinned block (its height, set by StickyPreview). */
 .gl-settings .lrow,.gl-settings .seg{scroll-margin-top:calc(var(--gl-stuck,280px) + 8px)}
 @media (prefers-reduced-motion:no-preference){.gl-sticky .gl-stage{transition:padding-top var(--fast,160ms) var(--ease,ease-out)}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gl-sticky{background:var(--bg)}}
 /* The status card: the master switch, what is in the way (label-coloured words beside the orange
    sign, never orange words alone), and "Try it" as a row like Voice's. */
 .gl-status{margin-top:4px}
@@ -4823,7 +4901,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gl-step-v{font-size:1.1875rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
 .gl-step-x{color:var(--gl-ink-2);font-weight:600;margin-inline-end:2px}
 .gl-step-sub{margin-inline-start:auto;min-width:0}
-.gl-since{display:inline-flex;align-items:center;gap:3px;margin-top:2px;font-size:.75rem;font-weight:600;color:var(--gl-ink-2);font-variant-numeric:tabular-nums}
+.gl-since{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:.75rem;font-weight:600;color:var(--gl-ink-2);font-variant-numeric:tabular-nums}
 .gl-primary.gl-icon-only{padding:0 12px}
 .gl-timer{display:flex;flex-direction:column;flex:none}
 .gl-timer.end{align-items:flex-end}
@@ -4869,7 +4947,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gl-pill-side{flex:1;display:flex;align-items:center;min-width:0;font-size:.8125rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
 .gl-pill-side.end{justify-content:flex-end}
 .gl-cam{width:86px;height:24px;border-radius:99px;background:#111;flex:none}
-.gl-island{width:100%;box-sizing:border-box;padding:16px 18px 14px;border-radius:44px;background:#000;color:#fff;display:flex;flex-direction:column;gap:8px}
+.gl-island{width:100%;box-sizing:border-box;padding:16px 16px 14px;border-radius:44px;background:#000;color:#fff;display:flex;flex-direction:column;gap:8px}
 .gl-isl-row{display:flex;align-items:flex-start;gap:12px}
 .gl-isl-big{font-size:1.0625rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 .gl-island .gl-countdown{color:var(--acc)}
@@ -4909,6 +4987,39 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* Add set / Warm-up / Remove: 44px tall, the leading glyph on the card's content edge; wrapped siblings share the same edge */
 .wk-add{min-height:44px;margin-inline-start:-14px}
 
+/* ------------------------------------------------------------ Liquid Glass -- */
+/* The material itself, on every navigation surface at once (tokens at the top, DESIGN.md). Each
+   control group shares one capsule (the header's action buttons, the Stats tabs) so they do not
+   blur one by one: Apple's GlassEffectContainer. The rim is a gradient border: the tint fills the
+   padding box, the rim gradient the border box behind it. */
+#tabbar,#timer,#toast,#totop,.tr-bulk,.hdr>.iconbtn,.hdr>.hdr-actions,:root .stats-index .seg{
+  border:1px solid transparent;
+  background:linear-gradient(var(--glass-tint),var(--glass-tint)) padding-box,var(--glass-rim) border-box;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-inner),var(--glass-shadow);
+}
+/* the highlight band inside the top edge; brighter for a moment on press */
+#tabbar::after,#timer::after,#toast::after,#totop::after,.tr-bulk::after,.hdr>.iconbtn::after,.hdr>.hdr-actions::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:var(--glass-band);opacity:.8;transition:opacity 140ms var(--ease);
+}
+.hdr>.hdr-actions{position:relative;display:flex;align-items:center;gap:0;padding:2px;border-radius:24px}
+.hdr>.hdr-actions .iconbtn{background:none;width:40px;height:40px}
+.hdr>.hdr-actions>.btn.pill{margin-inline-start:2px}
+.hdr>.hdr-actions .btn.tinted{background:none}
+.hdr>.whdr-acts{min-width:0}
+.hdr>.whdr-acts .btn.pill.whdr-finish{max-width:none;min-width:0}
+.hdr>.iconbtn{width:44px;height:44px}
+.hdr>.iconbtn:active,#totop:active,.hdr>.hdr-actions .iconbtn:active{transform:scale(.97)}
+.hdr>.iconbtn:active::after,#totop:active::after,.hdr>.hdr-actions:active::after{opacity:1}
+.hdr>.iconbtn .icn,.hdr>.hdr-actions .icn,#totop .icn{filter:drop-shadow(var(--glass-text-shadow))}
+/* Chromium (Android, desktop) bends the backdrop at the edges through one small displacement
+   filter; Safari and the iOS WebView cannot take url() in backdrop-filter and keep the blur and
+   the highlights. Only the two large capsules, to keep it cheap. */
+:root[data-refract] #tabbar,:root[data-refract] #timer{
+  -webkit-backdrop-filter:var(--glass-blur) url(#lg);backdrop-filter:var(--glass-blur) url(#lg);
+}
+
 /* ---------------------------------------------------- translucency fallbacks -- */
 /* These two blocks must stay the LAST rules in this file. They reuse the plain selectors of the
    frosted surfaces (#timer, #toast, .pp-pill, ...) with no extra weight, so they only win by coming
@@ -4920,27 +5031,18 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
    never had it, and "reduce transparency" accessibility settings drop it. Those surfaces go
    fully opaque instead. Keep this in sync with the rules above. */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  #tabbar{background:var(--bg-el)}
-  :root[data-theme="light"] #tabbar{background:#f9f9fb}
-  #timer{background:var(--surface-raised)}
-  #toast{background:var(--surface-2)}
+  #tabbar,#timer,#toast,#totop,.tr-bulk,.hdr>.iconbtn,.hdr>.hdr-actions,:root .stats-index .seg,.sheet{background:var(--glass-fill)}
 }
 /* The setting itself, read directly. The @supports fallback above only fires where backdrop-filter
    is missing; a browser that has it keeps the bars see-through even with Reduce Transparency on.
    Same opaque fills, on every translucent surface. */
 @media (prefers-reduced-transparency: reduce){
   .lay-row.held{box-shadow:0 0 0 1px var(--separator)}
-  #tabbar,#timer,#toast,.conn-bar,.whdr.stick,.stats-index,.tr-bulk,.gl-sticky,body::before{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .pp-pill{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.78)}
-  .tr-bulk{background:var(--bg-el)}
-  #tabbar{background:var(--bg-el)}
-  :root[data-theme="light"] #tabbar{background:#f9f9fb}
-  #timer{background:var(--surface-raised)}
-  #toast{background:var(--surface-2)}
-  .conn-bar,.whdr.stick,.stats-index,.gl-sticky,body::before{background:var(--bg)}
-  /* The badges over an animation and the dim behind a sheet: no frost, and the badge gets a
-     darker pill so its white text no longer depends on what the picture shows behind it. */
-  .exmedia .gifhint,.exmedia .giftoggle,.mback{-webkit-backdrop-filter:none;backdrop-filter:none}
+  #tabbar,#timer,#toast,#totop,.tr-bulk,.hdr>.iconbtn,.hdr>.hdr-actions,:root .stats-index .seg,.sheet,:root[data-refract] #tabbar,:root[data-refract] #timer{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .pp-pill{background:rgba(0,0,0,.78)}
+  #tabbar,#timer,#toast,#totop,.tr-bulk,.hdr>.iconbtn,.hdr>.hdr-actions,:root .stats-index .seg,.sheet{background:var(--glass-fill)}
+  /* The badges over an animation: a darker pill, so its white text no longer depends on what the
+     picture shows behind it. */
   .exmedia .gifhint,.exmedia .giftoggle{background:rgba(0,0,0,.8)}
 }
 
@@ -4952,24 +5054,36 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 
 /* The first workout's layout question (components/LayoutPick.jsx): two pictures of the screen. */
 .lp-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
-.lp-opt{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:start;padding:10px 10px 12px;border:1px solid var(--sep);border-radius:var(--r);background:var(--surface-2);color:var(--label);font:inherit;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),border-color 160ms ease;touch-action:manipulation}
+.lp-opt{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:start;padding:10px 10px 12px;border:1px solid var(--sep);border-radius:var(--r);background:var(--surface-2);color:var(--label);font:inherit;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),border-color 160ms ease;touch-action:manipulation}
 .lp-opt:active{transform:scale(.97);border-color:var(--acc)}
-.lp-opt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lp-opt:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 .lp-t{font-weight:600;font-size:var(--fs-subhead);margin-top:6px}
 .lp-s{font-size:var(--fs-footnote);color:var(--label-2);line-height:1.35}
-.lp-prev{position:relative;height:92px;border-radius:8px;background:var(--bg);overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:5px}
+.lp-prev{position:relative;height:92px;border-radius:8px;background:var(--bg);overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:4px}
 .lp-card{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:6px;background:var(--surface);border:1px solid var(--sep)}
 .lp-card s{display:block;height:5px;width:55%;border-radius:3px;background:var(--label-3);text-decoration:none}
 .lp-card i{display:block;height:7px;border-radius:3px;background:var(--surface-3);position:relative}
 .lp-card i.on{background:rgba(48,209,88,.28);background:color-mix(in srgb,var(--green) 28%,var(--surface-3))}
 .lp-card i.on::after{content:'';position:absolute;inset-inline-end:3px;top:1.5px;width:4px;height:2px;border:solid var(--green);border-width:0 0 1.5px 1.5px;transform:rotate(-45deg)}
-.lp-cards .lp-card:first-child{flex:1;margin-inline-end:18px}
-.lp-cards .lp-card{gap:7px}
+.lp-cards .lp-card:first-child{flex:1;margin-inline-end:16px}
+.lp-cards .lp-card{gap:8px}
 .lp-cards .lp-card i{height:9px}
 .lp-peek{position:absolute;top:8px;bottom:8px;inset-inline-end:-22px;width:34px;opacity:.6}
-.lp-list .lp-card{padding:4px 6px;gap:3px}
+.lp-list .lp-card{padding:4px 6px;gap:4px}
 .lp-list .lp-card i{height:5px}
 @media (prefers-reduced-motion:reduce){.lp-opt:active{transform:none}}
 
 /* The e1RM range stays on one line (QA 12-13: "(87–" / "92.6)" split at 390). */
 .e1-range { white-space: nowrap; }
+
+/* Muscles → Balance radar (components/MuscleRadar.jsx) and the finish summary's heart-rate tile */
+.tiles.fin .tile.full{grid-column:1 / -1}
+.tile .v-max{font-size:var(--fs-footnote);font-weight:400;color:var(--label-2);margin-inline-start:6px}
+.mradar{display:flex;flex-direction:column;gap:8px;align-items:center}
+.mradar svg{width:100%;max-width:320px;height:auto;padding:0 12px;box-sizing:border-box}
+.mradar-ring{fill:none;stroke:var(--sep);stroke-width:1}
+.mradar-ring.target{stroke:var(--label-3);stroke-width:1.5}
+.mradar-axis{stroke:var(--sep);stroke-width:1}
+.mradar-cur{fill:var(--acc);fill-opacity:.25;stroke:var(--acc-ink);stroke-width:2;stroke-linejoin:round}
+.mradar-prev{fill:none;stroke:var(--label-3);stroke-width:1.5;stroke-dasharray:4 3;stroke-linejoin:round}
+.mradar-l{font-size:.75rem;fill:var(--label-2)}

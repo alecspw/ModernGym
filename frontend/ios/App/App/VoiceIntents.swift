@@ -4,7 +4,7 @@ import Foundation
 import UIKit
 
 /*
- * Siri, the Shortcuts app and Spotlight (v1.4.4, lib/voice.js). Four App Shortcuts, iOS 16 and up:
+ * Siri, the Shortcuts app and Spotlight (v1.4.4, lib/voice.js). Five App Shortcuts, iOS 16 and up (the fifth, iOS 17):
  *
  *   Start my workout     opens the app at opengym://start?today=1: today's plan through the same
  *                        path as the widget's Start, or the workout already running (never a second).
@@ -262,5 +262,11 @@ struct OpenGymShortcuts: AppShortcutsProvider {
             "How's my streak in \(.applicationName)",
             "What's my \(.applicationName) streak",
         ])
+        if #available(iOS 17.0, *) {
+            AppShortcut(intent: RepeatLastSetIntent(), phrases: [
+                "Log my last set again in \(.applicationName)",
+                "Repeat my last set in \(.applicationName)",
+            ])
+        }
     }
 }

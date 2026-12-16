@@ -31,6 +31,15 @@ describe('VoiceIntents.swift and its strings', () => {
     expect(keys.size).toBeGreaterThan(15)
   })
 
+  it('has the words of Log last set again (WorkoutActivity.swift) in the table', () => {
+    const src = readFileSync(join(root, 'ios/App/App/WorkoutActivity.swift'), 'utf8')
+    const i = src.indexOf('struct RepeatLastSetIntent')
+    const body = src.slice(i, src.indexOf('// MARK:', i))
+    const keys = [...body.matchAll(/(?:LocalizedStringResource = |IntentDescription\(|NSLocalizedString\()"((?:[^"\\]|\\.)*)"/g)].map(m => unq(m[1]))
+    expect(keys).toHaveLength(4)
+    expect(keys.filter(k => !(k in STRINGS))).toEqual([])
+  })
+
   it('wrote every language (run node frontend/ios/ci/voice-strings.mjs after a change)', () => {
     const app = s => s.replace(/\{app\}/g, '${applicationName}')
     for (const lang of LPROJ) {

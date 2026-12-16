@@ -34,6 +34,10 @@ import { reportSheet } from '../components/ReportSheet.jsx'
 import { muscleTargetsSheet } from '../components/WeeklySets.jsx'
 import { TARGET_MUSCLES, targetOf, statusOf } from '../lib/muscle-targets.js'
 import { BarRow, StackBar, ChartLegend } from '../components/StatBars.jsx'
+import RepZones from '../components/RepZones.jsx'
+import MuscleRadar from '../components/MuscleRadar.jsx'
+import { repZones } from '../lib/rep-zones.ts'
+import { groupBalance, previousWindow } from '../lib/muscle-radar.ts'
 import { StrengthLevelsCard } from '../components/StrengthLevel.jsx'
 import { strengthLevels } from '../lib/strength-level.js'
 import BodyMap, { BodyMapLegend } from '../components/BodyMap.jsx'
@@ -44,6 +48,9 @@ import { fatigueStateOf, fatigueRecoveryMs, fmtRecoveryIn, recoveryEtas, fmtReco
 import { e1rmSeries, best1RM, formulaOf, e1rmSpread } from '../lib/onerm.ts'
 import { currentDbLoad, workoutAs } from '../lib/dumbbells.ts'
 import { maxRepsSeries } from '../lib/pyramid.js'
+import { projectGoal } from '../lib/lift-goals.js'
+import LiftGoalSheet from '../components/LiftGoalSheet.jsx'
+import { useUI } from '../store/useUI.js'
 import { weighInAt } from '../lib/bodyweight.js'
 import { perSetSessions, perSetLines, dropOffSet } from '../lib/per-set.js'
 import { relativeSeries } from '../lib/relative-strength.js'
@@ -291,12 +298,22 @@ function MusclesCard({ S, planFocus = false }) {
       value={<><b>{fmtNum(r.v)}</b>{r.range && <span className="sbar-of"> / {r.range[0]}–{r.range[1]}</span>}</>}
       ariaLabel={label.join(', ')} />
   }
+  const weekNav = <div className="mus-week">
+            <button className="iconbtn sm" aria-label={t('Previous week')} onClick={() => { setWeekOffset(offset => offset - 1); reset() }}><Icon name="chevronLeft" /></button>
+            <span className="small">{t('Week of {0}', fmtDate(selectedWeek))}</span>
+            <button className="iconbtn sm" aria-label={t('Next week')} disabled={weekOffset === 0}
+              onClick={() => { setWeekOffset(offset => Math.min(0, offset + 1)); reset() }}><Icon name="chevronRight" /></button>
+          </div>
+  // Balance: the window's sets a week per group against the middle of its target, and the window before it.
+  const balance = view === 'balance' ? groupBalance(loadOfWorkouts(inWin), weeks, S) : null
+  const earlier = view === 'balance' ? previousWindow(workouts, win, now, selectedWeek, ws) : null
+  const balancePrev = earlier && earlier.length ? groupBalance(loadOfWorkouts(earlier), weeks, S) : null
   const periodOpts = [{ value: 7, label: t('Week') }, { value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 0, label: t('All') }]
 
   return <div className="card muscles-card" id="weekly-volume" data-tour="stats-body" data-muscles>
     <h2>{t('Muscles')}</h2>
     <Segmented className="seg-range" of={t('Muscles')} value={view} onChange={v => { setView(v); setMore(false) }}
-      options={[{ value: 'sets', label: t('Sets') }, { value: 'fatigue', label: t('Fatigue') }, { value: 'strength', label: t('Strength') }]} />
+      options={[{ value: 'sets', label: t('Sets') }, { value: 'fatigue', label: t('Fatigue') }, { value: 'strength', label: t('Strength') }, { value: 'balance', label: t('Balance') }]} />
     {view === 'sets' ? <div data-weekly-volume-comparison data-mode={mode} data-week={weekly && !planned ? selectedWeek : undefined}>
       {/* One line of controls: what to count, and over which stretch. */}
       <div className="mus-ctl">
@@ -307,12 +324,7 @@ function MusclesCard({ S, planFocus = false }) {
       {planned
         ? <div className="mus-cap small dim">{t('Planned sets per week, from your plan.')}</div>
         : weekly
-          ? <div className="mus-week">
-            <button className="iconbtn sm" aria-label={t('Previous week')} onClick={() => { setWeekOffset(offset => offset - 1); reset() }}><Icon name="chevronLeft" /></button>
-            <span className="small">{t('Week of {0}', fmtDate(selectedWeek))}</span>
-            <button className="iconbtn sm" aria-label={t('Next week')} disabled={weekOffset === 0}
-              onClick={() => { setWeekOffset(offset => Math.min(0, offset + 1)); reset() }}><Icon name="chevronRight" /></button>
-          </div>
+          ? weekNav
           : <div className="mus-cap row between">
             <span className="small dim">{on ? t('by hard sets') : t('Average sets a week')}</span>
             {rated && <Button size="sm" icon="gauge" aria-pressed={on} className={on ? 'mus-hard on' : 'mus-hard'}
@@ -348,6 +360,15 @@ function MusclesCard({ S, planFocus = false }) {
         {missOpen && <div className="mchips">{missed.map(m => <button type="button" key={m} className="mchip miss" data-muscle={m}
           aria-label={t('Exercises for {0}', t(MUSCLE_NAME[m]))} onClick={() => openMuscle(m)}>{t(MUSCLE_NAME[m])}</button>)}</div>}
       </>}
+    </div> : view === 'balance' ? <div data-muscle-balance>
+      <div className="mus-ctl"><MenuButton title={t('Period')} value={win} options={periodOpts} onChange={v => { setWin(v); setWeekOffset(0) }} /></div>
+      {weekly && weekNav}
+      {!inWin.length && !earlier?.length
+        ? <div className="muted small">{t('No workouts in this period yet.')}</div>
+        : <>
+          <MuscleRadar groups={balance} prev={balancePrev} />
+          {!balancePrev && <div className="small dim">{t('Nothing earlier to compare with.')}</div>}
+        </>}
     </div> : view === 'fatigue' ? <>
       <BodyMap className="tappable hm-fatigue" load={fatigue} thresholds={FATIGUE_LEVELS} body={S.body} selected={sel} onMuscle={toggleSel} />
       <FatigueLegend />
@@ -499,6 +520,24 @@ function EffortCard({ S }) {
         {t('Most working sets belong close to failure, not at it. Half at the floor and half at the top still average out to a healthy-looking middle.')}
       </div>
     </>}
+  </div>
+}
+
+// Sets and volume by rep range (lib/rep-zones.js): strength 1-5, hypertrophy 6-12, endurance 13+.
+export function RepZonesCard({ S }) {
+  const [win, setWin] = useState(90)
+  const z = useMemo(() => repZones(S.workouts.filter(w => !win || workoutAt(w) > rangeStart(win))), [S.workouts, win])
+  return <div className="card" data-rep-zones>
+    <h2>{t('Rep ranges')}</h2>
+    <Segmented className="seg-range" of={t('Rep ranges')} value={win} onChange={setWin}
+      options={[{ value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 365, label: '1Y' }, { value: 0, label: t('All') }]} />
+    {z.total > 0 ? <>
+      <h4 className="sec">{t('Sets')}</h4>
+      <RepZones amounts={z.sets} total={z.total} ariaLabel={t('Sets')} />
+      <h4 className="sec">{t('Volume')}</h4>
+      <RepZones amounts={z.vol} total={z.totalVol} ariaLabel={t('Volume')} fmt={v => fmtVol(v, S.unit)} />
+      <div className="small dim">{t('Working sets with reps. Timed and cardio sets are left out.')}</div>
+    </> : <div className="muted small">{t('No working sets with reps in this period.')}</div>}
   </div>
 }
 
@@ -796,6 +835,11 @@ export default function Stats() {
   const e1Best = curEx && curMode === 'reps' ? best1RM(XS, curEx) : null
   const e1Spread = e1rmSpread(e1Best, formulaOf(XS))
   const showE1 = e1Pts.length > 0
+  // An estimated-1RM goal for this exercise (lib/lift-goals.js), in the exercise's unit like the chart.
+  const goalStored = Number(S.liftGoals?.[curEx]?.w)
+  const e1Goal = goalStored > 0 ? shownWeight(S, curEx, goalStored) : null
+  const e1Proj = e1Goal ? projectGoal(e1Pts, e1Goal, todayISO()) : null
+  const openGoal = () => useUI.getState().openSheet(close => <LiftGoalSheet exId={curEx} name={exLabel(curEx)} best={e1Best?.est} close={close} />)
   // Effort on this exercise, per session. It rides on the top-set curve as well as having a
   // curve of its own, because the two only mean something together: the same weight moved
   // with more left in the tank is progress a weight-only chart draws as a flat line.
@@ -1010,7 +1054,7 @@ export default function Stats() {
             ? <LineChart points={maxChartPts} h={150} unit={t('reps')} ariaLabel={exChartName} />
             : onEff
             ? <LineChart points={effPts} h={150} unit={hd} color="var(--gold-ink)" invert={kind === 'rir'} yHint={{ hi: t('Harder') }} tickPrefix={hd + ' '} ariaLabel={exChartName} />
-            : <LineChart points={chartPts} h={150} unit={exUnit} ariaLabel={exChartName} />}
+            : <LineChart points={chartPts} h={150} unit={exUnit} goal={onE1 ? e1Goal : null} ariaLabel={exChartName} />}
         </div>
         {exLegend && <ChartLegend className="ex-legend" items={perSetChart.ns.map(n => ({ key: n, mark: 'dot', color: SET_COLORS[n - 1], label: t('Set {0}', n) }))} />}
         <div className="small ex-cap">
@@ -1033,6 +1077,10 @@ export default function Stats() {
           {perSet.drop && perSet.hidden > 0 ? ' · ' : ''}
           {perSet.hidden > 0 && t('Only the first {0} sets are drawn.', perSet.ns.length)}
         </div>}
+        {onE1 && <div className="row between small ex-note">
+          <span className="dim">{!e1Goal ? null : e1Proj?.reached ? t('Goal {0} · reached', fmtNum(e1Goal) + ' ' + XS.unit) : e1Proj ? t('Goal {0} · on pace for {1}', fmtNum(e1Goal) + ' ' + XS.unit, fmtDate(e1Proj.date, true)) : t('Goal {0} · not at this rate', fmtNum(e1Goal) + ' ' + XS.unit)}</span>
+          <Button size="sm" icon="target" onClick={openGoal}>{e1Goal ? t('Goal') : t('Set a goal')}</Button>
+        </div>}
         {onE1 && <div className="small dim ex-note">
           {t('Best estimate from {0} on {1}. An estimate, not a tested max.', isoRun(fmtNum(e1Best.w) + ' ' + XS.unit + ' × ' + e1Best.r), fmtDate(e1Best.d, true))}
         </div>}
@@ -1052,6 +1100,7 @@ export default function Stats() {
     </div> },
       { id: 'muscles', node: (workouts.length > 0 || Object.keys(loadOfWeeklyPlan(S)).length > 0) && <MusclesCard S={S} planFocus={planFocus} /> },
       // Beginner to Elite for the main lifts (lib/strength-level.js); hidden without a weigh-in.
+      { id: 'repzones', node: workouts.length > 0 && <RepZonesCard S={S} /> },
       { id: 'strength', node: workouts.length > 0 && on('strength') && strengthLevels(S).length > 0 && <StrengthLevelsCard S={S} /> },
       { id: 'time', node: !effortOn && timeCard && <ExerciseTimeCard S={S} /> },
       { id: 'links', node: !bodyOn && statsLinks },
@@ -1137,7 +1186,7 @@ export default function Stats() {
 
   return <>
     <div className="hdr"><SeasonDeco spot="stats-hdr" /><div><h1>{t('Stats')}</h1><div className="sub">{t('Progress & history')}</div></div>
-      <div className="row" style={{ gap: 8 }}>
+      <div className="row hdr-actions">
         <button className="iconbtn" onClick={reportSheet} aria-label={t('Performance report')} title={t('Performance report')}><Icon name="note" /></button>
         <button className="iconbtn" data-tour="stats-history" onClick={() => nav('/history')} aria-label={t('History')}><Icon name="history" /></button>
       </div></div>

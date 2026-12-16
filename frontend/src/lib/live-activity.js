@@ -472,6 +472,24 @@ export function applyWarmToggle (s, idx, setIdx) {
   return true
 }
 
+/**
+ * "Log my last set again" (Siri): in the current exercise, the set after the last done work set,
+ * with that set's weight, reps and seconds. null when nothing was done yet or no set is left.
+ */
+export function repeatLastTarget (A) {
+  const n = A?.entries?.length || 0
+  if (!n) return null
+  const idx = Math.max(0, Math.min(n - 1, A.cur || 0))
+  const sets = A.entries[idx]?.sets
+  if (!Array.isArray(sets)) return null
+  let from = -1
+  sets.forEach((x, i) => { if (x && x.done && !isWarmupRow(x)) from = i })
+  const setIdx = from < 0 ? -1 : sets.findIndex((x, i) => i > from && x && !x.done)
+  if (setIdx < 0) return null
+  const src = sets[from]
+  return { idx, setIdx, nums: { w: num(src.w), r: num(src.r), sec: num(src.sec) } }
+}
+
 function entryIndexOf (A, ev) {
   if (A.entries[ev.entryIdx] && String(A.entries[ev.entryIdx].id) === String(ev.exId)) return ev.entryIdx
   return A.entries.findIndex(e => String(e.id) === String(ev.exId))
@@ -533,6 +551,14 @@ export function applyLiveEvents (events, getState) {
     } else if (ev.type === 'finish' && ours) {
       if (!handlers) break
       handlers.finish?.()
+    } else if (ev.type === 'repeatLast' && ours) {
+      if (!handlers) break
+      const st = getState()
+      const to = repeatLastTarget(A)
+      if (to && st?.update) {
+        st.update(s => { const e = s.active.entries[to.idx]; e.sets = e.sets.map((y, i) => (i === to.setIdx ? withNumbers(y, to.nums) : y)) })
+        handlers.setDone(to.idx, to.setIdx, { at: num(ev.at) })
+      }
     }
     // Applied, or meaningless now (another workout, a set that is gone or already ticked).
     applied.push(ev.id)

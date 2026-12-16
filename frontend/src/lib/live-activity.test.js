@@ -202,6 +202,47 @@ describe('the Done taps', () => {
   })
 })
 
+describe('Log my last set again (Siri)', () => {
+  let state, calls, unbind
+  const ev = { id: 'rl1', type: 'repeatLast', wid: 'w1', at: 99 }
+  const getState = () => ({ S: state, update: fn => fn(state) })
+  const start = (entries) => {
+    state = S({ id: 'w1', cur: 0, entries })
+    unbind = L.bindLiveActions({ setDone: (idx, i, opts) => { calls.push([idx, i, opts]); state.active.entries[idx].sets[i].done = true } })
+  }
+  beforeEach(() => { localStorage.clear(); L._resetLiveActivity(); calls = [] })
+  afterEach(() => { unbind?.(); unbind = null })
+
+  it('copies the last done set into the next one and ticks it through the normal path', () => {
+    start([entry('0025', [set({ w: 80, r: 5, done: true }), set(), set()])])
+    expect(L.applyLiveEvents([ev], getState)).toEqual(['rl1'])
+    expect(state.active.entries[0].sets[1]).toMatchObject({ w: 80, r: 5, done: true })
+    expect(calls).toEqual([[0, 1, { at: 99 }]])
+  })
+  it('does nothing before a first set is done', () => {
+    start([entry('0025', [set(), set()])])
+    expect(L.applyLiveEvents([ev], getState)).toEqual(['rl1'])
+    expect(calls).toEqual([])
+  })
+  it('does nothing without a workout', () => {
+    start([entry('0025', [set({ done: true }), set()])])
+    state.active = null
+    expect(L.applyLiveEvents([ev], getState)).toEqual(['rl1'])
+    expect(calls).toEqual([])
+  })
+  it('carries the seconds of a timed set', () => {
+    start([entry('0025', [{ sec: 45, done: true }, { sec: 30, done: false }], { target: { mode: 'time', restSec: 60 } })])
+    L.applyLiveEvents([ev], getState)
+    expect(state.active.entries[0].sets[1].sec).toBe(45)
+    expect(calls).toEqual([[0, 1, { at: 99 }]])
+  })
+  it('does nothing after the last set of the exercise', () => {
+    start([entry('0025', [set({ done: true }), set({ done: true })]), entry('0043', [set()])])
+    L.applyLiveEvents([ev], getState)
+    expect(calls).toEqual([])
+  })
+})
+
 describe('Next exercise and Skip rest', () => {
   let state, calls, timer
   const A = () => ({ id: 'w1', cur: 0, entries: [entry('0025', [set(), set()]), entry('0043', [set({ done: true })]), entry('0001', [set()])] })

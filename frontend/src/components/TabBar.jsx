@@ -80,10 +80,13 @@ export default function TabBar({ onStart, onPick }) {
       onPick()
     }, START_HOLD_MS)
   }
+  // The glass pill under the selected tab slides between the four tab slots (CSS .tab-pill, transform only).
+  const pillAt = ['home', 'plan', null, 'stats', 'library'].findIndex(k => k && on(k))
   const holdEnd = () => { if (hold.current !== 'fired') { clearTimeout(hold.current); hold.current = null } }
 
   return (
     <nav id="tabbar">
+      {pillAt >= 0 && <span className="tab-pill" aria-hidden="true" style={{ '--i': pillAt }} />}
       <Tab active={on('home')} icon="house" label={t('Home')} dot={trouble} onClick={() => switchTab('/home')} tour="tab-home" />
       <Tab active={on('plan')} icon="calendar" label={t('Plan')} onClick={() => switchTab('/plan')} tour="tab-plan" />
       {/* On the workout screen itself there is nothing to resume, so the button reads as the

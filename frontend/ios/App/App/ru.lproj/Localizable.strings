@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "Серия недель: %d. Одна тренировка на этой неделе её продлит.";
 "That doesn’t sound like a weight. Try again?" = "Это не похоже на вес. Попробуем ещё раз?";
 "Logged %@." = "Записано: %@.";
+"Log last set again" = "Повторить последний подход";
+"Logs your last set again: the same weight and reps, in the next set." = "Записывает последний подход ещё раз: тот же вес и повторы, в следующем подходе.";
+"No workout running." = "Сейчас нет тренировки.";
+"Logged your last set again." = "Последний подход записан ещё раз.";

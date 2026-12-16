@@ -1,0 +1,285 @@
+// Classifies every catalogue exercise into a 3D figure movement pattern and writes
+// frontend/src/lib/figure3d/exercise-patterns.json (GENERATED, never edit by hand).
+// Usage: node scripts/figure3d/build.mjs [--check]   (--check fails when the file is stale)
+// Tiers: 'name' (rule on exercise name) > 'text' (target + instruction keywords) > 'fallback' (category/target default).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '../..');
+const dir = path.join(root, 'catalogue', 'exercises'); // exercises only; media/ is never touched
+const outFile = path.join(root, 'frontend', 'src', 'lib', 'figure3d', 'exercise-patterns.json');
+
+// ---- load + resolve aliases ------------------------------------------------
+const raw = {};
+for (const f of fs.readdirSync(dir)) if (f.endsWith('.json')) raw[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+const problems = { cycles: [], missingParents: [] };
+function resolve(id) {
+  const seen = new Set();
+  let cur = raw[id];
+  let cid = id;
+  while (cur && cur.variantOf) {
+    if (seen.has(cid)) { problems.cycles.push(id); return null; }
+    seen.add(cid);
+    cid = cur.variantOf;
+    cur = raw[cid];
+    if (!cur) { problems.missingParents.push(`${id}->${cid}`); return null; }
+  }
+  return cur;
+}
+
+// ---- name rules (ordered, most specific first) -----------------------------
+// [regex, pattern, extraParams?]
+const R = (re, pattern, params, guard) => ({ re, pattern, params, guard });
+export const NAME_RULES = [
+  // stretches / mobility that must not be hijacked by exercise words
+  R(/\bchin tuck/, 'neck'),
+  R(/\bneck\b.*\b(stretch)\b/, 'stretch_static'),
+  R(/\bstretch(es)?\b|\bbreathing|\bmeditation|\brelaxation/, 'stretch_static'),
+  R(/\bneck\b/, 'neck', null, (n) => !/behind (the )?neck|pulldown|press|row|snatch|curl/.test(n)),
+  R(/\b(circles?|circumduction|windmill|cars|rotations?)\b|\barm swings?\b|\bleg swings?\b|\bshoulder dislocate|\bfigure 8|\baround the world|\bhalo\b|\bswirls?\b|\bwring/, 'mobility_circle', null, (n) => !/kettlebell|dumbbell|russian|twist|woodchop|deadlift|anti rotation|dead bug|chop|pallof|press|row\b|curl|raise|crunch|kickback/.test(n)),
+  R(/\bbattl(e|ing) ropes?|\bslams?\b/, 'woodchop'),
+  R(/\bjump rope|\bskip rope|\bjumping rope|\bskipping\b/, 'jump'),
+  R(/\bjack ?knife/, 'leg_raise'),
+  // machines / cardio equipment
+  R(/\b(treadmill|elliptical|stationary bike|bike|cycle|cycling|stepmill|stepper|stair (climber|master|machine)|skierg|ergometer|rowing machine|rower|air walker)\b|\browing\b(?! (row|machine))/, 'cardio_machine', null, (n) => !/lying|resistance band|jack knife|bicycle|crunch|rowing row|yoga|pose|boat/.test(n)),
+  R(/\b(run|running|jog|jogging|sprint|sprints|high knees?|butt kicks?|a skip|shuffle|carioca|fast feet|drill|speed step|ladder)\b/, 'run', null, (n) => !/lunge|squat|press|row\b|curl|jump|release/.test(n)),
+  R(/\bjumping jacks?|\bstar jump|\bseal jack|\b(cross|split|low|squat|push up|plank|power|burpee|jumping) jacks?\b|\bplank jack|\bjacks?\b/, 'jumping_jack', null, (n) => !/knife|step/.test(n)),
+  R(/\bmountain climbers?\b|\bspider climb|\bcrawl(ing)?\b|\bbear crawl/, 'mountain_climber'),
+  R(/\bburpee|\bsquat thrust|\bsprawl/, 'burpee'),
+  R(/\bkicks?\b/, 'leg_raise', null, (n, e) => e.category === 'combat'),
+  R(/\bleg hip\b|\bhanging (straight |bent )?(legs?|knees?)|\bleg pull in|\bknee (up|in)\b/, 'leg_raise'),
+  R(/\bside plank|\bplank\b.*\bside\b|\bside bridge|\bvasisthasana|\bcopenhagen/, 'side_plank'),
+  R(/\bplanks?\b|\bhollow|\bab (wheel|roller|rollout)|\broller ?outs?\b|\brollouts?\b|\bbird dog|\bbear hold|\bhover|\bboat\b|\bnavasana|\bdolphin|\bchaturanga|\bdownward|\bupward dog|\bcobra|\b(back|front) lever|\bplanche|\bhuman flag/, 'plank'),
+  R(/\bpunch|\bjab\b|\buppercut|\b(left|right) hook|\bboxing|\bshadow box/, 'woodchop'),
+  R(/\bwarrior|\bcrescent|\blow lunge|\bside (walk|step)|\blateral walk|\bmonster walk|\bcrab walk/, 'lunge'),
+  R(/\bhip (abduction|adduction)|\bleg abduction|\bleg adduction|\bhip raise lateral/, 'leg_raise'),
+  R(/\bfarmer|\bcarry|\bcarries|\bsuitcase (carry|walk)|\byoke\b|\bsled\b.*\b(push|drag|pull)\b(?! (up|down))|\bwalk with/, 'carry'),
+  // lower body, most specific first
+  R(/\b(romanian|rdl|stiff leg|stiff legged|straight leg deadlift)\b/, 'romanian_deadlift'),
+  R(/\bgood morning/, 'good_morning'),
+  R(/\bhip thrusts?\b|\bglute (bridge|raise) .*(barbell|machine)|\bbarbell .*(bridge|glute)|\bglute drive|\bfrog pump/, 'hip_thrust'),
+  R(/\bbridge\b|\bpelvic tilt|\bhip raise|\bglute raise|\bhip lift/, 'glute_bridge', null, (n) => !/hanging|incline leg|press|mountain|leg raise|side (lying|raise)/.test(n)),
+  R(/\bcalf|\bheel raise|\btoe raise|\bdonkey calf|\btoe press/, 'calf_raise'),
+  R(/\bleg (\w+ )?press|\bhorizontal leg|\bvertical leg press/, 'leg_press'),
+  R(/\bleg extension|\bknee extension/, 'leg_extension'),
+  R(/\b(leg|hamstring|nordic|heel) curls?\b|\bnordic\b/, 'leg_curl'),
+  R(/\bstep ups?\b|\bstep over|\bbox step/, 'step_up'),
+  R(/\bbulgarian|\bsplit squat|\bsplit lunge|\brear foot elevated/, 'split_squat'),
+  R(/\blunges?\b|\bcurtsy|\bsingle leg split/, 'lunge'),
+  R(/\b(jump|jumps|jumping|hop|hops|hopping|bound|bounds|skip|skips|skipping|leap|tuck jump|box jump|broad jump|plyo|plyometric|depth jump|rope jump)\b|\bjump rope|\bskip rope/, 'jump'),
+  R(/\bwall sit|\bsquats?\b|\bhack squat|\bthruster|\bpistol|\bsissy|\bchair (pose|sit)|\bwide stance|\bsit squat|\bgoblet|\bfrog (squat|pose)|\bgarland|\bmalasana/, 'squat'),
+  R(/\bchest (pass|push|throw)/, 'bench_press'),
+  R(/\b(throws?|toss)\b/, 'overhead_press'),
+  R(/\bjerk\b|\bclean and press|\bpush press/, 'overhead_press'),
+  R(/\bkettlebell (swing|snatch)|\bswing\b|\bpull through/, 'romanian_deadlift', null, (n) => !/arm swing|leg swing/.test(n)),
+  R(/\bdeadlift|\bdead lift|\brack pull|\bclean\b|\bsnatch|\bpull from|\bhip hinge|\bhyperextension|\breverse extension|\bback extension|\bsuperman|\breverse hyper/, 'deadlift'),
+  // chest
+  R(/\bdips?\b|\bbench dip/, 'dip', null, (n) => !/pull up on dip|wide grip pull up|chin|row/.test(n)),
+  R(/\bpush ?ups?\b|\bpress ups?\b|\bpushups?\b|\bplyo push|\bhindu|\bdive bomber/, 'push_up'),
+  R(/\breverse (fly|flye|flies)|\brear (delt|lateral|fly|flye|raise)|\bface pull|\bbent over (lateral|fly|flye|raise)|\breverse pec|\bw raise|\bposterior delt|\bband pull apart|\bpull apart/, 'rear_delt_fly'),
+  R(/\bpec (deck|dec)|\bflys?\b|\bflyes\b|\bflies\b|\bcrossover|\bpec fly|\bbutterfly\b(?! pose)|\bsvend|\bchest squeeze|\bhex press/, 'chest_fly', null, (n) => !/yoga|pose/.test(n)),
+  R(/\bpullovers?\b/, 'pullover'),
+  R(/\b(bench|chest|floor|incline|decline|hammer strength) press\b|\bchest press|\bpress\b.*\bchest|\bguillotine|\bspoto/, 'bench_press', null, (n) => !/overhead|shoulder|leg press|triceps|tricep|skull/.test(n)),
+  // shoulders
+  R(/\blateral raise|\bside raise|\bside lateral|\bwall slide|\bscaption|\blateral (delt|deltoid)/, 'lateral_raise', null, (n) => !/leg|hip/.test(n)),
+  R(/\bfront raise|\bfront lateral|\bplate raise|\bfront delt raise|\bplate front/, 'front_raise'),
+  R(/\bupright row|\bhigh pull\b/, 'upright_row'),
+  R(/\bshrugs?\b/, 'shrug'),
+  R(/\b(overhead|shoulder|military|arnold|push|seated|standing|behind (the )?(neck|head)|landmine|z|viking|bradford|javelin|jerk|split jerk|cuban) press\b|\bjerk\b|\boverhead (press|extension)|\bshoulder press|\bhandstand|\bpike press|\bpress behind|\bpress overhead/, 'overhead_press', null, (n) => !/triceps|tricep|skull|french|leg press|bench|chest/.test(n)),
+  // back
+  R(/\bpull ?downs?\b|\bpull down|\blat pull|\blat\b.*(pull|raise)|\bstraight arm (pull|push)/, 'pulldown'),
+  R(/\bpush ?downs?\b|\bpress ?downs?\b|\bpress down|\btriceps (push|press) ?down|\btricep pushdown/, 'triceps_pushdown'),
+  R(/\bpull ups?\b|\bpullups?\b|\bchin ups?\b|\bchinups?\b|\bmuscle ups?\b|\bchin\b|\bpull up|\bclimb(ing)? rope|\brope climb|\bnegative pull/, 'pull_up'),
+  R(/\binverted row|\bbody row|\bsuspended row|\bring row|\bsuspension row/, 'bent_over_row'),
+  R(/\b(seated|low|cable|machine|lever|leverage|horizontal|iso|isometric|sitting|straight back|wide grip|close grip|t bar) row\b|\brow\b.*\b(machine|cable|seated|band)\b/, 'seated_row', null, (n) => !/standing|bent over|inverted/.test(n)),
+  R(/\brows?\b|\browing\b|\brenegade|\bbent over|\bbentover|\bpendlay|\byates|\bgorilla/, 'bent_over_row', null, (n) => !/curl|extension|raise|fly|kickback|press/.test(n)),
+  // arms
+  R(/\b(wrist|finger|forearm) (curl|extension|roll|flexion)|\bwrist\b.*\b(curl|roll|flexion|extension)|\bwrist roller|\bgrip (strength|crush)|\bplate pinch|\bfarmer.?s? (hold|walk)|\breverse wrist|\bwrist/, 'wrist_curl'),
+  R(/\bskull ?crusher|\bfrench press|\btate press|\btriceps?\b.*\bextension|\bextension\b.*\btriceps?|\btricep.*\bextension|\bnose ?breaker|\bjm press|\btriceps? press|\blying (triceps?|tricep) /, 'triceps_extension'),
+  R(/\bkick ?backs?\b|\brear drive/, 'triceps_kickback', null, (n) => /triceps?|tricep|dumbbell|cable|band/.test(n) && !/glute|donkey|leg|hip|butt|fire/.test(n)),
+  R(/\b(glute|donkey|hip|leg|butt|rear|reverse leg|fire hydrant|hydrant|bent knee) (kick|kickback|extension|raise)|\bdonkey|\bhydrant|\bkick ?backs?\b/, 'leg_raise'),
+  R(/\bcurls?\b/, 'biceps_curl', null, (n) => !/curl up|curl ups|leg curl|hamstring curl|wrist curl|crunch|situp|sit up|nordic|ab curl|roll up/.test(n)),
+  R(/\bbiceps?\b|\bhammer\b|\bpreacher|\bconcentration|\bzottman|\bspider\b/, 'biceps_curl'),
+  // core
+  R(/\bside plank|\bplank\b.*\bside\b|\bside bridge|\bvasisthasana|\bcopenhagen/, 'side_plank'),
+  R(/\bplanks?\b|\bhollow|\bab (wheel|roller|rollout)|\brollouts?\b|\bbird dog|\bbear hold|\bhover|\bboat pose|\bnavasana|\bdolphin|\bchaturanga|\bplank pose|\bdownward|\bupward dog|\bcobra/, 'plank'),
+  R(/\brussian twist|\btwists?\b|\bbicycle|\bspinal twist|\bwindshield|\btorso rotation|\btrunk rotation|\bseated twist|\bside bend|\bbend\b.*\b(side|lateral)|\bsuitcase crunch|\boblique/, 'russian_twist'),
+  R(/\bthor lift|\bwood ?chop|\bchop\b|\bpallof|\bpress out|\banti rotation|\bcable (standing |low |high |kneeling )?lift/, 'woodchop'),
+  R(/\bleg raises?\b|\bknee raises?\b|\bknee tucks?\b|\bleg lifts?\b|\bflutter|\bscissor|\bdead bug|\bhanging (leg|knee)|\bleg drop|\btoe touch|\bleg lower|\bhip flexor|\bknee (up|in)|\bl sit|\bv up\b(?! sit)|\bjackknife|\bpike\b|\btoes to bar|\bflutter kicks?/, 'leg_raise'),
+  R(/\bsit ?ups?\b|\bsitups?\b|\bv ups?\b|\bturkish/, 'sit_up'),
+  R(/\bcrunch(es)?\b|\bcurl ?ups?\b|\bab (curl|crunch)|\bcrunches\b|\btorso (flexion|crunch)|\bab machine|\babdominal/, 'crunch'),
+  R(/\bpress\b/, null), // placeholder: handled by target below
+];
+
+// press with an unknown flavour: resolve by target in the text tier
+const rulesPlain = NAME_RULES.filter((r) => r.pattern);
+
+// ---- param inference -------------------------------------------------------
+function inferParams(n, e, textLow, pattern) {
+  const p = { equipment: e.equipment };
+  const t = `${n} ${textLow}`;
+  if (/\b(lying|supine|floor|flat on (the )?(floor|bench|back)|on your back|decline|reverse crunch|skull)/.test(n) || /\blie (flat|on|down|face)/.test(textLow) && /bench|floor|back/.test(textLow)) p.position = 'lying';
+  // 'lever'/'machine' only mean seated for seat-based patterns: a lever hack/belt squat or deadlift is stood
+  const STOOD = ['squat', 'split_squat', 'lunge', 'deadlift', 'romanian_deadlift', 'good_morning', 'calf_raise'].includes(pattern);
+  if (/\b(seated|sitting|preacher|concentration)\b/.test(n) || !STOOD && /\b(machine|lever|leverage)\b/.test(n)) { if (p.position !== 'lying') p.position = 'seated'; }
+  if (pattern === 'squat' && /machine/.test(e.equipment)) { // hack squat sled vs pendulum / belt squat (patterns.js squat)
+    const mk = e.machineKind || '';
+    const m = /pendulum/.test(n) || mk === 'squat-machine' ? 'pendulum' : /\bbelt\b/.test(n) || mk === 'belt-squat' ? 'belt' : /hack/.test(n) || mk === 'hack-squat' ? 'hack' : null;
+    if (m) p.machine = m;
+  }
+  if (/\bkneeling|\bhalf kneeling|\bon (your )?knees|\ball fours|\bquadruped/.test(n)) p.position = 'kneeling';
+  if (/\b(hanging|hang|pull ?up|chin ?up|toes to bar|muscle up)\b/.test(n)) p.position = 'hanging';
+  if (/\b(prone|face down|superman|incline (dumbbell )?(row|curl)|chest supported)\b/.test(n) || /\blie (face down|prone)|\bon your (stomach|belly)/.test(textLow) && /prone|stomach|belly|face down/.test(n + textLow.slice(0, 200))) p.position = p.position || 'prone';
+  if (!p.position && /\bstanding|\bstand\b/.test(n + ' ' + textLow.slice(0, 160))) p.position = 'standing';
+  if (!p.position) {
+    if (['bench_press', 'chest_fly', 'pullover', 'triceps_extension', 'crunch', 'sit_up', 'glute_bridge', 'hip_thrust', 'leg_raise'].includes(pattern) && /\bbench|lie |lying|floor|back\b/.test(textLow.slice(0, 220))) p.position = 'lying';
+    else if (['leg_press', 'leg_extension', 'leg_curl', 'seated_row', 'pulldown'].includes(pattern)) p.position = 'seated';
+    else if (['pull_up', 'dip'].includes(pattern)) p.position = 'hanging';
+    else if (pattern === 'russian_twist') p.position = 'seated';
+    else if (['push_up', 'plank', 'side_plank', 'mountain_climber', 'burpee'].includes(pattern)) p.position = 'prone';
+    else if (!['stretch_static', 'mobility_circle', 'cardio_machine', 'neck'].includes(pattern)) p.position = 'standing';
+  }
+  if (/\bincline\b|\bpike\b|\bfeet elevated/.test(n) && !/decline/.test(n)) p.incline = pattern === 'push_up' && /feet|decline/.test(n) ? 'decline' : 'incline';
+  else if (/\bdecline\b|\bfeet elevated|\bfeet on/.test(n)) p.incline = 'decline';
+  else if (['bench_press', 'push_up', 'chest_fly', 'crunch', 'sit_up', 'bent_over_row', 'biceps_curl', 'lateral_raise'].includes(pattern)) p.incline = 'flat';
+  if (/\b(one|single|alternating|alternate|unilateral|1)[ ]?(arm|leg|hand|side|knee|foot)\b|\bsingle\b|\bone[ -]legged|\bone leg|\bone arm|\balternate|\balternating|\bpistol|\bbulgarian|\bsplit|\blunge|\bstep up|\bkickback|\bconcentration/.test(n)) p.unilateral = true;
+  if (/\bunderhand|\bsupinated|\breverse grip|\bchin\b|\bchin ?up/.test(n) || (/\bunderhand|\bsupinated|\bpalms (facing|up)/.test(textLow.slice(0, 200)) && /curl|row|pull/.test(pattern))) p.grip = 'underhand';
+  if (/\bhammer|\bneutral|\bparallel grip|\bv bar|\bv handle|\brope\b|\bhammer curl/.test(n) || /\bneutral grip|\bpalms facing each other|\bpalms facing (in|inward)/.test(textLow)) p.grip = 'neutral';
+  if (!p.grip && /\bpull ?up\b/.test(n) && !/\bchin/.test(n)) p.grip = 'overhand';
+  if (!p.grip && /\bpull ?up\b|\bbench press|\bupright row|\bpulldown|\bbent over row|\bwrist/.test(n) || /\boverhand|\bpronated|\bpalms (facing )?down/.test(textLow.slice(0, 200)) && /row|pull|press|curl/.test(pattern)) p.grip = 'overhand';
+  if (/\breverse curl/.test(n)) p.grip = 'overhand';
+  if (['stretch_static', 'mobility_circle'].includes(pattern)) p.stretchRegion = e.target !== 'cardiovascular system' ? e.target : e.bodyPart;
+  if (pattern === 'stretch_static' || pattern === 'mobility_circle') p.stretchRegion = regionOf(n, e);
+  if (pattern === 'neck') p.stretchRegion = 'neck';
+  return p;
+}
+function regionOf(n, e) {
+  for (const [re, r] of [[/neck/, 'neck'], [/shoulder|deltoid/, 'shoulders'], [/wrist|forearm|finger/, 'lower arms'], [/hip|groin|glute|piriformis/, 'hips'], [/hamstring/, 'hamstrings'], [/quad/, 'quads'], [/calf|ankle|achilles/, 'lower legs'], [/chest|pec/, 'chest'], [/tricep|bicep|\barm\b|elbow/, 'upper arms'], [/back|lat\b|spine|spinal/, 'back'], [/abdom|\bab\b|waist|oblique/, 'waist']]) if (re.test(n)) return r;
+  return e.target === 'cardiovascular system' || !e.target ? e.bodyPart : e.target;
+}
+
+// ---- text tier: target + instruction keywords ------------------------------
+const TEXT_RULES = [
+  ['biceps', /\bcurl/, 'biceps_curl'],
+  ['triceps', /\bkick ?back/, 'triceps_kickback'],
+  ['triceps', /\b(pushdown|push down|press down)/, 'triceps_pushdown'],
+  ['triceps', /\b(extend|extension|overhead|behind (your )?head|skull)/, 'triceps_extension'],
+  ['triceps', /\bdip/, 'dip'],
+  ['triceps', /\bpush[- ]?up/, 'push_up'],
+  ['triceps', /\bpress/, 'bench_press'],
+  ['pectorals', /\bfly|flye|\bopen (your )?arms|crossover|squeeze (your )?chest/, 'chest_fly'],
+  ['pectorals', /\bpush[- ]?up|\bplank/, 'push_up'],
+  ['pectorals', /\bpress|\bpush/, 'bench_press'],
+  ['pectorals', /\bpullover/, 'pullover'],
+  ['lats', /\bpull ?up|\bchin|\bhang/, 'pull_up'],
+  ['lats', /\bpull ?down|\bpull the (bar|handle|cable)s? down|\bpull down/, 'pulldown'],
+  ['lats', /\brow|\bpull/, 'seated_row'],
+  ['upper back', /\bshrug/, 'shrug'],
+  ['upper back', /\brow|\bpull/, 'bent_over_row'],
+  ['upper back', /\bpull ?up|\bchin/, 'pull_up'],
+  ['rear delts', /\braise|\bfly|\bflye|\bpull|\brow|\breverse/, 'rear_delt_fly'],
+  ['side delts', /\braise|\blift/, 'lateral_raise'],
+  ['side delts', /\bpress/, 'overhead_press'],
+  ['side delts', /\brow/, 'upright_row'],
+  ['front delts', /\bfront raise|\braise/, 'front_raise'],
+  ['front delts', /\bpress|\bpush/, 'overhead_press'],
+  ['traps', /\bshrug/, 'shrug'],
+  ['traps', /\brow|\bpull/, 'upright_row'],
+  ['quads', /\bleg press/, 'leg_press'],
+  ['quads', /\bextend (your )?(legs?|knees?)|\bleg extension|\bkick/, 'leg_extension'],
+  ['quads', /\blunge|\bstep forward|\bstep back/, 'lunge'],
+  ['quads', /\bstep up|\bstep onto/, 'step_up'],
+  ['quads', /\bjump|\bhop|\bleap/, 'jump'],
+  ['quads', /\bsquat|\bsit back|\bbend (your )?knees|\blower (your )?(body|hips)/, 'squat'],
+  ['glutes', /\bbridge|\bthrust|\blift (your )?hips|\braise (your )?hips/, 'hip_thrust'],
+  ['glutes', /\bjump|\bhop|\bleap/, 'jump'],
+  ['glutes', /\bsquat|\bsit back|\bbend (your )?knees/, 'squat'],
+  ['glutes', /\blunge|\bstep/, 'lunge'],
+  ['glutes', /\bkick|\braise (your )?(leg|knee)|\blift (your )?(leg|knee)|\bextend (your )?leg/, 'leg_raise'],
+  ['glutes', /\bhinge|\bbend (forward|at the hips)|\blean forward/, 'romanian_deadlift'],
+  ['hamstrings', /\bcurl/, 'leg_curl'],
+  ['hamstrings', /\bhinge|\bbend (forward|at the hips)|\bdeadlift|\blean forward|\bhips back/, 'romanian_deadlift'],
+  ['hamstrings', /\bbridge|\bthrust|\blift (your )?hips/, 'glute_bridge'],
+  ['hamstrings', /\bsquat|\blunge/, 'lunge'],
+  ['adductors', /\blunge|\bsquat/, 'squat'],
+  ['abductors', /\braise|\blift|\bkick/, 'leg_raise'],
+  ['abductors', /\bsquat|\bstep/, 'squat'],
+  ['calves', /\braise|\bpress|\bheel|\btoe|\bjump|\bhop/, 'calf_raise'],
+  ['abs', /\bcrunch|\bcurl (your )?(torso|upper)|\blift (your )?(shoulder|head)/, 'crunch'],
+  ['abs', /\bsit[- ]?up/, 'sit_up'],
+  ['abs', /\bplank|\bprone/, 'plank'],
+  ['abs', /\btwist|\brotate/, 'russian_twist'],
+  ['abs', /\braise|\blift|\bkick|\bknees?|\blegs?/, 'leg_raise'],
+  ['obliques', /\btwist|\brotate|\bbend|\bcrunch/, 'russian_twist'],
+  ['obliques', /\bplank|\bside bridge|\bhold/, 'side_plank'],
+  ['obliques', /\bchop/, 'woodchop'],
+  ['serratus anterior', /\bpush|\bplank|\bprotract/, 'push_up'],
+  ['forearms', /\bcurl|\bflex|\bextend|\broll/, 'wrist_curl'],
+  ['spine', /\bextension|\blift (your )?(chest|torso)|\bsuperman/, 'deadlift'],
+  ['levator scapulae', /\bshrug|\bshoulder/, 'shrug'],
+];
+const EQUIP_FALLBACK_CARDIO = /bike|elliptical|ergometer|skierg|stepmill|machine/;
+const TARGET_DEFAULT = {
+  abs: 'crunch', obliques: 'russian_twist', biceps: 'biceps_curl', lats: 'pulldown', pectorals: 'bench_press', hamstrings: 'romanian_deadlift',
+  triceps: 'triceps_extension', quads: 'squat', 'upper back': 'bent_over_row', glutes: 'hip_thrust', 'front delts': 'overhead_press',
+  'serratus anterior': 'push_up', 'rear delts': 'rear_delt_fly', forearms: 'wrist_curl', calves: 'calf_raise', traps: 'shrug',
+  'side delts': 'lateral_raise', adductors: 'squat', 'levator scapulae': 'stretch_static', 'cardiovascular system': 'run', spine: 'stretch_static',
+  'hip flexors': 'stretch_static', abductors: 'leg_raise', shins: 'calf_raise',
+};
+
+const FLAT = new Set(['stretching', 'yoga', 'mobility']);
+function fallback(e, n) {
+  const c = e.category;
+  if (c === 'stretching' || c === 'yoga') return 'stretch_static';
+  if (c === 'mobility') return 'mobility_circle';
+  if (c === 'cardio' || e.target === 'cardiovascular system') return EQUIP_FALLBACK_CARDIO.test(e.equipment) ? 'cardio_machine' : 'run';
+  if (c === 'plyometrics') return 'jump';
+  if (c === 'olympic') return 'deadlift';
+  if (c === 'combat') return 'woodchop';
+  if (c === 'isometric' && /abs|obliques|serratus/.test(e.target)) return 'plank';
+  return TARGET_DEFAULT[e.target] || 'stretch_static';
+}
+
+export function classify(e) {
+  const n = e.name.toLowerCase().replace(/[-–_/]/g, ' ').replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const text = [e.description || '', ...(e.instructions || [])].join(' ').toLowerCase().replace(/[-–]/g, ' ');
+  const out = (pattern, confidence) => ({ pattern, confidence, params: inferParams(n, e, text, pattern) });
+  for (const r of rulesPlain) if (r.re.test(n) && (!r.guard || r.guard(n, e))) return out(r.pattern, 'name');
+  if (!FLAT.has(e.category) && !['cardio', 'isometric'].includes(e.category)) {
+    const head = `${n} ${(e.description || '').toLowerCase().split(/(?<=\.)\s/)[0]}`; // name + first description sentence; instructions are too noisy
+    const PRESS = { pectorals: 'bench_press', triceps: 'bench_press', 'front delts': 'overhead_press', 'side delts': 'overhead_press', 'rear delts': 'overhead_press', traps: 'overhead_press' };
+    if (/\bpress\b/.test(n) && PRESS[e.target]) return out(PRESS[e.target], 'text');
+    for (const [t, re, p] of TEXT_RULES) if (e.target === t && re.test(head)) return out(p, 'text');
+  }
+  return out(fallback(e, n), 'fallback');
+}
+
+// ---- main ------------------------------------------------------------------
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const index = [];
+  for (const id of Object.keys(raw).sort()) {
+    const e = resolve(id);
+    if (!e) continue;
+    const { pattern, params, confidence } = classify(e);
+    index.push({ id, name: e.name, equipment: e.equipment, target: e.target, secondaryMuscles: e.secondaryMuscles || [], pattern, params, confidence, ...(raw[id].variantOf ? { variantOf: raw[id].variantOf } : {}) });
+  }
+  // { specs: [[pattern, params], ...], ids: { id: index into specs } }: most exercises share a spec.
+  // A variant is classified from its parent (resolve), so it gets the parent's pattern.
+  const specs = [], at = new Map(), ids = {};
+  for (const x of index) {
+    const spec = JSON.stringify([x.pattern, x.params]);
+    if (!at.has(spec)) { at.set(spec, specs.length); specs.push([x.pattern, x.params]); }
+    ids[x.id] = at.get(spec);
+  }
+  const text = JSON.stringify({ _generated: 'scripts/figure3d/build.mjs, do not edit by hand', specs, ids }) + '\n';
+  if (process.argv.includes('--check')) {
+    if (!fs.existsSync(outFile) || fs.readFileSync(outFile, 'utf8') !== text) { console.error('exercise-patterns.json is stale: run node scripts/figure3d/build.mjs'); process.exit(1); }
+    console.log('exercise-patterns.json is up to date');
+  } else {
+    fs.writeFileSync(outFile, text);
+    console.log(`indexed ${index.length} exercises, ${specs.length} specs`);
+    console.log('cycles', problems.cycles, 'missing parents', problems.missingParents);
+  }
+}

@@ -10,7 +10,7 @@
 .ob-dot.done{background:var(--acc);opacity:.55}
 .ob-skip{background:none;color:var(--label-2);font-size:var(--fs-subhead);padding:6px 2px}
 .ob-body{flex:1;padding-bottom:150px}
-.ob-eyebrow{color:var(--acc-ink);font-size:var(--fs-footnote);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.ob-eyebrow{color:var(--label-2);font-size:var(--fs-footnote);font-weight:600;margin-bottom:8px}
 .ob-h{font-size:1.875rem;line-height:1.12;font-weight:700;letter-spacing:-.026em;margin:0 0 8px}
 .ob-p{color:var(--label-2);font-size:var(--fs-callout);line-height:1.45;margin:0 0 24px;letter-spacing:-.006em}
 .ob-choices{display:flex;flex-direction:column;gap:10px}
@@ -118,7 +118,7 @@
   border:1px solid var(--sep-op)
 }
 .pcard-hd{padding:16px 18px 6px}
-.pcard-eyebrow{font-size:var(--fs-caption);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:4px}
+.pcard-eyebrow{font-size:var(--fs-footnote);font-weight:600;color:var(--label-2);margin-bottom:4px}
 .pcard-h{font-size:var(--fs-title2);font-weight:700;letter-spacing:-.022em;line-height:1.15;margin:0}
 .pcard-sum{font-size:var(--fs-subhead);color:var(--label-2);line-height:1.45;margin:8px 0 0}
 .pcard-tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 18px 4px;scrollbar-width:none}
@@ -260,7 +260,7 @@
 .deb-score-t b{font-size:var(--fs-body);font-weight:600;letter-spacing:-.015em}
 .deb-score-t span{font-size:var(--fs-footnote);color:var(--label-2)}
 .deb-list{padding:8px 18px 4px}
-.deb-list-h{display:flex;align-items:center;gap:7px;font-size:var(--fs-footnote);font-weight:600;letter-spacing:.02em;text-transform:uppercase;margin-bottom:4px}
+.deb-list-h{display:flex;align-items:center;gap:7px;font-size:var(--fs-footnote);font-weight:600;margin-bottom:4px}
 .deb-list-h .icn{font-size:var(--fs-subhead)}
 .deb-item{font-size:.9062rem;line-height:1.45;letter-spacing:-.008em;padding:6px 0 6px 22px;position:relative;border-top:var(--hair) solid var(--sep)}
 .deb-item:first-of-type{border-top:none}

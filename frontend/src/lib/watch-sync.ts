@@ -34,6 +34,7 @@
 import { stripBidi } from './bidi.js'
 import { ownSetRest, restSecFor, warmupRestSecFor } from './supersetFlow.js'
 import { pyramidRestFor } from './pyramid.js'
+import { adaptedRestFor } from './adaptive-rest.js'
 import { groupRoutines, folderOf, isArchive } from './routine-folders.js'
 import { setBandsOf, bandText } from './bands.js'
 import { isOn } from './modules.js'
@@ -365,7 +366,7 @@ function setRests (e: LiveEntry, S: WatchProfile | null | undefined): (number | 
     try {
       // @ts-expect-error restSecFor's JS default (setRest = null) infers the option as null only
       const work = restSecFor([e], [0], S.restSec, { idx: 0, sec: pyramidRestFor(e.target, rows, i) })
-      const r = ownSetRest(row) ?? warmupRestSecFor(e, i, work, S.warmupRestSec)
+      const r = ownSetRest(row) ?? adaptedRestFor(S, e, i, warmupRestSecFor(e, i, work, S.warmupRestSec))
       return Number.isFinite(r) && r !== base ? r : null
     } catch { return null }
   })

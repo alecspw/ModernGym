@@ -1,3 +1,5 @@
+ModernGym is a modified version of openGym © 2026 Duarte Santos, licensed AGPL-3.0-or-later. Changes are listed in docs/MODERNGYM.md.
+
 # Third-party notices
 
 openGym — Copyright (C) 2026 Duarte Santos.

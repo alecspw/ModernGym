@@ -201,7 +201,7 @@ export function openWorkoutSetVideo(w, v) {
 }
 
 /** One saved set video in a sheet of its own, with Remove. */
-function openSavedVideo(it, exId) {
+export function openSavedVideo(it, exId) {
   openSheet(close => <SavedVideo it={it} exId={exId} close={close} />)
 }
 function SavedVideo({ it, exId, close }) {

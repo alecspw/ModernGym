@@ -13,6 +13,8 @@ import { isWarmupRow } from './workout-model.ts'
 import { isAssisted } from './exercises.ts'
 import { MUSCLES, MUSCLE_NAME, loadOfWorkouts, levelsOf } from './muscles.ts'
 import { sessionPrs } from './finish-workout.ts'
+import { repZones, ZONES } from './rep-zones.ts'
+import { groupBalance } from './muscle-radar.ts'
 import { comparisonFor } from './wrapped.js'
 import { volumeParts, hoursOf, comparisonLine, exName } from './wrapped-cards.js'
 import { weekKey, weekStartOf, fmtDur, fmtNum, MONTHS_LONG } from './format.ts'
@@ -22,6 +24,7 @@ import { t, tn, tnf, dateLocale } from './i18n-core.ts'
 import { activityTotals } from './activities.js'
 import { nutritionSummary } from './sister-nutrition.js'
 
+const ZONE_NAME = { strength: 'Strength', hypertrophy: 'Hypertrophy', endurance: 'Endurance' }
 const YM = /^\d{4}-\d{2}$/
 const MIN_SESSION_MS = 60000
 
@@ -138,6 +141,8 @@ export function monthStats(S, ym, today = null) {
     topExercise: topEx ? { id: topEx.id, sets: topEx.sets, name: topEx.name } : null,
     topMuscle: topMuscle ? { id: topMuscle } : null,
     load,
+    zones: repZones(ws),
+    balance: groupBalance(load, Math.max(1, weeks.length), S),
     newExercises: [...firstSeen].filter(([, d]) => d.slice(0, 7) === ym).map(([id]) => id),
     prev: pws.length ? { ym: prevYm, workouts: pws.length, volume: pws.reduce((v, w) => v + sessionVolume(w, S), 0) } : null,
     running: !!nowWeek,
@@ -212,7 +217,19 @@ export function monthCards(st, S, extras = null) {
 
   if (st.volume > 0) {
     const v = volumeParts(st.volume, st.unit)
-    cards.push({ id: 'volume', kicker: t('Heavy lifting'), big: v.value, unit: v.unit, bigKind: 'number', title: t('Lifted in total'), lines: [comparisonLine(comparisonFor(st.volumeKg))].filter(Boolean) })
+    cards.push({ id: 'volume', kicker: t('Heavy lifting'), big: v.value, unit: v.unit, bigKind: 'number', title: t('Lifted in total'), lines: [comparisonLine(comparisonFor(st.volumeKg)),
+        st.prev?.volume > 0 ? t('{0} vs last month', (st.volume >= st.prev.volume ? '+' : '') + nf((st.volume / st.prev.volume - 1) * 100) + '%') : null].filter(Boolean) })
+  }
+
+  // Rep-range mix and muscle balance: Wrapped.jsx draws them; the share image (canvas) shows the title and lines only.
+  const z = st.zones
+  if (z?.total > 0) {
+    const top = [...ZONES].sort((a, b) => z.sets[b.id] - z.sets[a.id])[0].id
+    cards.push({ id: 'zones', kicker: t('Rep ranges'), big: '', bigKind: 'none', title: t('Where your sets landed'),
+      lines: [`${t(ZONE_NAME[top])} · ${nf(z.sets[top] / z.total * 100)}%`], zones: z })
+  }
+  if (st.balance?.some(g => g.v > 0)) {
+    cards.push({ id: 'balance', kicker: t('Balance'), big: '', bigKind: 'none', title: t('Weekly load against your target'), lines: [], radar: st.balance })
   }
 
   if (st.weeks.of > 0) {

@@ -4574,6 +4574,18 @@ export const PT_BR_OVERRIDES = {
   "Hold each rep (s)": "Manter cada repetição (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Cada repetição: vá para a posição, mantenha {0} s, volte ao repouso. No treino, um guia conta para você.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Para reabilitação e trabalho controlado: fique na posição em cada repetição. 0 desliga.",
+  "3D figure of the movement. Drag to rotate.": "Figura 3D do movimento. Arraste para girar.",
+  'Strong, Hevy, Lyfta, FitNotes, Liftosaur, Fitbod, StrongLifts, JEFIT and more, or body weight from Apple Health': 'Strong, Hevy, Lyfta, FitNotes, Liftosaur, Fitbod, StrongLifts, JEFIT e outras, ou o peso do Apple Saúde',
+  'Strong, Hevy, Lyfta, FitNotes, GymMane or Apple Health body weight: import their export here.': 'Strong, Hevy, Lyfta, FitNotes, GymMane ou peso corporal do Apple Saúde: importe a exportação deles aqui.',
+  // --- Adaptive rest and "Why this weight?" (progression line sheet) ---
+  "Why this weight?": "Por que este peso?",
+  "If you miss": "Se você não conseguir",
+  "Add {0} {1}": "Adicione {0} {1}",
+  "Add {0} {1}, back to {2} reps": "Adicione {0} {1} e volte para {2} reps",
+  "Then add {0} {1} again": "Depois, adicione {0} {1} de novo",
+  "Stay at {0} {1} and try again": "Fique em {0} {1} e tente de novo",
+  "Same weight again. Deload after {0} missed sessions in a row.": "Mesmo peso de novo. Deload após {0} treinos seguidos sem bater a meta.",
+  "Deload after a missed session": "Deload após um treino sem bater a meta",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

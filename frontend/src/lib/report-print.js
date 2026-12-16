@@ -212,7 +212,7 @@ const REPORT_CSS = `
 
   table.mus td { padding: 2.5pt 6pt 2.5pt 0; border-bottom: 0; }
   table.mus td.m { width: 26%; white-space: nowrap; }
-  table.mus td.v { width: 16%; text-align: end; white-space: nowrap; color: var(--muted); }
+  table.mus td.v, table.mus td.vz { width: 16%; text-align: end; white-space: nowrap; color: var(--muted); }
   .hbar { height: 7pt; border-radius: 2pt; background: #6b7180; }
   .hbar.top { background: #4d7c0f; }
 
@@ -420,6 +420,13 @@ function nutritionHTML(R) {
   return `<div class="cards">${cards.join('')}</div><div class="note-line">${esc(notes.join(' '))}</div>`
 }
 
+function zonesHTML(R) {
+  const z = R.zones
+  const rows = [['strength', t('Strength') + ' · 1–5'], ['hypertrophy', t('Hypertrophy') + ' · 6–12'], ['endurance', t('Endurance') + ' · 13+']]
+    .map(([id, label]) => `<tr><td class="m">${esc(label)}</td><td><div class="hbar" style="width:${Math.max(2, Math.round(z.sets[id] / z.total * 100))}%"></div></td><td class="vz">${esc(t('{0} sets', fmtNum(Math.round(z.sets[id]))))} · ${Math.round(z.sets[id] / z.total * 100)}%</td></tr>`).join('')
+  return `<table class="mus"><tbody>${rows}</tbody></table>`
+}
+
 function musclesHTML(R, m) {
   const list = R.muscles.worked
   if (!list.length) return `<div class="keep panel"><h3 class="sec-h">${esc(t('Sets per muscle'))}</h3><p class="none">${esc(t('No muscle work in this period.'))}</p></div>`
@@ -503,6 +510,7 @@ export function reportPrintHTML(S, { range = '4w', from, to, owner = '', probe =
     parts.push(section('consistency', t('Consistency'), calendarHTML(R)))
     // Up to eighteen rows: a list that may run over a page, row by row, its heading kept with it.
     parts.push(`<div class="panel list">${musclesHTML(R, m)}</div>`)
+    if (R.zones?.total > 0) parts.push(`<div class="keep panel"><h3 class="sec-h">${esc(t('Rep ranges'))}</h3>${zonesHTML(R)}</div>`)
     if (R.lifts.length) {
       // Two charts a row; the heading rides with the first row.
       const blocks = liftsHTML(R, unit, r, m)

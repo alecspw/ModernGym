@@ -15,3 +15,20 @@ export function withSetNote(row, text) {
   const { note: _old, ...rest } = row || {}
   return note ? { ...rest, note } : rest
 }
+
+/** The newest `n` noted sets of `exId`, newest first: [{ date, w, r, note, row }]. Warm-ups count. */
+export function setNotesFor(S, exId, n = 3) {
+  const out = []
+  const ws = [...(S?.workouts || [])].sort((a, b) => String(b?.d || '').localeCompare(String(a?.d || '')) || (Number(b?.start) || 0) - (Number(a?.start) || 0))
+  for (const w of ws) {
+    for (const e of [...(w?.entries || [])].reverse()) {
+      if (e?.id !== exId) continue
+      for (const row of [...(e.sets || [])].reverse()) {
+        const note = setNoteOf(row)
+        if (note) out.push({ date: w.d || '', w: row.w, r: row.r, note, row })
+      }
+    }
+    if (out.length >= n) break
+  }
+  return out.slice(0, n)
+}

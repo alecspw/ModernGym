@@ -20,6 +20,11 @@ const rule = (css, sel) => {
   const esc = sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return css.match(new RegExp(`(?:^|[}\\s])${esc}\\s*\\{([^}]*)\\}`))?.[1] || ''
 }
+// Every top-level rule for one selector, joined (the brand's tokens are spread over several).
+const rules = (css, sel) => {
+  const esc = sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return [...css.matchAll(new RegExp(`(?:^|[}\\s])${esc}\\s*\\{([^}]*)\\}`, 'g'))].map((m) => m[1]).join(';')
+}
 const token = (decls, name) => decls.match(new RegExp(`${name}:\\s*([^;}]+)`))?.[1]?.trim()
 
 const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) }
@@ -71,7 +76,7 @@ describe('Reduce Transparency (#708)', () => {
     const reduce = block(css, /@media\s*\(prefers-reduced-transparency:\s*reduce\)/)
     const off = [...reduce.matchAll(/([^{}]+)\{[^}]*(?:^|;)\s*backdrop-filter:none/g)]
       .flatMap((m) => m[1].split(',').map((s) => s.trim()))
-    const blurred = [...css.matchAll(/([^{}]+)\{[^}]*backdrop-filter:[^;}]*blur\(/g)]
+    const blurred = [...css.matchAll(/([^{}]+)\{[^}]*backdrop-filter:[^;}]*(?:blur\(|var\(--glass-blur\))/g)]
       .flatMap((m) => m[1].split(',').map((s) => s.trim()))
       .filter((s) => !s.startsWith('@'))
     expect(blurred.length).toBeGreaterThan(0)
@@ -171,5 +176,94 @@ describe('status colours as words use their ink shade (light theme, QA 1.4.5)', 
     const sb = src('views/StructuralBalance.jsx')
     for (const ink of ['--green-ink', '--gold-ink', '--red-ink']) expect(sb).toContain(`var(${ink})`)
     expect(sb).not.toMatch(/balanced: 'var\(--green\)'/)
+  })
+})
+
+// Liquid Glass (redesign 1.4.8, DESIGN.md): the navigation layer is see-through (a 55% tint), so its
+// words are kept legible the iPhone's way rather than with opacity: a scrim fades the page before it
+// slides under a bar, and secondary words on glass take a stronger grey (--glass-label-2). Checked
+// over realistic content mid-scroll, after the scrim: a mid grey and the brand lime in the dark
+// theme, a mid grey and dark text in the light one.
+describe('Liquid Glass keeps its words legible', () => {
+  const css = read('index.css')
+  const dark = rule(css, ':root'), light = rule(css, ':root[data-theme="light"]')
+  const brandDark = rules(css, ':root[data-accent="brand"]')
+  const brandLight = rules(css, ':root[data-theme="light"][data-accent="brand"]')
+  const col = (v) => (v.startsWith('#') ? { rgb: hex(v), a: 1 } : rgba(v))
+  const content = { dark: ['#8e8e93', '#a3e635'], light: ['#8e8e93', '#3a3a3c'] }
+  const themes = [['dark', dark], ['light', light]]
+  const glassOver = (t, under) => over(rgba(token(t, '--glass-tint')), over(rgba(token(t, '--scrim-soft')), hex(under)))
+
+  it.each(themes)('%s: the primary label and the glass secondary label reach 4.5:1', (theme, t) => {
+    expect(rgba(token(t, '--glass-tint')).a).toBeLessThanOrEqual(0.55)   // glass, not a solid bar
+    for (const under of content[theme]) {
+      const g = glassOver(t, under)
+      for (const role of ['--label', '--glass-label-2']) {
+        expect(ratio(over(col(token(t, role)), g), g), `${theme} ${role} over ${under}`).toBeGreaterThanOrEqual(4.5)
+      }
+    }
+  })
+
+  it.each(themes)('%s: the selected tab, accent ink on its glass pill', (theme, t) => {
+    let ink = hex(token(brandDark, '--acc'))
+    if (theme === 'light') {
+      const k = +token(light, '--glass-ink').match(/var\(--acc-ink\) (\d+)%,#000/)[1] / 100
+      ink = hex(token(brandLight, '--acc-ink')).map((c) => c * k)
+    }
+    for (const under of content[theme]) {
+      const pill = over(rgba(token(t, '--glass-pill')), glassOver(t, under))
+      expect(ratio(ink, pill), `${theme} over ${under}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('every glass surface turns solid with Increase Contrast', () => {
+    const hc = block(css, /@media\s*\(prefers-contrast:\s*more\)/)
+    for (const sel of [':root', ':root[data-theme="light"]']) expect(token(rule(hc, sel), '--glass-tint')).toBe('var(--glass-fill)')
+  })
+})
+
+// Every text role on every surface it sits on, both themes (redesign 1.4.8). --label-3 and
+// --label-4 are placeholders, disabled things and hairlines, not text to read, so they are left out.
+describe('text roles reach 4.5:1 on the page, a card and a raised surface', () => {
+  const css = read('index.css')
+  const dark = rule(css, ':root'), light = rule(css, ':root[data-theme="light"]')
+  const resolve = (t, v) => { const m = v.match(/^var\((--[\w-]+)\)$/); return m ? resolve(t, token(t, m[1]) || token(dark, m[1])) : v }
+  const col = (t, name) => { const v = resolve(t, token(t, name)); return v.startsWith('#') ? { rgb: hex(v), a: 1 } : rgba(v) }
+  const brand = { dark: rules(css, ':root[data-accent="brand"]'), light: rules(css, ':root[data-theme="light"][data-accent="brand"]') }
+  it.each([['dark', dark], ['light', light]])('%s', (theme, t) => {
+    for (const s of ['--bg', '--surface', '--surface-raised']) {
+      const bg = hex(token(t, s))
+      for (const role of ['--label', '--label-2', '--label-dim']) {
+        expect(ratio(over(col(t, role), bg), bg), `${theme} ${role} on ${s}`).toBeGreaterThanOrEqual(4.5)
+      }
+      const ink = theme === 'dark' ? token(brand.dark, '--acc') : token(brand.light, '--acc-ink')
+      expect(ratio(hex(ink), bg), `${theme} accent ink on ${s}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+})
+
+// The lime (WCAG 1.4.11). A labelled control on the lime fill (Finish, Skip, Start) is named by its
+// near-black label, so the fill itself needs no 3:1 against the page; the label needs 4.5:1 on the
+// fill. Where lime is the only sign of a thing (a progress fill) the fill either reaches 3:1 itself
+// (the dark theme) or carries a 1px edge in the ink shade that does (--acc-edge, the light theme).
+describe('the lime fill, its label, and the edge where lime stands alone', () => {
+  const css = read('index.css')
+  const dark = rule(css, ':root'), light = rule(css, ':root[data-theme="light"]')
+  const brand = { dark: rules(css, ':root[data-accent="brand"]'), light: rules(css, ':root[data-theme="light"][data-accent="brand"]') }
+  it('the near-black label reads on the fill in both themes', () => {
+    for (const th of ['dark', 'light']) expect(ratio(hex(token(brand.dark, '--on-acc')), hex(token(brand[th], '--acc'))), th).toBeGreaterThanOrEqual(4.5)
+  })
+  it('a lone lime mark reaches 3:1 on the page and a card, by its fill or by its edge', () => {
+    for (const [th, t] of [['dark', dark], ['light', light]]) {
+      const fill = hex(token(brand[th], '--acc'))
+      const edge = token(t, '--acc-edge') === 'var(--acc-ink)' ? hex(token(brand[th], '--acc-ink')) : null
+      for (const s of ['--bg', '--surface']) {
+        const best = Math.max(ratio(fill, hex(token(t, s))), edge ? ratio(edge, hex(token(t, s))) : 0)
+        expect(best, `${th} on ${s}`).toBeGreaterThanOrEqual(3)
+      }
+    }
+  })
+  it('the progress fills carry the edge', () => {
+    for (const sel of ['.wprog i', '#timer .bar i']) expect(rule(css, sel), sel).toContain('inset 0 0 0 1px var(--acc-edge)')
   })
 })

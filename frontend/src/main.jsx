@@ -30,6 +30,10 @@ if (!MOBILE) guardFocusZoom()
 // Settings → Look & Home → Motion and Text size, before anything draws.
 applyDisplay()
 
+// Liquid Glass refraction (index.css :root[data-refract], the #lg filter in index.html): only Chromium
+// can run an SVG filter in backdrop-filter, and only Chromium has userAgentData.
+if (navigator.userAgentData) document.documentElement.dataset.refract = ''
+
 // Settings → About → Network log (lib/net-log.js): from the very first request on.
 if (MOBILE) startNetLog()
 

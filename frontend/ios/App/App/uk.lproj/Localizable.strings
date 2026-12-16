@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "Серія тижнів: %d. Одне тренування цього тижня її продовжить.";
 "That doesn’t sound like a weight. Try again?" = "Це не схоже на вагу. Спробуємо ще раз?";
 "Logged %@." = "Записано: %@.";
+"Log last set again" = "Повторити останній підхід";
+"Logs your last set again: the same weight and reps, in the next set." = "Записує останній підхід ще раз: та сама вага й повтори, в наступному підході.";
+"No workout running." = "Зараз немає тренування.";
+"Logged your last set again." = "Останній підхід записано ще раз.";

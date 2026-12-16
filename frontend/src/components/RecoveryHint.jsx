@@ -11,6 +11,9 @@ import { useUI } from '../store/useUI.js'
 import { lastBW } from '../lib/history.ts'
 import { dayOverrideSheet } from '../sheets.jsx'
 import { activityStimuli } from '../lib/activities.js'
+import { isOn } from '../lib/modules.js'
+import { effectiveRoutines } from '../lib/history.ts'
+import { overAndTired, fatigueWarningText } from '../lib/fatigue-warning.js'
 
 // The recovery hint on Home (lib/recovery-hint.js): one short, kind line about what has rested
 // and what is still recovering. Put away for the day with the ×, off in Settings → Look & Home.
@@ -23,9 +26,13 @@ export default function RecoveryHint({ S }) {
     const now = Date.now()
     const bw = lastBW(S)
     const bodyweightKg = bw && bw.w > 0 ? (S.unit === 'lb' ? bw.w * LB_TO_KG : bw.w) : undefined
-    return recoveryHint(S, { now, today, fatigue: fatigueOf(S.workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now) }) })
+    const h = recoveryHint(S, { now, today, fatigue: fatigueOf(S.workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now) }) })
+    if (h || S.active || !isOn(S, 'health')) return h
+    // Nothing else to say: warn when today's plan loads a muscle that is over target and still tired.
+    const over = overAndTired(S, effectiveRoutines(S, today).flatMap(r => r.ex || []), { now, today })
+    return over.length ? { kind: 'over', muscle: over[0] } : null
   }, [S.workouts, S.activities, S.activityRecovery, S.recoveryHint, S.recoveryHintDay, S.active, S.week, S.dayPlan, S.dayPlanIds, S.queue, S.routines, S.unit, today, hour]) // eslint-disable-line react-hooks/exhaustive-deps
-  const text = hintText(hint, today)
+  const text = hint?.kind === 'over' ? [fatigueWarningText(hint.muscle), t('Go a bit lighter today, or swap the session.')] : hintText(hint, today)
   if (!text) return null
   // Put away for today, said so, with a way back: the card returns tomorrow on its own.
   const dismiss = () => {
@@ -35,7 +42,7 @@ export default function RecoveryHint({ S }) {
   return <div className="card recovery-hint" data-hint={hint.kind}>
     <CardHead icon="figureStrength" tint="var(--green)" eyebrow={t('Recovery')} title={text[0]} sub={text[1]}
       action={<button type="button" className="iconbtn" onClick={dismiss} aria-label={t('Hide for today')}><Icon name="xmark" /></button>} />
-    {hint.kind === 'lighter' && <div className="card-head-indent">
+    {(hint.kind === 'lighter' || hint.kind === 'over') && <div className="card-head-indent">
       <Button size="sm" variant="tinted" icon="swap" onClick={() => dayOverrideSheet(today)}>{t('Swap session')}</Button>
     </div>}
   </div>

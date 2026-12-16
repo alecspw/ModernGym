@@ -7,3 +7,5 @@
 "What's planned today in ${applicationName}" = "${applicationName} 裡今天有什麼計畫";
 "How's my streak in ${applicationName}" = "我在 ${applicationName} 的連續紀錄怎麼樣";
 "What's my ${applicationName} streak" = "我的 ${applicationName} 連續紀錄是多少";
+"Log my last set again in ${applicationName}" = "在 ${applicationName} 中再記錄一次我的上一組";
+"Repeat my last set in ${applicationName}" = "在 ${applicationName} 中重複我的上一組";

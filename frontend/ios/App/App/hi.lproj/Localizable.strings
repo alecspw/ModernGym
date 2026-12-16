@@ -22,3 +22,7 @@
 "Week streak: %d. One workout this week keeps it going." = "हफ़्तों की स्ट्रीक: %d। इस हफ़्ते एक वर्कआउट इसे जारी रखेगा।";
 "That doesn’t sound like a weight. Try again?" = "यह वज़न जैसा नहीं लगता। फिर से कोशिश करें?";
 "Logged %@." = "%@ दर्ज हो गया।";
+"Log last set again" = "आख़िरी सेट दोहराएँ";
+"Logs your last set again: the same weight and reps, in the next set." = "आपका आख़िरी सेट फिर से दर्ज करता है: वही वज़न और रेप्स, अगले सेट में।";
+"No workout running." = "कोई वर्कआउट नहीं चल रहा।";
+"Logged your last set again." = "आख़िरी सेट फिर से दर्ज हो गया।";

@@ -17,6 +17,7 @@ import { e1rmSeries, bestSetOf, formulaOf } from './onerm.ts'
 import { isAssisted } from './exercises.ts'
 import { weighInAt } from './bodyweight.js'
 import { isoOf, todayISO, weekKey, weekStartOf } from './format.ts'
+import { repZones } from './rep-zones.ts'
 import { activityTotals } from './activities.js'
 import { nutritionSummary } from './sister-nutrition.js'
 
@@ -232,6 +233,7 @@ export function reportData(S, { range = '4w', from, to, today = todayISO(), nutr
     buckets: bucketsOf(workouts, r, ws, S),
     calendar: calendarOf(workouts, r, S),
     muscles: musclesOfRange(workouts),
+    zones: repZones(workouts),
     lifts: topLiftsOf(S, workouts, r),
     prs: prsOf(S, workouts),
     bodyweight: weighIns.map(b => ({ d: b.d, t: weighInAt(b), w: b.w })),

@@ -55,6 +55,7 @@
 
 .wr-map{margin-top:22px;max-width:360px}
 .wr-map .bodymap{gap:14px}
+.wr-zones,.wr-radar{margin-top:22px;max-width:360px}
 .wr-bars{margin-top:26px;display:flex;align-items:flex-end;gap:5px;height:150px}
 .wr-bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
 .wr-bar i{display:block;width:100%;border-radius:6px;background:var(--acc-soft);background:color-mix(in srgb,var(--acc) 38%,transparent);transform-origin:bottom;animation:wr-grow .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--b) * 40ms + 400ms)}
