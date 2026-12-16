@@ -159,11 +159,14 @@ export function finishCompare(st, w) {
           const topR = today.reduce((m, s) => Math.max(m, s.r), 0)
           // Less help next time is the harder step on an assisted machine (#2066).
           const harder = nw != null && (assisted ? nw < refW(today, true) - 1e-9 : nw > top(today) + 1e-9)
-          const easier = nw != null && (assisted ? nw > refW(today, true) + 1e-9 : nw < top(today) - 1e-9)
+          // Going back to the weight the plan asked for after a heavier day of your own is the plan
+          // again, not a lighter session (#1964).
+          const planned = Number(entry.target?.weight)
+          const backToPlan = planned > 0 && nw != null && Math.abs(planned - nw) < 1e-9
+          const easier = nw != null && !backToPlan && (assisted ? nw > refW(today, true) + 1e-9 : nw < top(today) - 1e-9)
           // Today's weight was your own call, not the plan's (a heavier top set, then back-offs,
           // #1964): opening at that weight for more reps than you got there is a step up, not
           // "same again". A planned weight you just fell short on stays "same again".
-          const planned = Number(entry.target?.weight)
           const offPlan = !(planned > 0) || Math.abs(planned - nw) > 1e-9
           const repsAt = today.filter(s => nw != null && Math.abs(s.w - nw) < 1e-9).reduce((m, s) => Math.max(m, s.r), 0)
           const tmDeload = tmTop && built.plan?.policy === 'wendler' && built.target?.wk === 3

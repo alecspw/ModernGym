@@ -1007,7 +1007,13 @@ export function nextPrescription(S: State, cfg: ExerciseCfg, routine?: Routine |
           : ['Missed reps. Reset to {0} {1} and work back up.', dw, unit]
     }
   }
-  return { policy, kind: 'hold', weight: w, why: ['Missed reps last time. Same weight again ({0} of {1} to go).', deloadAt - stalls, deloadAt] }
+  // Missed the reps at a load harder than the session prescribed (a test single, a top set with
+  // back-offs): that was your own call, so the plan goes on from its own weight, not from a load it
+  // never asked for (#1964). Less help is harder on an
+  // assistance machine.
+  const asked = Number(last.target?.weight)
+  const offPlan = asked > 0 && (assisted ? w < asked - 1e-9 : w > asked + 1e-9)
+  return { policy, kind: 'hold', weight: offPlan ? asked : w, why: ['Missed reps last time. Same weight again ({0} of {1} to go).', deloadAt - stalls, deloadAt] }
 }
 
 // The undulating day's prescription, or null to fall back to the shared rules: nothing loaded yet
