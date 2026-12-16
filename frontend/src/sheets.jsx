@@ -8,6 +8,7 @@ import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState } from
 import { useStore } from './store/useStore.js'
 import { workoutHr } from './lib/share-card.js'
 import RepZones from './components/RepZones.jsx'
+import WorkoutExtras from './components/WorkoutExtras.jsx'
 import { repZones } from './lib/rep-zones.ts'
 import { exView, exUnitPin, exUnitOf, exUnitTag, withExUnit, profileUnit, viewTarget, storedTarget, storedBar, viewEntry, viewRow, shownWeight } from './lib/ex-unit.js'
 import { useUI } from './store/useUI.js'
@@ -4203,6 +4204,8 @@ function WorkoutDetail({ w, close, again }) {
     <AutoEndedNote w={w} close={close} />
     {/* Circuits, AMRAPs, EMOMs and intervals: the score and the round times (lib/circuit.js). */}
     <CircuitResults w={w} />
+    {MOBILE && stepsOf(w) > 0 && <div className="small muted" style={{ marginBottom: 8 }} data-fin-steps>{t('Steps')}: {fmtNum(stepsOf(w))}</div>}
+    <WorkoutExtras w={w} st={st} />
     {grouped ? groups.map(g => {
       const r = g.rid ? st.routines.find(x => x.id === g.rid) : null
       const items = g.items.map(i => w.entries[i])
@@ -5219,12 +5222,14 @@ function UpdateRoutine({ offers }) {
   </div>
 }
 
+const stepsOf = w => (Array.isArray(w?.steps?.n) ? w.steps.n : []).reduce((a, v) => a + (Number(v) || 0), 0)
 function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close }) {
   const st = useStore(s => s.S)
   const trained = loadOfWorkouts([w])
   // Read from the store, so a heart rate Health delivers after the summary opened shows up by itself.
   const live = useStore(s => s.S.workouts.find(x => x.id === w.id)) || w
   const hr = workoutHr(live)
+  const stepsN = MOBILE ? stepsOf(live) : 0
   const zones = repZones([w])
   return <div style={{ textAlign: 'center', padding: '8px 0' }}>
     {/* Sticky, so the summary can be left from the top however far it has been scrolled. */}
@@ -5237,12 +5242,14 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
       <div className="tile"><div className="l">{t('Volume')}</div><div className="v v-sm">{fmtVol(sessionVolume(w, st), st.unit)}</div></div>
       <div className="tile wide"><div className="l">{t('Sets')}</div><div className="v v-sm">{setsWorkCount(setsDone(w), workSetsDone(w))}</div></div>
       <div className="tile narrow"><div className="l">{t('PRs')}</div><div className="v v-sm">{prs.length || '–'}</div></div>
+      {stepsN > 0 && <div className="tile full" data-fin-steps><div className="l">{t('Steps')}</div><div className="v v-sm">{fmtNum(stepsN)}</div></div>}
       {hr && <div className="tile full" data-fin-hr><div className="l">{t('Heart rate')}</div><div className="v v-sm">{t('{0} bpm', hr.avg)}<span className="v-max">{t('Max')} {hr.max}</span></div></div>}
     </div>
     {(prs.length > 0 || e1prs.length > 0) && <div style={{ textAlign: 'start', marginBottom: 12 }}>
       {prs.map(id => <div key={id} className="small accent row" style={{ gap: 6, alignItems: 'flex-start' }}><Icon name="trophy" style={{ fontSize: 'var(--fs-footnote)', marginTop: 2, flex: 'none' }} /><span>{t('New PR:')} <span className={exerciseNameClass(EXIDX[id])}>{EXIDX[id] ? exerciseNameFor(EXIDX[id]) : id}</span></span></div>)}
       {e1prs.map(p => <div key={p.id} className="small accent row" style={{ gap: 6, alignItems: 'flex-start' }}><Icon name="chartLine" style={{ fontSize: 'var(--fs-footnote)', marginTop: 2, flex: 'none' }} /><span>{t('Best estimated 1RM:')} <span className={exerciseNameClass(EXIDX[p.id])}>{EXIDX[p.id] ? exerciseNameFor(EXIDX[p.id]) : p.id}</span> · {fmtNum(p.est)} {st.unit}</span></div>)}
     </div>}
+    <WorkoutExtras w={live} st={st} />
     {zones.total > 0 && <div style={{ textAlign: 'start', marginBottom: 12 }} data-fin-zones>
       <h4 className="sec">{t('Rep ranges')}</h4>
       <RepZones amounts={zones.sets} total={zones.total} ariaLabel={t('Rep ranges')} />

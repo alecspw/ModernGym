@@ -69,7 +69,7 @@ export function bestEffort(rows: RunRow[], km: number): number | null {
 }
 
 // One workout's runs: every done run entry's rows, one run per entry.
-function runsOf(S: Any, w: Any): RunRow[][] {
+export function runsOf(S: Any, w: Any): RunRow[][] {
   const out: RunRow[][] = []
   for (const e of Array.isArray(w?.entries) ? w.entries : []) {
     if (kindOfEntry(e, S) !== 'run') continue

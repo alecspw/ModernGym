@@ -15,7 +15,7 @@ import './RunSummary.css'
 // The pace of a record in s/km shown per kilometre or mile (a run of 100 km keeps the rounding out).
 const paceOf = (v, unit) => fmtPace({ km: 100, min: v * 100 / 60 }, unit)
 
-function prText(p, unit) {
+export function prText(p, unit) {
   if (p.kind === 'longest') return [t('Longest run'), fmtDist(p.v, unit)]
   if (p.kind === 'pace') return [t('Best pace'), paceOf(p.v, unit)]
   // The shortest record is a mile for a miles profile (lib/run-records.ts); 5 and 10 km are race names everywhere.
