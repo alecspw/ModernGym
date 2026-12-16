@@ -131,7 +131,7 @@ export async function gzipInit(init) {
 }
 
 // An answer from Cloudflare Access rather than from openGym: a 401/403 whose body is not openGym's
-// JSON from a Cloudflare edge (cf-ray) or with Access's own markers, or any answer that ended on
+// JSON that carries Access's own markers (cf-ray is on every Cloudflare answer, so it proves nothing, #2078), or any answer that ended on
 // Access's sign-in page (the redirect a request without a valid token gets).
 const header = (r, k) => { try { return (r.headers && typeof r.headers.get === 'function' && r.headers.get(k)) || '' } catch { return '' } }
 export function cfAccessRefusal(r, body) {
@@ -139,7 +139,7 @@ export function cfAccessRefusal(r, body) {
   if (/\.cloudflareaccess\.com\//i.test(url) || /\/cdn-cgi\/access\//i.test(url)) return true
   if (!r || (r.status !== 401 && r.status !== 403)) return false
   if (body && typeof body.error === 'string') return false   // openGym's own refusal
-  return !!(header(r, 'cf-ray') || header(r, 'cf-access-domain') || /cloudflareaccess/i.test(header(r, 'www-authenticate')))
+  return !!(header(r, 'cf-access-domain') || /cloudflareaccess/i.test(header(r, 'www-authenticate')))
 }
 
 async function exchange(url, init) {

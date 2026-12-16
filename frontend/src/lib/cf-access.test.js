@@ -178,16 +178,18 @@ describe('a Cloudflare Access token that could not be read', () => {
 describe('Cloudflare Access saying no', () => {
   const resp = (status, body, headers = {}) => Object.assign(new Response(body, { status, headers }), {})
   it('a 403 from the Cloudflare edge that is not openGym JSON has its own message', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => resp(403, '<html>Forbidden</html>', { 'cf-ray': '8abc-ZRH', 'content-type': 'text/html' })))
+    vi.stubGlobal('fetch', vi.fn(async () => resp(403, '<html>Forbidden</html>', { 'cf-access-domain': 'team.cloudflareaccess.com', 'content-type': 'text/html' })))
     setRemoteAuth(GYM, 'TOKEN')
     const e = await api('/api/data/rev').catch(x => x)
     expect(e.code).toBe('cf-access')
     expect(e.status).toBe(403)
   })
   it('openGym\'s own 401 behind Cloudflare stays a refusal of the device', () => {
-    const r = resp(401, '', { 'cf-ray': '1' })
+    const r = resp(401, '', { 'cf-access-domain': 'team.cloudflareaccess.com' })
     expect(cfAccessRefusal(r, { error: 'not signed in' })).toBe(false)
     expect(cfAccessRefusal(r, null)).toBe(true)
+    // cf-ray alone is any Cloudflare-proxied answer (#2078), not Access
+    expect(cfAccessRefusal(resp(401, '', { 'cf-ray': '1' }), null)).toBe(false)
     expect(cfAccessRefusal(Object.assign(resp(200, ''), { url: 'https://team.cloudflareaccess.com/cdn-cgi/access/login/gym' }), null)).toBe(true)
     expect(cfAccessRefusal(resp(500, '', { 'cf-ray': '1' }), null)).toBe(false)
   })
