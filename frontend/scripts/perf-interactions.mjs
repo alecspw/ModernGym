@@ -7,8 +7,8 @@ import { chromium } from 'playwright'
 
 const base = process.argv[2] || 'http://localhost:4173'
 const RUNS = +process.env.PERF_RUNS || 5
-// ms at 4x; about 2.5x the local medians (tick ~160, stats ~280, library ~140) for noisy runners.
-const BUDGET = { tick: +process.env.BUDGET_TICK || 400, stats: +process.env.BUDGET_STATS || 700, lib: +process.env.BUDGET_LIB || 350 }
+// ms at 4x; about 2.5x the CI medians (tick ~97, stats ~160, library ~93). The first tap of a run is a cold ~1.5 s outlier, which the median ignores.
+const BUDGET = { tick: +process.env.BUDGET_TICK || 250, stats: +process.env.BUDGET_STATS || 400, lib: +process.env.BUDGET_LIB || 250 }
 const med = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1]
 const res = { tick: [], stats: [], lib: [] }
 
