@@ -6329,4 +6329,8 @@ export default {
   "Pin": "Kołek",
   "Handle": "Uchwyt",
   "Anything else about this machine": "Cokolwiek jeszcze o tej maszynie",
+  "Warm up first": "Najpierw rozgrzewka",
+  "Skip warm-up": "Pomiń rozgrzewkę",
+  "Left side": "Lewa strona",
+  "Right side": "Prawa strona",
 }

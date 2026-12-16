@@ -6295,4 +6295,8 @@ export default {
   "Pin": "Chốt",
   "Handle": "Tay cầm",
   "Anything else about this machine": "Ghi chú khác về máy này",
+  "Warm up first": "Khởi động trước",
+  "Skip warm-up": "Bỏ qua khởi động",
+  "Left side": "Bên trái",
+  "Right side": "Bên phải",
 };

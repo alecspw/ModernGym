@@ -6329,4 +6329,8 @@ export default {
   "Pin": "Pino",
   "Handle": "Pegada",
   "Anything else about this machine": "Qualquer outra coisa sobre esta máquina",
+  "Warm up first": "Aquece primeiro",
+  "Skip warm-up": "Saltar aquecimento",
+  "Left side": "Lado esquerdo",
+  "Right side": "Lado direito",
 }

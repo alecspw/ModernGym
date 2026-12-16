@@ -6384,4 +6384,8 @@ export default {
   "Pin": "الدبوس",
   "Handle": "المقبض",
   "Anything else about this machine": "أي شيء آخر عن هذا الجهاز",
+  "Warm up first": "سخّن أولاً",
+  "Skip warm-up": "تخطَّ الإحماء",
+  "Left side": "الجانب الأيسر",
+  "Right side": "الجانب الأيمن",
 }

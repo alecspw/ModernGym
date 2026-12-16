@@ -6236,4 +6236,8 @@ export default {
   "Pin": "פין",
   "Handle": "ידית",
   "Anything else about this machine": "כל דבר אחר על המכשיר הזה",
+  "Warm up first": "להתחמם קודם",
+  "Skip warm-up": "דלג על החימום",
+  "Left side": "צד שמאל",
+  "Right side": "צד ימין",
 }

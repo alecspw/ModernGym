@@ -6325,4 +6325,8 @@ export default {
   "Pin": "Kaištis",
   "Handle": "Rankena",
   "Anything else about this machine": "Bet kas kita apie šį įrenginį",
+  "Warm up first": "Pirmiausia apšilk",
+  "Skip warm-up": "Praleisti apšilimą",
+  "Left side": "Kairė pusė",
+  "Right side": "Dešinė pusė",
 }

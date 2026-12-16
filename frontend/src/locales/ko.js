@@ -6329,4 +6329,8 @@ export default {
   "Pin": "핀",
   "Handle": "핸들",
   "Anything else about this machine": "이 머신에 대한 기타 메모",
+  "Warm up first": "먼저 워밍업",
+  "Skip warm-up": "워밍업 건너뛰기",
+  "Left side": "왼쪽",
+  "Right side": "오른쪽",
 }

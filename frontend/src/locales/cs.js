@@ -6295,4 +6295,8 @@ export default {
   "Pin": "Kolík",
   "Handle": "Rukojeť",
   "Anything else about this machine": "Cokoli dalšího o tomto stroji",
+  "Warm up first": "Nejdřív se zahřát",
+  "Skip warm-up": "Přeskočit rozcvičku",
+  "Left side": "Levá strana",
+  "Right side": "Pravá strana",
 }

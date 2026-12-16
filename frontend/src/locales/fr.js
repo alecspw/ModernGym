@@ -6329,4 +6329,8 @@ export default {
   "Pin": "Goupille",
   "Handle": "Poignée",
   "Anything else about this machine": "Autre chose sur cette machine",
+  "Warm up first": "Échauffez-vous d’abord",
+  "Skip warm-up": "Passer l’échauffement",
+  "Left side": "Côté gauche",
+  "Right side": "Côté droit",
 }

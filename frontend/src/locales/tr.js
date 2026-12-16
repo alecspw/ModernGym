@@ -6329,4 +6329,8 @@ export default {
   "Pin": "Pim",
   "Handle": "Tutamak",
   "Anything else about this machine": "Bu makine hakkında başka bir şey",
+  "Warm up first": "Önce ısın",
+  "Skip warm-up": "Isınmayı atla",
+  "Left side": "Sol taraf",
+  "Right side": "Sağ taraf",
 }

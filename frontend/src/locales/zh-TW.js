@@ -6322,4 +6322,8 @@ export default {
   "Pin": "插銷",
   "Handle": "握把",
   "Anything else about this machine": "關於這台器材的其他備註",
+  "Warm up first": "先暖身",
+  "Skip warm-up": "略過暖身",
+  "Left side": "左側",
+  "Right side": "右側",
 }

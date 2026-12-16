@@ -6294,4 +6294,8 @@ export default {
   "Pin": "Pin",
   "Handle": "Pegangan",
   "Anything else about this machine": "Hal lain tentang mesin ini",
+  "Warm up first": "Pemanasan dulu",
+  "Skip warm-up": "Lewati pemanasan",
+  "Left side": "Sisi kiri",
+  "Right side": "Sisi kanan",
 };

@@ -6236,4 +6236,8 @@ export default {
   "Pin": "Tappi",
   "Handle": "Kahva",
   "Anything else about this machine": "Muuta tästä laitteesta",
+  "Warm up first": "Lämmittele ensin",
+  "Skip warm-up": "Ohita lämmittely",
+  "Left side": "Vasen puoli",
+  "Right side": "Oikea puoli",
 }

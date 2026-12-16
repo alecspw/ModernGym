@@ -6269,4 +6269,8 @@ export default {
   "Pin": "Pin",
   "Handle": "Håndtag",
   "Anything else about this machine": "Andet om denne maskine",
+  "Warm up first": "Varm op først",
+  "Skip warm-up": "Spring opvarmning over",
+  "Left side": "Venstre side",
+  "Right side": "Højre side",
 }

@@ -6332,4 +6332,8 @@ export default {
   "Pin": "Tüske",
   "Handle": "Fogantyú",
   "Anything else about this machine": "Bármi más erről a gépről",
+  "Warm up first": "Előbb melegíts be",
+  "Skip warm-up": "Bemelegítés kihagyása",
+  "Left side": "Bal oldal",
+  "Right side": "Jobb oldal",
 }

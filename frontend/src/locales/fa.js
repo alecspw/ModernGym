@@ -6295,4 +6295,8 @@ export default {
   "Pin": "پین",
   "Handle": "دستگیره",
   "Anything else about this machine": "هر نکته دیگر درباره این دستگاه",
+  "Warm up first": "اول گرم کنید",
+  "Skip warm-up": "رد کردن گرم‌کردن",
+  "Left side": "سمت چپ",
+  "Right side": "سمت راست",
 }

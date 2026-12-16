@@ -6339,4 +6339,8 @@ export default {
   "Pin": "Perno",
   "Handle": "Maniglia",
   "Anything else about this machine": "Qualsiasi altra cosa su questa macchina",
+  "Warm up first": "Prima il riscaldamento",
+  "Skip warm-up": "Salta il riscaldamento",
+  "Left side": "Lato sinistro",
+  "Right side": "Lato destro",
 }

@@ -6376,4 +6376,8 @@ export default {
   "Pin": "Pinne",
   "Handle": "Handtag",
   "Anything else about this machine": "Något annat om maskinen",
+  "Warm up first": "Värm upp först",
+  "Skip warm-up": "Hoppa över uppvärmning",
+  "Left side": "Vänster sida",
+  "Right side": "Höger sida",
 }

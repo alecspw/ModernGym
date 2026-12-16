@@ -6329,4 +6329,8 @@ export default {
   "Pin": "पिन",
   "Handle": "हैंडल",
   "Anything else about this machine": "इस मशीन के बारे में और कुछ",
+  "Warm up first": "पहले वार्म-अप करें",
+  "Skip warm-up": "वार्म-अप छोड़ें",
+  "Left side": "बायाँ तरफ़",
+  "Right side": "दायाँ तरफ़",
 }

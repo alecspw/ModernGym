@@ -6349,4 +6349,8 @@ export default {
   "Pin": "Pin",
   "Handle": "Griff",
   "Anything else about this machine": "Sonstiges zu diesem Gerät",
+  "Warm up first": "Erst aufwärmen",
+  "Skip warm-up": "Aufwärmen überspringen",
+  "Left side": "Linke Seite",
+  "Right side": "Rechte Seite",
 }

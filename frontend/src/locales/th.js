@@ -6340,4 +6340,8 @@ export default {
   "Pin": "พิน",
   "Handle": "ที่จับ",
   "Anything else about this machine": "อย่างอื่นเกี่ยวกับเครื่องนี้",
+  "Warm up first": "วอร์มอัพก่อน",
+  "Skip warm-up": "ข้ามการวอร์มอัพ",
+  "Left side": "ด้านซ้าย",
+  "Right side": "ด้านขวา",
 }

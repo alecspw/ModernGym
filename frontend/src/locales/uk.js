@@ -6326,4 +6326,8 @@ export default {
   "Pin": "Штифт",
   "Handle": "Рукоятка",
   "Anything else about this machine": "Щось іще про цей тренажер",
+  "Warm up first": "Спершу розминка",
+  "Skip warm-up": "Пропустити розминку",
+  "Left side": "Ліва сторона",
+  "Right side": "Права сторона",
 }

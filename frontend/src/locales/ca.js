@@ -6358,4 +6358,8 @@ export default {
   "Pin": "Pin",
   "Handle": "Agafador",
   "Anything else about this machine": "Qualsevol altra cosa sobre aquesta màquina",
+  "Warm up first": "Escalfa primer",
+  "Skip warm-up": "Omet l’escalfament",
+  "Left side": "Costat esquerre",
+  "Right side": "Costat dret",
 }

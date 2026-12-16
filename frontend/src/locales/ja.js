@@ -6261,4 +6261,8 @@ export default {
   "Pin": "ピン",
   "Handle": "ハンドル",
   "Anything else about this machine": "このマシンのその他のメモ",
+  "Warm up first": "まずウォームアップ",
+  "Skip warm-up": "ウォームアップをスキップ",
+  "Left side": "左側",
+  "Right side": "右側",
 }

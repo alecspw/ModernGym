@@ -6408,4 +6408,8 @@ export default {
   "Pin": "পিন",
   "Handle": "হ্যান্ডেল",
   "Anything else about this machine": "এই মেশিন সম্পর্কে অন্য কিছু",
+  "Warm up first": "আগে ওয়ার্ম-আপ করুন",
+  "Skip warm-up": "ওয়ার্ম-আপ বাদ দিন",
+  "Left side": "বাম দিক",
+  "Right side": "ডান দিক",
 }
