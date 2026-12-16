@@ -82,10 +82,22 @@ export function bandCountOf(S: State | null | undefined): BandCount | null {
 // switch always apply. A legacy record without entries only has its cached number.
 // With "Count body weight in bodyweight lifts" on (#794) the session's body weight goes in too,
 // and a set's bands when every one of them has a resistance.
+// shortcut: only a finished workout (it has an `end`) is cached, on the object itself; the live
+// session mutates in place and stays uncached. A saved workout is replaced, never edited, so the
+// entry holds until the object goes. The key carries every setting input; the catalogue (body-load
+// ids) is read as it was on first use. Upgrade to a version stamp if saved workouts get mutated.
+const volumeCache = new WeakMap<object, { key: string; v: number }>()
 export function sessionVolume(w: WorkoutLike, S: State | null | undefined): number {
   if (Array.isArray(w?.entries)) {
     const bodyweight = countsBodyweight(S) ? bodyweightFor(w, S) : 0
-    return Math.max(0, Number(workoutVolume(w, { warmups: countsWarmups(S), bodyweight, bands: bandCountOf(S) })) || 0)
+    const warmups = countsWarmups(S)
+    const key = `${warmups}|${bodyweight}|${S?.unit === 'lb' ? 'lb' : 'kg'}|${Array.isArray(S?.bands) && S.bands.length ? JSON.stringify(S.bands) : ''}`
+    const cacheable = Number.isFinite(w!.end)
+    const hit = cacheable ? volumeCache.get(w as object) : undefined
+    if (hit && hit.key === key) return hit.v
+    const v = Math.max(0, Number(workoutVolume(w, { warmups, bodyweight, bands: bandCountOf(S) })) || 0)
+    if (cacheable) volumeCache.set(w as object, { key, v })
+    return v
   }
   const v = Number(w?.vol)
   return Number.isFinite(v) ? Math.max(0, v) : 0

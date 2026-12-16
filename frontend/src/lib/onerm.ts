@@ -224,13 +224,30 @@ function bestSetOfEntries(entries: Entry[] | null | undefined, formula: string =
 // Chronological, matching the order workouts are appended in.
 // `as` is the meaning a dumbbell weight is read in (lib/dumbbells.js): the exercise's own by
 // default, so a session logged as "40 total" sits on the same curve as one logged as "20 each".
+// One saved workout's point per (exercise, formula, dumbbell reading), kept on the workout object.
+// shortcut: a saved workout is treated as immutable (an edit replaces the object, session-edit and
+// sync-merge do), and the catalogue (assisted/cardio ids) is read as it was on first use; upgrade
+// to a version stamp if workouts start being mutated in place.
+const pointCache = new WeakMap<object, Map<string, E1rmPoint | null>>()
 export function e1rmSeries(S: State, exId: string, formula: string = formulaOf(S), as: string = currentDbLoad(S, exId)): E1rmPoint[] {
   if (isAssisted(exId)) return []
   const pts: E1rmPoint[] = []
+  const key = `${exId}|${formula}|${as}`
   ;(S.workouts || []).forEach(w => {
+    let m = w && typeof w === 'object' ? pointCache.get(w) : undefined
+    if (m?.has(key)) {
+      const hit = m.get(key)
+      if (hit) pts.push({ ...hit })
+      return
+    }
     const best = bestSetOfEntries(entriesForExercise(workoutAs(w, exId, as), exId), formula)
     // `bw`: the body weight checked in for that session, when there is one (lib/strength-level.js).
-    if (best) pts.push({ t: workoutAt(w), d: w.d, y: best.est, w: best.w, r: best.r, ...(Number(w.bw) > 0 ? { bw: Number(w.bw) } : {}) })
+    const pt = best ? { t: workoutAt(w), d: w.d, y: best.est, w: best.w, r: best.r, ...(Number(w.bw) > 0 ? { bw: Number(w.bw) } : {}) } : null
+    if (w && typeof w === 'object') {
+      if (!m) pointCache.set(w, (m = new Map()))
+      m.set(key, pt)
+    }
+    if (pt) pts.push({ ...pt })
   })
   return pts
 }
