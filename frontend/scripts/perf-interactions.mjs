@@ -23,18 +23,12 @@ for (let r = 0; r < RUNS; r++) {
     await fn()
     return p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(performance.now() - window.__t)))))
   }
-  // Today's workout can already be done in the seeded profile (it depends on the clock's
-  // time zone): then pick one from the list instead.
-  const start = p.getByRole('button', { name: 'Start', exact: true }).first()
-  if (await start.isVisible({ timeout: 3000 }).catch(() => false)) await start.click()
-  else {
-    await p.getByRole('button', { name: 'Choose a different workout' }).first().click()
-    console.log('DBG1', await p.evaluate(() => [...document.querySelectorAll('button,[role=dialog]')].map((x) => (x.innerText || x.ariaLabel || x.role).slice(0, 30)).join('|')))
-    await p.getByText('Push Day').first().click()
-    console.log('DBG2', await p.evaluate(() => location.hash + [...document.querySelectorAll('button')].map((x) => (x.innerText || x.ariaLabel || '').slice(0, 30)).join('|')))
-    // With a weigh-in already logged today the preview sheet opens instead.
-    await p.getByRole('button', { name: /^Start Push Day/ }).click({ timeout: 3000 }).catch(() => {})
-  }
+  // Always pick from the list: the hero's Start button is gone when today's workout is already
+  // done (it depends on the clock's time zone), and the nav tab is also called Start.
+  await p.getByRole('button', { name: 'Choose a different workout' }).first().click()
+  await p.getByText('Push Day').first().click()
+  // With a weigh-in already logged today the preview sheet opens instead.
+  await p.getByRole('button', { name: /^Start Push Day/ }).click({ timeout: 3000 }).catch(() => {})
   // The weigh-in prompt only shows in some states; skip it when absent.
   await p.getByRole('button', { name: 'Start without weighing in' }).click({ timeout: 3000 }).catch(() => {})
   await p.waitForTimeout(2500)
