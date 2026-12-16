@@ -49,13 +49,13 @@
 .wk-addset{width:100%;margin-top:8px}
 
 /* the set number wears its kind */
-.setrow .n.k-warmup,.setrow-side>.n.k-warmup{color:var(--yellow);background:color-mix(in srgb,var(--yellow) 18%,transparent);font-weight:700}
-.setrow .n.k-failure,.setrow-side>.n.k-failure{color:var(--red);background:color-mix(in srgb,var(--red) 18%,transparent);font-weight:700}
-.setrow .n.k-dropset,.setrow-side>.n.k-dropset{color:var(--blue);background:color-mix(in srgb,var(--blue) 18%,transparent);font-weight:700}
+.setrow .n.k-warmup,.setrow-side>.n.k-warmup{color:var(--yellow);background:var(--surface-3);background:color-mix(in srgb,var(--yellow) 18%,transparent);font-weight:700}
+.setrow .n.k-failure,.setrow-side>.n.k-failure{color:var(--red);background:var(--surface-3);background:color-mix(in srgb,var(--red) 18%,transparent);font-weight:700}
+.setrow .n.k-dropset,.setrow-side>.n.k-dropset{color:var(--blue);background:var(--surface-3);background:color-mix(in srgb,var(--blue) 18%,transparent);font-weight:700}
 .setk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:var(--fs-subhead)}
-.setk-warmup{color:var(--yellow);background:color-mix(in srgb,var(--yellow) 18%,transparent)}
-.setk-failure{color:var(--red);background:color-mix(in srgb,var(--red) 18%,transparent)}
-.setk-dropset{color:var(--blue);background:color-mix(in srgb,var(--blue) 18%,transparent)}
+.setk-warmup{color:var(--yellow);background:var(--surface-3);background:color-mix(in srgb,var(--yellow) 18%,transparent)}
+.setk-failure{color:var(--red);background:var(--surface-3);background:color-mix(in srgb,var(--red) 18%,transparent)}
+.setk-dropset{color:var(--blue);background:var(--surface-3);background:color-mix(in srgb,var(--blue) 18%,transparent)}
 
 /* the end of the screen */
 .wk-end2{display:grid;gap:10px;margin:var(--sect-gap) 0 0}
