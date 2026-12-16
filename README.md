@@ -6,7 +6,14 @@ A self-hosted training log that plans your next lift and reads your progress bac
 
 ## What's new in ModernGym
 
-- **3D movement figure** for every catalogue exercise: a cartoon mannequin you can drag to rotate, with equipment props and the real plates on the bar for your next set. A Movement | Muscles switch flips to the body map, and the map turns between front and back.
+- **3D movement figure** for every catalogue exercise: a cartoon mannequin you can drag to rotate, its movements checked one by one against the catalogue animations.
+  - Real equipment: lever machines whose arms swing with the rep, weight stacks that lift with the cable, rings and bands that hang from a bar, post or your feet, and the real plates for your next set on the bar.
+  - Hands that grip, hook a bar or lie flat on the floor, with overhand, neutral and underhand grips.
+  - Light physics and real shadows: the head bobs, rings and kettlebells swing, stacks settle.
+  - In a workout the figure moves at the exercise's tempo, such as 3-1-1-0.
+  - Long-press an exercise for a quick look. In the exercise sheet the figure starts compact and expands.
+  - It lowers its own quality on slower phones and stops drawing when off-screen.
+  - A Movement | Muscles switch flips to the body map, which turns between front and back.
 - **Liquid Glass navigation layer**: a floating glass tab bar, header capsules and a rest-timer capsule. The glass turns opaque with Reduce Transparency or Increase Contrast. The light and dark themes are refined.
 - **Lyfta CSV import**: workouts, sets, set types, timed sets and cardio.
 - **Rep-range breakdown** on the workout summary and as a Stats card.
