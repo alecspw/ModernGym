@@ -96,7 +96,7 @@ describe('writeAutoBackup', () => {
     expect(h.deleted).toEqual([])
 
     h.refuseWrite = false; h.refuseList = true
-    await expect(writeAutoBackup({})).resolves.toBeUndefined()
+    await expect(writeAutoBackup({})).resolves.toBe(true)
     expect(h.files.has('DOCUMENTS/openGym/' + backup(todayISO()))).toBe(true)
     expect(h.deleted).toEqual([])
 
@@ -141,7 +141,7 @@ describe('writeAutoBackup where today\'s name belongs to another install', () =>
   it('a disk that takes neither name still deletes nothing', async () => {
     for (let i = 0; i < 20; i++) put('openGym/' + backup(day(i)))
     h.refuseWrite = true
-    await expect(writeAutoBackup({})).resolves.toBeUndefined()
+    await expect(writeAutoBackup({})).resolves.toBe(false)
     expect(h.deleted).toEqual([])
   })
 })

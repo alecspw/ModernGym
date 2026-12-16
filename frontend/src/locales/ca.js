@@ -6249,4 +6249,17 @@ export default {
   'Create routines from these workouts ({0})': 'Crea rutines a partir d’aquests entrenaments ({0})',
   'Replaces your routine': 'Substitueix la teva rutina',
   'Create routines from history': 'Crea rutines a partir de l’historial',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Cada dia",
+  "Monthly": "Cada mes",
+  "Never": "Mai",
+  "Automatic backup": "Còpia de seguretat automàtica",
+  "Last backup: {0}": "Última còpia: {0}",
+  "Show backups": "Mostra les còpies",
+  "Backup failed. It will try again next time the app opens.": "La còpia ha fallat. Es tornarà a provar la propera vegada que s’obri l’app.",
+  "Time for a backup of your data.": "És hora de fer una còpia de seguretat de les teves dades.",
+  "Download backup": "Baixa la còpia de seguretat",
+  "No backups saved on this phone yet.": "Encara no hi ha cap còpia desada en aquest telèfon.",
+  "Backups on this phone": "Còpies en aquest telèfon",
+  "Could not read this backup.": "No s’ha pogut llegir aquesta còpia.",
 }

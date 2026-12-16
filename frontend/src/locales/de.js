@@ -6240,4 +6240,17 @@ export default {
   'Create routines from these workouts ({0})': 'Routinen aus diesen Trainings erstellen ({0})',
   'Replaces your routine': 'Ersetzt deine Routine',
   'Create routines from history': 'Routinen aus dem Verlauf erstellen',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Täglich",
+  "Monthly": "Monatlich",
+  "Never": "Nie",
+  "Automatic backup": "Automatische Sicherung",
+  "Last backup: {0}": "Letzte Sicherung: {0}",
+  "Show backups": "Sicherungen anzeigen",
+  "Backup failed. It will try again next time the app opens.": "Sicherung fehlgeschlagen. Beim nächsten Start der App wird es erneut versucht.",
+  "Time for a backup of your data.": "Zeit für eine Sicherung deiner Daten.",
+  "Download backup": "Sicherung herunterladen",
+  "No backups saved on this phone yet.": "Auf diesem Telefon sind noch keine Sicherungen gespeichert.",
+  "Backups on this phone": "Sicherungen auf diesem Telefon",
+  "Could not read this backup.": "Diese Sicherung konnte nicht gelesen werden.",
 }

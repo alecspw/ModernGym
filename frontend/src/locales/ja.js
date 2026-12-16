@@ -6152,4 +6152,17 @@ export default {
   'Create routines from these workouts ({0})': 'これらのワークアウトからルーティンを作成 ({0})',
   'Replaces your routine': '既存のルーティンを置き換えます',
   'Create routines from history': '履歴からルーティンを作成',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "毎日",
+  "Monthly": "毎月",
+  "Never": "なし",
+  "Automatic backup": "自動バックアップ",
+  "Last backup: {0}": "最後のバックアップ: {0}",
+  "Show backups": "バックアップを表示",
+  "Backup failed. It will try again next time the app opens.": "バックアップに失敗しました。次にアプリを開いたときに再試行します。",
+  "Time for a backup of your data.": "データをバックアップする時間です。",
+  "Download backup": "バックアップをダウンロード",
+  "No backups saved on this phone yet.": "このスマートフォンには保存されたバックアップがまだありません。",
+  "Backups on this phone": "このスマートフォンのバックアップ",
+  "Could not read this backup.": "このバックアップを読み込めませんでした。",
 }

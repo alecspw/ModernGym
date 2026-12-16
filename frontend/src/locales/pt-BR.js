@@ -4540,6 +4540,11 @@ export const PT_BR_OVERRIDES = {
   'Create routines from these workouts ({0})': 'Criar rotinas a partir destes treinos ({0})',
   'Replaces your routine': 'Substitui a sua rotina',
   'Create routines from history': 'Criar rotinas a partir do histórico',
+  // --- Scheduled backups: pt-BR wording where pt-PT differs ---
+  "Backup failed. It will try again next time the app opens.": "O backup falhou. Será tentado de novo na próxima vez que você abrir o app.",
+  "Download backup": "Baixar backup",
+  "No backups saved on this phone yet.": "Ainda não há backups salvos neste celular.",
+  "Backups on this phone": "Backups neste celular",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

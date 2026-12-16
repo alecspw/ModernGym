@@ -6127,4 +6127,17 @@ export default {
   'Create routines from these workouts ({0})': 'Luo rutiineja näistä treeneistä ({0})',
   'Replaces your routine': 'Korvaa rutiinisi',
   'Create routines from history': 'Luo rutiineja historiasta',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Päivittäin",
+  "Monthly": "Kuukausittain",
+  "Never": "Ei koskaan",
+  "Automatic backup": "Automaattinen varmuuskopiointi",
+  "Last backup: {0}": "Viimeisin varmuuskopio: {0}",
+  "Show backups": "Näytä varmuuskopiot",
+  "Backup failed. It will try again next time the app opens.": "Varmuuskopiointi epäonnistui. Yritetään uudelleen, kun sovellus avataan seuraavan kerran.",
+  "Time for a backup of your data.": "On aika varmuuskopioida tietosi.",
+  "Download backup": "Lataa varmuuskopio",
+  "No backups saved on this phone yet.": "Tähän puhelimeen ei ole vielä tallennettu varmuuskopioita.",
+  "Backups on this phone": "Tämän puhelimen varmuuskopiot",
+  "Could not read this backup.": "Tätä varmuuskopiota ei voitu lukea.",
 }

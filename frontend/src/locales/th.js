@@ -6231,4 +6231,17 @@ export default {
   'Create routines from these workouts ({0})': 'สร้างรูทีนจากเวิร์กเอาต์เหล่านี้ ({0})',
   'Replaces your routine': 'แทนที่รูทีนของคุณ',
   'Create routines from history': 'สร้างรูทีนจากประวัติ',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "ทุกวัน",
+  "Monthly": "ทุกเดือน",
+  "Never": "ไม่เลย",
+  "Automatic backup": "สำรองข้อมูลอัตโนมัติ",
+  "Last backup: {0}": "สำรองข้อมูลล่าสุด: {0}",
+  "Show backups": "แสดงข้อมูลสำรอง",
+  "Backup failed. It will try again next time the app opens.": "สำรองข้อมูลไม่สำเร็จ จะลองอีกครั้งเมื่อเปิดแอปครั้งถัดไป",
+  "Time for a backup of your data.": "ถึงเวลาสำรองข้อมูลของคุณแล้ว",
+  "Download backup": "ดาวน์โหลดข้อมูลสำรอง",
+  "No backups saved on this phone yet.": "ยังไม่มีข้อมูลสำรองที่บันทึกไว้ในโทรศัพท์เครื่องนี้",
+  "Backups on this phone": "ข้อมูลสำรองในโทรศัพท์เครื่องนี้",
+  "Could not read this backup.": "อ่านข้อมูลสำรองนี้ไม่ได้",
 }

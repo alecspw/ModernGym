@@ -6220,4 +6220,17 @@ export default {
   'Create routines from these workouts ({0})': '从这些训练创建计划 ({0})',
   'Replaces your routine': '将替换你现有的计划',
   'Create routines from history': '从历史记录创建计划',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "每天",
+  "Monthly": "每月",
+  "Never": "从不",
+  "Automatic backup": "自动备份",
+  "Last backup: {0}": "上次备份：{0}",
+  "Show backups": "显示备份",
+  "Backup failed. It will try again next time the app opens.": "备份失败。下次打开应用时会再试一次。",
+  "Time for a backup of your data.": "该备份你的数据了。",
+  "Download backup": "下载备份",
+  "No backups saved on this phone yet.": "这部手机上还没有保存任何备份。",
+  "Backups on this phone": "这部手机上的备份",
+  "Could not read this backup.": "无法读取此备份。",
 }

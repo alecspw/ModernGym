@@ -6185,4 +6185,17 @@ export default {
   'Create routines from these workouts ({0})': 'Buat rutinitas dari latihan ini ({0})',
   'Replaces your routine': 'Menggantikan rutinitasmu',
   'Create routines from history': 'Buat rutinitas dari riwayat',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Harian",
+  "Monthly": "Bulanan",
+  "Never": "Tidak pernah",
+  "Automatic backup": "Pencadangan otomatis",
+  "Last backup: {0}": "Pencadangan terakhir: {0}",
+  "Show backups": "Tampilkan cadangan",
+  "Backup failed. It will try again next time the app opens.": "Pencadangan gagal. Akan dicoba lagi saat aplikasi dibuka berikutnya.",
+  "Time for a backup of your data.": "Saatnya mencadangkan data Anda.",
+  "Download backup": "Unduh cadangan",
+  "No backups saved on this phone yet.": "Belum ada cadangan yang tersimpan di ponsel ini.",
+  "Backups on this phone": "Cadangan di ponsel ini",
+  "Could not read this backup.": "Cadangan ini tidak dapat dibaca.",
 };

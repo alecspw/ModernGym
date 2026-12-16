@@ -6220,4 +6220,17 @@ export default {
   'Create routines from these workouts ({0})': '이 운동으로 루틴 만들기 ({0})',
   'Replaces your routine': '기존 루틴을 대체합니다',
   'Create routines from history': '기록으로 루틴 만들기',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "매일",
+  "Monthly": "매월",
+  "Never": "안 함",
+  "Automatic backup": "자동 백업",
+  "Last backup: {0}": "마지막 백업: {0}",
+  "Show backups": "백업 보기",
+  "Backup failed. It will try again next time the app opens.": "백업에 실패했습니다. 다음에 앱을 열 때 다시 시도합니다.",
+  "Time for a backup of your data.": "데이터를 백업할 시간입니다.",
+  "Download backup": "백업 다운로드",
+  "No backups saved on this phone yet.": "이 휴대폰에 저장된 백업이 아직 없습니다.",
+  "Backups on this phone": "이 휴대폰의 백업",
+  "Could not read this backup.": "이 백업을 읽을 수 없습니다.",
 }

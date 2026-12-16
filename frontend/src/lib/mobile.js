@@ -15,6 +15,7 @@ import { effectiveRoutineIds } from './history.ts'
 import { NUDGE_COPY, lineIndex, nudgeFor, nudgeMinute, toneOf } from './nudge.js'
 import { excusedOn } from './day-notes.js'
 import { stateJson } from './state-json.js'
+import { BACKUP_NAME, pruneList } from './auto-backup.js'
 import { buildCheckinNotifications, checkinNames, reminderOf, CHECKIN_WINDOW_DAYS, CHECKIN_ID_BASE } from './checkin-reminder.js'
 
 export const MOBILE = import.meta.env.VITE_MOBILE === '1'
@@ -402,7 +403,7 @@ export const AUTO_BACKUP_DIR = 'openGym'
 export const AUTO_BACKUP_KEEP = 14
 // Only the exact names writeAutoBackup gives its files are ever pruned; anything else someone
 // keeps in the folder is theirs.
-const AUTO_BACKUP_NAME = /^opengym-backup-\d{4}-\d{2}-\d{2}(-[2-9])?\.json$/
+const AUTO_BACKUP_NAME = BACKUP_NAME
 
 // Android's scoped storage lets an install write over, list and delete only the files it wrote
 // itself. After a reinstall, or with the test build beside the real one, today's name can belong
@@ -415,9 +416,9 @@ export async function writeAutoBackup(state) {
   // the permission revoked, the folder deleted, the sync app gone — the copy goes to the default
   // folder after all, and Settings says so: a backup that silently stops is the one thing this
   // feature must not do.
-  if (await writeToChosenFolder(state, day)) return
+  if (await writeToChosenFolder(state, day)) return true
   let fs
-  try { fs = await import('@capacitor/filesystem') } catch (e) { return }
+  try { fs = await import('@capacitor/filesystem') } catch (e) { return false }
   const write = name => fs.Filesystem.writeFile({
     path: `${AUTO_BACKUP_DIR}/${name}`,
     directory: fs.Directory.Documents,
@@ -432,25 +433,39 @@ export async function writeAutoBackup(state) {
     const n = `opengym-backup-${day}${suffix}.json`
     try { await write(n); name = n; break } catch (e) { /* owned by another install, or the disk said no: the next name */ }
   }
-  if (!name) return   // best effort — the private mirror in Directory.Data still has the data
+  if (!name) return false   // best effort — the private mirror in Directory.Data still has the data
   // Pruning waits for a successful write: a full disk must never cost the copies already there.
   await pruneAutoBackups(fs, name)
+  return true
+}
+
+/** The dated copies in Documents/openGym, newest first (a chosen Android folder is not listed). */
+export async function listAutoBackups() {
+  try {
+    const { Filesystem, Directory } = await import('@capacitor/filesystem')
+    const { files } = await Filesystem.readdir({ path: AUTO_BACKUP_DIR, directory: Directory.Documents })
+    return files.map(f => (typeof f === 'string' ? f : f?.name)).filter(n => BACKUP_NAME.test(n || '')).sort().reverse()
+  } catch (e) { return [] }
+}
+
+/** One copy as a File, ready for lib/backup-media.js readBackupFile. */
+export async function readAutoBackup(name) {
+  const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem')
+  const r = await Filesystem.readFile({ path: `${AUTO_BACKUP_DIR}/${name}`, directory: Directory.Documents, encoding: Encoding.UTF8 })
+  return new File([r.data], name, { type: 'application/json' })
 }
 
 async function pruneAutoBackups({ Filesystem, Directory }, written) {
   let files
   try { files = (await Filesystem.readdir({ path: AUTO_BACKUP_DIR, directory: Directory.Documents })).files || [] } catch (e) { return }
-  const older = files
-    // Capacitor before 4 listed bare names; since then an object that also says what it is.
+  // The copy just written is never a candidate, even if a clock set back makes it sort below the
+  // others: it is one of the AUTO_BACKUP_KEEP whatever its date says.
+  // Capacitor before 4 listed bare names; since then an object that also says what it is.
+  const older = pruneList(files
     .filter(f => typeof f === 'string' || f?.type !== 'directory')
     .map(f => (typeof f === 'string' ? f : f?.name))
-    // The copy just written is never a candidate, even if a clock set back makes it sort
-    // below the others: it is one of the AUTO_BACKUP_KEEP whatever its date says.
-    .filter(n => AUTO_BACKUP_NAME.test(n || '') && n !== written)
-    // Newest first by the date in the name, which a sync app or a copy cannot disturb the way
-    // it can a modification time.
-    .sort().reverse()
-  for (const n of older.slice(AUTO_BACKUP_KEEP - 1)) {
+    .filter(n => n !== written), AUTO_BACKUP_KEEP - 1)
+  for (const n of older) {
     try { await Filesystem.deleteFile({ path: `${AUTO_BACKUP_DIR}/${n}`, directory: Directory.Documents }) } catch (e) { /* one stuck file does not stop the rest */ }
   }
 }

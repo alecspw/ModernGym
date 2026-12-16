@@ -6223,4 +6223,17 @@ export default {
   'Create routines from these workouts ({0})': 'Rutinok létrehozása ezekből az edzésekből ({0})',
   'Replaces your routine': 'Lecseréli a rutinodat',
   'Create routines from history': 'Rutinok létrehozása az előzményekből',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Naponta",
+  "Monthly": "Havonta",
+  "Never": "Soha",
+  "Automatic backup": "Automatikus mentés",
+  "Last backup: {0}": "Utolsó mentés: {0}",
+  "Show backups": "Mentések megjelenítése",
+  "Backup failed. It will try again next time the app opens.": "A mentés nem sikerült. Az app következő megnyitásakor újra próbálkozik.",
+  "Time for a backup of your data.": "Ideje biztonsági mentést készíteni az adataidról.",
+  "Download backup": "Mentés letöltése",
+  "No backups saved on this phone yet.": "Ezen a telefonon még nincs mentett biztonsági másolat.",
+  "Backups on this phone": "Mentések ezen a telefonon",
+  "Could not read this backup.": "Ezt a mentést nem sikerült beolvasni.",
 }

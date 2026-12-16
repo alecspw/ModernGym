@@ -6217,4 +6217,17 @@ export default {
   'Create routines from these workouts ({0})': 'Створити програми з цих тренувань ({0})',
   'Replaces your routine': 'Замінить вашу програму',
   'Create routines from history': 'Створити програми з історії',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Щодня",
+  "Monthly": "Щомісяця",
+  "Never": "Ніколи",
+  "Automatic backup": "Автоматичне резервне копіювання",
+  "Last backup: {0}": "Остання копія: {0}",
+  "Show backups": "Показати копії",
+  "Backup failed. It will try again next time the app opens.": "Не вдалося створити копію. Спробуємо ще раз під час наступного запуску застосунку.",
+  "Time for a backup of your data.": "Час зробити резервну копію ваших даних.",
+  "Download backup": "Завантажити резервну копію",
+  "No backups saved on this phone yet.": "На цьому телефоні ще немає збережених резервних копій.",
+  "Backups on this phone": "Резервні копії на цьому телефоні",
+  "Could not read this backup.": "Не вдалося прочитати цю резервну копію.",
 }

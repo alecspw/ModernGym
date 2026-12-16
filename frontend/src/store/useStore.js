@@ -9,6 +9,7 @@ import { DEMO, DEMO_SEEDED } from '../lib/demo.js'
 import { rememberDefaultLang } from '../lib/default-lang.js'
 import { guestAllowed } from '../lib/guest.js'
 import { stateJson } from '../lib/state-json.js'
+import { initBackupSchedule } from '../lib/backup-schedule.js'
 import { MOBILE, initReminderSync, nativeLoad, nativeSave, onAppActive, readJsonFile, syncReminder, writeAutoBackup, writeJsonFile } from '../lib/mobile.js'
 import { initHealthSync, syncHealth, readHealth } from '../lib/health-sync.js'
 import { refillIfComplete } from '../lib/rotation.js'
@@ -840,6 +841,7 @@ export const useStore = create((set, get) => {
   // Back in the app: a Cloudflare Access token the last start could not read (a locked iPhone that
   // started the app in the background, #1529) is read again before the check goes out.
   onAppActive(() => { reloadCfAccess().catch(() => false).then(() => checkRev()) })
+  initBackupSchedule(() => get().S)
   schedulePoll()
 
   // Both copies changed: keep both sides' entries, let the newer copy decide the rest

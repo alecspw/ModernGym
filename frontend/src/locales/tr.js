@@ -6220,4 +6220,17 @@ export default {
   'Create routines from these workouts ({0})': 'Bu antrenmanlardan rutin oluştur ({0})',
   'Replaces your routine': 'Rutinini değiştirir',
   'Create routines from history': 'Geçmişten rutin oluştur',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Günlük",
+  "Monthly": "Aylık",
+  "Never": "Asla",
+  "Automatic backup": "Otomatik yedekleme",
+  "Last backup: {0}": "Son yedek: {0}",
+  "Show backups": "Yedekleri göster",
+  "Backup failed. It will try again next time the app opens.": "Yedekleme başarısız oldu. Uygulama bir sonraki açılışta yeniden denenecek.",
+  "Time for a backup of your data.": "Verilerini yedekleme zamanı.",
+  "Download backup": "Yedeği indir",
+  "No backups saved on this phone yet.": "Bu telefonda henüz kayıtlı yedek yok.",
+  "Backups on this phone": "Bu telefondaki yedekler",
+  "Could not read this backup.": "Bu yedek okunamadı.",
 }

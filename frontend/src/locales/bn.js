@@ -6299,4 +6299,17 @@ export default {
   'Create routines from these workouts ({0})': 'এই ওয়ার্কআউট থেকে রুটিন তৈরি করুন ({0})',
   'Replaces your routine': 'আপনার রুটিন প্রতিস্থাপন করে',
   'Create routines from history': 'ইতিহাস থেকে রুটিন তৈরি করুন',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "প্রতিদিন",
+  "Monthly": "প্রতি মাসে",
+  "Never": "কখনও না",
+  "Automatic backup": "স্বয়ংক্রিয় ব্যাকআপ",
+  "Last backup: {0}": "শেষ ব্যাকআপ: {0}",
+  "Show backups": "ব্যাকআপ দেখান",
+  "Backup failed. It will try again next time the app opens.": "ব্যাকআপ ব্যর্থ হয়েছে। অ্যাপ পরের বার খুললে আবার চেষ্টা হবে।",
+  "Time for a backup of your data.": "আপনার ডেটা ব্যাকআপ করার সময় হয়েছে।",
+  "Download backup": "ব্যাকআপ ডাউনলোড করুন",
+  "No backups saved on this phone yet.": "এই ফোনে এখনও কোনো ব্যাকআপ সংরক্ষিত নেই।",
+  "Backups on this phone": "এই ফোনের ব্যাকআপ",
+  "Could not read this backup.": "এই ব্যাকআপ পড়া যায়নি।",
 }

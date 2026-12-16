@@ -80,6 +80,9 @@ import { starterPlanSheet, confirmSheet, importFromApp, importFromHevy, equipmen
 import Icon from '../components/Icon.jsx'
 import { durationSheet } from '../components/DurationWheel.jsx'
 import { WARMUP_REST_TIERS, warmupTiersOf } from '../lib/supersetFlow.js'
+import { backupEvery, BACKUP_INTERVALS } from '../lib/auto-backup.js'
+import { lastBackupAt, markBackedUp, backupNow } from '../lib/backup-schedule.js'
+import { showBackups } from '../components/backup-list.js'
 import BackupFolderRow, { useBackupFolder, autoBackupSubtitle } from '../components/BackupFolderRow.jsx'
 import AppIconRow from '../components/AppIconRow.jsx'
 import { AnimationQualityRow } from '../components/Animations.jsx'
@@ -373,16 +376,24 @@ export default function Settings({ page = null, find = null, via = null, entryKe
 
   // Reads the store at the moment of the tap: the sheet that asks before a sign-out offers it too,
   // and the copy it exports is the one that has not reached the server.
+  const [lastAt, setLastAt] = useState(lastBackupAt)
+  const every = backupEvery(S)
+  const EVERY_LABEL = { off: t('Off'), daily: t('Daily'), weekly: t('Weekly'), monthly: t('Monthly') }
+  const doBackupNow = async () => {
+    if (await backupNow(useStore.getState().S)) { setLastAt(Date.now()); toast(t('Backup saved')) }
+    else toast(t('Backup failed. It will try again next time the app opens.'))
+  }
   const doExport = async () => {
     const json = JSON.stringify(useStore.getState().S, null, 2)
     const name = 'opengym-backup-' + todayISO() + '.json'
     // WKWebView can't download blob URLs — the native build hands the file to the share sheet.
     if (MOBILE) {
-      try { await shareExport(json, name); toast(t('Backup exported')) } catch (e) { /* share sheet dismissed */ }
+      try { await shareExport(json, name); markBackedUp(); setLastAt(Date.now()); toast(t('Backup exported')) } catch (e) { /* share sheet dismissed */ }
       return
     }
     const blob = new Blob([json], { type: 'application/json' })
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href)
+    markBackedUp(); setLastAt(Date.now())
     toast(t('Backup exported'))
   }
   // "Export with photos & videos": the same JSON plus every file the state refers to, in a zip
@@ -1263,6 +1274,11 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           subtitle={autoBackupSubtitle(android && S.autoBackup ? backupDir : null, 14)}>
           <Switch checked={!!S.autoBackup} onChange={v => update(s => { s.autoBackup = v })} />
         </Row>}
+        <Row icon="clock" iconTint="var(--blue)" title={t('Automatic backup')} accessory="chevron" value={EVERY_LABEL[every]}
+          subtitle={t('Last backup: {0}', lastAt ? new Date(lastAt).toLocaleDateString() : t('Never'))}
+          onClick={() => menuSheet({ title: t('Automatic backup'), items: BACKUP_INTERVALS.map(k => ({ icon: 'clock', label: EVERY_LABEL[k], on: every === k, onClick: () => update(s => { s.backupEvery = k }) })) })} />
+        {MOBILE && <Row icon="download" iconTint="var(--blue)" title={t('Back up now')} accessory="chevron" onClick={doBackupNow} />}
+        {MOBILE && <Row icon="folder" iconTint="var(--blue)" title={t('Show backups')} accessory="chevron" onClick={showBackups} />}
         {/* Android only: the system folder picker (#161). iOS shows Documents in Files already. */}
         {MOBILE && android && S.autoBackup && <BackupFolderRow />}
       </Section>

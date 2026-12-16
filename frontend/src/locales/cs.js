@@ -6186,4 +6186,17 @@ export default {
   'Create routines from these workouts ({0})': 'Vytvořit rutiny z těchto tréninků ({0})',
   'Replaces your routine': 'Nahradí vaši rutinu',
   'Create routines from history': 'Vytvořit rutiny z historie',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Denně",
+  "Monthly": "Měsíčně",
+  "Never": "Nikdy",
+  "Automatic backup": "Automatická záloha",
+  "Last backup: {0}": "Poslední záloha: {0}",
+  "Show backups": "Zobrazit zálohy",
+  "Backup failed. It will try again next time the app opens.": "Záloha se nezdařila. Příště při otevření aplikace se to zkusí znovu.",
+  "Time for a backup of your data.": "Je čas zálohovat vaše data.",
+  "Download backup": "Stáhnout zálohu",
+  "No backups saved on this phone yet.": "V tomto telefonu zatím nejsou uloženy žádné zálohy.",
+  "Backups on this phone": "Zálohy v tomto telefonu",
+  "Could not read this backup.": "Tuto zálohu se nepodařilo přečíst.",
 }

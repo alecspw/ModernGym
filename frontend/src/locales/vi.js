@@ -6186,4 +6186,17 @@ export default {
   'Create routines from these workouts ({0})': 'Tạo giáo án từ các buổi tập này ({0})',
   'Replaces your routine': 'Thay thế giáo án của bạn',
   'Create routines from history': 'Tạo giáo án từ lịch sử',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Hằng ngày",
+  "Monthly": "Hằng tháng",
+  "Never": "Không bao giờ",
+  "Automatic backup": "Sao lưu tự động",
+  "Last backup: {0}": "Lần sao lưu gần nhất: {0}",
+  "Show backups": "Xem các bản sao lưu",
+  "Backup failed. It will try again next time the app opens.": "Sao lưu thất bại. Sẽ thử lại vào lần mở ứng dụng tới.",
+  "Time for a backup of your data.": "Đã đến lúc sao lưu dữ liệu của bạn.",
+  "Download backup": "Tải bản sao lưu",
+  "No backups saved on this phone yet.": "Chưa có bản sao lưu nào được lưu trên điện thoại này.",
+  "Backups on this phone": "Bản sao lưu trên điện thoại này",
+  "Could not read this backup.": "Không đọc được bản sao lưu này.",
 };

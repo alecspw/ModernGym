@@ -6160,4 +6160,17 @@ export default {
   'Create routines from these workouts ({0})': 'Opret rutiner ud fra disse træninger ({0})',
   'Replaces your routine': 'Erstatter din rutine',
   'Create routines from history': 'Opret rutiner ud fra historikken',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Dagligt",
+  "Monthly": "Månedligt",
+  "Never": "Aldrig",
+  "Automatic backup": "Automatisk sikkerhedskopi",
+  "Last backup: {0}": "Seneste sikkerhedskopi: {0}",
+  "Show backups": "Vis sikkerhedskopier",
+  "Backup failed. It will try again next time the app opens.": "Sikkerhedskopieringen mislykkedes. Den prøves igen, næste gang appen åbnes.",
+  "Time for a backup of your data.": "Tid til at tage backup af dine data.",
+  "Download backup": "Download sikkerhedskopi",
+  "No backups saved on this phone yet.": "Der er endnu ingen sikkerhedskopier gemt på denne telefon.",
+  "Backups on this phone": "Sikkerhedskopier på denne telefon",
+  "Could not read this backup.": "Denne sikkerhedskopi kunne ikke læses.",
 }

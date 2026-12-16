@@ -6216,4 +6216,17 @@ export default {
   'Create routines from these workouts ({0})': 'Sukurti rutinas iš šių treniruočių ({0})',
   'Replaces your routine': 'Pakeičia tavo rutiną',
   'Create routines from history': 'Sukurti rutinas iš istorijos',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "Kasdien",
+  "Monthly": "Kas mėnesį",
+  "Never": "Niekada",
+  "Automatic backup": "Automatinė atsarginė kopija",
+  "Last backup: {0}": "Paskutinė kopija: {0}",
+  "Show backups": "Rodyti atsargines kopijas",
+  "Backup failed. It will try again next time the app opens.": "Atsarginė kopija nepavyko. Bus bandoma dar kartą kitą kartą atidarius programą.",
+  "Time for a backup of your data.": "Laikas sukurti atsarginę duomenų kopiją.",
+  "Download backup": "Atsisiųsti atsarginę kopiją",
+  "No backups saved on this phone yet.": "Šiame telefone dar nėra išsaugotų atsarginių kopijų.",
+  "Backups on this phone": "Atsarginės kopijos šiame telefone",
+  "Could not read this backup.": "Šios atsarginės kopijos nepavyko nuskaityti.",
 }

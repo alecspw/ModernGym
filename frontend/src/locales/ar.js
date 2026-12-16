@@ -6275,4 +6275,17 @@ export default {
   'Create routines from these workouts ({0})': 'إنشاء روتينات من هذه التمارين ({0})',
   'Replaces your routine': 'يستبدل روتينك',
   'Create routines from history': 'إنشاء روتينات من السجل',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "يوميًا",
+  "Monthly": "شهريًا",
+  "Never": "أبدًا",
+  "Automatic backup": "النسخ الاحتياطي التلقائي",
+  "Last backup: {0}": "آخر نسخة احتياطية: {0}",
+  "Show backups": "عرض النسخ الاحتياطية",
+  "Backup failed. It will try again next time the app opens.": "فشل النسخ الاحتياطي. ستتم إعادة المحاولة عند فتح التطبيق في المرة القادمة.",
+  "Time for a backup of your data.": "حان وقت نسخ بياناتك احتياطيًا.",
+  "Download backup": "تنزيل نسخة احتياطية",
+  "No backups saved on this phone yet.": "لا توجد نسخ احتياطية محفوظة على هذا الهاتف بعد.",
+  "Backups on this phone": "النسخ الاحتياطية على هذا الهاتف",
+  "Could not read this backup.": "تعذّرت قراءة هذه النسخة الاحتياطية.",
 }

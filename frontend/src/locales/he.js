@@ -6127,4 +6127,17 @@ export default {
   'Create routines from these workouts ({0})': 'יצירת שגרות מהאימונים האלה ({0})',
   'Replaces your routine': 'מחליף את השגרה שלך',
   'Create routines from history': 'יצירת שגרות מההיסטוריה',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "יומי",
+  "Monthly": "חודשי",
+  "Never": "אף פעם",
+  "Automatic backup": "גיבוי אוטומטי",
+  "Last backup: {0}": "הגיבוי האחרון: {0}",
+  "Show backups": "הצגת גיבויים",
+  "Backup failed. It will try again next time the app opens.": "הגיבוי נכשל. ננסה שוב בפעם הבאה שהאפליקציה תיפתח.",
+  "Time for a backup of your data.": "הגיע הזמן לגבות את הנתונים שלך.",
+  "Download backup": "הורדת גיבוי",
+  "No backups saved on this phone yet.": "עדיין אין גיבויים שמורים בטלפון הזה.",
+  "Backups on this phone": "גיבויים בטלפון הזה",
+  "Could not read this backup.": "לא ניתן לקרוא את הגיבוי הזה.",
 }

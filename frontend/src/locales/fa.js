@@ -6186,4 +6186,17 @@ export default {
   'Create routines from these workouts ({0})': 'ساخت برنامه از این تمرین‌ها ({0})',
   'Replaces your routine': 'برنامهٔ شما را جایگزین می‌کند',
   'Create routines from history': 'ساخت برنامه از تاریخچه',
+  // --- Scheduled backups: interval, last backup, show backups ---
+  "Daily": "روزانه",
+  "Monthly": "ماهانه",
+  "Never": "هرگز",
+  "Automatic backup": "پشتیبان‌گیری خودکار",
+  "Last backup: {0}": "آخرین پشتیبان: {0}",
+  "Show backups": "نمایش پشتیبان‌ها",
+  "Backup failed. It will try again next time the app opens.": "پشتیبان‌گیری ناموفق بود. دفعهٔ بعد که برنامه باز شود دوباره تلاش می‌شود.",
+  "Time for a backup of your data.": "وقت پشتیبان‌گیری از داده‌هایتان است.",
+  "Download backup": "دانلود پشتیبان",
+  "No backups saved on this phone yet.": "هنوز هیچ پشتیبانی روی این گوشی ذخیره نشده است.",
+  "Backups on this phone": "پشتیبان‌ها روی این گوشی",
+  "Could not read this backup.": "خواندن این پشتیبان ممکن نبود.",
 }
