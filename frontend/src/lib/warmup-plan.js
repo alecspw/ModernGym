@@ -22,7 +22,7 @@ export function routineMuscles(exIds, db = EXDB) {
   return [...n].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(x => x[0])
 }
 
-/** { moves: [{ id, sec, muscle }], totalSec }. `seed` rotates which equal-fit move is chosen. */
+/** { moves: [{ id, sec, muscle, side? }], totalSec }. A one-sided stretch (catalogue `sd`) is two moves, left then right. `seed` rotates which equal-fit move is chosen. */
 export function warmupFor(muscles, { db = EXDB, seed = 0 } = {}) {
   const all = pool(db).sort((a, b) => (a.cat === b.cat ? 0 : a.cat === 'mobility' ? -1 : 1) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
   let want = [...new Set(muscles || [])].slice(0, 6)
@@ -37,8 +37,10 @@ export function warmupFor(muscles, { db = EXDB, seed = 0 } = {}) {
     const c = all.filter(e => !used.has(e.id) && fit(e, m) === best)
     const e = c[Math.abs(seed) % c.length]
     const sec = MOVE_SEC[e.cat]
-    if (total + sec > WARMUP_MAX_SEC) return false
-    used.add(e.id); moves.push({ id: e.id, sec, muscle: m }); total += sec
+    const sides = e.sd ? ['L', 'R'] : [undefined]
+    if (total + sec * sides.length > WARMUP_MAX_SEC) return false
+    used.add(e.id)
+    for (const side of sides) { moves.push({ id: e.id, sec, muscle: m, ...(side ? { side } : {}) }); total += sec }
     return true
   }
   // One move per muscle, then more rounds over the same muscles until there are five minutes.

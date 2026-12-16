@@ -6,7 +6,7 @@ const by = Object.fromEntries(EXDB.map(e => [e.id, e]))
 const check = p => {
   expect(p.totalSec).toBeGreaterThanOrEqual(WARMUP_MIN_SEC)
   expect(p.totalSec).toBeLessThanOrEqual(WARMUP_MAX_SEC)
-  expect(new Set(p.moves.map(m => m.id)).size).toBe(p.moves.length)
+  expect(new Set(p.moves.map(m => m.id + (m.side || ''))).size).toBe(p.moves.length)
   expect(p.moves.reduce((n, m) => n + m.sec, 0)).toBe(p.totalSec)
   for (const m of p.moves) expect(['mobility', 'stretching']).toContain(by[m.id].cat)
 }
@@ -30,6 +30,16 @@ describe('warmupFor', () => {
     }
   })
   it('still fills the time with a single muscle', () => check(warmupFor(['hamstrings'])))
+})
+
+describe('one-sided stretches', () => {
+  it('are timed on each side, left then right', () => {
+    const sd = EXDB.find(e => e.sd && e.cat === 'stretching')
+    const db = [sd, ...EXDB.filter(e => e.cat === 'mobility').slice(0, 20)]
+    const p = warmupFor([sd.tg], { db })
+    const ms = p.moves.filter(m => m.id === sd.id)
+    expect(ms.map(m => m.side)).toEqual(['L', 'R'])
+  })
 })
 
 describe('routineMuscles', () => {

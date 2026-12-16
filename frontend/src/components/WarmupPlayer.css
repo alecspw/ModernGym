@@ -5,3 +5,4 @@
 .wu-dial{width:min(46vw,180px)}
 .wu .hr-t{font-size:clamp(2.5rem,14vw,3.5rem)}
 .wu-acts .btn{min-width:44px;min-height:44px}
+.wu-side{color:var(--label-dim);font-weight:500}

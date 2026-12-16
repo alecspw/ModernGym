@@ -30,8 +30,12 @@ import { pickLine, linesFor } from './voice-styles.js'
 import { pickClip, voiceClipsOf } from './voice-clips.js'
 import { MOBILE } from './mobile.js'
 
-/** Whether cues are on for this profile, and a workout is running. */
-export const cuesOn = S => S?.spokenCues === true && !!S?.active
+// The pre-workout warm-up (components/WarmupPlayer.jsx) has no workout yet but wants the count and
+// the 10 and 5 s cues, so it holds this flag up while it runs.
+let warmupCues = false
+export const setWarmupCues = on => { warmupCues = !!on }
+/** Whether cues are on for this profile, and a workout (or the warm-up) is running. */
+export const cuesOn = S => S?.spokenCues === true && (!!S?.active || warmupCues)
 
 // The number a set row goes by: work sets and warm-ups are counted apart, a per-side timed pair is one.
 function setNumber(sets, i) {

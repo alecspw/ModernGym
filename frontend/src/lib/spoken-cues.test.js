@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 
 vi.mock('./speech.js', () => ({ speak: vi.fn(() => Promise.resolve(true)), voiceOpts: S => ({ rate: S?.speechRate === 'fast' ? 1.25 : 1, pitch: 1, voice: '' }) }))
 const { speak } = await import('./speech.js')
-const { nextSetAfter, setCueText, restStartText, cues, bindCueState, cuesOn, sampleCue } = await import('./spoken-cues.js')
+const { nextSetAfter, setCueText, restStartText, cues, bindCueState, cuesOn, sampleCue, setWarmupCues } = await import('./spoken-cues.js')
 
 const BENCH = '0025', SQUAT = '0043'
 const set = (w, r, done = false, extra = {}) => ({ w, r, done, ...extra })
@@ -69,6 +69,20 @@ describe('the line for a set', () => {
   })
   test('the Settings sample', () => {
     expect(sampleCue('kg')).toBe('Set 3, 80 kilos, 8 reps')
+  })
+})
+
+describe('the warm-up', () => {
+  test('counts and cues with no workout running, only while it runs', () => {
+    bindCueState(() => ({ spokenCues: true, active: null }))
+    cues.count(3)
+    expect(speak).not.toHaveBeenCalled()
+    setWarmupCues(true)
+    cues.count(3); cues.left(10)
+    setWarmupCues(false)
+    cues.count(2)
+    expect(speak.mock.calls.map(c => c[0])).toEqual(['3', '10 seconds'])
+    expect(cuesOn({ spokenCues: false, active: null })).toBe(false)
   })
 })
 

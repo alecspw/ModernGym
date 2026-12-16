@@ -26,7 +26,6 @@ import { activitySheet } from './ActivitySheet.jsx'
 import { recoverySheet } from './RecoverySheet.jsx'
 import { groupRoutines, folderOpen, setFolderOpen } from '../lib/routine-folders.js'
 import { gymsOf, activeGym, gymLabel, switchGym } from '../lib/gym-inventory.ts'
-import { routineMuscles, warmupFor } from '../lib/warmup-plan.js'
 import { lastDoneOf, totalWorkSets, previewMinutes } from '../lib/routine-preview.js'
 
 const WarmupPlayer = lazy(() => import('./WarmupPlayer.jsx'))
@@ -194,8 +193,9 @@ function Preview({ ids, close }) {
     startFlow(built.routineIds)
   }
   // Optional 5-8 min warm-up from today's muscles (lib/warmup-plan.js), then the same start. Never logged.
-  const plan = useMemo(() => warmupFor(routineMuscles(built.routines.flatMap(r => (r.ex || []).map(x => x.id)))), [built])
-  const warm = () => { close(); ui().openSheet(c => <Suspense fallback={null}><WarmupPlayer plan={plan} close={c} onDone={start} /></Suspense>) }
+  // The plan is worked out inside the lazy player, so none of it is on the startup path.
+  const exIds = built.routines.flatMap(r => (r.ex || []).map(x => x.id))
+  const warm = () => { close(); ui().openSheet(c => <Suspense fallback={null}><WarmupPlayer exIds={exIds} close={c} onDone={start} /></Suspense>) }
   const other = () => { close(); startPickerSheet() }
   const more = () => menuSheet({ items: [{ icon: 'swap', label: t('Choose a different workout'), onClick: other }] })
   const pickGym = () => menuSheet({ title: t('Gym'), items: gyms.map(g => ({ icon: 'house', label: gymLabel(g), on: g.id === chosen?.id, onClick: () => setGymId(g.id) })) })
@@ -236,7 +236,7 @@ function Preview({ ids, close }) {
     {stalled && <div className="muted small" role="note" style={{ marginBottom: 12 }}>{t('{0} has stalled for {1} weeks', EXIDX[stalled.exId] ? exerciseNameFor(EXIDX[stalled.exId]) : stalled.exId, stalled.weeks)}</div>}
     <div className="sp-bar">
       <Button variant="primary" icon="play" onClick={start}>{t('Start {0}', name)}</Button>
-      {built.entries.length > 0 && <Button variant="ghost" icon="sunrise" className="sp-warm" onClick={warm}>{t('Warm up first')} · {t('~{0} min', Math.round(plan.totalSec / 60))}</Button>}
+      {built.entries.length > 0 && <Button variant="ghost" icon="sunrise" className="sp-warm" onClick={warm}>{t('Warm up first')}</Button>}
     </div>
   </>
 }
