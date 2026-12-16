@@ -20,6 +20,8 @@ public class WidgetContentTest {
                 + "\"records\":{\"month\":3,\"monthLine\":\"3 PRs this month\",\"last\":{\"name\":\"Squat\",\"value\":\"120 kg\"}},"
                 + "\"volume\":{\"nowText\":\"12.4k kg\",\"line\":\"+20% vs last week\"},\"level\":null,"
                 + "\"challenges\":{\"month\":\"2026-10\",\"done\":1,\"total\":3,\"line\":\"1 of 3 done\",\"next\":\"14 workouts this month · 7 / 14\"},"
+                + "\"readiness\":{\"level\":\"push\",\"title\":\"Ready to push\",\"line\":\"Slept 8 h. Good day to push a little\"},"
+                + "\"plateaus\":{\"n\":2,\"items\":[{\"name\":\"Bench\"},{\"name\":\"Press\"}]},"
                 + "\"labels\":{\"weekStreak\":\"Wochen-Serie\",\"nextWorkout\":\"Nächstes Training\",\"today\":\"Heute\"}}");
     }
 
@@ -58,6 +60,22 @@ public class WidgetContentTest {
         assertEquals("3", r.value);
         assertEquals("Squat · 120 kg", r.caption);
         assertEquals("12.4k kg", WidgetContent.of("volume", snap(), TODAY, "").value);
+    }
+
+    @Test
+    public void readinessAndStuckLifts() throws Exception {
+        WidgetContent r = WidgetContent.of("readiness", snap(), TODAY, "");
+        assertEquals("Ready to push", r.value);
+        assertEquals("Slept 8 h. Good day to push a little", r.caption);
+        WidgetContent p = WidgetContent.of("plateaus", snap(), TODAY, "");
+        assertEquals("2", p.value);
+        assertEquals("Bench, Press", p.caption);
+        assertEquals("opengym://stats", p.link);
+        JSONObject off = snap();
+        off.remove("readiness");
+        off.remove("plateaus");
+        assertEquals("–", WidgetContent.of("readiness", off, TODAY, "").value);
+        assertEquals("0", WidgetContent.of("plateaus", off, TODAY, "").value);
     }
 
     @Test

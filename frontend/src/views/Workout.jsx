@@ -48,7 +48,7 @@ import { durationSheet } from '../components/DurationWheel.jsx'
 import { REST_MAX, fmtRest, restWheelValue } from '../lib/duration.js'
 import { youtubeSearchUrl } from '../lib/youtube.js'
 import { openExternal } from '../components/CustomMedia.jsx'
-import { startFlow, exercisePicker, exConfigSheet, exerciseDetailSheet, finishWorkout, exitWorkoutEdit, workoutCompleteSheet, confirmSheet, exerciseNoteSheet, sessionNoteSheet, renameWorkoutSheet, swapActiveWorkoutExercise, barWeightSheet, menuSheet, effortPickerSheet, exerciseHistorySheet, addRoutineToSessionSheet, finishWorkoutSheet, finishWorkoutNow, swapActiveWorkoutToBackup, setNoteSheet } from '../sheets.jsx'
+import { startFlow, exercisePicker, exConfigSheet, exerciseDetailSheet, finishWorkout, exitWorkoutEdit, workoutCompleteSheet, confirmSheet, exerciseNoteSheet, sessionNoteSheet, renameWorkoutSheet, swapActiveWorkoutExercise, barWeightSheet, machineSheet, menuSheet, effortPickerSheet, exerciseHistorySheet, addRoutineToSessionSheet, finishWorkoutSheet, finishWorkoutNow, swapActiveWorkoutToBackup, setNoteSheet } from '../sheets.jsx'
 import { afterScrollRestore, scrollRestorePending } from '../components/Modals.jsx'
 import { effortColor } from '../lib/effort.ts'
 import Elapsed from '../components/Elapsed.jsx'
@@ -89,6 +89,7 @@ import FocusView from './FocusView.jsx'
 import { startOrPreview } from '../components/StartSheets.jsx'
 import { isPaused, canPause, pauseWorkout, resumeWorkout } from '../lib/workout-pause.js'
 import { entryDbLoad, bellsIn, ownedWeightsFor, stepOwned } from '../lib/dumbbells.ts'
+import { machineOf, machineLine } from '../lib/machine-settings.ts'
 import { sessionGymView, gymsOf, activeGym, gymLabel, switchGym, reRoundOpenSets } from '../lib/gym-inventory.ts'
 import { gymNoteFor } from '../lib/journal.js'
 import { exView, viewEntry, inEntryUnit, shownWeight, exUnitPin, withExUnit, profileUnit } from '../lib/ex-unit.js'
@@ -636,6 +637,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   // last, on its own.
   // The exercise's own rest, or the default it falls back to (lib/supersetFlow.js restSecFor).
   const ownRest = ownExerciseRest(entry.target)
+  const machine = machineLine(machineOf(S, entry.id), k => ({ seat: t('Seat'), pin: t('Pin'), handle: t('Handle') }[k]))
   const restSub = ownRest === 0 ? t('No timer') : ownRest ? fmtRest(ownRest) : t('Default ({0})', fmtRest(S.restSec))
   const backups = (entry.target?.subs || []).map(id => EXIDX[id]).filter(b => b && b.id !== entry.id)
   // Form videos are a module (Settings → Modules): off, nothing offers to film; filmed ones stay.
@@ -678,6 +680,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
         onSwap && { icon: 'swap', label: t('Replace exercise'), onClick: onSwap, disabled: busy },
         { icon: 'pin', label: t('Pin note'), sub: entry.note || undefined, onClick: () => exerciseNoteSheet(entryIdx) },
         { icon: 'scale', label: t('Change weight unit'), sub: exUnitPin(live, entry.id) || undefined, onClick: openExUnit },
+        { icon: 'slider', label: t('Machine settings'), sub: machine || undefined, onClick: () => machineSheet(entry.id) },
         onRemoveExercise && { icon: 'trash', label: t('Remove from workout'), onClick: onRemoveExercise, danger: true, disabled: busy },
       ] },
       { more: [
@@ -1060,6 +1063,8 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     {!dense && <div className="wk-meta">
       <button type="button" className="wk-meta-b" aria-label={inEx(t('Note'))} onClick={() => exerciseNoteSheet(entryIdx)}>
         <Icon name="note" /><span>{entry.note || t('Notes…')}</span></button>
+      {machine && <button type="button" className="wk-meta-b" aria-label={inEx(t('Machine settings'))} onClick={() => machineSheet(entry.id)}>
+        <Icon name="slider" /><span>{machine}</span></button>}
       {onRest && <button type="button" className="wk-meta-b acc" onClick={onRest}><Icon name="timer" /><span>{t('Rest timer: {0}', restSub)}</span></button>}
     </div>}
     {/* Kept out of progression: by hand for this session (the ⋯ menu, with its undo right here),

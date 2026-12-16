@@ -3978,7 +3978,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     await openMore()
     const groupsOf = sections => sections.map(g => g.more ? ['More', groupsOf(g.more)] : [g.title, g.items.filter(Boolean).map(it => it.label)])
     expect(groupsOf(lastMenu().sections)).toEqual([
-      [undefined, ['Video and history', 'Add to superset', 'Replace exercise', 'Pin note', 'Change weight unit', 'Remove from workout']],
+      [undefined, ['Video and history', 'Add to superset', 'Replace exercise', 'Pin note', 'Change weight unit', 'Machine settings', 'Remove from workout']],
       ['More', [
         [undefined, ['Add note', 'Add warm-up set', 'Rest timer', 'History']],
         ['Exercise', ['Exercise settings', 'Plate loading', 'How to do it']],

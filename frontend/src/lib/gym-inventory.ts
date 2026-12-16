@@ -37,7 +37,7 @@ import { MARKED, marked, known, foreign, editedAt, bare, sameContent, under, see
 import type { Bag, Gym, GymDoc, GymSlot, MarkedEntry, SidedSet } from '../types/sync.ts'
 import type { State } from '../types/model.ts'
 
-export const INV_KEYS: string[] = ['plates', 'dumbbells', 'barDefaults', 'stackWeights']
+export const INV_KEYS: string[] = ['plates', 'dumbbells', 'barDefaults', 'stackWeights', 'machineSettings']
 // The fields whose entries carry their own `_ts` (per unit, per exercise).
 const STAMPED = new Set<string>(MARKED)
 

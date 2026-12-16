@@ -41,12 +41,14 @@ import { isOn } from './modules.js'
 import { viewTarget, exUnitOf, shownWeight } from './ex-unit.js'
 import { planLineTarget } from './session-start.js'
 import { buildLogger } from './widget-logger.js'
+import { readinessToday, readinessTitle, readinessHint, readinessWords } from './readiness-today.js'
+import { plateaus } from './plateau.js'
 
 export const WIDGET_SNAPSHOT_VERSION = 2
 // What the weight goal's little curve draws: the last weigh-ins.
 export const WIDGET_TREND_POINTS = 7
 // What a configurable widget can show, in the order its menu lists them.
-export const WIDGET_KINDS = ['streak', 'weight', 'week', 'next', 'records', 'volume', 'challenges']
+export const WIDGET_KINDS = ['streak', 'weight', 'week', 'next', 'records', 'volume', 'challenges', 'readiness', 'plateaus']
 // Today and the week after it: enough for "next workout" to still be right a few days on.
 export const WIDGET_DAYS = 8
 // What the large widget lists of today's plan.
@@ -213,8 +215,32 @@ function challengesOfWidget (S, today) {
   } catch { return null }
 }
 
+// Today's readiness (lib/readiness-today.js, as Home's card says it) and the lifts that have stopped
+// progressing (lib/plateau.js, as Stats lists them). Null without readiness (needs the phone's vitals,
+// `days`) and with no stuck lift: the widget then says so by its own words.
+function readinessOfWidget (S, days, today) {
+  try {
+    const r = readinessToday(S, days, today)
+    if (!r) return null
+    const why = r.reasons.map(x => readinessWords(x, x.good))[0]
+    return { level: r.level, score: r.score, title: readinessTitle(r.level), reason: why || '', line: why ? why + '. ' + readinessHint(r.level) : readinessHint(r.level) }
+  } catch { return null }
+}
+
+const PLATEAU_ITEMS = 3
+function plateausOfWidget (S, today) {
+  try {
+    const list = plateaus(S, { today })
+    const nameOf = id => (EXIDX[id] ? exerciseNameText(EXIDX[id]) : String(id))
+    return {
+      n: list.length,
+      items: list.slice(0, PLATEAU_ITEMS).map(p => ({ name: nameOf(p.exId), weeks: p.weeks, line: t('{0} weeks without progress', p.weeks) })),
+    }
+  } catch { return null }
+}
+
 /** Everything the widgets show, as plain JSON (the `today` argument pins the clock for tests). */
-export function buildWidgetSnapshot (S, { today = todayISO() } = {}) {
+export function buildWidgetSnapshot (S, { today = todayISO(), vitalsDays = null } = {}) {
   const st = { ...S, routines: S?.routines || [], week: S?.week || {}, dayPlan: S?.dayPlan || {}, workouts: S?.workouts || [], bodyweight: Array.isArray(S?.bodyweight) ? S.bodyweight : [] }
   const days = []
   for (let i = 0; i < WIDGET_DAYS; i++) days.push(dayOf(st, shift(today, i), today))
@@ -253,6 +279,8 @@ export function buildWidgetSnapshot (S, { today = todayISO() } = {}) {
     records: recordsOf(st, today),
     volume: volumeOf(st, today),
     challenges: challengesOfWidget(st, today),
+    readiness: readinessOfWidget(st, vitalsDays, today),
+    plateaus: plateausOfWidget(st, today),
     // Your level (lib/levels.js, 1.4.5): { n, points, need, pct, text }, null with Motivation off.
     level: (() => { try { const lv = levelOf(st, streakInfo(st, today)); return lv ? { n: lv.n, points: lv.points, need: lv.need, pct: Math.round(lv.pct * 100) / 100, text: t('Level {0}', lv.n), sub: t('{0} points to level {1}', lv.need, lv.n + 1) } : null } catch { return null } })(),
     labels: {
@@ -270,6 +298,8 @@ export function buildWidgetSnapshot (S, { today = todayISO() } = {}) {
       records: t('Records'),
       volume: t('Volume'),
       challenges: t('Challenges'),
+      readiness: t('Readiness'),
+      plateaus: t('Plateaus'),
       freezes: t('Streak freezes'),
       nothingPlanned: t('Nothing planned'),
       noWeighIn: t('No weigh-ins yet'),
@@ -277,7 +307,7 @@ export function buildWidgetSnapshot (S, { today = todayISO() } = {}) {
       // Android's "What to show" screen, in the app's language (OpenGymWidgetConfigure.java).
       whatToShow: t('What to show'),
       secondThing: t('And beside it'),
-      kinds: { streak: t('Week streak'), weight: t('Weight goal'), week: t('This week'), next: t('Next workout'), records: t('Records'), volume: t('Volume'), challenges: t('Challenges') },
+      kinds: { streak: t('Week streak'), weight: t('Weight goal'), week: t('This week'), next: t('Next workout'), records: t('Records'), volume: t('Volume'), challenges: t('Challenges'), readiness: t('Readiness'), plateaus: t('Plateaus') },
     },
   }
 }
@@ -302,12 +332,12 @@ const widgetPlugin = () => pluginP || (pluginP = (async () => {
 export async function startWidgetSync ({ useStore }) {
   const p = await widgetPlugin()
   if (!p) return () => {}
-  let last = null, tm = null
+  let last = null, tm = null, vitalsDays = null
   const write = async () => {
     tm = null
     if (useStore.getState().tourSandbox) return
     try {
-      const json = JSON.stringify(buildWidgetSnapshot(useStore.getState().S))
+      const json = JSON.stringify(buildWidgetSnapshot(useStore.getState().S, { vitalsDays }))
       if (json === last) return
       await p.WidgetBridge.write({ json })
       last = json
@@ -318,8 +348,18 @@ export async function startWidgetSync ({ useStore }) {
   const off = useStore.subscribe((s, prev) => { if (s.S !== prev.S) schedule() })
   const onVisible = () => { if (document.visibilityState === 'visible') schedule() }
   document.addEventListener('visibilitychange', onVisible)
+  // Readiness needs the phone's vitals (lib/health-sync.js), as Home's card does.
+  let offHealth = () => {}
+  try {
+    const hs = await import('./health-sync.js')
+    const { vitalsReadable } = await import('./health-caps.ts')
+    let ok = false
+    const take = f => { vitalsDays = f?.readVitals && ok ? f.vitals?.days || null : null; schedule() }
+    hs.healthCaps().then(c => { ok = vitalsReadable(c); return hs.loadHealth() }).then(take).catch(() => {})
+    offHealth = hs.onHealthChange(take)
+  } catch { /* no vitals: the widget shows none */ }
   write()
-  return () => { off(); clearTimeout(tm); document.removeEventListener('visibilitychange', onVisible) }
+  return () => { off(); offHealth(); clearTimeout(tm); document.removeEventListener('visibilitychange', onVisible) }
 }
 
 // Test seams.

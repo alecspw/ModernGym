@@ -31,6 +31,8 @@ export const GLANCE_VERSION = 2
 export const KINDS = ['lift', 'band', 'hold', 'cardio', 'carry']
 export const LOOKS = ['clean', 'detailed']
 export const SHOW_KEYS = ['heart', 'next', 'elapsed', 'picture', 'effort', 'record', 'calories']
+// The session details a treadmill run adds (live-activity.js segmentTiles): shown beside a hold too.
+export const SEG_KEYS = ['seg', 'pace', 'nxt']
 export const BUTTON_KEYS = ['adjust', 'addRest', 'nextEx', 'pause']
 
 export const DEFAULTS = Object.freeze({
@@ -285,10 +287,10 @@ export function glanceView (attributes, state, surface = 'lock', now = Date.now(
   out.count = `${done}/${total}`
   if (g.lk === 'detailed') out.progress = total ? done / total : 0
   const room = g.lk === 'clean' ? 2 : 4
-  const chipsOf = set => {
+  const chipsOf = (set, only) => {
     const list = []
     for (const k of set?.ck || []) if (set.tv?.[k]) list.push({ k, t: set.tv[k] })
-    for (const k of g.sx || []) if (st.tv?.[k]) list.push({ k, t: st.tv[k] })
+    for (const k of g.sx || []) if (st.tv?.[k] && (!only || only.includes(k))) list.push({ k, t: st.tv[k] })
     return list.slice(0, room)
   }
   if (phase === 'done') {
@@ -305,6 +307,8 @@ export function glanceView (attributes, state, surface = 'lock', now = Date.now(
     out.title = cur.exName
     out.sub = cur.setLine
     out.big = bigOf(cur)
+    // A treadmill run's block, pace and next block (live-activity.js segmentTiles) beside the hold's clock.
+    out.chips = chipsOf({ tv: {}, ck: [] }, SEG_KEYS)
     out.buttons = [...(st.auto ? ['stopAuto'] : []), 'log']
     // The time since the start under the hold's clock, as during a rest.
     if (elapsedOn) out.since = start

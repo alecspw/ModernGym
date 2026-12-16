@@ -47,6 +47,8 @@ struct WidgetSnapshot: Codable {
         var records: String?
         var volume: String?
         var challenges: String?
+        var readiness: String?
+        var plateaus: String?
         var freezes: String?
         var nothingPlanned: String?
         var noWeighIn: String?
@@ -60,6 +62,11 @@ struct WidgetSnapshot: Codable {
     // The monthly challenges (lib/widgets.js challengesOfWidget): how many of the month's are done.
     struct ChallengeItem: Codable { var id: String; var title: String?; var count: String?; var pct: Int?; var done: Bool? }
     struct Challenges: Codable { var month: String?; var done: Int; var total: Int; var items: [ChallengeItem]?; var line: String?; var next: String? }
+
+    // Today's readiness (lib/widgets.js readinessOfWidget) and the stuck lifts (plateausOfWidget).
+    struct Readiness: Codable { var level: String; var score: Int?; var title: String?; var reason: String?; var line: String? }
+    struct PlateauItem: Codable, Hashable { var name: String; var weeks: Int?; var line: String? }
+    struct Plateaus: Codable { var n: Int; var items: [PlateauItem]? }
 
     var v: Int
     var today: String
@@ -78,6 +85,8 @@ struct WidgetSnapshot: Codable {
     var records: Records?
     var volume: Volume?
     var challenges: Challenges?
+    var readiness: Readiness?
+    var plateaus: Plateaus?
 
     static func load() -> WidgetSnapshot? {
         guard let url = OpenGymGroup.container?.appendingPathComponent("widget.json"),
@@ -530,7 +539,7 @@ struct NextInlineView: View {
 
 /// What the configurable widget can show. The menu's words are in OpenGymWidgets.swift (AppEnum).
 enum GymWidgetKind: String, CaseIterable, Codable {
-    case streak, weight, week, next, records, volume, challenges
+    case streak, weight, week, next, records, volume, challenges, readiness, plateaus
 }
 
 /// The links a tap opens (lib/widget-links.js reads them; Android builds the same ones).
@@ -618,6 +627,15 @@ extension WidgetModel {
             let v = c.map { "\($0.done)/\($0.total)" } ?? "–"
             return KindContent(kind: kind, symbol: "rosette", title: l.challenges ?? "Challenges", value: v, short: v,
                                caption: c?.next ?? c?.line ?? "", url: GymLink.home)
+        case .readiness:
+            let r = snap?.readiness
+            return KindContent(kind: kind, symbol: "bolt.heart.fill", title: l.readiness ?? "Readiness", value: r?.title ?? "–",
+                               short: r?.score.map { "\($0)" } ?? "–", caption: r?.line ?? "", url: GymLink.home)
+        case .plateaus:
+            let p = snap?.plateaus
+            let names = (p?.items ?? []).map { $0.name }.joined(separator: ", ")
+            return KindContent(kind: kind, symbol: "chart.line.flattrend.xyaxis", title: l.plateaus ?? "Plateaus", value: "\(p?.n ?? 0)",
+                               short: "\(p?.n ?? 0)", caption: names, url: GymLink.stats)
         }
     }
 }
@@ -682,8 +700,8 @@ struct KindBlock: View {
             Spacer(minLength: 2)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(c.value)
-                    .font(c.kind == .next ? .title3.weight(.bold) : .system(size: 34, weight: .bold, design: .rounded))
-                    .monospacedDigit().lineLimit(c.kind == .next ? 2 : 1).minimumScaleFactor(0.5)
+                    .font(c.kind == .next || c.kind == .readiness ? .title3.weight(.bold) : .system(size: 34, weight: .bold, design: .rounded))
+                    .monospacedDigit().lineLimit(c.kind == .next || c.kind == .readiness ? 2 : 1).minimumScaleFactor(0.5)
                 FreezeFlakes(n: c.freezes)
             }
             if c.trend.count >= 2 { Sparkline(values: c.trend, color: model.accent).frame(height: 20) }
@@ -1203,6 +1221,11 @@ struct GlanceModel {
             title = cur.exName
             sub = cur.setLine
             big = cur.big
+            // A treadmill run's block, pace and next block (lib/live-activity.js segmentTiles).
+            for k in g.sx ?? [] where ["seg", "pace", "nxt"].contains(k) {
+                if let v = s.tv?[k], !v.isEmpty { chips.append(GlanceChip(k: k, t: v)) }
+            }
+            chips = Array(chips.prefix(detailRoom))
             // Stop auto comes from LiveButtonsView itself while a chain runs.
             list = ["log"]
             since = g.el == true

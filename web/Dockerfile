@@ -27,6 +27,9 @@ COPY frontend/ ./
 # cannot be answered from the phone. Unset, the app reports package.json's version as before.
 ARG APP_BUILD=""
 RUN APP_BUILD="$APP_BUILD" npm run build
+# .gz twin of every compressible file, served by nginx's gzip_static (web/precompress.mjs).
+COPY web/precompress.mjs /app/precompress.mjs
+RUN node /app/precompress.mjs dist
 
 # nginx/nginx-unprivileged, not nginxinc/: upstream moved its Docker Hub repository in October 2026
 # (nginxinc/docker-nginx-unprivileged#428) and stopped pushing to the old name at 1.31.7, so

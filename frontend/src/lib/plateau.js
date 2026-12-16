@@ -33,7 +33,20 @@ function scoreOf(S, exId, entry) {
 }
 
 /** [{ exId, weeks, best, suggestion: { kind: 'range'|'deload'|'variation', ... } }] */
-export function plateaus(S, { today = todayISO(), now = Date.now() } = {}) {
+export function plateaus(S, opts = {}) {
+  // S is replaced, never edited in place, so the answer holds for it (Stats asks twice per render).
+  const cacheable = !opts.now && S && typeof S === 'object'
+  const today = opts.today || todayISO()
+  const hit = cacheable ? seen.get(S) : null
+  if (hit && hit.today === today) return hit.out
+  const out = plateausOf(S, { today, now: opts.now || Date.now() })
+  if (cacheable) seen.set(S, { today, out })
+  return out
+}
+const seen = new WeakMap()
+
+function plateausOf(S, { today, now }) {
+  const memo = {}
   const ws = weekStartOf(S)
   if (deloadWhy(S, weekKey(today, ws))) return [] // a planned deload week is meant to look flat
   const t0 = at(today)
@@ -59,7 +72,7 @@ export function plateaus(S, { today = todayISO(), now = Date.now() } = {}) {
     const reps = pts.slice(-4).map(p => p.r).filter(Boolean)
     const same = reps.length >= 3 && Math.max(...reps) - Math.min(...reps) <= 1
     let suggestion
-    if (overAndTired(S, [exId], { now, today }).length) suggestion = { kind: 'deload' }
+    if (overAndTired(S, [exId], { now, today, memo }).length) suggestion = { kind: 'deload' }
     else if (same) suggestion = { kind: 'range', from: Math.round(reps[reps.length - 1]), to: reps[reps.length - 1] <= 6 ? '8-10' : '4-6' }
     else {
       const ex = EXIDX[exId] || allExercises(S).find(e => e.id === exId)

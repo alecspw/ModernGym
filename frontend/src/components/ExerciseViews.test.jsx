@@ -67,6 +67,15 @@ describe('ExerciseViews', () => {
     expect(fig.setActive).toHaveBeenLastCalledWith(true)
   })
 
+  it('pauses the figure while the app is hidden and resumes when visible', async () => {
+    await mount(bench())
+    const hidden = v => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')) }
+    act(() => hidden(true))
+    expect(fig.setActive).toHaveBeenLastCalledWith(false)
+    act(() => hidden(false))
+    expect(fig.setActive).toHaveBeenLastCalledWith(true)
+  })
+
   it('switches to Muscles without remounting the figure, and back', async () => {
     await mount(bench())
     const [, move, muscles] = container.querySelectorAll('.seg button')
