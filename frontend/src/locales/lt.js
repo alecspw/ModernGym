@@ -6288,4 +6288,9 @@ export default {
   "Pick a starter plan": "Pasirink pradinį planą",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ir kiti",
   "I’ll build my own": "Susikursiu pats",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Laikrodžio animacija",
+  "Drawing": "Piešinys",
+  "3D figure": "3D figūra",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Ruošiant 3D figūrą telefono baterija išsikrauna šiek tiek greičiau. Taikoma kitai treniruotei.",
 }

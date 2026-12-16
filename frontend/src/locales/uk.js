@@ -6289,4 +6289,9 @@ export default {
   "Pick a starter plan": "Оберіть стартовий план",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta та інші",
   "I’ll build my own": "Складу сам",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Анімація на годиннику",
+  "Drawing": "Малюнок",
+  "3D figure": "3D-фігура",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Під час підготовки 3D-фігура трохи більше розряджає телефон. Діє з наступного тренування.",
 }

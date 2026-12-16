@@ -47,6 +47,19 @@ final class ClipCodecTests: XCTestCase {
         XCTAssertEqual(frames.duration, 1.2, accuracy: 0.25)
     }
 
+    /// The 3D figure's frames (CGImages from the page's PNGs) become a looping GIF with one delay.
+    func testFramesFromThePageBecomeAGif() throws {
+        let source = try XCTUnwrap(ClipCodec.decode(try fixture(), maxPixels: 64))
+        let images = Array(source.images.prefix(6))
+        let out = FileManager.default.temporaryDirectory.appendingPathComponent("clip-\(UUID().uuidString).gif")
+        defer { try? FileManager.default.removeItem(at: out) }
+        XCTAssertTrue(ClipCodec.makeGif(frames: images, delay: 0.2, to: out))
+        let back = try XCTUnwrap(ClipCodec.decode(out))
+        XCTAssertEqual(back.images.count, images.count)
+        XCTAssertEqual(back.duration, 1.2, accuracy: 0.1)
+        XCTAssertFalse(ClipCodec.makeGif(frames: [], delay: 0.2, to: out.appendingPathExtension("x")))
+    }
+
     func testSomethingThatIsNotAnImageGivesNothing() throws {
         let junk = FileManager.default.temporaryDirectory.appendingPathComponent("junk-\(UUID().uuidString).webp")
         try Data("not an image".utf8).write(to: junk)

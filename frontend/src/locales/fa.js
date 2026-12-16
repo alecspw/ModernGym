@@ -6258,4 +6258,9 @@ export default {
   "Pick a starter plan": "یک برنامه شروع انتخاب کن",
   "Strong, Hevy, Lyfta and more": "Strong، Hevy، Lyfta و بیشتر",
   "I’ll build my own": "خودم می‌سازم",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "انیمیشن ساعت",
+  "Drawing": "طراحی",
+  "3D figure": "فیگور سه‌بعدی",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "فیگور سه‌بعدی هنگام آماده‌سازی کمی بیشتر از باتری گوشی مصرف می‌کند. از تمرین بعدی اعمال می‌شود.",
 }

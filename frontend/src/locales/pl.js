@@ -6292,4 +6292,9 @@ export default {
   "Pick a starter plan": "Wybierz plan startowy",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta i inne",
   "I’ll build my own": "Ułożę własny",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Animacja na zegarku",
+  "Drawing": "Rysunek",
+  "3D figure": "Figura 3D",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Przygotowanie figury 3D zużywa trochę więcej baterii telefonu. Działa od następnego treningu.",
 }

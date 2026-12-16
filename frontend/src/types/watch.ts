@@ -298,6 +298,9 @@ export interface WatchClip {
   path?: string
   still?: string
   wear?: string
+  /** 3D figure: base64 PNG phases of one rep and the seconds each shows (iPhone only). */
+  frames?: string[]
+  delay?: number
 }
 
 /* ---------- the Garmin's snapshot (lib/garmin-snapshot.ts) ---------- */

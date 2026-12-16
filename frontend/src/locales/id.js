@@ -6257,4 +6257,9 @@ export default {
   "Pick a starter plan": "Pilih rencana awal",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta, dan lainnya",
   "I’ll build my own": "Saya susun sendiri",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Animasi jam tangan",
+  "Drawing": "Gambar",
+  "3D figure": "Figur 3D",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "Figur 3D memakai sedikit lebih banyak baterai ponsel saat disiapkan. Berlaku untuk latihan berikutnya.",
 };

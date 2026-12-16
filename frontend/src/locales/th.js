@@ -6303,4 +6303,9 @@ export default {
   "Pick a starter plan": "เลือกแผนเริ่มต้น",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta และอื่น ๆ",
   "I’ll build my own": "ฉันจะสร้างเอง",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "แอนิเมชันบนนาฬิกา",
+  "Drawing": "ภาพวาด",
+  "3D figure": "ฟิกเกอร์ 3D",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "ฟิกเกอร์ 3D ใช้แบตเตอรี่โทรศัพท์มากขึ้นเล็กน้อยขณะเตรียม มีผลกับการออกกำลังกายครั้งถัดไป",
 }

@@ -83,6 +83,13 @@ enum ClipCodec {
         write(decode(source, maxPixels: maxPixels), to: out)
     }
 
+    /// The 3D figure's phases of one rep (drawn by the page) as a looping GIF, `delay` seconds each.
+    static func makeGif(frames images: [CGImage], delay: Double, to out: URL) -> Bool {
+        guard !images.isEmpty else { return false }
+        let d = delay >= minDelay ? delay : fallbackDelay
+        return write(Frames(images: images, delays: Array(repeating: d, count: images.count)), to: out)
+    }
+
     static func makeGif(data: Data, to out: URL, maxPixels: Int = 160) -> Bool {
         write(decode(data: data, maxPixels: maxPixels), to: out)
     }

@@ -6199,4 +6199,9 @@ export default {
   "Pick a starter plan": "Valitse aloitusohjelma",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ja muut",
   "I’ll build my own": "Teen oman",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Kellon animaatio",
+  "Drawing": "Piirros",
+  "3D figure": "3D-hahmo",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D-hahmo kuluttaa hieman enemmän puhelimen akkua valmisteltaessa. Koskee seuraavaa treeniä.",
 }

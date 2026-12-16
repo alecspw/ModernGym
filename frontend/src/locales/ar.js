@@ -6347,4 +6347,9 @@ export default {
   "Pick a starter plan": "اختر خطة مبدئية",
   "Strong, Hevy, Lyfta and more": "Strong وHevy وLyfta وغيرها",
   "I’ll build my own": "سأبني خطتي بنفسي",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "رسوم الساعة المتحركة",
+  "Drawing": "رسم",
+  "3D figure": "شكل ثلاثي الأبعاد",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "يستهلك الشكل ثلاثي الأبعاد قدرًا أكبر قليلًا من بطارية الهاتف أثناء إعداده. يُطبَّق على التمرين التالي.",
 }

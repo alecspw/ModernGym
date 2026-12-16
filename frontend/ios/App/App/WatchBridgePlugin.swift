@@ -42,6 +42,7 @@ import WatchConnectivity
  *   await WatchBridge.ack({ ids })
  *   WatchBridge.addListener('watchEvent', e => ...)
  *   await WatchBridge.sendClips({ wid, clips: [{ exId, path }] })   // the workout's animations
+ *     (or { exId, frames: [base64 PNG], delay }: the 3D figure's phases, made into a GIF here)
  *   await WatchBridge.openOnWatch()       // { ok }: a workout started here opens the watch app
  *   await WatchBridge.dropClips()         // the workout is over: clips still on their way are cancelled
  *   WatchBridge.addListener('watchState', ...)   // activated, paired, installed changed: ask status again
@@ -303,6 +304,14 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     static func gifFor(_ clip: [String: Any], named exId: String) -> URL? {
         let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("watch-clips")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        // The 3D figure: the page's PNG phases of one rep (base64), made into a GIF each time (the figure may have changed).
+        if let frames = clip["frames"] as? [String], (2...32).contains(frames.count) {
+            let images = frames.compactMap { Data(base64Encoded: $0) }
+                .compactMap { $0.count < 300_000 ? ClipCodec.decode(data: $0, maxPixels: 160)?.images.first : nil }
+            let out = dir.appendingPathComponent(exId.replacingOccurrences(of: "/", with: "_") + "-3d.gif")
+            let delay = (clip["delay"] as? Double) ?? ClipCodec.fallbackDelay
+            return images.count == frames.count && ClipCodec.makeGif(frames: images, delay: delay, to: out) ? out : nil
+        }
         if let pack = clip["packId"] as? String, let drawing = clip["drawing"] as? String {
             let out = dir.appendingPathComponent("\(pack)-\(drawing).gif")
             if FileManager.default.fileExists(atPath: out.path) { touch(out); return out }

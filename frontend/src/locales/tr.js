@@ -6292,4 +6292,9 @@ export default {
   "Pick a starter plan": "Bir başlangıç planı seç",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ve daha fazlası",
   "I’ll build my own": "Kendim oluşturacağım",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Saat animasyonu",
+  "Drawing": "Çizim",
+  "3D figure": "3D figür",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D figür hazırlanırken telefon pilini biraz daha fazla kullanır. Sonraki antrenmandan itibaren geçerlidir.",
 }

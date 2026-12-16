@@ -6292,4 +6292,9 @@ export default {
   "Pick a starter plan": "시작 플랜 선택",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta 등",
   "I’ll build my own": "직접 만들게요",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "워치 애니메이션",
+  "Drawing": "그림",
+  "3D figure": "3D 피규어",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D 피규어는 준비하는 동안 휴대폰 배터리를 조금 더 사용합니다. 다음 운동부터 적용됩니다.",
 }

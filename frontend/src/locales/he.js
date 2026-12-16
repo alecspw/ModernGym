@@ -6199,4 +6199,9 @@ export default {
   "Pick a starter plan": "בחר תוכנית התחלה",
   "Strong, Hevy, Lyfta and more": "Strong,‏ Hevy,‏ Lyfta ועוד",
   "I’ll build my own": "אבנה בעצמי",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "אנימציה בשעון",
+  "Drawing": "ציור",
+  "3D figure": "דמות תלת־ממד",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "דמות התלת־ממד צורכת מעט יותר סוללה בטלפון בזמן ההכנה. חל מהאימון הבא.",
 }

@@ -6292,4 +6292,9 @@ export default {
   "Pick a starter plan": "选择入门计划",
   "Strong, Hevy, Lyfta and more": "Strong、Hevy、Lyfta 等",
   "I’ll build my own": "我自己创建",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "手表动画",
+  "Drawing": "插图",
+  "3D figure": "3D 人偶",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D 人偶在准备时会多耗一点手机电量。从下次训练开始生效。",
 }

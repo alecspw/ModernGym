@@ -132,6 +132,15 @@ export default function WatchSettingsPage() {
           </Row>
         ))}
       </Section>
+      {/* iPhone only: the 3D figure is drawn here, then sent as a small GIF. */}
+      <Section footer={t('The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.')}>
+        <Row icon="image" iconTint="var(--grey)" title={t('Watch animation')}>
+          <select className="input" value={prefs.anim} onChange={e => set({ anim: e.target.value })} aria-label={t('Watch animation')}>
+            <option value="drawing">{t('Drawing')}</option>
+            <option value="3d">{t('3D figure')}</option>
+          </select>
+        </Row>
+      </Section>
       <Section title={t('Rest timer')}>
         <RestPicker value={prefs.show.rest} onChange={v => set({ show: { rest: v } })} />
       </Section>

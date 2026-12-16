@@ -6371,4 +6371,9 @@ export default {
   "Pick a starter plan": "একটি স্টার্টার প্ল্যান বেছে নিন",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ও আরও",
   "I’ll build my own": "আমি নিজে বানাব",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "ওয়াচের অ্যানিমেশন",
+  "Drawing": "ড্রয়িং",
+  "3D figure": "৩ডি ফিগার",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "প্রস্তুত করার সময় ৩ডি ফিগার ফোনের একটু বেশি ব্যাটারি খরচ করে। পরের ওয়ার্কআউট থেকে কার্যকর।",
 }

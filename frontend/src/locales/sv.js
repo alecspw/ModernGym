@@ -6339,4 +6339,9 @@ export default {
   "Pick a starter plan": "Välj en startplan",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta och fler",
   "I’ll build my own": "Jag bygger själv",
+  // --- Watch animation (3D figure) ---
+  "Watch animation": "Klockanimation",
+  "Drawing": "Teckning",
+  "3D figure": "3D-figur",
+  "The 3D figure uses a bit more phone battery while it is prepared. Applies to the next workout.": "3D-figuren använder lite mer telefonbatteri medan den förbereds. Gäller från nästa pass.",
 }

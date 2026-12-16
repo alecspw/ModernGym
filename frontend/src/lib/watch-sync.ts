@@ -42,6 +42,7 @@ import { MOBILE, nativePlatform } from './mobile.js'
 import { EXIDX, gifSrc, imgSrc, figureOf, isAssisted } from './exercises.ts'
 import { packId, packDrawingId, BUILTIN_PX } from './anim-quality.js'
 import { getState as animPacks } from './anim-packs.js'
+import { framesFor, FRAME_DELAY } from './figure-frames.js'
 import { getLang, baseLang, onLangChange, t } from './i18n.js'
 import { loadOf, MUSCLES, MUSCLE_NAME } from './muscles.ts'
 import { modeOf, setLabel, lastEntryFor, effectiveRoutineIds, isBw, isPerSide, EFFORT, effortOf, supersetUnits } from './history.ts'
@@ -773,6 +774,21 @@ export function clipsFor (S: WatchProfile | null | undefined, packs: Record<stri
   return out
 }
 
+/**
+ * With the 3D figure on the watch (iPhone): a clip becomes its figure's frames once they are drawn,
+ * stays out while they are being drawn (null: the native side sends one file per exercise, so the
+ * drawing must not go first), and keeps its drawing when they cannot be (false).
+ */
+export function with3d (clips: WatchClip[], ready: Map<string, string[] | false | null>): WatchClip[] {
+  const out: WatchClip[] = []
+  for (const c of clips) {
+    const f = ready.get(c.exId)
+    if (f === undefined || f === null) continue
+    out.push(f ? { exId: c.exId, frames: f, delay: FRAME_DELAY } : c)
+  }
+  return out
+}
+
 /* ---------- applying the watch's events ---------- */
 
 // A run that stopped for something that settles by itself in a moment (an action that threw
@@ -1494,6 +1510,7 @@ async function runLink (p: { WatchBridge: WatchBridgeLink }, { useStore, useUI }
   getStateRef = () => useStore.getState()
   uiRef = useUI
   // `sentAt`: when the last snapshot went, for the next change to go at once (sendSoon).
+  const figs = new Map<string, string[] | false | null>()   // 3D frames by exercise, this run
   let lastSent: string | null = null, lastClips: string | null = null, tm: ReturnType<typeof setTimeout> | null = null, sentAt = 0
   // The routines file: made once per ready list, sent once per change (lastRoutines).
   // `routinesAt`: when it went; `retriedAt`: the watch's report that last had it sent again.
@@ -1618,7 +1635,15 @@ async function runLink (p: { WatchBridge: WatchBridgeLink }, { useStore, useUI }
       }
       // The workout's animations, once per workout and exercise (the native side remembers).
       // Not with the watch's Animation switch off: nothing on the watch would draw them (Wear OS hides them too).
-      const clips = prefs.enabled && withClips && (prefs.show as Record<string, unknown>).clip !== false ? clipsFor(S) : []
+      let clips = prefs.enabled && withClips && (prefs.show as Record<string, unknown>).clip !== false ? clipsFor(S) : []
+      if (ascii && prefs.anim === '3d' && clips.length) {
+        // Drawn one exercise at a time on idle, never here: the next send picks up what is ready.
+        for (const c of clips) if (!figs.has(c.exId)) {
+          figs.set(c.exId, null)
+          framesFor(c.exId).then(f => { figs.set(c.exId, f || false); schedule() })
+        }
+        clips = with3d(clips, figs)
+      }
       const key = S.active ? S.active.id + '|' + clips.map(c => c.exId).join(',') : ''
       if (clips.length && key !== lastClips) {
         await p.WatchBridge.sendClips({ wid: S.active!.id, clips })
