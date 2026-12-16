@@ -10,7 +10,7 @@ enum RestTone {
     static let rate = 22050
     /** Silence after the tone, as on Android: Bluetooth earbuds still hold the last note. */
     static let tailSec = 0.6
-    static let kinds = ["chime", "classic", "bell", "beep", "whistle", "soft"]
+    static let kinds = ["chime", "classic", "bell", "beep", "whistle", "soft", "pip"]
 
     private static let bright: [Double] = [1, 0.6, 0.35, 0.2]
     private static let bellTimbre: [Double] = [1, 0.25, 0.5, 0.1, 0.3]
@@ -22,6 +22,8 @@ enum RestTone {
     private static let beepNotes: [[Double]] = [[1760, 0.08, 0], [1760, 0.08, 0.13], [1760, 0.08, 0.4], [1760, 0.08, 0.53]]
     private static let whistleNotes: [[Double]] = [[1300, 0.16, 0, 2100], [1500, 0.42, 0.22, 2500]]
     private static let softNotes: [[Double]] = [[659, 0.4, 0], [784, 0.4, 0.2], [988, 0.8, 0.4]]
+
+    private static let pipNotes: [[Double]] = [[880, 0.08, 0]]
 
     /** A name it does not know plays the chime, as everywhere else. */
     static func normalised(_ kind: String?) -> String {
@@ -49,6 +51,7 @@ enum RestTone {
         case "beep": return withTail(renderNotes(beepNotes, peak: 0.8, hold: 0.8, harmonics: bright))
         case "whistle": return withTail(renderNotes(whistleNotes, peak: 0.7, hold: 0.55, harmonics: sine))
         case "soft": return withTail(renderNotes(softNotes, peak: 0.3, hold: 0, harmonics: sine))
+        case "pip": return withTail(renderNotes(pipNotes, peak: 0.8, hold: 0.8, harmonics: bright))
         default: return withTail(renderNotes(chime, peak: 0.9, hold: 0.6, harmonics: bright))
         }
     }

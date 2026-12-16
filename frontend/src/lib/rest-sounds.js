@@ -18,6 +18,8 @@ export const REST_SOUNDS = {
   soft: { notes: [[659, 0.4, 0], [784, 0.4, 0.2], [988, 0.8, 0.4]], peak: 0.3, hold: 0 },
 }
 export const REST_SOUND_IDS = Object.keys(REST_SOUNDS)
+// Native-only tones that are no pick in Settings: the countdown pip (lib/cue-tone.js), 880 Hz, 80 ms.
+export const CUE_TONE_IDS = ['pip']
 
 /**
  * The end-of-rest sound a profile plays. `S.restSound` names it; `S.classicChime` is how the

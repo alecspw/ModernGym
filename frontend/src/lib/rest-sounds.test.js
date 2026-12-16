@@ -4,7 +4,7 @@
 // the page plays from: a note changed on one side only fails here.
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { REST_SOUNDS, REST_SOUND_IDS } from './rest-sounds.js'
+import { REST_SOUNDS, REST_SOUND_IDS, CUE_TONE_IDS } from './rest-sounds.js'
 import { TIMBRES } from './sound.js'
 
 const java = name => readFileSync(new URL(`../../android/app/src/main/java/ch/duartesantos/opengym/${name}.java`, import.meta.url), 'utf8')
@@ -32,8 +32,13 @@ const TIMBRE_OF = { BRIGHT: 'bright', BELL: 'bell', SINE: undefined }
 describe('RestTone.java plays what the page plays', () => {
   it('knows every sound Settings offers, by the same names', () => {
     const kinds = /KINDS = \{([^}]*)\}/.exec(tone)[1].match(/"(\w+)"/g).map(s => s.slice(1, -1))
-    expect(kinds).toEqual(REST_SOUND_IDS)
-    for (const k of REST_SOUND_IDS.filter(k => k !== 'chime' && k !== 'classic')) expect(tone).toContain(`case "${k}"`)
+    expect(kinds).toEqual([...REST_SOUND_IDS, ...CUE_TONE_IDS])
+    for (const k of [...REST_SOUND_IDS, ...CUE_TONE_IDS].filter(k => k !== 'chime' && k !== 'classic')) expect(tone).toContain(`case "${k}"`)
+  })
+
+  it('has the countdown pip: one 880 Hz note of 80 ms', () => {
+    expect(notesOf('PIP_NOTES')).toEqual([[880, 0.08, 0]])
+    expect(caseOf('pip')).toMatchObject({ peak: 0.8, hold: 0.8, timbre: 'BRIGHT' })
   })
 
   it('has the same timbres', () => {

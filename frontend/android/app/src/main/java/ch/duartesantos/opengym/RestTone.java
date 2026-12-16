@@ -36,8 +36,11 @@ final class RestTone {
     private static final double[][] WHISTLE_NOTES = {{1300, 0.16, 0, 2100}, {1500, 0.42, 0.22, 2500}};
     private static final double[][] SOFT_NOTES = {{659, 0.4, 0}, {784, 0.4, 0.2}, {988, 0.8, 0.4}};
 
+    /** lib/rest-sounds.js CUE_TONE_IDS: the countdown pip (lib/cue-tone.js), not a pick in Settings. */
+    private static final double[][] PIP_NOTES = {{880, 0.08, 0}};
+
     /** Every name Settings → Sound can hand over (lib/rest-sounds.js REST_SOUND_IDS). */
-    static final String[] KINDS = {"chime", "classic", "bell", "beep", "whistle", "soft"};
+    static final String[] KINDS = {"chime", "classic", "bell", "beep", "whistle", "soft", "pip"};
 
     private RestTone() {}
 
@@ -104,6 +107,7 @@ final class RestTone {
             case "beep": return withTail(renderNotes(BEEP_NOTES, 0.8, 0.8, BRIGHT));
             case "whistle": return withTail(renderNotes(WHISTLE_NOTES, 0.7, 0.55, SINE));
             case "soft": return withTail(renderNotes(SOFT_NOTES, 0.3, 0, SINE));
+            case "pip": return withTail(renderNotes(PIP_NOTES, 0.8, 0.8, BRIGHT));
             default: return withTail(renderChime());
         }
     }
