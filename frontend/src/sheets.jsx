@@ -75,6 +75,7 @@ import MuscleExplorer from './components/MuscleExplorer.jsx'
 import GymHiddenLine from './components/GymHiddenLine.jsx'
 import ExerciseViewToggle from './components/ExerciseViewToggle.jsx'
 import { sameMuscleFirst, swapMuscleOf } from './lib/similar-exercises.js'
+import { swapCandidates } from './lib/smart-swaps.js'
 import { suggestedSubstitutes, relatedSubstitutes } from './lib/exercise-substitutes.js'
 import { backupSuggestions } from './lib/backup-suggestions.js'
 import { refusalsFor, markUsed } from './lib/session-targets.js'
@@ -2201,6 +2202,8 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
   const showSuggestions = !!like && !q.trim() && bp !== '★' && bp !== '☆'
   // A planned backup is already listed first, so it is not suggested a second time.
   const pool = backupList.length && !q.trim() ? f.filter(e => !backupList.includes(e)) : f
+  // "Suggested now" (smart swaps): ranked for the busy machine, gym kit first; a planned backup is listed above.
+  const nowList = useMemo(() => showSuggestions ? swapCandidates(st, like, { gym, used: usage }).filter(r => !backupList.some(b => b.id === r.exId)).map(r => ({ e: allExercises(st).find(x => x.id === r.exId), r: r.reason })).filter(x => x.e) : [], [showSuggestions, st, like, gym]) // eslint-disable-line react-hooks/exhaustive-deps
   const closeMatches = showSuggestions ? suggestedSubstitutes(pool, likeEx) : []
   const suggested = closeMatches.length ? closeMatches : showSuggestions ? relatedSubstitutes(pool, likeEx) : []
   const remaining = f.filter(e => !suggested.includes(e))
@@ -2296,6 +2299,13 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
       <div className={'list' + (st.exerciseView === 'cards' ? ' ex-grid' : '')}>{backupList.map(pickRow)}</div>
       {!like && <h4 className="sec">{t('Everything else')}</h4>}
     </>}
+    {nowList.length > 0 && <section aria-label={t('Suggested now')}>
+      <h4 className="sec">{t('Suggested now')}</h4>
+      <div className={'list' + (st.exerciseView === 'cards' ? ' ex-grid' : '')}>{nowList.map(({ e, r }) => <Fragment key={e.id}>
+        {pickRow(e)}
+        <p className="small dim" style={{ margin: '-4px 0 6px 12px' }}>{[r.needsEq ? t('Needs equipment') : r.eq ? t('Same muscles, {0}', t(r.eq)) : t('Same muscles'), r.move ? t('Same movement') : '', r.done ? t('You’ve done this before') : ''].filter(Boolean).join(' · ')}</p>
+      </Fragment>)}</div>
+    </section>}
     {showSuggestions && <section aria-label={t('Suggested substitutes')}>
       <h4 className="sec">{t('Suggested substitutes')}</h4>
       <p className="small dim" style={{ margin: '0 0 8px' }}>{closeMatches.length ? t('Same movement and muscle') : suggested.length

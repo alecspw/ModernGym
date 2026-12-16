@@ -23,11 +23,11 @@ export const SUBSTITUTE_FAMILIES = {
 const familyOf = new Map(Object.entries(SUBSTITUTE_FAMILIES).flatMap(([family, ids]) => ids.map(id => [id, family])))
 
 // The caller applies equipment/search filters and favourite order before asking for suggestions.
-export function suggestedSubstitutes(list, exercise) {
+export function suggestedSubstitutes(list, exercise, max = 3) {
   const family = !exercise?.custom && familyOf.get(exercise?.id)
   if (!family || !exercise.tg) return []
   return list.filter(candidate => !candidate.custom && candidate.id !== exercise.id &&
-    candidate.tg === exercise.tg && familyOf.get(candidate.id) === family).slice(0, 3)
+    candidate.tg === exercise.tg && familyOf.get(candidate.id) === family).slice(0, max)
 }
 
 // Prefer the same type and primary muscle, then related muscles, then a labelled type change.

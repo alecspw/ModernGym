@@ -27,7 +27,8 @@ const chips = host => [...host.querySelectorAll('.chips .chip')]
 const chipByText = (host, text) => chips(host).find(b => b.textContent.trim() === text)
 const sameChip = host => chips(host).find(b => b.textContent.trim().startsWith('Same muscle'))
 const isOn = el => el.className.split(/\s+/).includes('on')
-const rows = host => [...host.querySelectorAll('.list .item:not(.ex-new)')].map(r => r.querySelector('.ss').textContent)
+const notNow = el => !el.closest('section[aria-label="Suggested now"]')
+const rows = host => [...host.querySelectorAll('.list .item:not(.ex-new)')].filter(notNow).map(r => r.querySelector('.ss').textContent)
 
 // A cable triceps exercise: the catalogue has plenty of other triceps work, on cables and off.
 const CABLE_TRI = EXDB.find(e => e.tg === 'triceps' && e.eq === 'cable')
@@ -163,7 +164,7 @@ describe('gym selection in a swap', () => {
     const baseline = structuredClone(useStore.getState().S)
     expect(suggestedNames(host)).toContain('dumbbell bench press')
     expect(suggestedNames(host)).toContain('push-up')
-    const names = [...host.querySelectorAll('.list .tt')].map(e => e.textContent)
+    const names = [...host.querySelectorAll('.list .tt')].filter(notNow).map(e => e.textContent)
     expect(names.filter(n => n === 'dumbbell bench press')).toHaveLength(1)
     expect(names).not.toContain('barbell bench press')
     expect(host.textContent).toContain('Just for this list. Your gym in Settings stays put.')
