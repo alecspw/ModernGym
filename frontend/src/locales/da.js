@@ -6145,4 +6145,12 @@ export default {
   "Hold countdown cues": "Nedtællingslyde for hold",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "I webappen spilles lyden oven på din musik; telefonappene skruer kort ned for den.",
   "Open the big timer": "Åbn det store ur",
+  "+30 s": "+30 s",
+  "Timer done": "Timer færdig",
+  "Your countdown has ended.": "Din nedtælling er slut.",
+  "Stopwatch and timer": "Stopur og timer",
+  "Stopwatch": "Stopur",
+  "Timer": "Timer",
+  "Lap": "Omgang",
+  "Lap {0}": "Omgang {0}",
 }

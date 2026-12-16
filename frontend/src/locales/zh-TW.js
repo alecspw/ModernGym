@@ -6198,4 +6198,12 @@ export default {
   "Hold countdown cues": "停留倒數提示音",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "網頁版的提示音會疊在音樂上；手機 App 會短暫調低音樂音量。",
   "Open the big timer": "開啟大計時器",
+  "+30 s": "+30 s",
+  "Timer done": "計時器結束",
+  "Your countdown has ended.": "您的倒數已結束。",
+  "Stopwatch and timer": "碼錶與計時器",
+  "Stopwatch": "碼錶",
+  "Timer": "計時器",
+  "Lap": "圈",
+  "Lap {0}": "第 {0} 圈",
 }

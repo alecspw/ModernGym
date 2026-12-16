@@ -56,6 +56,7 @@ import LiveHeartRate from '../components/LiveHeartRate.jsx'
 import LinkSign, { showLinkSign } from '../components/LinkSign.jsx'
 import LiveCard from '../components/LiveCard.jsx'
 import Icon from '../components/Icon.jsx'
+import ClockButton from '../components/ClockButton.jsx'
 import SyncIcon from '../components/SyncIcon.jsx'
 import { Button, Check, NumberField } from '../components/ui.jsx'
 import { defaultIncrement, weightIncrement, stepWeight } from '../lib/progression.ts'
@@ -2992,6 +2993,7 @@ function ActiveWorkout() {
       <div className="hdr-actions whdr-acts">
       {!chipRow && sessionMap}
       {showLinkSign(A, editing, tourSandbox) && <LinkSign />}
+      <ClockButton />
       <button className="iconbtn" data-tour="workout-more" aria-label={t('Workout options')} title={t('Workout options')} onClick={openViewMenu}><Icon name="more" /></button>
       <button className="btn primary pill whdr-finish" data-tour="finish" aria-label={editing ? t('Save changes') : undefined}
         onClick={() => (editing ? finishWorkout() : finishWorkoutSheet({ onDiscard: discardWorkout }))}>{editing ? t('Save') : t('Finish')}</button>

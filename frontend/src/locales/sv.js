@@ -6252,4 +6252,12 @@ export default {
   "Hold countdown cues": "Nedräkningsljud för håll",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "I webbappen spelas ljudet över din musik; telefonapparna sänker musiken en kort stund.",
   "Open the big timer": "Öppna den stora timern",
+  "+30 s": "+30 s",
+  "Timer done": "Timern är klar",
+  "Your countdown has ended.": "Din nedräkning är slut.",
+  "Stopwatch and timer": "Stoppur och timer",
+  "Stopwatch": "Stoppur",
+  "Timer": "Timer",
+  "Lap": "Varv",
+  "Lap {0}": "Varv {0}",
 }

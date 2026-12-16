@@ -6171,4 +6171,12 @@ export default {
   "Hold countdown cues": "Signály odpočtu výdrže",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Ve webové aplikaci se signál přehraje přes vaši hudbu; mobilní aplikace ji krátce ztlumí.",
   "Open the big timer": "Otevřít velký časovač",
+  "+30 s": "+30 s",
+  "Timer done": "Časovač skončil",
+  "Your countdown has ended.": "Odpočet skončil.",
+  "Stopwatch and timer": "Stopky a časovač",
+  "Stopwatch": "Stopky",
+  "Timer": "Časovač",
+  "Lap": "Kolo",
+  "Lap {0}": "Kolo {0}",
 }

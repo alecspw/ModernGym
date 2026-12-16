@@ -6171,4 +6171,12 @@ export default {
   "Hold countdown cues": "Âm báo đếm ngược khi giữ tư thế",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Trên ứng dụng web, âm báo phát chồng lên nhạc của bạn; ứng dụng điện thoại giảm nhạc trong giây lát.",
   "Open the big timer": "Mở bộ đếm giờ lớn",
+  "+30 s": "+30 s",
+  "Timer done": "Hẹn giờ đã xong",
+  "Your countdown has ended.": "Đếm ngược của bạn đã kết thúc.",
+  "Stopwatch and timer": "Đồng hồ bấm giờ và hẹn giờ",
+  "Stopwatch": "Đồng hồ bấm giờ",
+  "Timer": "Hẹn giờ",
+  "Lap": "Vòng",
+  "Lap {0}": "Vòng {0}",
 };

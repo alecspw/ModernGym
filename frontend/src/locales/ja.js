@@ -6137,4 +6137,12 @@ export default {
   "Hold countdown cues": "キープのカウントダウン音",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Webアプリでは音楽に重ねて鳴ります。スマホアプリでは音楽を一瞬だけ下げます。",
   "Open the big timer": "大きなタイマーを開く",
+  "+30 s": "+30 s",
+  "Timer done": "タイマー終了",
+  "Your countdown has ended.": "カウントダウンが終了しました。",
+  "Stopwatch and timer": "ストップウォッチとタイマー",
+  "Stopwatch": "ストップウォッチ",
+  "Timer": "タイマー",
+  "Lap": "ラップ",
+  "Lap {0}": "ラップ {0}",
 }

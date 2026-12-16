@@ -6205,4 +6205,12 @@ export default {
   "Hold countdown cues": "Signaux du compte à rebours des maintiens",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Dans l’appli web, le signal passe par-dessus ta musique ; les applis mobiles la baissent un instant.",
   "Open the big timer": "Ouvrir le grand minuteur",
+  "+30 s": "+30 s",
+  "Timer done": "Minuteur terminé",
+  "Your countdown has ended.": "Votre compte à rebours est terminé.",
+  "Stopwatch and timer": "Chronomètre et minuteur",
+  "Stopwatch": "Chronomètre",
+  "Timer": "Minuteur",
+  "Lap": "Tour",
+  "Lap {0}": "Tour {0}",
 }

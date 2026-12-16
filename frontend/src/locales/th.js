@@ -6216,4 +6216,12 @@ export default {
   "Hold countdown cues": "เสียงนับถอยหลังตอนค้างท่า",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "ในเว็บแอป เสียงจะดังทับเพลงของคุณ ส่วนแอปมือถือจะลดเสียงเพลงลงชั่วครู่",
   "Open the big timer": "เปิดตัวจับเวลาขนาดใหญ่",
+  "+30 s": "+30 s",
+  "Timer done": "ตัวจับเวลาสิ้นสุด",
+  "Your countdown has ended.": "การนับถอยหลังของคุณสิ้นสุดแล้ว",
+  "Stopwatch and timer": "นาฬิกาจับเวลาและตัวตั้งเวลา",
+  "Stopwatch": "นาฬิกาจับเวลา",
+  "Timer": "ตัวตั้งเวลา",
+  "Lap": "รอบ",
+  "Lap {0}": "รอบที่ {0}",
 }

@@ -6170,4 +6170,12 @@ export default {
   "Hold countdown cues": "Isyarat hitung mundur tahanan",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Di aplikasi web, isyarat diputar di atas musikmu; aplikasi ponsel menurunkan volumenya sebentar.",
   "Open the big timer": "Buka timer besar",
+  "+30 s": "+30 s",
+  "Timer done": "Timer selesai",
+  "Your countdown has ended.": "Hitung mundur Anda telah berakhir.",
+  "Stopwatch and timer": "Stopwatch dan timer",
+  "Stopwatch": "Stopwatch",
+  "Timer": "Timer",
+  "Lap": "Putaran",
+  "Lap {0}": "Putaran {0}",
 };

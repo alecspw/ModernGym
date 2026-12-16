@@ -6112,4 +6112,12 @@ export default {
   "Hold countdown cues": "Pidon loppulaskennan äänet",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Verkkosovelluksessa ääni soi musiikkisi päällä; puhelinsovellukset hiljentävät musiikin hetkeksi.",
   "Open the big timer": "Avaa iso ajastin",
+  "+30 s": "+30 s",
+  "Timer done": "Ajastin päättyi",
+  "Your countdown has ended.": "Lähtölaskentasi on päättynyt.",
+  "Stopwatch and timer": "Sekuntikello ja ajastin",
+  "Stopwatch": "Sekuntikello",
+  "Timer": "Ajastin",
+  "Lap": "Kierros",
+  "Lap {0}": "Kierros {0}",
 }

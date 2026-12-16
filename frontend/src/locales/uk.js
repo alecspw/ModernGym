@@ -6202,4 +6202,12 @@ export default {
   "Hold countdown cues": "Сигнали зворотного відліку утримання",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "У вебдодатку сигнал звучить поверх музики; у мобільних застосунках музика на мить стихає.",
   "Open the big timer": "Відкрити великий таймер",
+  "+30 s": "+30 s",
+  "Timer done": "Таймер завершено",
+  "Your countdown has ended.": "Зворотний відлік завершився.",
+  "Stopwatch and timer": "Секундомір і таймер",
+  "Stopwatch": "Секундомір",
+  "Timer": "Таймер",
+  "Lap": "Коло",
+  "Lap {0}": "Коло {0}",
 }

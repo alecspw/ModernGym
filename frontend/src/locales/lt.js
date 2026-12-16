@@ -6201,4 +6201,12 @@ export default {
   "Hold countdown cues": "Laikymo atgalinio skaičiavimo signalai",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Žiniatinklio programėlėje signalas skamba virš muzikos; telefono programėlės muziką trumpam patildo.",
   "Open the big timer": "Atidaryti didelį laikmatį",
+  "+30 s": "+30 s",
+  "Timer done": "Laikmatis baigėsi",
+  "Your countdown has ended.": "Jūsų atgalinis skaičiavimas baigėsi.",
+  "Stopwatch and timer": "Chronometras ir laikmatis",
+  "Stopwatch": "Chronometras",
+  "Timer": "Laikmatis",
+  "Lap": "Ratas",
+  "Lap {0}": "Ratas {0}",
 }

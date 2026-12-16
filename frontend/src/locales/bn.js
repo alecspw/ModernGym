@@ -6284,4 +6284,12 @@ export default {
   "Hold countdown cues": "হোল্ডের কাউন্টডাউন সংকেত",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "ওয়েব অ্যাপে সংকেত আপনার গানের ওপর বাজে; ফোন অ্যাপে গান কিছুক্ষণ কমে যায়।",
   "Open the big timer": "বড় টাইমার খুলুন",
+  "+30 s": "+30 s",
+  "Timer done": "টাইমার শেষ",
+  "Your countdown has ended.": "আপনার কাউন্টডাউন শেষ হয়েছে।",
+  "Stopwatch and timer": "স্টপওয়াচ ও টাইমার",
+  "Stopwatch": "স্টপওয়াচ",
+  "Timer": "টাইমার",
+  "Lap": "ল্যাপ",
+  "Lap {0}": "ল্যাপ {0}",
 }

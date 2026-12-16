@@ -1,0 +1,14 @@
+/* Stopwatch and timer: the sheet (components/ClockSheet.jsx) and the floating capsule. */
+.clk-time{font-size:3.25rem;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;margin:18px 0 12px}
+.clk-row{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.clk-row>*{flex:1;min-height:44px}
+.clk-presets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.clk-presets .chip{min-height:44px;min-width:44px}
+.clk-laps{list-style:none;margin:8px 0 0;padding:0;font-variant-numeric:tabular-nums}
+.clk-laps li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-top:1px solid var(--sep,rgba(128,128,128,.25))}
+.clk-laps span{color:var(--label-2)}
+.clk-cap{position:fixed;z-index:60;inset-inline-end:12px;bottom:calc(150px + var(--sab));min-height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border:0;border-radius:999px;color:var(--label);font:inherit;font-variant-numeric:tabular-nums;background:var(--glass-tint);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:0 8px 24px -8px rgba(0,0,0,.45);animation:clk-in .2s ease-out}
+@keyframes clk-in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.clk-cap{animation:none}}
+@media (prefers-reduced-transparency:reduce){.clk-cap{background:var(--glass-fill);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.clk .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -6205,4 +6205,12 @@ export default {
   "Hold countdown cues": "Tutuş geri sayım sesleri",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Web uygulamasında ses müziğinin üstünde çalar; telefon uygulamaları müziği kısa süre kısar.",
   "Open the big timer": "Büyük zamanlayıcıyı aç",
+  "+30 s": "+30 s",
+  "Timer done": "Zamanlayıcı bitti",
+  "Your countdown has ended.": "Geri sayımınız sona erdi.",
+  "Stopwatch and timer": "Kronometre ve zamanlayıcı",
+  "Stopwatch": "Kronometre",
+  "Timer": "Zamanlayıcı",
+  "Lap": "Tur",
+  "Lap {0}": "Tur {0}",
 }

@@ -6205,4 +6205,12 @@ export default {
   "Hold countdown cues": "버티기 카운트다운 알림",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "웹 앱에서는 음악 위에 알림이 재생되고, 휴대폰 앱에서는 음악을 잠시 줄입니다.",
   "Open the big timer": "큰 타이머 열기",
+  "+30 s": "+30 s",
+  "Timer done": "타이머 종료",
+  "Your countdown has ended.": "카운트다운이 끝났습니다.",
+  "Stopwatch and timer": "스톱워치 및 타이머",
+  "Stopwatch": "스톱워치",
+  "Timer": "타이머",
+  "Lap": "랩",
+  "Lap {0}": "랩 {0}",
 }

@@ -6207,4 +6207,12 @@ export default {
   "Hold countdown cues": "Сигналы обратного отсчёта удержания",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "В веб-версии сигнал звучит поверх музыки; в приложениях для телефона музыка на миг затихает.",
   "Open the big timer": "Открыть большой таймер",
+  "+30 s": "+30 s",
+  "Timer done": "Таймер завершён",
+  "Your countdown has ended.": "Обратный отсчёт закончился.",
+  "Stopwatch and timer": "Секундомер и таймер",
+  "Stopwatch": "Секундомер",
+  "Timer": "Таймер",
+  "Lap": "Круг",
+  "Lap {0}": "Круг {0}",
 }

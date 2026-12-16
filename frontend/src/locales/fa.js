@@ -6171,4 +6171,12 @@ export default {
   "Hold countdown cues": "صداهای شمارش معکوس نگه‌داشتن",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "در برنامه وب صدا روی موسیقی شما پخش می‌شود؛ برنامه‌های تلفن آن را لحظه‌ای کم می‌کنند.",
   "Open the big timer": "باز کردن تایمر بزرگ",
+  "+30 s": "+30 s",
+  "Timer done": "تایمر تمام شد",
+  "Your countdown has ended.": "شمارش معکوس شما تمام شد.",
+  "Stopwatch and timer": "کرنومتر و تایمر",
+  "Stopwatch": "کرنومتر",
+  "Timer": "تایمر",
+  "Lap": "دور",
+  "Lap {0}": "دور {0}",
 }

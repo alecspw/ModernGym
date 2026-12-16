@@ -6205,4 +6205,12 @@ export default {
   "Hold countdown cues": "坚持倒计时提示音",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "网页版的提示音会叠加在音乐上；手机 App 会短暂调低音乐音量。",
   "Open the big timer": "打开大计时器",
+  "+30 s": "+30 s",
+  "Timer done": "计时器已结束",
+  "Your countdown has ended.": "您的倒计时已结束。",
+  "Stopwatch and timer": "秒表和计时器",
+  "Stopwatch": "秒表",
+  "Timer": "计时器",
+  "Lap": "分圈",
+  "Lap {0}": "第 {0} 圈",
 }

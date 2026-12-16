@@ -6208,4 +6208,12 @@ export default {
   "Hold countdown cues": "Tartás visszaszámlálási jelzései",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "A webes appban a jelzés a zenéd fölött szól; a telefonos appok rövid időre lehalkítják a zenét.",
   "Open the big timer": "Nagy időzítő megnyitása",
+  "+30 s": "+30 s",
+  "Timer done": "Az időzítő lejárt",
+  "Your countdown has ended.": "A visszaszámlálás véget ért.",
+  "Stopwatch and timer": "Stopper és időzítő",
+  "Stopwatch": "Stopper",
+  "Timer": "Időzítő",
+  "Lap": "Kör",
+  "Lap {0}": "{0}. kör",
 }

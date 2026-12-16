@@ -6260,4 +6260,12 @@ export default {
   "Hold countdown cues": "إشارات العد التنازلي للثبات",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "في تطبيق الويب تُسمع الإشارة فوق موسيقاك؛ وتخفض تطبيقات الهاتف الموسيقى لحظة.",
   "Open the big timer": "افتح المؤقت الكبير",
+  "+30 s": "+30 s",
+  "Timer done": "انتهى المؤقت",
+  "Your countdown has ended.": "انتهى العد التنازلي.",
+  "Stopwatch and timer": "ساعة الإيقاف والمؤقت",
+  "Stopwatch": "ساعة إيقاف",
+  "Timer": "مؤقت",
+  "Lap": "لفة",
+  "Lap {0}": "لفة {0}",
 }

@@ -6112,4 +6112,12 @@ export default {
   "Hold countdown cues": "צלילי ספירה לאחור להחזקה",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "באפליקציית הווב הצליל מתנגן מעל המוזיקה; באפליקציות הטלפון המוזיקה מונמכת לרגע.",
   "Open the big timer": "פתח את הטיימר הגדול",
+  "+30 s": "+30 s",
+  "Timer done": "הטיימר הסתיים",
+  "Your countdown has ended.": "הספירה לאחור הסתיימה.",
+  "Stopwatch and timer": "סטופר וטיימר",
+  "Stopwatch": "סטופר",
+  "Timer": "טיימר",
+  "Lap": "הקפה",
+  "Lap {0}": "הקפה {0}",
 }

@@ -6205,4 +6205,12 @@ export default {
   "Hold countdown cues": "Sygnały odliczania utrzymania",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "W aplikacji internetowej sygnał gra nad muzyką; aplikacje mobilne na chwilę ją ściszają.",
   "Open the big timer": "Otwórz duży stoper",
+  "+30 s": "+30 s",
+  "Timer done": "Timer zakończony",
+  "Your countdown has ended.": "Odliczanie dobiegło końca.",
+  "Stopwatch and timer": "Stoper i timer",
+  "Stopwatch": "Stoper",
+  "Timer": "Timer",
+  "Lap": "Okrążenie",
+  "Lap {0}": "Okrążenie {0}",
 }

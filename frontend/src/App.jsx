@@ -63,6 +63,7 @@ import Modals from './components/Modals.jsx'
 import Toast from './components/Toast.jsx'
 import { SyncAnnounce } from './components/SyncIcon.jsx'
 import RestTimer from './components/RestTimer.jsx'
+import ClockCapsule from './components/ClockCapsule.jsx'
 import TimerFlash from './components/TimerFlash.jsx'
 import { WrappedLayer } from './components/WrappedEntry.jsx'
 import { openDeviceLinkRedeem } from './components/Passkeys.jsx'
@@ -457,6 +458,7 @@ function Shell() {
       {!noTabs && <TabBar onStart={startOrPreview} onPick={startPickerSheet} />}
       {!noTabs && authed && <ScrollTopButton off={loc.pathname === '/workout'} path={loc.pathname} />}
       <RestTimer />
+      <ClockCapsule />
       {/* A circuit's clock, the whole screen (lib/circuit.js): opened from its card in the workout. */}
       <CircuitPlayer />
       <Modals />

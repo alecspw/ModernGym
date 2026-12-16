@@ -6234,4 +6234,12 @@ export default {
   "Hold countdown cues": "Avisos del compte enrere de la posició",
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "A l’app web l’avís sona sobre la teva música; les apps del mòbil l’abaixen un moment.",
   "Open the big timer": "Obre el temporitzador gran",
+  "+30 s": "+30 s",
+  "Timer done": "Temporitzador acabat",
+  "Your countdown has ended.": "La compte enrere ha acabat.",
+  "Stopwatch and timer": "Cronòmetre i temporitzador",
+  "Stopwatch": "Cronòmetre",
+  "Timer": "Temporitzador",
+  "Lap": "Volta",
+  "Lap {0}": "Volta {0}",
 }
