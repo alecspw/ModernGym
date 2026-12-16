@@ -6195,4 +6195,7 @@ export default {
   "Best pace": "最佳配速",
   "New run records": "新的跑步紀錄",
   "Time in heart rate zones": "各心率區間時間",
+  "Hold countdown cues": "停留倒數提示音",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "網頁版的提示音會疊在音樂上；手機 App 會短暫調低音樂音量。",
+  "Open the big timer": "開啟大計時器",
 }

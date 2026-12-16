@@ -6202,4 +6202,7 @@ export default {
   "Best pace": "Meilleure allure",
   "New run records": "Nouveaux records de course",
   "Time in heart rate zones": "Temps par zone de fréquence cardiaque",
+  "Hold countdown cues": "Signaux du compte à rebours des maintiens",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Dans l’appli web, le signal passe par-dessus ta musique ; les applis mobiles la baissent un instant.",
+  "Open the big timer": "Ouvrir le grand minuteur",
 }

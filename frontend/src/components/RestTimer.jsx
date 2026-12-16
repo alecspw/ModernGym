@@ -5,6 +5,7 @@ import { REST_MAX } from '../lib/duration.js'
 import { durationSheet } from './DurationWheel.jsx'
 import { Button } from './ui.jsx'
 import Icon from './Icon.jsx'
+import { holdRingSheet } from './HoldRing.jsx'
 
 const clock = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')
 
@@ -131,7 +132,7 @@ export default function RestTimer() {
     return <>{say}
       <div id="timer" className={'countin auto' + (countIn.paused ? ' paused' : '')}>
         <div className="bar" aria-hidden="true"><i style={{ transform: `scaleX(${pct / 100})` }} /></div>
-        <div className="tclock">
+        <div className="tclock" role="button" tabIndex={0} onClick={holdRingSheet} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); holdRingSheet() } }} aria-label={t('Open the big timer')}>
           <span className="t" key={n} aria-hidden="true">{n}</span>
           <span className="lbl">{countIn.waiting ? t('Waiting till you close that') : t('Get ready: {0}', name)}</span>
         </div>
@@ -149,7 +150,7 @@ export default function RestTimer() {
   if (work) return <>{say}
     <div id="timer" className={'working' + (work.auto ? ' auto' : '') + (work.paused ? ' paused' : '')}>
       <div className="bar" aria-hidden="true"><i style={{ transform: `scaleX(${pct / 100})` }} /></div>
-      <div className="tclock">
+      <div className="tclock" role="button" tabIndex={0} onClick={holdRingSheet} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); holdRingSheet() } }} aria-label={t('Open the big timer')}>
         <span className="t">{work.left <= 0 && work.overtime ? '+' + clock(-work.left) : clock(work.left)}</span>
         {work.label && <span className="lbl">{work.paused ? t('Paused') + ' · ' + work.label : work.label}</span>}
       </div>

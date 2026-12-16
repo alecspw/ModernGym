@@ -251,6 +251,8 @@ export const cues = {
   },
   /** A count-in or the end of a hold: a number, cutting off whatever is still being said. */
   count(n) { if (n >= 1 && n <= 3) { const S = live(); if (S) say(S, String(n), { queue: false }) } },
+  /** A hold's 10 or 5 s left: "10 seconds" or "5". */
+  left(n) { const S = live(); if (S) say(S, n === 10 ? tn('{0} second', '{0} seconds', 10) : String(n), { queue: false }) },
   /** The count-in is over and the hold begins. */
   go() { const S = live(); if (S) say(S, t('Go!'), { queue: false }) },
 }

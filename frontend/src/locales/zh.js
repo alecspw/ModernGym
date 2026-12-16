@@ -6202,4 +6202,7 @@ export default {
   "Best pace": "最佳配速",
   "New run records": "新的跑步纪录",
   "Time in heart rate zones": "各心率区间时间",
+  "Hold countdown cues": "坚持倒计时提示音",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "网页版的提示音会叠加在音乐上；手机 App 会短暂调低音乐音量。",
+  "Open the big timer": "打开大计时器",
 }

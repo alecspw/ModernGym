@@ -6167,4 +6167,7 @@ export default {
   "Best pace": "Pace terbaik",
   "New run records": "Rekor lari baru",
   "Time in heart rate zones": "Waktu di zona detak jantung",
+  "Hold countdown cues": "Isyarat hitung mundur tahanan",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Di aplikasi web, isyarat diputar di atas musikmu; aplikasi ponsel menurunkan volumenya sebentar.",
+  "Open the big timer": "Buka timer besar",
 };

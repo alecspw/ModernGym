@@ -6142,4 +6142,7 @@ export default {
   "Best pace": "Bedste pace",
   "New run records": "Nye løberekorder",
   "Time in heart rate zones": "Tid i pulszoner",
+  "Hold countdown cues": "Nedtællingslyde for hold",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "I webappen spilles lyden oven på din musik; telefonappene skruer kort ned for den.",
+  "Open the big timer": "Åbn det store ur",
 }

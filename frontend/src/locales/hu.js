@@ -6205,4 +6205,7 @@ export default {
   "Best pace": "Legjobb tempó",
   "New run records": "Új futórekordok",
   "Time in heart rate zones": "Idő a pulzuszónákban",
+  "Hold countdown cues": "Tartás visszaszámlálási jelzései",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "A webes appban a jelzés a zenéd fölött szól; a telefonos appok rövid időre lehalkítják a zenét.",
+  "Open the big timer": "Nagy időzítő megnyitása",
 }

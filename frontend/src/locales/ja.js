@@ -6134,4 +6134,7 @@ export default {
   "Best pace": "ベストペース",
   "New run records": "ランの新記録",
   "Time in heart rate zones": "心拍ゾーンごとの時間",
+  "Hold countdown cues": "キープのカウントダウン音",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Webアプリでは音楽に重ねて鳴ります。スマホアプリでは音楽を一瞬だけ下げます。",
+  "Open the big timer": "大きなタイマーを開く",
 }

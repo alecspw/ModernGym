@@ -6168,4 +6168,7 @@ export default {
   "Best pace": "بهترین آهنگ",
   "New run records": "رکوردهای جدید دویدن",
   "Time in heart rate zones": "زمان در ناحیه‌های ضربان قلب",
+  "Hold countdown cues": "صداهای شمارش معکوس نگه‌داشتن",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "در برنامه وب صدا روی موسیقی شما پخش می‌شود؛ برنامه‌های تلفن آن را لحظه‌ای کم می‌کنند.",
+  "Open the big timer": "باز کردن تایمر بزرگ",
 }

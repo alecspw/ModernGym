@@ -6202,4 +6202,7 @@ export default {
   "Best pace": "최고 페이스",
   "New run records": "새 러닝 기록",
   "Time in heart rate zones": "심박 구간별 시간",
+  "Hold countdown cues": "버티기 카운트다운 알림",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "웹 앱에서는 음악 위에 알림이 재생되고, 휴대폰 앱에서는 음악을 잠시 줄입니다.",
+  "Open the big timer": "큰 타이머 열기",
 }

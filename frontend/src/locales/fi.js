@@ -6109,4 +6109,7 @@ export default {
   "Best pace": "Paras vauhti",
   "New run records": "Uudet juoksuennätykset",
   "Time in heart rate zones": "Aika sykealueilla",
+  "Hold countdown cues": "Pidon loppulaskennan äänet",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Verkkosovelluksessa ääni soi musiikkisi päällä; puhelinsovellukset hiljentävät musiikin hetkeksi.",
+  "Open the big timer": "Avaa iso ajastin",
 }

@@ -6222,4 +6222,7 @@ export default {
   "Best pace": "Bestes Tempo",
   "New run records": "Neue Laufrekorde",
   "Time in heart rate zones": "Zeit in den Herzfrequenzzonen",
+  "Hold countdown cues": "Signale beim Halten-Countdown",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "In der Web-App wird das Signal über deine Musik gespielt; die Handy-Apps senken sie kurz ab.",
+  "Open the big timer": "Großen Timer öffnen",
 }

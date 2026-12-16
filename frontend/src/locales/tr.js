@@ -6202,4 +6202,7 @@ export default {
   "Best pace": "En iyi tempo",
   "New run records": "Yeni koşu rekorları",
   "Time in heart rate zones": "Nabız bölgelerinde geçen süre",
+  "Hold countdown cues": "Tutuş geri sayım sesleri",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Web uygulamasında ses müziğinin üstünde çalar; telefon uygulamaları müziği kısa süre kısar.",
+  "Open the big timer": "Büyük zamanlayıcıyı aç",
 }

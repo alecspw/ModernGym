@@ -6199,4 +6199,7 @@ export default {
   "Best pace": "Найкращий темп",
   "New run records": "Нові рекорди бігу",
   "Time in heart rate zones": "Час у пульсових зонах",
+  "Hold countdown cues": "Сигнали зворотного відліку утримання",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "У вебдодатку сигнал звучить поверх музики; у мобільних застосунках музика на мить стихає.",
+  "Open the big timer": "Відкрити великий таймер",
 }

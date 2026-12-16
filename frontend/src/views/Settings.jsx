@@ -945,6 +945,10 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <Row icon="sun" iconTint="var(--yellow)" title={t('Flash the screen')}>
             <Switch checked={!!S.timerFlash} onChange={v => update(s => { s.timerFlash = v })} />
           </Row>
+          <Row icon="bell" iconTint="var(--pink)" title={t('Hold countdown cues')}
+            subtitle={t('In the web app the cue plays over your music; the phone apps turn it down briefly.')}>
+            <Switch aria-label={t('Hold countdown cues')} checked={S.holdCues !== false} onChange={v => update(s => { s.holdCues = v })} />
+          </Row>
           {/* Android app (#1475): the end of a rest wakes a locked phone. On, as it always was;
               off for a phone in a pocket that should stay dark through a long workout. */}
           {MOBILE && android && <Row icon="phoneScreen" iconTint="var(--yellow)" title={t('Light up the screen at rest end')}

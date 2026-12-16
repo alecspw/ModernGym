@@ -6198,4 +6198,7 @@ export default {
   "Best pace": "Geriausias tempas",
   "New run records": "Nauji bėgimo rekordai",
   "Time in heart rate zones": "Laikas pulso zonose",
+  "Hold countdown cues": "Laikymo atgalinio skaičiavimo signalai",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Žiniatinklio programėlėje signalas skamba virš muzikos; telefono programėlės muziką trumpam patildo.",
+  "Open the big timer": "Atidaryti didelį laikmatį",
 }

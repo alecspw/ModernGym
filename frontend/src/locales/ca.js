@@ -6231,4 +6231,7 @@ export default {
   "Best pace": "Millor ritme",
   "New run records": "Nous rècords de cursa",
   "Time in heart rate zones": "Temps per zona de pulsacions",
+  "Hold countdown cues": "Avisos del compte enrere de la posició",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "A l’app web l’avís sona sobre la teva música; les apps del mòbil l’abaixen un moment.",
+  "Open the big timer": "Obre el temporitzador gran",
 }

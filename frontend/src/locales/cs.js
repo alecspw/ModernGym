@@ -6168,4 +6168,7 @@ export default {
   "Best pace": "Nejlepší tempo",
   "New run records": "Nové běžecké rekordy",
   "Time in heart rate zones": "Čas v zónách tepové frekvence",
+  "Hold countdown cues": "Signály odpočtu výdrže",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "Ve webové aplikaci se signál přehraje přes vaši hudbu; mobilní aplikace ji krátce ztlumí.",
+  "Open the big timer": "Otevřít velký časovač",
 }

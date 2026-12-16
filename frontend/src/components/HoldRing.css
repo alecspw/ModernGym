@@ -1,0 +1,16 @@
+/* The hold's big ring (components/HoldRing.jsx). Flat dial; the control row is glass (DESIGN.md). */
+.hr{display:flex;flex-direction:column;align-items:center;gap:16px;padding:12px 16px calc(var(--sab) + 16px)}
+.hr-dial{position:relative;width:min(70vw,280px);aspect-ratio:1}
+.hr-dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hr-track,.hr-arc{fill:none;stroke-width:10}
+.hr-track{stroke:var(--surface)}
+.hr-arc{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.hr-in .hr-arc{stroke:var(--orange)}
+.hr-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hr-t{font-size:clamp(4rem,22vw,6rem);font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hr-lbl{font-size:var(--fs-footnote);color:var(--label-dim)}
+.hr-acts{display:flex;gap:12px;padding:8px;border:1px solid transparent;border-radius:calc(var(--r-xl) + 8px);
+  background:linear-gradient(var(--glass-tint),var(--glass-tint)) padding-box,var(--glass-rim) border-box;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-shadow)}
+.hr-acts .btn{min-width:44px;min-height:44px}
+@media (prefers-reduced-motion:reduce){.hr-arc{transition:none}}

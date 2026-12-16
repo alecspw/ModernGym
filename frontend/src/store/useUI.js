@@ -13,6 +13,9 @@ import { REST_MAX } from '../lib/duration.js'
 import { accentValue } from '../lib/accent.js'
 import { autoHoldsFor, chainCues, countInSecFor, heldSec, phaseLeft, resumedEnd, shouldWait } from '../lib/auto-holds.js'
 import { cues, bindCueState } from '../lib/spoken-cues.js'
+import { cueCrossed } from '../lib/countdown-cues.ts'
+import { cueTone } from '../lib/cue-tone.js'
+import { holdCuesOn } from '../lib/hold-cues.js'
 import { restNextLine, restOverTitle } from '../lib/rest-next.js'
 import { rowAfterPhaseMove } from '../lib/history.ts'
 
@@ -233,7 +236,11 @@ const runWork = (set, get) => {
       if (done) done(wk.total - left, { chimed: seenLive && !wk.alerted, endedAt: Math.min(Date.now(), wk.endsAt - Math.min(0, left) * 1000) })
       return
     }
-    if (left <= 3) { beep(snd, 660, 0.1); if (seenLive) cues.count(left) }
+    // 3-2-1 always; the 10 and 5 s left cues follow Settings → Timer alerts (holdCues).
+    for (const c of cueCrossed(wk.left, left, wk.total)) {
+      if (typeof c === 'number') { cueTone(st); if (seenLive) cues.count(c) }
+      else if (seenLive && holdCuesOn(st)) { cueTone(st); cues.left(c === 'ten' ? 10 : 5) }
+    }
     set({ work: { ...wk, left } })
   }
   // Each tick aims at the next whole second before the end, from where the clock is now: a late
@@ -858,7 +865,7 @@ const runCountIn = (set, get) => {
     if (left > 0) {
       // The moment this number came up; a tick that is late by more than a moment says nothing.
       const live = visible && now - (ci.endsAt - left * 1000) < 1500
-      if (live) { beep(snd, 660, 0.12); vibrate(60); cues.count(left) }
+      if (live) { cueTone(useStore.getState().S); vibrate(60); cues.count(left) }
       set({ countIn: { ...ci, left }, autoSay: live ? String(left) : get().autoSay })
       return
     }

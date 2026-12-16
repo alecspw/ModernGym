@@ -6109,4 +6109,7 @@ export default {
   "Best pace": "הקצב הטוב ביותר",
   "New run records": "שיאי ריצה חדשים",
   "Time in heart rate zones": "זמן באזורי דופק",
+  "Hold countdown cues": "צלילי ספירה לאחור להחזקה",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "באפליקציית הווב הצליל מתנגן מעל המוזיקה; באפליקציות הטלפון המוזיקה מונמכת לרגע.",
+  "Open the big timer": "פתח את הטיימר הגדול",
 }

@@ -6213,4 +6213,7 @@ export default {
   "Best pace": "เพซดีที่สุด",
   "New run records": "สถิติวิ่งใหม่",
   "Time in heart rate zones": "เวลาในโซนหัวใจ",
+  "Hold countdown cues": "เสียงนับถอยหลังตอนค้างท่า",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "ในเว็บแอป เสียงจะดังทับเพลงของคุณ ส่วนแอปมือถือจะลดเสียงเพลงลงชั่วครู่",
+  "Open the big timer": "เปิดตัวจับเวลาขนาดใหญ่",
 }

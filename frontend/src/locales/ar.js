@@ -6257,4 +6257,7 @@ export default {
   "Best pace": "أفضل وتيرة",
   "New run records": "أرقام جري جديدة",
   "Time in heart rate zones": "الوقت في مناطق معدل النبض",
+  "Hold countdown cues": "إشارات العد التنازلي للثبات",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "في تطبيق الويب تُسمع الإشارة فوق موسيقاك؛ وتخفض تطبيقات الهاتف الموسيقى لحظة.",
+  "Open the big timer": "افتح المؤقت الكبير",
 }

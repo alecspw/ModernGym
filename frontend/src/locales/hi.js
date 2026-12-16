@@ -6202,4 +6202,7 @@ export default {
   "Best pace": "सबसे अच्छा पेस",
   "New run records": "नए दौड़ रिकॉर्ड",
   "Time in heart rate zones": "हृदय गति ज़ोन में समय",
+  "Hold countdown cues": "होल्ड के काउंटडाउन संकेत",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "वेब ऐप में संकेत आपके संगीत के ऊपर बजता है; फ़ोन ऐप संगीत को थोड़ी देर धीमा कर देते हैं।",
+  "Open the big timer": "बड़ा टाइमर खोलें",
 }

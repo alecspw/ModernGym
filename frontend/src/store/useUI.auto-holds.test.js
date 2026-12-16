@@ -73,7 +73,7 @@ describe('timed holds that run themselves', () => {
     // No Ready: the count-in is next, and it says 3 with a beep and a buzz.
     expect(useUI.getState().timer).toBeNull()
     expect(useUI.getState().countIn).toMatchObject({ left: 3, owner: { idx: 0, i: 1 } })
-    expect(beep).toHaveBeenLastCalledWith(true, 660, 0.12)
+    expect(beep).toHaveBeenLastCalledWith(true, 880, 0.08)
     expect(vibrate).toHaveBeenCalled()
     expect(useUI.getState().autoSay).toBe('3')
     vi.advanceTimersByTime(1000)

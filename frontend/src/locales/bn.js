@@ -6281,4 +6281,7 @@ export default {
   "Best pace": "সেরা পেস",
   "New run records": "নতুন দৌড়ের রেকর্ড",
   "Time in heart rate zones": "হার্ট রেট জোনে সময়",
+  "Hold countdown cues": "হোল্ডের কাউন্টডাউন সংকেত",
+  "In the web app the cue plays over your music; the phone apps turn it down briefly.": "ওয়েব অ্যাপে সংকেত আপনার গানের ওপর বাজে; ফোন অ্যাপে গান কিছুক্ষণ কমে যায়।",
+  "Open the big timer": "বড় টাইমার খুলুন",
 }
