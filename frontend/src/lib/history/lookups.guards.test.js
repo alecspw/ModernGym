@@ -26,3 +26,17 @@ describe('bestWeightFor cache', () => {
     expect(bestWeightFor({ workouts: [...S.workouts, { entries: [{ id: 'a', sets: [set(70)] }] }] }, 'a')).toBe(70)
   })
 })
+
+describe('bestWeightFor cache stays right when the same array is edited in place', () => {
+  it('sees a push and a replaced workout', () => {
+    const rec = w => ({ entries: [{ id: 'a', sets: [{ w, r: 5, done: true }] }] })
+    const S = { workouts: [rec(50)] }
+    expect(bestWeightFor(S, 'a')).toBe(50)
+    S.workouts.push(rec(80))
+    expect(bestWeightFor(S, 'a')).toBe(80)
+    S.workouts[1] = rec(30)
+    expect(bestWeightFor(S, 'a')).toBe(50)
+    S.workouts.sort(() => 0)
+    expect(bestWeightFor(S, 'a')).toBe(50)
+  })
+})

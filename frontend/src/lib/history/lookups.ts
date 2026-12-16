@@ -183,22 +183,27 @@ export function freestyleConfig(S: State, cfg: ExerciseCfg & { id: string }): Ex
     sets: Math.max(1, sets)
   }
 }
-// id -> best weight, built once per S.workouts array (replaced, never edited, on every change).
-const bestMaps = new WeakMap<object, Map<string, number>>()
+// id -> best weight. S.workouts is sometimes edited in place (push, index assignment, sort), so the map
+// carries a fingerprint (each workout and its entries array, by identity, plus lengths) checked on every
+// lookup. shortcut: an in-place edit deeper than entries (a set inside the same entry) is not seen.
+const bestMaps = new WeakMap<object, { fp: unknown[]; m: Map<string, number> }>()
+const fingerprint = (ws: any[]) => ws.flatMap(w => [w, w?.entries, w?.entries?.length])
 export function bestWeightFor(S: State, exId: string, as?: string | null): number {
   if (!as && Array.isArray(S.workouts)) {
-    let m = bestMaps.get(S.workouts)
-    if (!m) {
-      m = new Map()
+    const fp = fingerprint(S.workouts)
+    let c = bestMaps.get(S.workouts)
+    if (!c || c.fp.length !== fp.length || c.fp.some((x, k) => x !== fp[k])) {
+      const m = new Map<string, number>()
       for (const w of S.workouts) for (const e of w?.entries || []) {
         if (!e || typeof e.id !== 'string') continue
         const eb = bestWeightForEntry(e)
         const cur = m.get(e.id) || 0
         if (eb > 0) m.set(e.id, cur > 0 ? betterWeight(e.id, cur, eb) : eb)
       }
-      bestMaps.set(S.workouts, m)
+      c = { fp, m }
+      bestMaps.set(S.workouts, c)
     }
-    return m.get(exId) || 0
+    return c.m.get(exId) || 0
   }
   // `as`: the meaning of a dumbbell weight to compare in (lib/dumbbells.js) — the session's own
   // when a set is judged as a record — so a past "40 total" is the 20 each it was. Without one,
