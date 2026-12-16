@@ -322,7 +322,7 @@ function labelsFor (G) {
 export function buildLiveActivity (S, timer = null, hold = {}, ctx = {}) {
   const A = S && S.active
   if (!A || !Array.isArray(A.entries) || !A.entries.length || A.editingWorkoutId) return null
-  const next = upcomingSets(S)
+  let next = upcomingSets(S)
   let done = 0, total = 0
   for (const e of A.entries) for (const s of e?.sets || []) { total++; if (s?.done) done++ }
   // A circuit's clock (lib/circuit.js circuitClock) stands in for the rest and the hold it
@@ -334,6 +334,10 @@ export function buildLiveActivity (S, timer = null, hold = {}, ctx = {}) {
   const ci = !cc && hold && hold.countIn
   const wk = cc ? (cc.kind === 'hold' ? cc : null) : !ci && hold && hold.work ? hold.work : null
   const clock = ci || wk
+  // The set being held leads, not the first open one: a hold on a per-side row's right side while
+  // the left is open must show its own target, with its own countdown (#2085).
+  const own = clock && clock.owner && next.findIndex(x => x.entryIdx === clock.owner.idx && x.setIdx === clock.owner.i)
+  if (own > 0) next = [next[own], ...next.slice(0, own), ...next.slice(own + 1)]
   const auto = !!(ci || (wk && wk.auto) || (timer && !timer.ready && hold && hold.autoNext))
   const pair = accentPair(accentValue(S))
   let needs = null

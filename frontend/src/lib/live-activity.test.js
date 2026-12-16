@@ -131,6 +131,17 @@ describe('timed holds that run themselves on the Lock Screen', () => {
     expect(L.buildLiveActivity(S(A), null, { work: { endsAt: 40_000, total: 30, left: 30, auto: true } }).state).toMatchObject({ holdEndsAt: 40_000, holdKind: 'hold', auto: true })
     expect(L.buildLiveActivity(S(A), null, { work: { endsAt: 0, total: 30, left: 12, paused: true, auto: true } }).state).toMatchObject({ holdEndsAt: null, holdLeft: 12 })
   })
+  it('shows the target of the side being held, not the open side before it (#2085)', () => {
+    const side = (sec, o) => ({ sec, done: false, ...o })
+    const T = { id: 'w1', cur: 0, entries: [{ id: '0025', target: { mode: 'time' }, sets: [side(16, { side: 'L' }), side(32, { side: 'R' })] }] }
+    const hold = { work: { endsAt: 40_000, total: 32, left: 32, owner: { idx: 0, i: 1, id: '0025' } } }
+    const st = L.buildLiveActivity(S(T), null, hold).state
+    expect(st.holdTotal).toBe(32)
+    expect(st.cur).toMatchObject({ setIdx: 1 })
+    expect(st.cur.target).toBe(L.buildLiveActivity(S({ ...T, entries: [{ ...T.entries[0], sets: [side(32, { side: 'R' })] }] })).state.cur.target)
+    expect(st.ahead[0]).toMatchObject({ setIdx: 0 })
+    expect(L.buildLiveActivity(S(T)).state.cur).toMatchObject({ setIdx: 0 })
+  })
   it('shows a hold started by hand without the chain, and the rest before an auto hold as part of it', () => {
     expect(L.buildLiveActivity(S(A), null, { work: { endsAt: 40_000, total: 30, left: 30 } }).state).toMatchObject({ holdKind: 'hold', auto: false })
     expect(L.buildLiveActivity(S(A), { endsAt: 5000, total: 90, left: 40 }, { autoNext: true }).state).toMatchObject({ restEndsAt: 5000, holdEndsAt: null, auto: true })
