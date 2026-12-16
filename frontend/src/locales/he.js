@@ -6187,16 +6187,4 @@ export default {
   "Pick a starter plan": "בחר תוכנית התחלה",
   "Strong, Hevy, Lyfta and more": "Strong,‏ Hevy,‏ Lyfta ועוד",
   "I’ll build my own": "אבנה בעצמי",
-  // --- First-run setup ---
-  "Units and week": "יחידות ושבוע",
-  "Where do you train?": "איפה אתה מתאמן?",
-  "Commercial gym": "חדר כושר מסחרי",
-  "Home gym": "חדר כושר ביתי",
-  "Bodyweight only": "משקל גוף בלבד",
-  "Barbell": "מוט",
-  "Pull-up bar": "מתח",
-  "Start training": "התחל להתאמן",
-  "Pick a starter plan": "בחר תוכנית התחלה",
-  "Strong, Hevy, Lyfta and more": "Strong,‏ Hevy,‏ Lyfta ועוד",
-  "I’ll build my own": "אבנה בעצמי",
 }

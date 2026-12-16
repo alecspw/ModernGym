@@ -6283,16 +6283,4 @@ export default {
   "Pick a starter plan": "Válassz kezdő tervet",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta és más",
   "I’ll build my own": "Magam építem fel",
-  // --- First-run setup ---
-  "Units and week": "Mértékegységek és hét",
-  "Where do you train?": "Hol edzel?",
-  "Commercial gym": "Kereskedelmi edzőterem",
-  "Home gym": "Otthoni edzőterem",
-  "Bodyweight only": "Csak testsúly",
-  "Barbell": "Rúd",
-  "Pull-up bar": "Húzódzkodórúd",
-  "Start training": "Edzés indítása",
-  "Pick a starter plan": "Válassz kezdő tervet",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta és más",
-  "I’ll build my own": "Magam építem fel",
 }

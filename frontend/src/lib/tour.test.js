@@ -91,6 +91,10 @@ describe('steps', () => {
 })
 
 describe('the record on this device', () => {
+  it('stays quiet after Skip in the first-run setup', () => {
+    expect(shouldOffer(readTour(), { ...fresh, firstRunDone: 'skip' })).toBe(false)
+    expect(shouldOffer(readTour(), { ...fresh, firstRunDone: true })).toBe(true)
+  })
   it('asks once, on a first setup only', () => {
     expect(shouldOffer(readTour(), fresh)).toBe(true)
     markOffered()

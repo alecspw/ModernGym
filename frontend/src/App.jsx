@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { DEMO } from './lib/demo.js'
-import { firstRunDue } from './components/FirstRun/due.js'
 import { useDailyWebdav } from './lib/use-daily-webdav.js'
 import { offlineBuild } from './lib/build-caps.js'
 import { hideBoot } from './lib/boot.js'
@@ -117,8 +116,6 @@ const SettingsRoute = lazyView(() => import('./views/Settings.jsx').then(m => ({
 // The app tour's overlay (components/Tour.jsx): fetched when it opens, never before.
 const loadTour = () => import('./components/Tour.jsx')
 const Tour = lazy(loadTour)
-// First-run setup (components/FirstRun): once, on an empty profile.
-const FirstRun = lazy(() => import('./components/FirstRun/FirstRun.jsx'))
 let viewsPrefetched = false
 const prefetchViews = () => {
   if (viewsPrefetched) return
@@ -468,7 +465,6 @@ function Shell() {
       <Toast />
       <TimerFlash />
       {tour && authed && <Suspense fallback={null}><Tour /></Suspense>}
-      {setupDone && !DEMO && firstRunDue(S) && <Suspense fallback={null}><FirstRun /></Suspense>}
       {/* Your year in openGym (components/WrappedEntry.jsx): nothing loaded until it is opened. */}
       {authed && isOn(S, 'motivation') && <WrappedLayer ready={setupDone} />}
     </>

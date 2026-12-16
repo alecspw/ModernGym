@@ -304,7 +304,7 @@ function Question({ kind, at }) {
   return <div className="tour tour-ask">
     <div className="tour-block tour-dim" />
     <div className="tour-card tour-center" ref={cardRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-b">
-      {!resume && <>
+      {!resume && !S.firstRunDone && <>
         <h2 id="tour-m">{t('How much app do you want?')}</h2>
         <div className="tour-list tour-presets" role="radiogroup" aria-labelledby="tour-m">
           {PRESETS.map(p => <button key={p.id} type="button" role="radio" aria-checked={preset === p.id} className="tour-tut tour-pick" data-preset={p.id} onClick={() => pick(p.id)}>

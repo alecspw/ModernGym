@@ -6273,16 +6273,4 @@ export default {
   "Pick a starter plan": "選擇入門計畫",
   "Strong, Hevy, Lyfta and more": "Strong、Hevy、Lyfta 等",
   "I’ll build my own": "我自己建立",
-  // --- First-run setup ---
-  "Units and week": "單位與週",
-  "Where do you train?": "你在哪裡訓練？",
-  "Commercial gym": "商業健身房",
-  "Home gym": "居家健身房",
-  "Bodyweight only": "僅徒手訓練",
-  "Barbell": "槓鈴",
-  "Pull-up bar": "單槓",
-  "Start training": "開始訓練",
-  "Pick a starter plan": "選擇入門計畫",
-  "Strong, Hevy, Lyfta and more": "Strong、Hevy、Lyfta 等",
-  "I’ll build my own": "我自己建立",
 }

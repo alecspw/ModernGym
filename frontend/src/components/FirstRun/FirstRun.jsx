@@ -21,7 +21,8 @@ const KIT_NAME = () => ({
   'pull-up bar': t('Pull-up bar'), 'resistance band': t('Bands'),
 })
 
-const finish = () => useStore.getState().update(s => { s.firstRunDone = true })
+// 'skip' lets the tour offer stay quiet; true (finished or import) still gets the 1-minute tour question.
+const finish = (v = true) => useStore.getState().update(s => { s.firstRunDone = v })
 
 export default function FirstRun() {
   const nav = useNavigate()
@@ -48,7 +49,7 @@ export default function FirstRun() {
     if (step === 1 && !profile.current) profile.current = saveWhere()
     setStep(step + 1)
   }
-  const done = () => { finish(); nav('/home') }
+  const done = (v = true) => { finish(v); nav('/home') }
   const choosePlan = id => { loadStarterPlan(id, profile.current); setStep(3) }
   const importOther = () => {
     finish()
@@ -64,7 +65,7 @@ export default function FirstRun() {
     <div className="fr-card">
       <div className="fr-top">
         <span className="fr-step">{t('Step {0} of {1}', step + 1, 4)}</span>
-        <button type="button" className="fr-btn" onClick={done}>{t('Skip')}</button>
+        <button type="button" className="fr-btn" onClick={() => done('skip')}>{t('Skip')}</button>
       </div>
       {step === 0 && <>
         <h2 id="fr-h" ref={headRef} tabIndex={-1}>{t('Units and week')}</h2>
@@ -111,7 +112,7 @@ export default function FirstRun() {
       <div className="fr-top fr-nav">
         {back}
         {step < 2 && <button type="button" className="fr-btn fr-go" onClick={next}>{t('Next')}</button>}
-        {step === 3 && <button type="button" className="fr-btn fr-go" onClick={done}>{t('Start training')}</button>}
+        {step === 3 && <button type="button" className="fr-btn fr-go" onClick={() => done()}>{t('Start training')}</button>}
       </div>
     </div>
   </div>

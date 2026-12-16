@@ -6220,16 +6220,4 @@ export default {
   "Pick a starter plan": "Vælg en startplan",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta og flere",
   "I’ll build my own": "Jeg bygger selv",
-  // --- First-run setup ---
-  "Units and week": "Enheder og uge",
-  "Where do you train?": "Hvor træner du?",
-  "Commercial gym": "Fitnesscenter",
-  "Home gym": "Hjemmetræning",
-  "Bodyweight only": "Kun kropsvægt",
-  "Barbell": "Stang",
-  "Pull-up bar": "Chinsstang",
-  "Start training": "Start træning",
-  "Pick a starter plan": "Vælg en startplan",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta og flere",
-  "I’ll build my own": "Jeg bygger selv",
 }

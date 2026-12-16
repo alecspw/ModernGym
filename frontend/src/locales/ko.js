@@ -6280,16 +6280,4 @@ export default {
   "Pick a starter plan": "시작 플랜 선택",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta 등",
   "I’ll build my own": "직접 만들게요",
-  // --- First-run setup ---
-  "Units and week": "단위와 주",
-  "Where do you train?": "어디서 운동하나요?",
-  "Commercial gym": "일반 헬스장",
-  "Home gym": "홈짐",
-  "Bodyweight only": "맨몸만",
-  "Barbell": "바벨",
-  "Pull-up bar": "풀업 바",
-  "Start training": "운동 시작",
-  "Pick a starter plan": "시작 플랜 선택",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta 등",
-  "I’ll build my own": "직접 만들게요",
 }

@@ -6276,16 +6276,4 @@ export default {
   "Pick a starter plan": "Pasirink pradinį planą",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ir kiti",
   "I’ll build my own": "Susikursiu pats",
-  // --- First-run setup ---
-  "Units and week": "Vienetai ir savaitė",
-  "Where do you train?": "Kur treniruojiesi?",
-  "Commercial gym": "Komercinė sporto salė",
-  "Home gym": "Namų sporto salė",
-  "Bodyweight only": "Tik kūno svoris",
-  "Barbell": "Štanga",
-  "Pull-up bar": "Prisitraukimų skersinis",
-  "Start training": "Pradėti treniruotę",
-  "Pick a starter plan": "Pasirink pradinį planą",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ir kiti",
-  "I’ll build my own": "Susikursiu pats",
 }

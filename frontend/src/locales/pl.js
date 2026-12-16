@@ -6280,16 +6280,4 @@ export default {
   "Pick a starter plan": "Wybierz plan startowy",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta i inne",
   "I’ll build my own": "Ułożę własny",
-  // --- First-run setup ---
-  "Units and week": "Jednostki i tydzień",
-  "Where do you train?": "Gdzie trenujesz?",
-  "Commercial gym": "Komercyjna siłownia",
-  "Home gym": "Siłownia domowa",
-  "Bodyweight only": "Tylko masa ciała",
-  "Barbell": "Sztanga",
-  "Pull-up bar": "Drążek do podciągania",
-  "Start training": "Zacznij trening",
-  "Pick a starter plan": "Wybierz plan startowy",
-  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta i inne",
-  "I’ll build my own": "Ułożę własny",
 }

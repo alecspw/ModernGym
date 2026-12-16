@@ -123,6 +123,13 @@ describe('the first-run question', () => {
     expect(tourState()).toBe(null)
     expect(card()).toBe(null)
   })
+  it('leaves the preset question out once the first-run setup has asked it', async () => {
+    useStore.setState(st => ({ S: { ...st.S, firstRunDone: true } }))
+    await act(async () => { openTour({ kind: 'offer' }) })
+    await render()
+    expect(card().textContent).toContain('Want a 1-minute tour?')
+    expect(card().querySelector('[role="radio"]')).toBe(null)
+  })
   it('also asks how much app this profile wants (Settings → Modules): Everything until a tap, a tap applies it', async () => {
     useStore.setState(st => ({ S: { ...st.S, modules: undefined } }))
     await act(async () => { openTour({ kind: 'offer' }) })

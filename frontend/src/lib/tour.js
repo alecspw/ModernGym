@@ -275,7 +275,8 @@ export const tutorialDone = (flow, record = readTour()) => !!record.tutorials?.[
  * way down from the server.
  */
 export function shouldOffer(record, S, { synced = true } = {}) {
-  if (!S || record.offered || record.done || record.at) return false
+  // Skip in the first-run setup (components/FirstRun) declines the tour too.
+  if (!S || record.offered || record.done || record.at || S.firstRunDone === 'skip') return false
   return synced && !S.active && !(S.workouts || []).length
 }
 

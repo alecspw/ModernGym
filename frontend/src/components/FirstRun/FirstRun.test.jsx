@@ -56,7 +56,7 @@ describe('FirstRun', () => {
     mount()
     act(() => byText('Skip').click())
     const S = useStore.getState().S
-    expect(S.firstRunDone).toBe(true)
+    expect(S.firstRunDone).toBe('skip')
     expect(S.equipProfiles || []).toEqual([])
   })
   it('moves focus to each step heading', () => {
