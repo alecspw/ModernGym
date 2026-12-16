@@ -15,7 +15,7 @@ import { effectiveRoutineIds } from './history.ts'
 import { NUDGE_COPY, lineIndex, nudgeFor, nudgeMinute, toneOf } from './nudge.js'
 import { excusedOn } from './day-notes.js'
 import { stateJson } from './state-json.js'
-import { BACKUP_NAME, pruneList } from './auto-backup.js'
+import { BACKUP_NAME, pruneList, backupsNewestFirst } from './auto-backup.js'
 import { buildCheckinNotifications, checkinNames, reminderOf, CHECKIN_WINDOW_DAYS, CHECKIN_ID_BASE } from './checkin-reminder.js'
 
 export const MOBILE = import.meta.env.VITE_MOBILE === '1'
@@ -430,7 +430,7 @@ export async function writeAutoBackup(state) {
   // day then went without a copy, silently, while the newest file there was another install's.
   let name = null
   for (const suffix of ['', '-2', '-3', '-4', '-5', '-6', '-7', '-8', '-9']) {
-    const n = `opengym-backup-${day}${suffix}.json`
+    const n = `moderngym-backup-${day}${suffix}.json`
     try { await write(n); name = n; break } catch (e) { /* owned by another install, or the disk said no: the next name */ }
   }
   if (!name) return false   // best effort — the private mirror in Directory.Data still has the data
@@ -444,7 +444,7 @@ export async function listAutoBackups() {
   try {
     const { Filesystem, Directory } = await import('@capacitor/filesystem')
     const { files } = await Filesystem.readdir({ path: AUTO_BACKUP_DIR, directory: Directory.Documents })
-    return files.map(f => (typeof f === 'string' ? f : f?.name)).filter(n => BACKUP_NAME.test(n || '')).sort().reverse()
+    return backupsNewestFirst(files.map(f => (typeof f === 'string' ? f : f?.name)))
   } catch (e) { return [] }
 }
 
@@ -541,7 +541,7 @@ async function releaseFolder(uri) {
 async function writeToChosenFolder(state, day) {
   const folder = await backupFolder()
   if (!folder.uri) return false
-  const name = `opengym-backup-${day}.json`
+  const name = `moderngym-backup-${day}.json`
   try {
     await loadFolderPlugin()
     const { ok } = await folderPlugin.check({ uri: folder.uri })

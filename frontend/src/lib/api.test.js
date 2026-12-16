@@ -75,7 +75,7 @@ describe('api() refuses an answer that is not the server\'s', () => {
     await expect(api('/api/data')).rejects.toMatchObject({ status: 502, message: 'HTTP 502', data: {} })
   })
 
-  it('pairing with something that is not an openGym server fails instead of saving an empty pairing', async () => {
+  it('pairing with something that is not a ModernGym server fails instead of saving an empty pairing', async () => {
     const { pairRedeem } = await import('./api.js')
     vi.stubGlobal('fetch', async () => html())
     await expect(pairRedeem('https://gym.example.com', 'ABCD2345')).rejects.toMatchObject({ code: 'bad-response' })
@@ -207,6 +207,7 @@ describe('passkeyError', () => {
 // browser refuses every write, and the app used to show "cross-origin request refused".
 describe('a write refused for the wrong address', () => {
   const KEY = 'This server only takes changes made at {0}. If you opened openGym at another address, whoever runs the server can set ORIGIN and RP_ID to match it (the self-hosting guide shows how).'
+  const SHOWN = s => s.replace('openGym', 'ModernGym') // the pack key says openGym, t() shows the fork's name
   afterEach(() => { _setLangState('en', {}, null, null); vi.unstubAllGlobals() })
   const answer = (status, body) => vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })))
   it('says which address the server expects, in the UI language', async () => {
@@ -214,11 +215,11 @@ describe('a write refused for the wrong address', () => {
     answer(403, { error: 'cross-origin request refused', code: 'origin-mismatch', expected: 'http://localhost:8080' })
     const e = await api('/api/data', { method: 'PUT', body: '{}' }).catch(x => x)
     expect(e.status).toBe(403)
-    expect(e.message).toBe(de[KEY].replace('{0}', 'http://localhost:8080'))
+    expect(e.message).toBe(SHOWN(de[KEY].replace('{0}', 'http://localhost:8080')))
   })
   it('a passkey refused for the same reason says the same', () => {
     const e = Object.assign(new Error('Unexpected authentication response origin ...'), { status: 400, data: { code: 'origin-mismatch', expected: 'https://gym.example.com' } })
-    expect(passkeyError(e, 'x')).toBe(KEY.replace('{0}', 'https://gym.example.com'))
+    expect(passkeyError(e, 'x')).toBe(SHOWN(KEY.replace('{0}', 'https://gym.example.com')))
   })
   it('any other refusal keeps the server\'s words', async () => {
     answer(403, { error: 'forbidden' })

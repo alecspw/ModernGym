@@ -1,6 +1,6 @@
 {
-  "name": "openGym",
-  "short_name": "openGym",
+  "name": "ModernGym",
+  "short_name": "ModernGym",
   "description": "Personal gym & body weight tracker",
   "start_url": "./",
   "scope": "./",

@@ -16,6 +16,7 @@ export const LANGS: Record<string, string> = {
 import { INSTR_LANGS, EXERCISE_NAME_LANGS } from './catalogue-langs.js'
 // Other names an exercise may be shown by (#903).
 import { shownNameOf } from './exercise-aliases.js'
+import { BRAND } from './brand.js'
 export { INSTR_LANGS, EXERCISE_NAME_LANGS }
 // Languages rendered right-to-left; i18n.js setLang applies the direction from this.
 export const RTL_LANGS: Set<string> = new Set(['ar', 'fa', 'he'])
@@ -83,6 +84,10 @@ export const dateLocale = (): string => DATE_LOCALES[lang] || 'en-GB'
 export const getVersion = (): number => version
 
 // Translate a source string; {0},{1}… are replaced with args (also on the English fallback).
+// The locale packs still say "openGym"; the user sees the fork's name. Applied to the looked-up
+// string only (a Documents/openGym folder keeps its real name), before {n} substitution, so arguments and user content are never rewritten.
+const brandize = (s: string): string => s?.includes?.('openGym') ? s.replaceAll('an openGym', 'a ' + BRAND).replace(/(?<!Documents\/)openGym/g, BRAND) : s
+
 export function t(s: string, ...args: unknown[]): string {
   let v: string | PluralForms = dict[s] || s
   // A plural key (an object of forms, read by tn()) reached through plain t() — a call site
@@ -91,6 +96,7 @@ export function t(s: string, ...args: unknown[]): string {
     const forms = v
     v = (typeof args[0] === 'number' && forms[pluralCategory(args[0])]) || forms.other || forms.many || forms.one || s
   }
+  v = brandize(v)
   for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i] as string)
   return v
 }
@@ -126,7 +132,7 @@ export function tn(one: string, other: string, n: number, ...rest: unknown[]): s
   if (forms && typeof forms === 'object') {
     const form = forms[pluralCategory(n)] || forms.other || forms.many || forms.one
     if (form) {
-      let v = form
+      let v = brandize(form)
       const args = [n, ...rest]
       for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i] as string)
       return v
@@ -149,6 +155,7 @@ export function tnf(one: string, other: string, n: number, shown: unknown, ...re
     const fromOne = typeof single === 'string' ? single : single && typeof single === 'object' ? (single.one || single.other) : null
     v = (n === 1 ? fromOne : (typeof forms === 'string' ? forms : null)) || (n === 1 ? one : other)
   }
+  v = brandize(v)
   const args = [shown, ...rest]
   for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i] as string)
   return v

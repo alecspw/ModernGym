@@ -1,4 +1,5 @@
 import { getLang } from './i18n-core.ts'
+import { BRAND } from './brand.js'
 import it from '../admin-locales/it.js'
 import zh from '../admin-locales/zh.ts'
 
@@ -11,7 +12,7 @@ export const adminHasPack = lang => !!PACKS[lang]
 
 export function adminT(source, ...args) {
   const pack = PACKS[getLang()]
-  let value = (pack && pack[source]) || source
+  let value = ((pack && pack[source]) || source).replaceAll('an openGym', 'a ' + BRAND).replaceAll('openGym', BRAND)
   for (let i = 0; i < args.length; i++) value = value.replaceAll('{' + i + '}', () => String(args[i]))
   return value
 }

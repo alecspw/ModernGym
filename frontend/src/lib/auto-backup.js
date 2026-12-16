@@ -6,7 +6,7 @@ const DAY = 86400000
 const EVERY_MS = { daily: DAY, weekly: 7 * DAY, monthly: 30 * DAY }
 
 // Same prefix as the manual export (Settings): the importer reads the content, not the name.
-export const BACKUP_NAME = /^opengym-backup-\d{4}-\d{2}-\d{2}(-[2-9])?\.json$/
+export const BACKUP_NAME = /^(?:opengym|moderngym)-backup-\d{4}-\d{2}-\d{2}(-[2-9])?\.json$/
 
 export const backupEvery = S => (BACKUP_INTERVALS.includes(S?.backupEvery) ? S.backupEvery : DEFAULT_BACKUP_EVERY)
 
@@ -22,10 +22,15 @@ export function backupDue(S, now = Date.now(), last = null) {
 const pad = n => String(n).padStart(2, '0')
 export function backupName(now = new Date()) {
   const d = new Date(now)
-  return `opengym-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`
+  return `moderngym-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`
 }
+
+/** Our dated copies, newest first. Both the old opengym- and the new moderngym- prefix are read; the
+ *  date (and a same-day suffix) decides the order, not the prefix. */
+export const backupsNewestFirst = names =>
+  names.filter(n => BACKUP_NAME.test(n || '')).sort((a, b) => b.slice(b.indexOf('-backup-')).localeCompare(a.slice(a.indexOf('-backup-')), 'en'))
 
 /** The names to delete: ours beyond the newest `keep` (dates sort as text); anything else stays. */
 export function pruneList(names, keep = 8) {
-  return names.filter(n => BACKUP_NAME.test(n || '')).sort().reverse().slice(keep)
+  return backupsNewestFirst(names).slice(keep)
 }

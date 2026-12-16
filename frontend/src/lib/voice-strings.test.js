@@ -48,7 +48,7 @@ describe('VoiceIntents.swift and its strings', () => {
         expect(phrases, `${lang} ${key}`).toContain(`"${app(key)}" = "${app(t[lang])}";`)
       }
       const words = lproj(lang, 'Localizable.strings')
-      for (const [key, t] of Object.entries(STRINGS)) expect(words, `${lang} ${key}`).toContain(`"${key}" = "${t[lang]}";`)
+      for (const [key, t] of Object.entries(STRINGS)) expect(words, `${lang} ${key}`).toContain(`"${key}" = "${t[lang].replaceAll('openGym', 'ModernGym')}";`)
     }
   })
 })
