@@ -72,8 +72,10 @@ The full list is in [docs/MODERNGYM.md](docs/MODERNGYM.md).
 
 ### Coming next
 
-- Smarter swaps when a machine is busy.
-- The 3D figure on the Apple Watch, and more speed work.
+- Machine settings per exercise (seat, pin, handle), saved per gym.
+- Treadmill segments on the lock screen, and readiness and plateau widgets.
+- A short warm-up before each workout, and a coach that knows your readiness, plateaus and runs.
+- More speed work.
 
 ### Status
 
