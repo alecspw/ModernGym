@@ -364,4 +364,14 @@ describe('a circuit on the watches', () => {
     expect(watchClockLive(done, { ...runFor(S, T), ended: true })).toBe(false)
     expect(watchClockLive({ ...S, active: null }, null)).toBe(false)
   })
+
+  it('a treadmill run goes to the watches as intervals, which every watch knows', () => {
+    const S = saturday()
+    const bike = S.active.entries.findIndex(e => e.target?.sgCircuit)
+    const cfg = { mode: 'segments', segs: [{ k: 'run', sec: 60, speed: 9, incline: 1 }, { k: 'walk', sec: null, speed: 5, incline: 0 }] }
+    S.active.entries[bike].target.sgCircuit = cfg
+    const run = tickRun(startRun({ wid: S.active.id, unit: [bike], cfg, stations: [{ idx: bike, id: '3893', mode: 'cardio' }] }, T), T + 10_000).run
+    expect(watchCircuit(run, S.active, T + 10_000)).toMatchObject({ k: 'work', mode: 'intervals', sec: 60, r: 1 })
+    expect(watchClocks(S.active).find(c => c.at.includes(bike))).toMatchObject({ mode: 'intervals', title: 'Treadmill run' })
+  })
 })

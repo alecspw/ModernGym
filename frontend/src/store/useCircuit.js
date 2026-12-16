@@ -12,9 +12,12 @@ import { useStore } from './useStore.js'
 import { useUI } from './useUI.js'
 import {
   startRun, tickRun, doneStep, skipStep, pauseRun, resumeRun, stopRun, runStep, stepEndsAt, leftOf,
-  logStation, trimUnlogged, runResult, circuitOf, stationsOf, lockCues, programAdvance, stationNow,
+  logStation, trimUnlogged, runResult, circuitOf, stationsOf, lockCues, programAdvance, stationNow, adjustSeg,
 } from '../lib/circuit.js'
-import { cueWords } from '../lib/circuit-copy.js'
+import { cueWords, segLine } from '../lib/circuit-copy.js'
+import { cueCrossed } from '../lib/countdown-cues.ts'
+import { cueTone, sayCount } from '../lib/cue-tone.js'
+import { speedUnitOf } from '../lib/speed.js'
 import { supersetMeta } from '../lib/superset-meta.js'
 import { modeOf, supersetUnits } from '../lib/history.ts'
 import { EXIDX } from '../lib/exercises.ts'
@@ -44,6 +47,27 @@ const visible = () => typeof document === 'undefined' || document.visibilityStat
 
 let timer = null
 let lastBeep = null
+// The last whole second the countdown cues of a treadmill block saw, per step.
+let cueSeen = { key: null, left: null }
+
+// A timed block and its count-in: a pip at 10 and 5 s left, then 3, 2, 1 (lib/countdown-cues.ts), the
+// phone's own tone so music is turned down for it, not stopped (lib/cue-tone.js). A tick that skips
+// seconds still gives each cue once.
+function cuesOfSegment(run, now) {
+  const step = runStep(run)
+  if (!step || step.sec == null) return
+  const left = leftOf(run, now)
+  const key = run.i + ':' + run.at
+  const prev = cueSeen.key === key ? cueSeen.left : left + 1
+  cueSeen = { key, left }
+  if (!visible()) return
+  const st = S()
+  for (const c of cueCrossed(prev, left, step.sec)) {
+    if (c === 'end') continue
+    cueTone(st)
+    if (st?.spokenCues === true) sayCount(c === 'ten' ? 10 : c === 'five' ? 5 : c, st)
+  }
+}
 
 /** The group around entry `idx` of the running workout: { unit, sg, cfg, roundRest }, or null. */
 export function circuitUnitAt(active, idx) {
@@ -53,6 +77,12 @@ export function circuitUnitAt(active, idx) {
   const cfg = circuitOf(active.entries, unit, { onTarget: true })
   if (!cfg) return null
   return { unit, sg: active.entries[unit[0]]?.sg || null, cfg, roundRest: supersetMeta(active.entries, unit, { onTarget: true }).rest }
+}
+
+// What is said at a step: a treadmill block says its numbers ("Walk, 5 km/h, 2%"), in the profile's unit.
+const words = {
+  ...cueWords,
+  work: (nm, step) => (step?.segK ? segLine(step, speedUnitOf(S())) : cueWords.work(nm, step)),
 }
 
 function say(text, opts) {
@@ -72,7 +102,7 @@ function writeEvents(run, events) {
     for (const e of work) {
       const st = run.stations[e.m]
       if (!st) continue
-      logStation(A.entries, st, e.r, { reps: e.reps, w: e.w ?? st.w, sec: e.sec, at: e.to })
+      logStation(A.entries, st, e.r, { reps: e.reps, w: e.w ?? st.w, sec: e.sec, at: e.to, speed: e.speed, incline: e.incline })
     }
     // The station on now is the current exercise, so the watch and the Lock Screen show it.
     const now = runStep(run)
@@ -87,8 +117,9 @@ function feedback(run, events, now) {
   for (const e of events) {
     if (now - (e.at ?? e.to ?? now) > FRESH_MS) continue
     if (e.type === 'step') {
+      if (e.adjust) continue
       const nm = nameOf(run.stations[e.step.m]?.id)
-      if (e.step.k === 'work') { beep(snd, 1320, 0.32); vibrate([60, 40, 60]); say(cueWords.work(nm, e.step), { queue: false }) }
+      if (e.step.k === 'work') { beep(snd, 1320, 0.32); vibrate([60, 40, 60]); say(words.work(nm, e.step), { queue: false }) }
       else if (e.step.k === 'rest') { beep(snd, 660, 0.25); vibrate(40); say(cueWords.rest(nm, e.step), { queue: false }) }
     } else if (e.type === 'end') {
       chime(snd, 'chime'); vibrate([120, 60, 120, 60, 200]); say(cueWords.end(), { queue: false })
@@ -101,7 +132,7 @@ function feedback(run, events, now) {
 // The boundaries ahead, for a phone that is about to sleep (the native alarm rings them).
 function bookLock(run) {
   if (!MOBILE || useStore.getState().tourSandbox) return
-  const plan = lockCues(run, cueWords, nameOf)
+  const plan = lockCues(run, words, nameOf)
   if (!plan) { disarmRestAlert(); return }
   const st = S() || {}
   armRestAlert(plan.at, { title: plan.title, cues: plan.cues, countdown: false, totalSec: Math.max(1, Math.round((plan.at - Date.now()) / 1000)),
@@ -182,9 +213,10 @@ export const useCircuit = create((set, get) => ({
     const run = get().run
     if (!run || run.ended || run.paused != null) return
     // 3, 2, 1 before a fixed step ends: short beeps (and the numbers, with the voice on).
+    if (run.cfg.mode === 'segments') cuesOfSegment(run, now)
     const left = leftOf(run, now)
     const end = stepEndsAt(run) ?? run.capEndsAt
-    if (end != null && left != null && left <= 3 && left >= 1 && visible() && lastBeep !== `${end}:${left}`) {
+    if (run.cfg.mode !== 'segments' && end != null && left != null && left <= 3 && left >= 1 && visible() && lastBeep !== `${end}:${left}`) {
       lastBeep = `${end}:${left}`
       beep(sound(), 880, 0.12)
       if (runStep(run)?.sec >= 10 || run.capEndsAt) say(String(left), { queue: false })
@@ -219,6 +251,8 @@ export const useCircuit = create((set, get) => ({
     bookLock(next)
     get().loop()
   },
+  /** Speed (km/h) and/or incline (%) of the treadmill block that runs now (lib/circuit.js adjustSeg). */
+  adjustSeg(patch) { const run = get().run; if (run) get().apply(adjustSeg(run, patch, Date.now())) },
   stop() { const run = get().run; if (run && !run.ended) get().apply(stopRun(run, Date.now())) },
 
   /** Reps or weight changed on the player, for this station's rounds from now on. */

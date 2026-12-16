@@ -6291,4 +6291,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "غير مستخدم على شاشة هاتف. الهاتف القابل للطي يتحول عند فتحه.",
   "Not in use here: this window is too narrow.": "غير مستخدم هنا: هذه النافذة ضيقة جدًا.",
   "In use on this screen.": "مستخدم على هذه الشاشة.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "الجري على جهاز المشي",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "كتل من الجري والمشي، لكل منها سرعتها وانحدارها. غيّرها كما تشاء أثناء التمرين.",
+  "Cool-down": "التهدئة",
+  "Segment {0} of {1}": "المقطع {0} من {1}",
+  "Just run": "اجرِ فقط",
+  "Add segment": "إضافة مقطع",
+  "Easy run": "جري خفيف",
+  "Run and walk": "جري ومشي",
+  "Hill intervals": "فترات المرتفعات",
+  "Next segment": "المقطع التالي",
+  "Less incline": "انحدار أقل",
+  "More incline": "انحدار أكثر",
 }

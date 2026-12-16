@@ -6143,4 +6143,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "לא בשימוש במסך של טלפון. טלפון מתקפל עובר כשפותחים אותו.",
   "Not in use here: this window is too narrow.": "לא בשימוש כאן: החלון צר מדי.",
   "In use on this screen.": "בשימוש במסך הזה.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "ריצה על הליכון",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "בלוקים של ריצה והליכה, לכל אחד מהירות ושיפוע משלו. אפשר לשנות אותם תוך כדי.",
+  "Cool-down": "הרגעה",
+  "Segment {0} of {1}": "קטע {0} מתוך {1}",
+  "Just run": "רק לרוץ",
+  "Add segment": "הוספת קטע",
+  "Easy run": "ריצה קלה",
+  "Run and walk": "ריצה והליכה",
+  "Hill intervals": "אינטרוולים בעלייה",
+  "Next segment": "הקטע הבא",
+  "Less incline": "פחות שיפוע",
+  "More incline": "יותר שיפוע",
 }

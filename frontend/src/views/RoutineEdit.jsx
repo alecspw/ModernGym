@@ -516,7 +516,7 @@ export default function RoutineEdit() {
     if (v === routineType) return
     if (v === 'regular') { edit(ex => { restoreRegular(ex); cleanupSg(ex) }); return }
     // A run/walk program with nothing in it yet starts with a run.
-    if (!r.ex.length && v === 'runwalk') edit(ex => { ex.push({ id: '0685', ...pickedExerciseConfig('0685', undefined, useStore.getState().S) }) })
+    if (!r.ex.length && (v === 'runwalk' || v === 'segments')) edit(ex => { ex.push({ id: '0685', ...pickedExerciseConfig('0685', undefined, useStore.getState().S) }) })
     else if (!r.ex.length) { toast(t('Add an exercise first, then pick how it runs.')); return }
     const sg = useStore.getState().S.routines.find(x => x.id === id)?.ex.find(e => e.sg)?.sg || ('sg' + uid())
     const cfg = defaultCircuit(v)
@@ -560,7 +560,7 @@ export default function RoutineEdit() {
       <RoutineFolderRow r={r} />
       {/* How the routine runs (lib/circuit.js): set by set, or on the clock as one circuit. */}
       <SelectRow icon="stopwatch" title={t('Routine type')} sheetTitle={t('Routine type')} value={routineType} onChange={pickRoutineType}
-        options={['regular', 'circuit', 'amrap', 'emom', 'intervals', 'runwalk'].map(v => ({ value: v, label: typeName(v), subtitle: t(v === 'regular' ? 'Set by set, at your own pace. Supersets welcome.' : MODE_HINT[v]) }))} />
+        options={['regular', 'circuit', 'amrap', 'emom', 'intervals', 'segments', 'runwalk'].map(v => ({ value: v, label: typeName(v), subtitle: t(v === 'regular' ? 'Set by set, at your own pace. Supersets welcome.' : MODE_HINT[v]) }))} />
       {/* Two controls that read alike and are not (issue #294). Progression picks how this
           routine's own targets move, and "No automatic progression" keeps them where they are.
           This switch decides whether the routine's workouts count at all: a deload routine's

@@ -19,6 +19,7 @@ import { modeOf, fmtMetres } from '../lib/history.ts'
 import Media, { Thumb } from './Media.jsx'
 import Icon from './Icon.jsx'
 import { Button } from './ui.jsx'
+import TreadmillLive from './TreadmillLive.jsx'
 
 const nameOf = id => (EXIDX[id] ? exerciseNameText(EXIDX[id]) : String(id ?? ''))
 
@@ -141,7 +142,7 @@ function Result({ S, run, result, close }) {
     <div className="cp-score">{resultLine(result)}</div>
     {cmp && <p className="cp-ready-s">{cmp}</p>}
     {nextLevel && <p className="cp-ready-s cp-level-up" data-level-up={nextLevel}><Icon name="figureRun" /> {t('Level {0} next time', nextLevel)}</p>}
-    {result.roundTimes.length > 1 && <ol className="cp-rounds">{result.roundTimes.map((s, r) => <li key={r}>
+    {result.roundTimes.length > 1 && result.mode !== 'segments' && <ol className="cp-rounds">{result.roundTimes.map((s, r) => <li key={r}>
       <span>{t('Round {0}', r + 1)}</span><span className="cp-num">{fmtClock(s)}</span></li>)}</ol>}
     {sugg.length > 0 && hasRoutine && <div className="cp-next">
       <h3 className="cp-next-h">{t('Next time')}</h3>
@@ -260,6 +261,11 @@ export default function CircuitPlayer() {
   return <div ref={box} className="cp-screen" role="dialog" aria-modal="true" aria-label={t('Circuit timer')} tabIndex={-1}>
     {ask && run ? <Ask S={S} run={run} m={ask.m} />
       : result && run ? <Result S={S} run={run} result={result} close={close} />
+      : run && !run.ended && run.cfg.mode === 'segments' ? <TreadmillLive S={S} run={run} top={<div className="cp-top">
+          <button type="button" className="iconbtn" aria-label={t('Close')} onClick={close}><Icon name="chevronDown" /></button>
+          <span className="cp-top-t">{roundLabel(run.cfg, runStep(run), run.stations.length)}</span>
+          <VoiceToggle />
+        </div>} />
       : run && !run.ended ? <Running S={S} run={run} close={close} />
       : <Ready S={S} close={close} />}
   </div>

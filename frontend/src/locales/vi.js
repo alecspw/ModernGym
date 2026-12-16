@@ -6202,4 +6202,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Không dùng trên màn hình điện thoại. Điện thoại gập sẽ chuyển khi bạn mở ra.",
   "Not in use here: this window is too narrow.": "Không dùng ở đây: cửa sổ này quá hẹp.",
   "In use on this screen.": "Đang dùng trên màn hình này.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Chạy trên máy chạy bộ",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Các khối chạy và đi bộ, mỗi khối có tốc độ và độ dốc riêng. Đổi bất cứ lúc nào khi đang chạy.",
+  "Cool-down": "Thả lỏng",
+  "Segment {0} of {1}": "Đoạn {0}/{1}",
+  "Just run": "Chỉ chạy",
+  "Add segment": "Thêm đoạn",
+  "Easy run": "Chạy nhẹ",
+  "Run and walk": "Chạy và đi bộ",
+  "Hill intervals": "Chạy leo dốc ngắt quãng",
+  "Next segment": "Đoạn tiếp theo",
+  "Less incline": "Giảm độ dốc",
+  "More incline": "Tăng độ dốc",
 };

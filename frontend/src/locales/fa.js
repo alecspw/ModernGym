@@ -6202,4 +6202,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "روی صفحهٔ گوشی فعال نیست. گوشی تاشو با باز کردنش عوض می‌شود.",
   "Not in use here: this window is too narrow.": "اینجا فعال نیست: این پنجره خیلی باریک است.",
   "In use on this screen.": "روی این صفحه فعال است.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "دویدن روی تردمیل",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "بلوک‌هایی از دویدن و راه رفتن، هر کدام با سرعت و شیب خودش. در حین تمرین عوضشان کنید.",
+  "Cool-down": "سردکردن",
+  "Segment {0} of {1}": "بخش {0} از {1}",
+  "Just run": "فقط بدو",
+  "Add segment": "افزودن بخش",
+  "Easy run": "دویدن سبک",
+  "Run and walk": "دویدن و راه رفتن",
+  "Hill intervals": "تناوب‌های سربالایی",
+  "Next segment": "بخش بعدی",
+  "Less incline": "شیب کمتر",
+  "More incline": "شیب بیشتر",
 }

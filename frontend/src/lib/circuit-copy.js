@@ -2,6 +2,7 @@
 // player says out loud and what the history shows. Kept apart so the engine stays free of i18n.
 import { t, tn } from './i18n-core.ts'
 import { RUNWALK } from './circuit.js'
+import { fmtSpeed } from './speed.js'
 
 /** A clock face: 0:20, 1:00, 12:30, 1:05:00. Digits stay Western, as everywhere in the app. */
 export function fmtClock(sec) {
@@ -16,6 +17,7 @@ export const MODE_NAME = {
   amrap: 'AMRAP',
   emom: 'EMOM',
   intervals: 'Intervals',
+  segments: 'Treadmill run',
 }
 export const modeName = cfg => (cfg?.program === 'runwalk' ? t('Run/walk program') : t(MODE_NAME[cfg?.mode] || 'Superset'))
 
@@ -31,6 +33,7 @@ export function circuitPlan(cfg) {
   if (cfg.mode === 'circuit') return tn('{0} round', '{0} rounds', cfg.rounds)
   if (cfg.mode === 'amrap') return t('{0} on the clock', fmtClock(cfg.cap))
   if (cfg.mode === 'emom') return t('every {0}, {1} times', fmtClock(cfg.every), cfg.count)
+  if (cfg.mode === 'segments') return cfg.segs.some(x => x.sec == null) ? t('Just run') : t('{0} on the clock', fmtClock(cfg.segs.reduce((a, x) => a + x.sec, 0)))
   if (cfg.program === 'runwalk') return t('Level {0} of {1}', cfg.level, RUNWALK.length)
   return `${t('{0} on, {1} off', fmtClock(cfg.work), fmtClock(cfg.rest))} × ${cfg.rounds}`
 }
@@ -42,6 +45,7 @@ export const MODE_HINT = {
   amrap: 'As many rounds as you can before the clock says stop.',
   emom: 'A new interval every minute on the minute. Finish early, rest the rest.',
   intervals: 'Work, rest, repeat. Tabata is 20 on, 10 off, 8 times.',
+  segments: 'Blocks of running and walking, each at its own speed and incline. Change them as you go.',
   runwalk: 'Run a bit, walk a bit, run a little more each level. Three finished runs move you up.',
 }
 
@@ -49,7 +53,7 @@ export const MODE_HINT = {
 export function resultLine(res) {
   if (!res) return ''
   if (res.mode === 'amrap') return t('{0} rounds + {1} reps', res.rounds, res.extra)
-  if (res.mode === 'emom' || res.mode === 'intervals') return `${modeName(res.cfg || res)} · ${fmtClock(res.sec)}`
+  if (['emom', 'intervals', 'segments'].includes(res.mode)) return `${modeName(res.cfg || res)} · ${fmtClock(res.sec)}`
   return `${tn('{0} round', '{0} rounds', res.rounds)} · ${fmtClock(res.sec)}`
 }
 
@@ -71,8 +75,15 @@ export function roundLabel(cfg, step, stations) {
     return t('Interval {0} of {1}', Math.min(i, cfg.count), cfg.count)
   }
   if (cfg.mode === 'amrap') return t('Round {0}', step.r + 1)
+  if (cfg.mode === 'segments') return t('Segment {0} of {1}', step.r + 1, cfg.segs.length)
   return t('Round {0} of {1}', Math.min(step.r + 1, cfg.rounds), cfg.rounds)
 }
+
+/** A treadmill block's name: Warm-up, Run, Walk, Cool-down. */
+export const segName = k => (k === 'warm' ? t('Warm-up') : k === 'walk' ? t('Walk') : k === 'cool' ? t('Cool-down') : t('Run'))
+
+/** What is said when a block begins: "Walk, 5 km/h, 2%" (the speed in the profile's unit, `unit` 'kmh' | 'mph'). */
+export const segLine = (step, unit) => `${segName(step.segK)}, ${fmtSpeed(step.speed, unit)}${step.incline > 0 ? `, ${step.incline}%` : ''}`
 
 /** What the voice and the lock screen say when a step begins. */
 export const cueWords = {

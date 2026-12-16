@@ -6247,4 +6247,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "ไม่ได้ใช้บนหน้าจอโทรศัพท์ โทรศัพท์พับได้จะเปลี่ยนเมื่อกางออก",
   "Not in use here: this window is too narrow.": "ไม่ได้ใช้ที่นี่: หน้าต่างนี้แคบเกินไป",
   "In use on this screen.": "กำลังใช้บนหน้าจอนี้",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "วิ่งบนลู่วิ่ง",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "บล็อกการวิ่งและเดิน แต่ละบล็อกมีความเร็วและความชันของตัวเอง ปรับได้ระหว่างทาง",
+  "Cool-down": "คูลดาวน์",
+  "Segment {0} of {1}": "ช่วงที่ {0} จาก {1}",
+  "Just run": "วิ่งเฉย ๆ",
+  "Add segment": "เพิ่มช่วง",
+  "Easy run": "วิ่งเบา ๆ",
+  "Run and walk": "วิ่งและเดิน",
+  "Hill intervals": "อินเทอร์วัลขึ้นเนิน",
+  "Next segment": "ช่วงถัดไป",
+  "Less incline": "ความชันน้อยลง",
+  "More incline": "ความชันมากขึ้น",
 }

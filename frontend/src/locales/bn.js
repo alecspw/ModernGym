@@ -6315,4 +6315,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "ফোনের স্ক্রিনে চালু নেই। ফোল্ডিং ফোন খুললে বদলে যায়।",
   "Not in use here: this window is too narrow.": "এখানে চালু নেই: এই উইন্ডোটা খুব সরু।",
   "In use on this screen.": "এই স্ক্রিনে চালু আছে।",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "ট্রেডমিলে দৌড়",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "দৌড় ও হাঁটার ব্লক, প্রতিটির নিজস্ব গতি ও ঢাল। চলার পথে বদলাতে পারবেন।",
+  "Cool-down": "কুল-ডাউন",
+  "Segment {0} of {1}": "সেগমেন্ট {1}-এর {0}",
+  "Just run": "শুধু দৌড়ান",
+  "Add segment": "সেগমেন্ট যোগ করুন",
+  "Easy run": "হালকা দৌড়",
+  "Run and walk": "দৌড় ও হাঁটা",
+  "Hill intervals": "ঢালু ইন্টারভাল",
+  "Next segment": "পরের সেগমেন্ট",
+  "Less incline": "কম ঢাল",
+  "More incline": "বেশি ঢাল",
 }

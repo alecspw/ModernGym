@@ -6143,4 +6143,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Ei käytössä puhelimen näytöllä. Taittuva puhelin vaihtaa, kun avaat sen.",
   "Not in use here: this window is too narrow.": "Ei käytössä tässä: ikkuna on liian kapea.",
   "In use on this screen.": "Käytössä tällä näytöllä.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Juoksu matolla",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Juoksu- ja kävelyjaksoja, joilla kullakin on oma nopeutensa ja kaltevuutensa. Muuta niitä lennossa.",
+  "Cool-down": "Loppuverryttely",
+  "Segment {0} of {1}": "Jakso {0}/{1}",
+  "Just run": "Vain juoksu",
+  "Add segment": "Lisää jakso",
+  "Easy run": "Kevyt juoksu",
+  "Run and walk": "Juoksu ja kävely",
+  "Hill intervals": "Mäkiintervallit",
+  "Next segment": "Seuraava jakso",
+  "Less incline": "Vähemmän kaltevuutta",
+  "More incline": "Enemmän kaltevuutta",
 }

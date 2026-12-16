@@ -143,3 +143,27 @@ describe('the circuit player\'s clock', () => {
     expect(A.entries[0].sets.length).toBe(1)
   })
 })
+
+describe('a treadmill run on the circuit clock', () => {
+  const cfg = { mode: 'segments', segs: [{ k: 'warm', sec: 60, speed: 5, incline: 0 }, { k: 'run', sec: null, speed: 9, incline: 1 }] }
+  const T0 = 1_000_000
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(T0); useCircuit.getState().reset() })
+  afterEach(() => { useCircuit.getState().reset(); vi.useRealTimers(); useStore.setState({ S: original.S }) })
+
+  it('writes the blocks as cardio rows, splits one when the speed changes, and keeps the open one on stop', () => {
+    seed(cfg, [entry('0685', 'g', cfg, [{ min: 0, speed: 0, done: false }], { mode: 'cardio' })])
+    const c = useCircuit.getState()
+    c.openAt(0); c.start()
+    vi.setSystemTime(T0 + PREP_SEC * 1000 + 61_000)
+    useCircuit.getState().tick()          // warm-up done, the open run begins
+    expect(useStore.getState().S.active.entries[0].sets[0]).toMatchObject({ done: true, min: 1, speed: 5 })
+    vi.setSystemTime(T0 + PREP_SEC * 1000 + 61_000 + 120_000)
+    useCircuit.getState().adjustSeg({ speed: 10 })
+    vi.setSystemTime(T0 + PREP_SEC * 1000 + 61_000 + 180_000)
+    useCircuit.getState().stop()
+    const A = useStore.getState().S.active
+    expect(A.entries[0].sets.map(s => [s.min, s.speed, s.incline])).toEqual([[1, 5, undefined], [2, 9, 1], [1, 10, 1]])
+    expect(A.circuits[0]).toMatchObject({ mode: 'segments', ended: 'stopped' })
+    expect(useCircuit.getState().ask).toBe(null)
+  })
+})

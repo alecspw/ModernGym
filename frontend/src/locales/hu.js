@@ -6239,4 +6239,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Telefon kijelzőjén nincs használatban. Az összehajtható telefon kinyitáskor vált.",
   "Not in use here: this window is too narrow.": "Itt nincs használatban: ez az ablak túl keskeny.",
   "In use on this screen.": "Ezen a kijelzőn használatban.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Futás futópadon",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Futó- és sétablokkok, mindegyik saját sebességgel és emelkedéssel. Menet közben átállíthatod őket.",
+  "Cool-down": "Levezetés",
+  "Segment {0} of {1}": "{0}. szakasz / {1}",
+  "Just run": "Csak futás",
+  "Add segment": "Szakasz hozzáadása",
+  "Easy run": "Könnyű futás",
+  "Run and walk": "Futás és séta",
+  "Hill intervals": "Dombi intervallumok",
+  "Next segment": "Következő szakasz",
+  "Less incline": "Kisebb emelkedés",
+  "More incline": "Nagyobb emelkedés",
 }

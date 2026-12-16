@@ -6232,4 +6232,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Telefono ekrane nenaudojama. Sulankstomas telefonas persijungia, kai jį atlenki.",
   "Not in use here: this window is too narrow.": "Čia nenaudojama: šis langas per siauras.",
   "In use on this screen.": "Naudojama šiame ekrane.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Bėgimas bėgimo takeliu",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Bėgimo ir ėjimo blokai, kiekvienas su savo greičiu ir nuolydžiu. Keisk juos eigoje.",
+  "Cool-down": "Atsipalaidavimas",
+  "Segment {0} of {1}": "{0} ruožas iš {1}",
+  "Just run": "Tiesiog bėgti",
+  "Add segment": "Pridėti ruožą",
+  "Easy run": "Lengvas bėgimas",
+  "Run and walk": "Bėgimas ir ėjimas",
+  "Hill intervals": "Intervalai į kalną",
+  "Next segment": "Kitas ruožas",
+  "Less incline": "Mažesnis nuolydis",
+  "More incline": "Didesnis nuolydis",
 }

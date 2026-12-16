@@ -6176,4 +6176,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Ikke i brug på en telefonskærm. En foldbar telefon skifter, når du folder den ud.",
   "Not in use here: this window is too narrow.": "Ikke i brug her: vinduet er for smalt.",
   "In use on this screen.": "I brug på denne skærm.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Løb på løbebånd",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Blokke af løb og gang, hver med sin egen hastighed og stigning. Ret dem undervejs.",
+  "Cool-down": "Nedkøling",
+  "Segment {0} of {1}": "Afsnit {0} af {1}",
+  "Just run": "Bare løb",
+  "Add segment": "Tilføj afsnit",
+  "Easy run": "Let løbetur",
+  "Run and walk": "Løb og gang",
+  "Hill intervals": "Bakkeintervaller",
+  "Next segment": "Næste afsnit",
+  "Less incline": "Mindre stigning",
+  "More incline": "Mere stigning",
 }

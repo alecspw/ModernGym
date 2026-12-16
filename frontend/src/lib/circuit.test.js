@@ -3,7 +3,7 @@ import {
   cleanCircuit, defaultCircuit, circuitOf, setCircuit, roundsPerStation, stationsOf, stepAt, stepCount,
   startRun, tickRun, doneStep, skipStep, pauseRun, resumeRun, stopRun, leftOf, runStep, logStation,
   trimUnlogged, runResult, nextProgram, programAdvance, applyProgramAdvances, withoutAdvances, previousResult, compareResult, stationSuggestions, lockCues,
-  plannedLength, nextWorkAfter, PREP_SEC, RUNWALK, RUNWALK_WARM, rememberRegular, restoreRegular,
+  plannedLength, nextWorkAfter, PREP_SEC, RUNWALK, RUNWALK_WARM, rememberRegular, restoreRegular, adjustSeg, runStats, TREADMILL_PRESETS,
 } from './circuit.js'
 import { setSupersetMeta } from './superset-meta.js'
 import { cleanupSg } from './history.ts'
@@ -329,5 +329,91 @@ describe('a distance station', () => {
     logStation(entries, st, 0, { reps: 0, w: 24, at: 5 })
     expect(entries[0].sets[0]).toMatchObject({ m: 20, w: 24, done: true })
     expect(entries[0].sets[0].r).toBeUndefined()
+  })
+})
+
+describe('treadmill segments', () => {
+  const seg = (k, sec, speed, incline = 0) => ({ k, sec, speed, incline })
+  const cfg = { mode: 'segments', segs: [seg('warm', 60, 5), seg('run', 120, 9, 1), seg('walk', null, 5)] }
+  const st = [S('0685', 'cardio', { idx: 0 })]
+  const T0 = 1_000_000
+  const begun = () => tickRun(startRun({ unit: [0], cfg, stations: st }, T0), T0 + PREP_SEC * 1000).run
+
+  it('cleans the blocks and falls back to the easy run', () => {
+    expect(cleanCircuit({ mode: 'segments', segs: [{ k: 'sprint' }, { k: 'run', sec: 3, speed: 99, incline: 99 }, null] }).segs)
+      .toEqual([{ k: 'run', sec: 10, speed: 30, incline: 40 }])
+    expect(cleanCircuit({ mode: 'segments' }).segs).toEqual(TREADMILL_PRESETS.easy)
+    expect(cleanCircuit({ mode: 'segments', segs: Array.from({ length: 50 }, () => seg('run', 60, 9)) }).segs).toHaveLength(30)
+  })
+
+  it('has presets: easy run, run/walk, hill intervals, just run', () => {
+    expect(defaultCircuit('treadmill').segs).toEqual(TREADMILL_PRESETS.easy)
+    expect(defaultCircuit('treadmill', 'hills').segs.filter(x => x.incline === 6)).toHaveLength(6)
+    expect(defaultCircuit('treadmill', 'runwalk').segs.filter(x => x.k === 'walk')).toHaveLength(6)
+    expect(defaultCircuit('segments', 'open').segs).toEqual([seg('run', null, 9, 0)])
+  })
+
+  it('is one work step per block after get ready, carrying its numbers', () => {
+    expect(stepCount(cfg, 1, st)).toBe(4)
+    expect(stepAt(cfg, st, 0).k).toBe('prep')
+    expect(stepAt(cfg, st, 2)).toMatchObject({ k: 'work', seg: 1, segK: 'run', sec: 120, speed: 9, incline: 1 })
+    expect(stepAt(cfg, st, 3).sec).toBe(null)
+    expect(stepAt(cfg, st, 4)).toBe(null)
+    expect(plannedLength(cfg, st)).toBe(null)
+    expect(plannedLength(cleanCircuit({ mode: 'segments', segs: [seg('run', 60, 9), seg('walk', 30, 5)] }), st)).toBe(90)
+  })
+
+  it('logs every block as a cardio row with minutes, speed and incline', () => {
+    let run = begun()
+    const ev = []
+    let r = tickRun(run, T0 + PREP_SEC * 1000 + 60_000); ev.push(...r.events)
+    r = tickRun(r.run, T0 + PREP_SEC * 1000 + 180_000); ev.push(...r.events)
+    const entries = [{ id: '0685', sets: [{ done: false }] }]
+    for (const e of ev.filter(x => x.type === 'work')) logStation(entries, st[0], e.r, { sec: e.sec, at: e.to, speed: e.speed, incline: e.incline })
+    expect(entries[0].sets).toMatchObject([{ min: 1, speed: 5, done: true }, { min: 2, speed: 9, incline: 1, done: true }])
+    expect(entries[0].sets[0].incline).toBeUndefined()
+  })
+
+  it('adjustSeg closes the part done and carries on to the same end at the new numbers', () => {
+    const run = tickRun(begun(), T0 + PREP_SEC * 1000 + 60_000).run          // the run block begins
+    const at = T0 + PREP_SEC * 1000 + 60_000 + 30_000
+    const { run: r, events } = adjustSeg(run, { speed: 10, incline: 3 }, at)
+    expect(events.filter(e => e.type === 'work')).toMatchObject([{ r: 1, sec: 30, speed: 9, incline: 1 }])
+    expect(events.at(-1)).toMatchObject({ type: 'step', adjust: true })
+    expect(r.cfg.segs).toHaveLength(4)
+    expect(runStep(r)).toMatchObject({ seg: 2, segK: 'run', speed: 10, incline: 3, sec: 90 })
+    expect(leftOf(r, at)).toBe(90)
+    // the next block is still last
+    expect(runStep(tickRun(r, at + 90_000).run)).toMatchObject({ segK: 'walk', sec: null })
+    // the config the routine holds is untouched
+    expect(cfg.segs).toHaveLength(3)
+  })
+
+  it('adjustSeg in the first seconds, or to nothing new, only changes the block', () => {
+    const run = tickRun(begun(), T0 + PREP_SEC * 1000 + 60_000).run
+    const at = T0 + PREP_SEC * 1000 + 62_000
+    const a = adjustSeg(run, { speed: 9.5 }, at)
+    expect(a.events).toEqual([])
+    expect(a.run.cfg.segs).toHaveLength(3)
+    expect(runStep(a.run).speed).toBe(9.5)
+    expect(adjustSeg(run, { speed: 9 }, at).run).toEqual(run)
+    // an open block keeps going open
+    const open = tickRun(begun(), T0 + PREP_SEC * 1000 + 600_000).run
+    const b = adjustSeg(open, { incline: 2 }, T0 + PREP_SEC * 1000 + 700_000)
+    expect(runStep(b.run)).toMatchObject({ segK: 'walk', sec: null, incline: 2 })
+    expect(b.events.filter(e => e.type === 'work')).toHaveLength(1)
+  })
+
+  it('stopping part-way keeps the block it was in', () => {
+    const { run, events } = stopRun(begun(), T0 + PREP_SEC * 1000 + 30_000)
+    expect(events.filter(e => e.type === 'work')).toMatchObject([{ r: 0, sec: 30, speed: 5 }])
+    expect(run.partial).toBe(null)
+  })
+
+  it('counts the distance as speed × time, the live block included', () => {
+    const run = tickRun(begun(), T0 + PREP_SEC * 1000 + 120_000).run         // 60 s at 5, then 60 s at 9
+    const s = runStats(run, T0 + PREP_SEC * 1000 + 120_000)
+    expect(s).toMatchObject({ sec: 120, speed: 9, incline: 1 })
+    expect(s.km).toBeCloseTo(5 / 60 + 9 / 60, 3)
   })
 })

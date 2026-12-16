@@ -6201,4 +6201,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Tidak dipakai di layar ponsel. Ponsel lipat beralih saat kamu membukanya.",
   "Not in use here: this window is too narrow.": "Tidak dipakai di sini: jendela ini terlalu sempit.",
   "In use on this screen.": "Dipakai di layar ini.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Lari di treadmill",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Blok lari dan jalan, masing-masing dengan kecepatan dan kemiringan sendiri. Ubah kapan saja saat berjalan.",
+  "Cool-down": "Pendinginan",
+  "Segment {0} of {1}": "Segmen {0} dari {1}",
+  "Just run": "Lari saja",
+  "Add segment": "Tambah segmen",
+  "Easy run": "Lari santai",
+  "Run and walk": "Lari dan jalan",
+  "Hill intervals": "Interval tanjakan",
+  "Next segment": "Segmen berikutnya",
+  "Less incline": "Kemiringan lebih kecil",
+  "More incline": "Kemiringan lebih besar",
 };

@@ -6236,4 +6236,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Não está em uso num ecrã de telemóvel. Um telemóvel dobrável muda quando o abres.",
   "Not in use here: this window is too narrow.": "Não está em uso aqui: esta janela é demasiado estreita.",
   "In use on this screen.": "Em uso neste ecrã.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Corrida na passadeira",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Blocos de corrida e caminhada, cada um com a sua velocidade e inclinação. Muda-os pelo caminho.",
+  "Cool-down": "Arrefecimento",
+  "Segment {0} of {1}": "Bloco {0} de {1}",
+  "Just run": "Só correr",
+  "Add segment": "Adicionar bloco",
+  "Easy run": "Corrida leve",
+  "Run and walk": "Corrida e caminhada",
+  "Hill intervals": "Intervalos em subida",
+  "Next segment": "Bloco seguinte",
+  "Less incline": "Menos inclinação",
+  "More incline": "Mais inclinação",
 }

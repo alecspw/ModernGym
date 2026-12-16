@@ -6236,4 +6236,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Telefon ekranında kullanılmıyor. Katlanabilir telefon açtığında geçiş yapar.",
   "Not in use here: this window is too narrow.": "Burada kullanılmıyor: bu pencere çok dar.",
   "In use on this screen.": "Bu ekranda kullanılıyor.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Koşu bandında koşu",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Her biri kendi hızı ve eğimiyle koşu ve yürüyüş blokları. Koşarken değiştirebilirsin.",
+  "Cool-down": "Soğuma",
+  "Segment {0} of {1}": "Bölüm {0} / {1}",
+  "Just run": "Sadece koş",
+  "Add segment": "Bölüm ekle",
+  "Easy run": "Rahat koşu",
+  "Run and walk": "Koşu ve yürüyüş",
+  "Hill intervals": "Yokuş aralıkları",
+  "Next segment": "Sonraki bölüm",
+  "Less incline": "Daha az eğim",
+  "More incline": "Daha çok eğim",
 }

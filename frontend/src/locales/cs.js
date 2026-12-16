@@ -6202,4 +6202,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Na obrazovce telefonu se nepoužívá. Skládací telefon se přepne, když ho otevřeš.",
   "Not in use here: this window is too narrow.": "Tady se nepoužívá: okno je příliš úzké.",
   "In use on this screen.": "Používá se na této obrazovce.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Běh na pásu",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Bloky běhu a chůze, každý s vlastní rychlostí a sklonem. Měňte je za běhu.",
+  "Cool-down": "Vychladnutí",
+  "Segment {0} of {1}": "Úsek {0} z {1}",
+  "Just run": "Jen běžet",
+  "Add segment": "Přidat úsek",
+  "Easy run": "Lehký běh",
+  "Run and walk": "Běh a chůze",
+  "Hill intervals": "Intervaly do kopce",
+  "Next segment": "Další úsek",
+  "Less incline": "Menší sklon",
+  "More incline": "Větší sklon",
 }

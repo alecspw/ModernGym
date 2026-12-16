@@ -6236,4 +6236,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "在手机屏幕上不使用。折叠屏手机展开后就会切换。",
   "Not in use here: this window is too narrow.": "这里没有使用：窗口太窄。",
   "In use on this screen.": "正在这个屏幕上使用。",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "跑步机跑步",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "跑步和走路的区段，每段各有速度和坡度。跑到一半也能调整。",
+  "Cool-down": "放松整理",
+  "Segment {0} of {1}": "第 {0} 段，共 {1} 段",
+  "Just run": "直接跑",
+  "Add segment": "添加区段",
+  "Easy run": "轻松跑",
+  "Run and walk": "跑走交替",
+  "Hill intervals": "上坡间歇",
+  "Next segment": "下一段",
+  "Less incline": "减小坡度",
+  "More incline": "增大坡度",
 }

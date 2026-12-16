@@ -137,6 +137,9 @@ export function watchRestTimer (timer: RestTimer | null, run: unknown = circuitR
   return timer
 }
 
+// The watches know four modes; a treadmill run's blocks are timed work steps, which is what intervals are to them.
+const watchMode = (mode: string | undefined): string => (mode === 'segments' ? 'intervals' : mode || 'circuit')
+
 /**
  * The circuit's step for a watch's interval screen (`active.circuit`), or null when no clock runs
  * for this workout:
@@ -181,7 +184,7 @@ export function watchCircuit (run: CircuitRunView | null = runNow(), A: Pick<Liv
     s: run.i,
     ...(typeof run.id === 'number' && Number.isFinite(run.id) ? { run: run.id } : {}),
     k,
-    mode: cfg.mode || 'circuit',
+    mode: watchMode(cfg.mode),
     i: typeof st.idx === 'number' && Number.isInteger(st.idx) ? st.idx : 0,
     r: (shown.r || 0) + 1,
     ...(rounds > 0 ? { n: rounds } : {}),
@@ -219,7 +222,7 @@ export function watchClocks (A: LiveWorkout | null | undefined): WatchClock[] {
     const len = plannedLength({ ...cfg, roundRest: supersetMeta(entries, unit, { onTarget: true }).rest }, stations)
     out.push({
       at: unit.slice(),
-      mode: cfg.mode || 'circuit',
+      mode: watchMode(cfg.mode),
       title: modeName(cfg),
       plan: circuitPlan(cfg),
       ...(len != null ? { time: t('{0} on the clock', fmtClock(len + PREP_SEC)) } : {}),

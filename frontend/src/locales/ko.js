@@ -6236,4 +6236,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "휴대폰 화면에서는 쓰이지 않아요. 폴더블 폰은 펼치면 바뀌어요.",
   "Not in use here: this window is too narrow.": "여기서는 쓰이지 않아요: 창이 너무 좁아요.",
   "In use on this screen.": "이 화면에서 쓰이고 있어요.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "트레드밀 러닝",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "달리기와 걷기 구간을 각각의 속도와 경사로 설정합니다. 운동 중에도 바꿀 수 있어요.",
+  "Cool-down": "쿨다운",
+  "Segment {0} of {1}": "구간 {0} / {1}",
+  "Just run": "그냥 달리기",
+  "Add segment": "구간 추가",
+  "Easy run": "가벼운 러닝",
+  "Run and walk": "달리기와 걷기",
+  "Hill intervals": "언덕 인터벌",
+  "Next segment": "다음 구간",
+  "Less incline": "경사 낮추기",
+  "More incline": "경사 높이기",
 }

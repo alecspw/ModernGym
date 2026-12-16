@@ -19,13 +19,19 @@
 //              at start + n × every, whatever happened before.
 //   intervals  work / rest × rounds over the stations (Tabata is 20/10 × 8). `program: 'runwalk'`
 //              is a run/walk ladder that moves up a level after every few finished sessions.
+//   segments   a treadmill or indoor run (no GPS): blocks of warm-up, run, walk and cool-down, each
+//              with a speed (km/h) and an incline (%), fixed in length or open (`sec: null`, "just
+//              run", ended with Done). Every block is one work step, logged as a cardio row with
+//              its minutes, speed and incline. adjustSeg changes either number mid-block: the part
+//              done so far is closed as its own row and the rest carries on at the new numbers.
 //
 // The run is a list of steps (get ready, work, rest), each fixed in length or open (until Done).
 // A step that ends by the clock hands over at its end time, never at the tick that noticed it, so
 // a phone that was locked for three minutes wakes up exactly where the clock is.
 import { isWarmupRow } from './workout-model.ts'
+import { clampIncline } from './incline.js'
 
-export const CIRCUIT_MODES = ['circuit', 'amrap', 'emom', 'intervals']
+export const CIRCUIT_MODES = ['circuit', 'amrap', 'emom', 'intervals', 'segments']
 export const PREP_SEC = 10
 // The run/walk ladder (our own): run seconds, walk seconds, repeats; a 5 minute brisk walk first.
 // Three finished sessions on a level move it up one (RUNWALK_SESSIONS).
@@ -44,6 +50,21 @@ export const RUNWALK = [
 export const RUNWALK_WARM = 300
 export const RUNWALK_SESSIONS = 3
 
+// The treadmill blocks (mode 'segments'). Speed is km/h, always, like everywhere (lib/speed.js).
+export const SEG_KINDS = ['warm', 'run', 'walk', 'cool']
+export const SEG_MAX = 30
+const SEG_SPEED = { warm: 5, run: 9, walk: 5, cool: 4.5 }
+const SEG_SPEED_RANGE = [0.5, 30]
+const SEG_SEC = [10, 7200]
+const seg = (k, sec, speed = SEG_SPEED[k], incline = 0) => ({ k, sec, speed, incline })
+const times = (n, ...list) => Array.from({ length: n }, () => list.map(x => ({ ...x }))).flat()
+export const TREADMILL_PRESETS = {
+  easy: [seg('warm', 300), seg('run', 1500, 9, 1), seg('cool', 300)],
+  runwalk: [seg('warm', 300), ...times(6, seg('run', 60), seg('walk', 90)), seg('cool', 300)],
+  hills: [seg('warm', 300, 5, 1), ...times(6, seg('run', 60, 8, 6), seg('walk', 90, 5, 0)), seg('cool', 300)],
+  open: [seg('run', null, 9, 0)],
+}
+
 const LIMITS = {
   rounds: [1, 50, 3], cap: [60, 3600, 600], every: [10, 600, 60], count: [1, 99, 10],
   work: [5, 3600, 20], rest: [0, 600, 10], gap: [0, 300, 0],
@@ -53,6 +74,17 @@ const clampInt = (v, [lo, hi, def]) => {
   return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : def
 }
 
+const cleanSeg = x => {
+  if (!x || !SEG_KINDS.includes(x.k)) return null
+  const speed = Number(x.speed)
+  return {
+    k: x.k,
+    sec: x.sec == null ? null : clampInt(x.sec, [...SEG_SEC, 60]),
+    speed: Number.isFinite(speed) ? Math.round(Math.max(SEG_SPEED_RANGE[0], Math.min(SEG_SPEED_RANGE[1], speed)) * 10) / 10 : SEG_SPEED[x.k],
+    incline: clampIncline(x.incline) ?? 0,
+  }
+}
+
 /** A clean config, or null for anything that is not a circuit. Only the fields the mode reads. */
 export function cleanCircuit(c) {
   if (!c || typeof c !== 'object' || !CIRCUIT_MODES.includes(c.mode)) return null
@@ -60,6 +92,10 @@ export function cleanCircuit(c) {
   if (mode === 'circuit') return { mode, rounds: clampInt(c.rounds, LIMITS.rounds), gap: clampInt(c.gap, LIMITS.gap) }
   if (mode === 'amrap') return { mode, cap: clampInt(c.cap, LIMITS.cap) }
   if (mode === 'emom') return { mode, every: clampInt(c.every, LIMITS.every), count: clampInt(c.count, LIMITS.count) }
+  if (mode === 'segments') {
+    const segs = (Array.isArray(c.segs) ? c.segs : []).map(cleanSeg).filter(Boolean).slice(0, SEG_MAX)
+    return { mode, segs: segs.length ? segs : TREADMILL_PRESETS.easy.map(x => ({ ...x })) }
+  }
   if (c.program === 'runwalk') {
     const level = clampInt(c.level, [1, RUNWALK.length, 1])
     const n = clampInt(c.n, [0, RUNWALK_SESSIONS - 1, 0])
@@ -68,8 +104,9 @@ export function cleanCircuit(c) {
   return { mode, work: clampInt(c.work, LIMITS.work), rest: clampInt(c.rest, LIMITS.rest), rounds: clampInt(c.rounds, [1, 50, 8]) }
 }
 
-/** The defaults a mode opens with when it is picked. */
-export function defaultCircuit(mode) {
+/** The defaults a mode opens with when it is picked. 'treadmill' (or 'segments') takes a preset: easy, runwalk, hills, open. */
+export function defaultCircuit(mode, preset = 'easy') {
+  if (mode === 'treadmill' || mode === 'segments') return cleanCircuit({ mode: 'segments', segs: TREADMILL_PRESETS[preset] || TREADMILL_PRESETS.easy })
   if (mode === 'runwalk') return cleanCircuit({ mode: 'intervals', program: 'runwalk', level: 1 })
   if (mode === 'tabata') return cleanCircuit({ mode: 'intervals', work: 20, rest: 10, rounds: 8 })
   if (mode === 'circuit') return cleanCircuit({ mode, rounds: 3, gap: 15 })
@@ -136,6 +173,7 @@ export function roundsPerStation(cfg, stations) {
   if (!cfg) return 0
   if (cfg.mode === 'emom') return Math.ceil(cfg.count / n)
   if (cfg.mode === 'amrap') return 1
+  if (cfg.mode === 'segments') return cfg.segs.length
   return cfg.rounds
 }
 
@@ -215,6 +253,7 @@ function roundSegments(cfg, stations) {
 /** How many steps the run has (Infinity for AMRAP, which ends on its cap). */
 export function stepCount(cfg, n, stations) {
   if (!cfg || !n) return 0
+  if (cfg.mode === 'segments') return 1 + (cfg.segs?.length || 0)
   if (cfg.mode === 'amrap') return Infinity
   return 1 + bodyCount(cfg, n, stations)
 }
@@ -238,6 +277,10 @@ export function stepAt(cfg, stations, i) {
   if (i === 0) return { k: 'prep', m: 0, r: 0, sec: PREP_SEC }
   let j = i - 1
   const own = m => { const s = stations[m]; return s && (s.mode === 'time' && s.sec > 0) ? s.sec : null }
+  if (cfg.mode === 'segments') {
+    const x = cfg.segs[j]
+    return { k: 'work', m: 0, r: j, sec: x.sec, seg: j, segK: x.k, speed: x.speed, incline: x.incline }
+  }
   if (cfg.mode === 'amrap') {
     const m = j % n
     return { k: 'work', m, r: Math.floor(j / n), sec: own(m) }
@@ -344,7 +387,7 @@ function closeWork(run, at, events, { skipped = false } = {}) {
   // EMOM: the work ended at Done (the split), the rest of the minute was rest.
   const to = step.emom && run.split ? run.split : at
   const now = stationNow(run, step.m) || {}
-  const entry = { i: run.i, m: step.m, r: step.r, from, to, reps: now.reps || 0, ...(now.w ? { w: now.w } : {}), ...(skipped ? { skipped: true } : {}) }
+  const entry = { i: run.i, m: step.m, r: step.r, from, to, reps: now.reps || 0, ...(now.w ? { w: now.w } : {}), ...(step.seg != null ? { speed: step.speed, incline: step.incline } : {}), ...(skipped ? { skipped: true } : {}) }
   run.log.push(entry)
   events.push({ type: skipped ? 'skip' : 'work', ...entry, sec: Math.max(1, Math.round((to - from) / 1000)) })
 }
@@ -424,6 +467,50 @@ export function resumeRun(run, now = Date.now()) {
     log: run.log.map(x => ({ ...x })) }
 }
 
+/**
+ * Speed and/or incline changed on the block that runs now (km/h, %). The part done so far is closed
+ * as a row of its own at the old numbers and the rest of the block goes on at the new ones, ending
+ * where it would have. In the first seconds of a block (or in get ready) nothing was done yet worth
+ * a row: the block just takes the numbers. `{ run, events }`; the step event it makes says `adjust`.
+ */
+export function adjustSeg(prev, patch, now = Date.now()) {
+  const ticked = tickRun(prev, now)
+  const cur = ticked.run
+  const step = cur && !cur.ended ? runStep(cur) : null
+  if (!step || step.seg == null) return ticked
+  const at = cur.paused ?? now
+  const old = cur.cfg.segs[step.seg]
+  const next = cleanSeg({ ...old, ...(patch.speed != null ? { speed: patch.speed } : {}), ...(patch.incline != null ? { incline: patch.incline } : {}) })
+  if (next.speed === old.speed && next.incline === old.incline) return ticked
+  const elapsed = Math.round((at - cur.at) / 1000)
+  const segs = [...cur.cfg.segs]
+  const events = [...ticked.events]
+  // shortcut: under 5 s there is no row worth closing (a row keeps 0.1 min), so a run of taps stays one row.
+  if (elapsed < 5 || segs.length >= SEG_MAX) {
+    segs[step.seg] = { ...old, speed: next.speed, incline: next.incline }
+    return { run: { ...cur, cfg: { ...cur.cfg, segs } }, events }
+  }
+  const end = stepEndsAt(cur)
+  segs.splice(step.seg, 1, { ...old, sec: elapsed }, { ...old, speed: next.speed, incline: next.incline, sec: end == null ? null : Math.max(1, Math.ceil((end - at) / 1000)) })
+  const run = { ...cur, cfg: { ...cur.cfg, segs }, log: [...cur.log] }
+  closeWork(run, at, events)
+  begin(run, run.i + 1, at, events)
+  const last = events.at(-1)
+  if (last?.type === 'step') last.adjust = true
+  return { run, events }
+}
+
+/** The run so far for the treadmill screen: seconds since the first block, km (Σ speed × time), the block's numbers. */
+export function runStats(run, now = Date.now()) {
+  const t = run?.paused ?? now
+  const step = run ? runStep(run) : null
+  let km = 0
+  for (const x of run?.log || []) if (!x.skipped && x.speed > 0) km += x.speed * (x.to - x.from) / 3600000
+  const live = step?.seg != null && !run.ended
+  if (live) km += step.speed * Math.max(0, t - run.at) / 3600000
+  return { sec: elapsedOf(run, now), km: Math.round(km * 1000) / 1000, speed: live ? step.speed : 0, incline: live ? step.incline : 0 }
+}
+
 /** Stop here: the run ends now with what was logged. */
 export function stopRun(prev, now = Date.now()) {
   if (!prev || prev.ended) return { run: prev, events: [] }
@@ -433,7 +520,9 @@ export function stopRun(prev, now = Date.now()) {
   if (!run.ended) {
     const step = runStep(run)
     run.ended = 'stopped'; run.endedAt = t
-    run.partial = step?.k === 'work' && !step.emom ? { m: step.m, r: step.r } : null
+    run.partial = step?.k === 'work' && !step.emom && step.seg == null ? { m: step.m, r: step.r } : null
+    // A treadmill block stopped part-way keeps the minutes it ran.
+    if (step?.seg != null) closeWork(run, t, events)
     // An EMOM interval you finished before stopping counts.
     if (step?.k === 'work' && step.emom && run.split) closeWork(run, t, events)
     events.push({ type: 'end', reason: 'stopped', at: t })
@@ -457,7 +546,7 @@ export function stationNow(run, m) {
  * seconds it ran, cardio with its minutes. Rows are added when the plan had fewer (AMRAP, and a
  * routine whose set count did not match the rounds).
  */
-export function logStation(entries, station, r, { reps, w, sec, at }) {
+export function logStation(entries, station, r, { reps, w, sec, at, speed, incline }) {
   const e = entries?.[station.idx]
   if (!e) return
   if (!Array.isArray(e.sets)) e.sets = []
@@ -476,11 +565,14 @@ export function logStation(entries, station, r, { reps, w, sec, at }) {
   row.at = at
   // A hold's sides are separate rows, so each keeps its own duration and label.
   if (station.side) row.side = station.side
-  if (station.mode === 'time') row.sec = Math.max(1, Math.round(sec))
-  else if (station.mode === 'cardio') row.min = Math.max(0.1, Math.round(sec / 6) / 10)
+  // A treadmill block (speed given) is a cardio row whatever the exercise: minutes, speed, incline.
+  const cardio = station.mode === 'cardio' || speed != null
+  if (cardio && speed != null) { row.speed = speed; if (incline > 0) row.incline = incline; else delete row.incline }
+  if (station.mode === 'time' && !cardio) row.sec = Math.max(1, Math.round(sec))
+  else if (cardio) row.min = Math.max(0.1, Math.round(sec / 6) / 10)
   else if (station.mode === 'distance') { if (station.m > 0 && !(row.m > 0)) row.m = station.m }
   else row.r = Math.max(0, Math.round(reps))
-  if (station.mode !== 'cardio' && w != null) row.w = w
+  if (!cardio && w != null) row.w = w
 }
 
 /** The work rows a finished run left unticked go: the circuit is over, nothing is owed. */

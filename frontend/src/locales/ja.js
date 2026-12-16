@@ -6168,4 +6168,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "スマホの画面では使われません。折りたたみスマホは開くと切り替わります。",
   "Not in use here: this window is too narrow.": "ここでは使われていません。ウィンドウの幅が狭すぎます。",
   "In use on this screen.": "この画面で使われています。",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "トレッドミルラン",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "走りと歩きのブロックを、それぞれの速度と傾斜で。途中でも変えられます。",
+  "Cool-down": "クールダウン",
+  "Segment {0} of {1}": "区間 {0} / {1}",
+  "Just run": "ただ走る",
+  "Add segment": "区間を追加",
+  "Easy run": "イージーラン",
+  "Run and walk": "ランとウォーク",
+  "Hill intervals": "坂道インターバル",
+  "Next segment": "次の区間",
+  "Less incline": "傾斜を下げる",
+  "More incline": "傾斜を上げる",
 }

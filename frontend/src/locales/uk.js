@@ -6233,4 +6233,17 @@ export default {
   "Not in use on a phone screen. A folding phone switches when you open it.": "Не використовується на екрані телефона. Складаний телефон перемкнеться, коли ти його розкриєш.",
   "Not in use here: this window is too narrow.": "Тут не використовується: це вікно надто вузьке.",
   "In use on this screen.": "Використовується на цьому екрані.",
+  // --- Treadmill run: blocks of running and walking (lib/circuit.js segments) ---
+  "Treadmill run": "Біг на доріжці",
+  "Blocks of running and walking, each at its own speed and incline. Change them as you go.": "Блоки бігу та ходьби, у кожного своя швидкість і нахил. Змінюйте їх на ходу.",
+  "Cool-down": "Заминка",
+  "Segment {0} of {1}": "Відрізок {0} з {1}",
+  "Just run": "Просто бігти",
+  "Add segment": "Додати відрізок",
+  "Easy run": "Легкий біг",
+  "Run and walk": "Біг і ходьба",
+  "Hill intervals": "Інтервали в гору",
+  "Next segment": "Наступний відрізок",
+  "Less incline": "Менший нахил",
+  "More incline": "Більший нахил",
 }
