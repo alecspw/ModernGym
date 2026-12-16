@@ -378,9 +378,11 @@ consent screen), stored as `S.coach.share`:
 
 | Switch | Default | What goes |
 | --- | --- | --- |
-| Strength trends (`records`) | on | estimated 1RMs (Epley, work sets of 1-12 reps) of the ten most trained lifts: best, best of the last 4 weeks, of the 8 before, the trend |
+| Strength trends (`records`) | on | estimated 1RMs (Epley, work sets of 1-12 reps) of the ten most trained lifts: best, best of the last 4 weeks, of the 8 before, the trend; also, as `signals` (`api/coach/core/signals.js`): plateaus, fatigue, run records and splits with HR zones, hold bests, rep-range mix |
 | Body measurements (`measurements`) | on | per field, the latest value and the one about eight weeks earlier (not blood pressure) |
-| Health (`health`) | **off** | daily check-ins of the last 14 days, the phone's vitals summary (sleep, resting heart rate, HRV, steps: latest and usual; sent with the question, never synced) and the latest blood pressure |
+| Health (`health`) | **off** | daily check-ins of the last 14 days, the phone's vitals summary (sleep, resting heart rate, HRV, steps: latest and usual; sent with the question, never synced) and the latest blood pressure; also, as `signals`: a readiness level (from the vitals summary and today's check-in) and average gym steps per session |
+
+`signals` is one block built from raw state, so the server and the phone send the same thing. It is bounded: the newest 1500 workouts are scanned, with at most 5 plateaus, 4 fatigue muscles, 6 holds and 12 splits (about 1.5k characters for a very large history). Readiness and the plateau, fatigue and deload parts are approximations of the app's own, which need data the Coach is not sent.
 
 Reviews and chat questions read them; a new plan and a debrief do not. Consent version 3 asks
 everyone once more, because these are new.
