@@ -107,6 +107,15 @@ describe('the next hold', () => {
     S.active.cur = 0
     expect(nextAutoHold(S, isTimedIn(S))).toMatchObject({ idx: 0, i: 1 })
   })
+  it('after a switch pause takes the other side of that set, not another exercise of the superset (#2073)', () => {
+    const S = session([
+      timedEntry('plank', [hold(30)], {}, { sg: 'a' }),
+      timedEntry('side', [hold(30, { side: 'L' }), hold(30, { side: 'R', done: true })], { side: true }, { sg: 'a' }),
+    ], { active: { cur: 0 } })
+    expect(nextAutoHold(S, isTimedIn(S))).toMatchObject({ idx: 0, i: 0 })
+    expect(nextAutoHold(S, isTimedIn(S), { kind: 'switch', forIdx: 1, forSet: 1 })).toMatchObject({ idx: 1, i: 0, id: 'side', current: false })
+    expect(nextAutoHold(S, isTimedIn(S), { forIdx: 1, forSet: 1 })).toMatchObject({ idx: 0, i: 0 })
+  })
   it('stops at a reps member of a superset', () => {
     const S = session([
       timedEntry('plank', [hold(30, { done: true })], {}, { sg: 'a' }),

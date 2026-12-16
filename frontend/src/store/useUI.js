@@ -35,7 +35,9 @@ export function bindAuto (h) {
   autoHooks = h
   return () => { if (autoHooks === h) autoHooks = null }
 }
-const autoPeek = () => { try { return autoHooks?.peek?.() || null } catch { return null } }
+// `rest`: the rest it follows ({ kind, forIdx, forSet }), by default the one running: after a switch
+// pause the next hold is the other side of that set, whichever exercise is current (#2073).
+const autoPeek = (rest = useUI.getState().timer) => { try { return autoHooks?.peek?.(rest) || null } catch { return null } }
 // The switch pause between the two sides of one timed set is part of that set, which you already
 // started: when it ends and the chain has not counted a hold in, the other side starts (#1854).
 const otherSide = (tm, at) => { try { autoHooks?.otherSide?.(tm, Math.min(at, Date.now())) } catch { /* its play button still works */ } }
@@ -434,7 +436,7 @@ export const useUI = create((set, get) => ({
     pageHiddenAt = document.hidden ? Date.now() : null
     const endsAt = Date.now() + sec * 1000
     // `autoNext`: the hold that counts in once this rest is over (lib/auto-holds.js), for the bar.
-    const next = get().countIn ? null : autoPeek()
+    const next = get().countIn ? null : autoPeek({ kind, forIdx, forSet })
     get().stopCountIn()
     set({ timer: { left: sec, total: sec, endsAt, forIdx, ...(forSet != null ? { forSet } : {}), ...(kind === 'switch' ? { kind } : {}), ...(kind !== 'switch' && REST_KINDS.includes(rest) ? { rk: rest } : {}), ...(next ? { autoNext: next.label } : {}) } })
     bookRestEnd(endsAt, sec, kind)

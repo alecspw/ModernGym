@@ -36,7 +36,7 @@ const done = (owner, elapsed, { abandoned = false, endedAt = null } = {}) => {
   useUI.getState().autoAfterHold(late || Date.now())
 }
 const hooks = {
-  peek: () => { const n = nextAutoHold(useStore.getState().S, isTimed); return n && { ...n, label: 'Plank' } },
+  peek: rest => { const n = nextAutoHold(useStore.getState().S, isTimed, rest); return n && { ...n, label: 'Plank' } },
   focus: vi.fn(),
   startHold: (owner, startedAt) => useUI.getState().startWork(owner.plan, 'Plank', (e, o) => done(owner, e, o), { idx: owner.idx, i: owner.i, id: owner.id }, { startedAt, auto: true }),
   forecast: () => [],
@@ -193,6 +193,14 @@ describe('timed holds that run themselves', () => {
     expect(useUI.getState().countIn).toMatchObject({ owner: { i: 1 } })
     vi.advanceTimersByTime(33_000)
     expect(sets()[1]).toMatchObject({ done: true, sec: 30 })
+  })
+
+  it('counts the other side in after a switch pause, even with another superset member current (#2073)', () => {
+    start([hold(30, { side: 'L' }), hold(30, { side: 'R', done: true })])
+    useStore.getState().update(s => { s.active.entries.unshift({ id: 'front', target: { mode: 'time' }, sets: [hold(30)] }); s.active.entries.forEach(e => { e.sg = 'a' }); s.active.cur = 0 }, true)
+    useUI.getState().startRest(10, 1, { forSet: 1, kind: 'switch' })
+    vi.advanceTimersByTime(10_000)
+    expect(useUI.getState().countIn).toMatchObject({ owner: { idx: 1, i: 0 } })
   })
 
   it('waits under an open sheet, held at 3, and goes on once it is closed', () => {

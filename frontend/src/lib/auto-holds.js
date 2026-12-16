@@ -89,9 +89,19 @@ export function holdPlanSec (row) {
  * is not a timed set that starts by itself. A reps set, a per-side reps row or an exercise with
  * auto off ends the chain there: the workout goes on as it always did.
  */
-export function nextAutoHold (S, isTimed) {
+export function nextAutoHold (S, isTimed, rest = null) {
   const A = S && S.active
   if (!A || !Array.isArray(A.entries) || !A.entries.length) return null
+  // The switch pause of a per-side hold belongs to its set: the other side follows it, even when
+  // another exercise of a superset is the current one (#2073).
+  if (rest && rest.kind === 'switch') {
+    const e = A.entries[rest.forIdx], row = e && e.sets && e.sets[rest.forSet]
+    const j = !row ? -1 : row.side === 'L' ? rest.forSet + 1 : row.side === 'R' ? rest.forSet - 1 : -1
+    const other = e && e.sets && e.sets[j]
+    if (other && !other.done && !isWarmupRow(row) && !isWarmupRow(other) && other.side && other.side !== row.side && isTimed(rest.forIdx) && autoHoldsFor(S, e.target)) {
+      return { idx: rest.forIdx, i: j, id: e.id, plan: holdPlanSec(other), countIn: countInSecFor(S, e.target), current: rest.forIdx === A.cur }
+    }
+  }
   const next = nextOpenSet(A.entries, A.cur)
   if (!next || next.side) return null
   const e = A.entries[next.idx]

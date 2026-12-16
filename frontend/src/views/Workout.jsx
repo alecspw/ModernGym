@@ -2418,9 +2418,9 @@ function ActiveWorkout() {
     startTimed(tm.forIdx, j, undefined, { startedAt })
   }
   useEffect(() => useUI.getState().bindAuto?.({
-    peek: () => {
+    peek: rest => {
       const live = useStore.getState().S
-      const next = nextAutoHold(live, timedAt)
+      const next = nextAutoHold(live, timedAt, rest)
       return next && { ...next, label: exerciseNameText(exOr(next.id)) }
     },
     focus: owner => { if (!owner.current) update(s => { if (s.active && s.active.entries?.[owner.idx]?.id === owner.id) s.active.cur = owner.idx }) },
