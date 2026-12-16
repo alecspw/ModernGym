@@ -36,6 +36,18 @@ beforeEach(() => {
 afterEach(() => { act(() => root.unmount()); host.remove() })
 
 describe('the weekday picker', () => {
+  it('lists routines in a folder under its name, after the loose ones', () => {
+    useStore.getState().update(s => { s.routines.push({ id: 'legs', name: 'Legs', emoji: null, ex: [], folder: 'Block 2' }) })
+    dayAssignSheet(1)
+    renderTop()
+    const sect = host.querySelector('[data-folder="Block 2"]')
+    expect(sect.textContent).toContain('Block 2')
+    expect([...sect.querySelectorAll('.tt')].map(e => e.textContent)).toEqual(['Legs'])
+    tap(row('Legs'))
+    expect(week()[1]).toEqual(['push', 'legs'])
+  })
+
+
   it('ticks what is on the day and adds a second routine for a combined day, staying open', () => {
     dayAssignSheet(1)
     renderTop()
