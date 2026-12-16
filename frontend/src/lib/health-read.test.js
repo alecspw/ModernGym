@@ -175,3 +175,14 @@ describe('a typed weigh-in beats an imported one in a sync merge', () => {
     expect(S.bodyweight[0].ins.map(r => [r.at, r.w, r.src || null])).toEqual([['07:00', 80, 'hc'], ['07:00', 81, null]])
   })
 })
+
+describe('mergeHeartRate zones', () => {
+  it('sets the seconds per zone when the birth year is known, none without it', () => {
+    const S = { birthYear: 1996, workouts: [workout([{ r: 8, w: 50, done: true }])] }
+    mergeHeartRate(S, 'w1', dense(0, 600, 150), 'hc', T0)
+    expect(S.workouts[0].hrZones).toEqual([0, 0, 0, 600, 0])
+    const N = { workouts: [workout([{ r: 8, w: 50, done: true }])] }
+    mergeHeartRate(N, 'w1', dense(0, 600, 150), 'hc', T0)
+    expect(N.workouts[0].hrZones).toBeUndefined()
+  })
+})

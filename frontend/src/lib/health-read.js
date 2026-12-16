@@ -14,6 +14,7 @@
 //   - an imported weigh-in carries `src` and is never written back to the hub (no ping-pong:
 //     lib/health-connect.js healthRecords leaves it out).
 import { hrFromSamples, sanitizeHr } from './heart-rate.js'
+import { zoneSeconds } from './hr-zones.ts'
 import { stampWorkout } from './sync-merge.ts'
 import { isoOf } from './format.ts'
 import { addWeighIn, readingsOf, timeOf, hashId } from './weigh-ins.js'
@@ -58,6 +59,12 @@ export function mergeHeartRate(S, wid, samples, src, now = Date.now()) {
       w.hr = { ...res.session, src, n: res.n }
       changed = true
     }
+  }
+  // Seconds per zone (when the birth year is known), from the samples inside the session.
+  if (res.n > 0) {
+    const inside = (Array.isArray(samples) ? samples : []).filter(x => { const t = Array.isArray(x) ? x[0] : x?.t; return t >= Number(w.start) && t <= Number(w.end) })
+    const z = zoneSeconds(inside, S, Number(w.start) || now)
+    if (z.some(v => v > 0) && JSON.stringify(z) !== JSON.stringify(w.hrZones)) { w.hrZones = z; changed = true }
   }
   if (changed) stampWorkout(w, now)
   return changed
