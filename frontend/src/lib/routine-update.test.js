@@ -295,6 +295,10 @@ describe('a rest picked in the session (#2057)', () => {
     const one = three(); one[1].restSec = 120
     expect(offerFor(r, [entry('0025', one)])).toBeUndefined()
   })
+  it('a rest the same as the slot\'s, or the default on both, is no change', () => {
+    expect(offerFor(routine([slot('0025', { restSec: 150 })]), [entry('0025', three(), { target: { sets: 3, reps: 8, restSec: 150 } })])).toBeUndefined()
+    expect(offerFor(r, [withTarget({})])).toBeUndefined()
+  })
   it('going back to the default clears the slot', () => {
     const rr = routine([slot('0025', { restSec: 90 })])
     const offer = offerFor(rr, [withTarget({})])

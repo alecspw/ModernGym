@@ -36,7 +36,7 @@ const routine = () => ({ id: 'r1', name: 'Push A', ex: [
   { id: '0334', sets: 3, reps: 12, weight: 8, sg: 'g1', side: true },
   { id: '0291', sets: 3, reps: 10, weight: 20 },
 ] })
-const bench = (sets = [done(60, 8), done(60, 8), done(60, 8), done(60, 8)]) => ({ id: '0025', rid: 'r1', sg: 'g1', target: { sets: 3, reps: 8, weight: 60 }, planned: { sets: 3, reps: 8, weight: 60 }, plan: prog, sets })
+const bench = (sets = [done(60, 8), done(60, 8), done(60, 8), done(60, 8)]) => ({ id: '0025', rid: 'r1', sg: 'g1', target: { sets: 3, reps: 8, weight: 60, restSec: 150 }, planned: { sets: 3, reps: 8, weight: 60 }, plan: prog, sets })
 const raise = () => ({ id: '0334', rid: 'r1', sg: 'g1', target: { sets: 3, reps: 12, weight: 8, side: true }, planned: { sets: 3, reps: 12, weight: 8 }, plan: prog, sets: [done(8, 12), done(8, 12), done(8, 12)] })
 
 function install(entries, edit) {
