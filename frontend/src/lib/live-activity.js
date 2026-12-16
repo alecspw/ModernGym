@@ -43,13 +43,15 @@ import { viewRow, exUnitTag, exUnitOf } from './ex-unit.js'
 import { isWarmupRow } from './workout-model.ts'
 import { nextUnfinishedUnit, restSecFor, warmupRestSecFor } from './supersetFlow.js'
 import { speedUnitOf, fmtSpeed } from './speed.js'
-import { fmtDist, distUnitOf } from './distance.js'
+import { fmtDist, distUnitOf, toDist, distLabel } from './distance.js'
+import { segName } from './circuit-copy.js'
+import { fmtClock } from './calculators.js'
 import { hasIncline, hasLevel } from './incline.js'
 import { accentPair, accentValue } from './accent.js'
-import { circuitClock } from './circuit.js'
+import { circuitClock, stepAt } from './circuit.js'
 import { ACTIONS, REST_ADD_SEC } from './live-layout.js'
 import { setBandsOf, bandText, bandsOf } from './bands.js'
-import { glanceOf, kindOf, plainLift, detailsFor, workButtons, restButtons, sessionDetails, detailRoom, bodyweightOf, KINDS } from './live-glance.js'
+import { SEG_KEYS, glanceOf, kindOf, plainLift, detailsFor, workButtons, restButtons, sessionDetails, detailRoom, bodyweightOf, KINDS } from './live-glance.js'
 import { setValues, sessionValues, heartSource, clip, effortText } from './live-tiles.js'
 import { adjustFor, stepped, NO_EFFORT, withNumbers } from './live-adjust.js'
 import { isPaused } from './workout-pause.js'
@@ -349,6 +351,10 @@ export function buildLiveActivity (S, timer = null, hold = {}, ctx = {}) {
     if (starts.length >= LIVE_UNITS) break
     starts.push(x)
   }
+  // A treadmill run's block, pace and next block lead the details; the set's own chips (its incline, already in the block's line) make room.
+  const seg = needs ? segmentTiles(hold && hold.circuit, S) : {}
+  const cur = next.length ? setView(S, A, next[0], needs, true) : null
+  if (cur && Object.keys(seg).length) delete cur.ck
   return fitLive({
     attributes: {
       v: LIVE_VERSION,
@@ -377,7 +383,7 @@ export function buildLiveActivity (S, timer = null, hold = {}, ctx = {}) {
       // ActivityKit attributes are fixed when the activity starts, so carry the current start in
       // state too: resuming a paused workout shifts A.start forward (#1915).
       start: num(A.start),
-      cur: next.length ? setView(S, A, next[0], needs, true) : null,
+      cur,
       ahead: next.slice(1, 1 + LIVE_AHEAD).map((x, i) => setView(S, A, x, needs, i === 0)),
       unitStarts: starts.map(x => setView(S, A, x, needs, true)),
       restEndsAt: rest && !rest.paused ? num(rest.endsAt) : null,
@@ -390,18 +396,43 @@ export function buildLiveActivity (S, timer = null, hold = {}, ctx = {}) {
       auto,
       done,
       total,
-      ...(needs ? liveExtras(S, A, needs, ctx) : {}),
+      ...(needs ? liveExtras(S, A, needs, ctx, seg) : {}),
     },
   })
 }
 
-function liveExtras (S, A, needs, ctx) {
+/**
+ * A treadmill run's (circuit mode 'segments') tiles: the block now ("Run · 9 km/h · 2%"), its pace
+ * ("6:40 /km") and the block after it, drawn like any session detail (tv + g.sx). Empty for every
+ * other circuit or no run.
+ */
+export function segmentTiles (run, S) {
+  const cfg = run && !run.ended && run.cfg
+  if (!cfg || cfg.mode !== 'segments' || !Array.isArray(cfg.segs)) return {}
+  const step = stepAt(cfg, run.stations, run.i)
+  if (!step) return {}
+  const out = {}
+  const nextSeg = cfg.segs[step.seg == null ? 0 : step.seg + 1]
+  if (step.seg != null) {
+    out.seg = clip(`${segName(step.segK)} · ${fmtSpeed(step.speed, speedUnitOf(S))}${step.incline > 0 ? ` · ${step.incline}%` : ''}`, 40)
+    const perUnit = toDist(step.speed, distUnitOf(S))
+    if (perUnit > 0) out.pace = `${fmtClock(Math.round(3600 / perUnit))} /${distLabel(distUnitOf(S))}`
+  }
+  if (nextSeg) out.nxt = clip(`${t('Up next')}: ${segName(nextSeg.k)}${nextSeg.sec ? ` ${fmtClock(nextSeg.sec)}` : ''}`, 40)
+  return out
+}
+
+function liveExtras (S, A, needs, ctx, seg) {
   const { G } = needs
   const g = { lk: G.look, el: G.show.elapsed, nx: G.show.next, rb: restButtons(G) }
   if (needs.sx.length) g.sx = needs.sx
   if (G.show.picture) g.pic = true
   const out = { g, tl: labelsFor(G) }
   const tv = sessionValues(S, A, needs.sx, ctx)
+  if (Object.keys(seg).length) {
+    Object.assign(tv, seg)
+    g.sx = [...Object.keys(seg), ...(g.sx || []).filter(k => !SEG_KEYS.includes(k))]
+  }
   if (Object.keys(tv).length) out.tv = tv
   if (tv.hr) out.hs = heartSource(A, ctx.live)
   if (isPaused(A)) {

@@ -22,6 +22,8 @@
     <string name="widget_kind_records">Records</string>
     <string name="widget_kind_volume">Volume</string>
     <string name="widget_kind_challenges">Challenges</string>
+    <string name="widget_kind_readiness">Readiness</string>
+    <string name="widget_kind_plateaus">Plateaus</string>
     <string name="widget_empty">Open ModernGym once to fill this in.</string>
 
     <style name="WidgetConfigTheme" parent="@android:style/Theme.Material.Light.Dialog.NoActionBar" />

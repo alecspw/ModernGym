@@ -10,6 +10,7 @@ vi.mock('@capacitor/core', () => ({ registerPlugin: name => h.registered?.(name)
 
 const L = await import('./live-activity.js')
 const { pauseWorkout, resumeWorkout } = await import('./workout-pause.js')
+const { startRun, defaultCircuit } = await import('./circuit.js')
 
 const set = (over = {}) => ({ w: 60, r: 8, done: false, ...over })
 const entry = (id, sets, over = {}) => ({ id, target: { mode: 'reps', restSec: 120 }, sets, ...over })
@@ -819,5 +820,28 @@ describe('Try it tells the truth', () => {
     const spy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('private') })
     expect(L.liveOff()).toBe(false)
     spy.mockRestore()
+  })
+})
+
+describe('a treadmill run (circuit mode segments)', () => {
+  const A = { id: 'a', cur: 0, entries: [entry('0025', [set()])] }
+  const mk = (i, over = {}) => ({ ...startRun({ wid: 'a', unit: [0], cfg: defaultCircuit('treadmill'), stations: [{ m: 0 }] }, 1000), i, ...over })
+  it('adds the block, its pace and the next block as session details', () => {
+    const live = L.buildLiveActivity(S(A, { speedUnit: 'kmh' }), null, { circuit: mk(2) })
+    expect(live.state.tv).toMatchObject({ seg: expect.stringContaining('9 km/h'), pace: '6:40 /km', nxt: expect.stringContaining('5:00') })
+    expect(live.state.g.sx.slice(0, 3)).toEqual(['seg', 'pace', 'nxt'])
+    expect(live.state.holdKind).toBe('hold')
+  })
+  it('names only the first block while getting ready, and nothing past the last', () => {
+    expect(L.segmentTiles(mk(0), S(A))).toEqual({ nxt: expect.stringContaining('5:00') })
+    expect(L.segmentTiles(mk(3), S(A)).nxt).toBeUndefined()
+  })
+  it('stays out of every other circuit and of a finished run', () => {
+    expect(L.segmentTiles({ ...mk(1), cfg: defaultCircuit('tabata') }, S(A))).toEqual({})
+    expect(L.segmentTiles(mk(1, { ended: 'done' }), S(A))).toEqual({})
+    expect(L.buildLiveActivity(S(A), null, {}).state.tv?.seg).toBeUndefined()
+  })
+  it('reads the pace in miles on a mph profile', () => {
+    expect(L.segmentTiles(mk(2), S(A, { speedUnit: 'mph' })).pace).toBe('10:44 /mi')
   })
 })

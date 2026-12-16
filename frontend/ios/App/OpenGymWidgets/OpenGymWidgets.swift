@@ -114,6 +114,8 @@ extension GymWidgetKind: AppEnum {
         .records: DisplayRepresentation(title: "Records", image: .init(systemName: "trophy.fill")),
         .volume: DisplayRepresentation(title: "Volume", image: .init(systemName: "chart.bar.fill")),
         .challenges: DisplayRepresentation(title: "Challenges", image: .init(systemName: "rosette")),
+        .readiness: DisplayRepresentation(title: "Readiness", image: .init(systemName: "bolt.heart.fill")),
+        .plateaus: DisplayRepresentation(title: "Plateaus", image: .init(systemName: "chart.line.flattrend.xyaxis")),
     ]
 }
 
