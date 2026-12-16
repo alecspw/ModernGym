@@ -159,9 +159,48 @@ describe('the preview (#976)', () => {
   })
   it('can swap to another workout from the preview', () => {
     previewSheet(['pull']); renderTop()
-    click('Choose a different workout')
+    act(() => host.querySelector('button[aria-label="More"]').click())    // the header ⋯
+    expect(menus.at(-1).items[0].label).toBe('Choose a different workout')
+    act(() => menus.at(-1).items[0].onClick())
     renderTop()
     expect(host.querySelector('h3').textContent).toBe('What are we training?')
+  })
+  it('has a summary card (sets, minutes), "Never done" or when it was last done, and Start pinned in its bar', () => {
+    previewSheet(['push']); renderTop()
+    const cells = [...host.querySelectorAll('.sp-card .sp-cell')].map(c => c.textContent)
+    expect(cells[0]).toBe('3Sets')
+    expect(cells[1]).toMatch(/^~\d+ minDuration$/)
+    expect(host.querySelector('.sp-last').textContent).toBe('Never done')
+    expect(host.querySelector('.sp-bar button').textContent).toContain('Start Push')
+    act(() => useStore.getState().update(s => { s.workouts = [{ id: 'w1', d: todayISO(), start: 1, routineIds: ['push'], entries: [] }] }))
+    renderTop()
+    expect(host.querySelector('.sp-last').textContent).toMatch(/^Last time: /)
+    expect(host.querySelector('.sp-last').textContent).not.toContain('Never')
+  })
+  it('asks which gym only with two or more, and Start runs at the one picked (#2014)', () => {
+    previewSheet(['push']); renderTop()
+    expect(host.querySelector('.sp-gym')).toBeNull()
+    act(() => useStore.getState().update(s => { s.equipProfiles = [{ id: 'g1', name: 'Home' }, { id: 'g2', name: 'Big Gym' }]; s.activeEquipId = 'g1' }))
+    renderTop()
+    expect(host.querySelector('.sp-gym .lrow-t').textContent).toBe('Gym')
+    click('Gym')
+    act(() => menus.at(-1).items.find(i => i.label === 'Big Gym').onClick())
+    expect(useStore.getState().S.activeEquipId).toBe('g1')      // nothing moves until Start
+    act(() => host.querySelector('.sp-bar button').click())
+    expect(useStore.getState().S.activeEquipId).toBe('g2')
+    expect(started).toEqual([['push']])
+  })
+  it('the picker folds routines into their folders, starred first (#2091)', () => {
+    localStorage.clear()
+    act(() => useStore.getState().update(s => {
+      s.routines.find(r => r.id === 'pull').folder = 'Block 2'
+      s.routines.find(r => r.id === 'mob').fav = true
+    }))
+    startPickerSheet(); renderTop()
+    expect(host.querySelector('.plan-folder').textContent).toContain('Block 2')
+    expect(rowTitles('.menu-list').slice(0, 3)).toEqual(['Push', 'Morning mobility', 'Pull'])
+    act(() => host.querySelector('.plan-folder').click())
+    expect(rowTitles('.menu-list')).not.toContain('Pull')
   })
 })
 

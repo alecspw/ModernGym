@@ -253,15 +253,20 @@ function Schedule({ S, update, nav, mode }) {
   const takeOut = at => takeOutOfLoop(at, setSeq, seq, seqLabel)
   const swipe = workoutControls(S).swipeSets && !external
   // Any routine, also one already in the loop (A → B → C → B), and rest days (#536).
-  const addToSeq = () => menuSheet({
-    title: t('Add to the rotation'),
-    items: [
-      ...(seq.length ? [{ icon: 'moon', label: t('Rest day'), sub: t('A day off before the next one'), onClick: () => setSeq([...seq, REST]) }] : []),
-      ...S.routines.map(r => ({
-        icon: glyphOf(r.emoji), label: r.name, sub: seq.includes(r.id) ? t('Already in the loop: adds it again') : undefined, onClick: () => setSeq([...seq, r.id]),
-      })),
-    ],
-  })
+  const addToSeq = () => {
+    const rest = seq.length ? [{ icon: 'moon', label: t('Rest day'), sub: t('A day off before the next one'), onClick: () => setSeq([...seq, REST]) }] : []
+    const item = r => ({ icon: glyphOf(r.emoji), label: r.name, sub: seq.includes(r.id) ? t('Already in the loop: adds it again') : undefined, onClick: () => setSeq([...seq, r.id]) })
+    const [loose, ...folders] = groupRoutines(S.routines)
+    if (!folders.length) { menuSheet({ title: t('Add to the rotation'), items: [...rest, ...S.routines.map(item)] }); return }
+    // #1973: a folder is its own group, with "Add all" first, so a block goes in with one tap.
+    menuSheet({
+      title: t('Add to the rotation'),
+      sections: [
+        { items: [...rest, ...loose.routines.map(item)] },
+        ...folders.map(g => ({ title: g.folder, items: [{ icon: 'folder', label: t('Add all'), onClick: () => setSeq([...seq, ...g.routines.map(r => r.id)]) }, ...g.routines.map(item)] })),
+      ],
+    })
+  }
   // The only path from a coach-written queue into a managed one: behind a confirmation that says
   // what happens — the coach gives up control: this app owns the queue and refills it itself, and a
   // later week written by the coach's app simply replaces it (the whole queue object, token and all).

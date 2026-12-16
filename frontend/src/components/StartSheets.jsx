@@ -1,6 +1,6 @@
 import { favRoutinesFirst, isFavRoutine } from '../lib/routine-favs.js'
 import Icon from './Icon.jsx'
-import { useMemo } from 'react'
+import { useMemo, useState, Fragment } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { startFlow, menuSheet } from '../sheets.jsx'
@@ -16,6 +16,7 @@ import { glyphOf } from '../lib/glyphs.js'
 import { leftoversBefore } from '../lib/leftovers.js'
 import { navToWorkout } from '../lib/nav.js'
 import { Button, Row } from './ui.jsx'
+import './StartSheets.css'
 import MiniBodyMap from './MiniBodyMap.jsx'
 import { Thumb } from './Media.jsx'
 import { isOn } from '../lib/modules.js'
@@ -23,6 +24,9 @@ import { overAndTired, fatigueWarningText } from '../lib/fatigue-warning.js'
 import { plateaus } from '../lib/plateau.js'
 import { activitySheet } from './ActivitySheet.jsx'
 import { recoverySheet } from './RecoverySheet.jsx'
+import { groupRoutines, folderOpen, setFolderOpen } from '../lib/routine-folders.js'
+import { gymsOf, activeGym, gymLabel, switchGym } from '../lib/gym-inventory.ts'
+import { lastDoneOf, totalWorkSets, previewMinutes } from '../lib/routine-preview.js'
 
 const ui = () => useUI.getState()
 const S = () => useStore.getState().S
@@ -66,6 +70,31 @@ function askLeftovers(left, ids) {
 // none), and a freestyle session last. One tap starts it, or opens its preview. Under it, a run
 // or a sauna for today (#1545): the day sheet's two rows, here too because a rotation shows no
 // week strip on Home to open that sheet from.
+// Starred routines first, then the rest in Plan's folders (same fold state as Plan and Workout, #2091).
+function PickerRoutines({ routines, go }) {
+  const [openF, setOpenF] = useState({})
+  const row = r => <Row key={r.id} icon={glyphOf(r.emoji)} title={isFavRoutine(r) ? <><Icon name="starFill" className="fav-star" />{r.name}</> : r.name} subtitle={exCount((r.ex || []).length)}
+    accessory="chevron" onClick={() => go([r.id])} />
+  const toggle = (f, open) => { setFolderOpen(f, open); setOpenF(o => ({ ...o, [f.toLowerCase()]: open })) }
+  const list = rows => <div className="list menu-list" style={{ marginBottom: 14 }}>{rows.map(row)}</div>
+  const favs = routines.filter(isFavRoutine)
+  return <>
+    {favs.length > 0 && list(favs)}
+    {groupRoutines(routines.filter(r => !isFavRoutine(r))).map(g => {
+      if (!g.routines.length) return null
+      if (!g.folder) return <Fragment key="loose">{list(g.routines)}</Fragment>
+      const open = openF[g.folder.toLowerCase()] ?? folderOpen(g.folder)
+      return <div key={'f' + g.folder} className="plan-folder-sect" data-folder={g.folder}>
+        <button type="button" className="plan-folder" aria-expanded={open} onClick={() => toggle(g.folder, !open)}>
+          <Icon name="folder" /><span className="grow">{g.folder}</span><span className="n">{g.routines.length}</span>
+          <Icon name="chevronRight" className="chev" />
+        </button>
+        {open && list(g.routines)}
+      </div>
+    })}
+  </>
+}
+
 function StartPicker({ close }) {
   const st = useStore(s => s.S)
   const today = todayISO()
@@ -99,10 +128,7 @@ function StartPicker({ close }) {
     </>}
     {others.length > 0 && <>
       <h4 className="sec">{sessions.length ? t('Other routines') : t('Your routines')}</h4>
-      <div className="list menu-list" style={{ marginBottom: 14 }}>
-        {others.map(r => <Row key={r.id} icon={glyphOf(r.emoji)} title={isFavRoutine(r) ? <><Icon name="starFill" className="fav-star" />{r.name}</> : r.name} subtitle={exCount((r.ex || []).length)}
-          accessory="chevron" onClick={() => go([r.id])} />)}
-      </div>
+      <PickerRoutines routines={others} go={go} />
     </>}
     <div className="list menu-list" style={{ marginBottom: 14 }}>
       <Row icon="shuffle" title={t('Freestyle workout (pick as you go)')} accessory="chevron" onClick={() => { close(); startFlow([]) }} />
@@ -151,19 +177,42 @@ function Preview({ ids, close }) {
   const speedUnit = speedUnitOf(st)
   const tired = useMemo(() => isOn(st, 'health') && st.recoveryHint !== false ? overAndTired(st, built.routines.flatMap(r => r.ex || [])) : [], [st, built])
   const stalled = useMemo(() => plateaus(st).find(p => built.routines.some(r => (r.ex || []).some(x => x.id === p.exId))), [st, built])
+  const last = useMemo(() => lastDoneOf(st, built.routineIds), [st, built])
+  // #2014: with two or more gyms, the one this session runs at; applied at Start, like the
+  // workout header's switch (switchGym), so backing out changes nothing.
+  const gyms = gymsOf(st)
+  const nowGym = activeGym(st)
+  const [gymId, setGymId] = useState(null)
+  const chosen = gyms.find(g => g.id === gymId) || nowGym
   // A workout may have begun while the preview was open (the watch, another start): never replace it.
-  const start = () => { close(); if (useStore.getState().S.active) navToWorkout(); else startFlow(built.routineIds) }
+  const start = () => {
+    close()
+    if (useStore.getState().S.active) { navToWorkout(); return }
+    if (chosen && chosen.id !== nowGym?.id) useStore.getState().update(s => { switchGym(s, chosen.id) })
+    startFlow(built.routineIds)
+  }
   const other = () => { close(); startPickerSheet() }
+  const more = () => menuSheet({ items: [{ icon: 'swap', label: t('Choose a different workout'), onClick: other }] })
+  const pickGym = () => menuSheet({ title: t('Gym'), items: gyms.map(g => ({ icon: 'house', label: gymLabel(g), on: g.id === chosen?.id, onClick: () => setGymId(g.id) })) })
+  const sets = totalWorkSets(built.entries)
   return <>
-    <div className="row between" style={{ gap: 12, marginBottom: 4 }}>
-      <div style={{ minWidth: 0 }}>
-        <h3 style={{ marginBottom: 2 }}>{name}</h3>
-        <div className="muted small">{exCount(built.entries.length)}</div>
+    <div className="sp-head">
+      <div className="sp-head-m">
+        <h3 className="sp-title">{name}</h3>
+        <div className="sp-last">{last ? t('Last time: {0}', fmtDaysAgo(last)) : t('Never done')}</div>
       </div>
-      <MiniBodyMap routines={built.routines} body={st.body} />
+      <button type="button" className="iconbtn" aria-label={t('More')} onClick={more}><Icon name="more" /></button>
     </div>
+    <div className="sp-card">
+      <div className="sp-cell"><b>{sets}</b><span>{t('Sets')}</span></div>
+      <div className="sp-cell"><b>{t('~{0} min', previewMinutes(built.entries))}</b><span>{t('Duration')}</span></div>
+      <div className="sp-cell sp-cell-map"><MiniBodyMap routines={built.routines} body={st.body} /></div>
+    </div>
+    {gyms.length > 1 && <div className="list menu-list sp-gym">
+      <Row icon="house" title={t('Gym')} value={chosen ? gymLabel(chosen) : t('Pick a gym')} accessory="chevron" onClick={pickGym} />
+    </div>}
     {built.entries.length
-      ? <ol className="list preview-list" style={{ margin: '12px 0 16px' }} aria-label={t('In this workout')}>
+      ? <ol className="list preview-list sp-list" aria-label={t('In this workout')}>
         {built.entries.map((e, i) => {
           const ex = exOr(e.id)
           // Its picture, as the library and the routine editor show it (#1856): a still, or the
@@ -180,9 +229,7 @@ function Preview({ ids, close }) {
       : <div className="muted small" style={{ margin: '12px 0 16px' }}>{t('No exercises in it yet. You can add them once it runs.')}</div>}
     {tired.length > 0 && <div className="muted small" role="note" style={{ marginBottom: 12 }}>{fatigueWarningText(tired[0])}</div>}
     {stalled && <div className="muted small" role="note" style={{ marginBottom: 12 }}>{t('{0} has stalled for {1} weeks', EXIDX[stalled.exId] ? exerciseNameFor(EXIDX[stalled.exId]) : stalled.exId, stalled.weeks)}</div>}
-    <Button variant="primary" icon="play" onClick={start}>{t('Start {0}', name)}</Button>
-    <div style={{ height: 8 }} />
-    <Button variant="ghost" className="dim" icon="swap" onClick={other}>{t('Choose a different workout')}</Button>
+    <div className="sp-bar"><Button variant="primary" icon="play" onClick={start}>{t('Start {0}', name)}</Button></div>
   </>
 }
 export const previewSheet = ids => ui().openSheet(close => <Preview ids={[].concat(ids || [])} close={close} />)
