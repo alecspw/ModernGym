@@ -28,7 +28,7 @@
 // With form data: a low fortnight plus numbers that did not climb suggests a deload. Without it,
 // falling numbers alone do. Never more often than once in MIN_GAP weeks, and only as a question.
 import { weekKey, weekStartOf, todayISO } from './format.ts'
-import { estimate1RM, oneRmRepsOf } from './onerm.ts'
+import { estimate1RM, oneRmRepsOf, REP_CAP } from './onerm.ts'
 import { isWarmupRow, isSideSet } from './workout-model.ts'
 import { isAssisted } from './exercises.ts'
 
@@ -181,7 +181,9 @@ const e1rmOf = (entry) => {
     const rows = isSideSet(s) ? [s.sides.L, s.sides.R] : [s]
     for (const r of rows) {
       if (!r || r.done !== true || !(r.w > 0) || !(r.r > 0)) continue
-      const est = estimate1RM(r.w, oneRmRepsOf(r)) || 0
+      // Past the estimator's cap a set is read as a cap-rep one, not dropped: dropped, 12 reps then 13
+      // at one weight compared the old 12 with today's 10 and read as a decline (#2064).
+      const est = estimate1RM(r.w, Math.min(oneRmRepsOf(r), REP_CAP)) || 0
       if (est > best) best = est
     }
   }

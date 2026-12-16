@@ -70,6 +70,14 @@ describe('the automatic trigger', () => {
     expect(performanceTrend({ workouts: [] }, '2026-11-04').trend).toBe(null)
   })
 
+  it('one more rep past the estimator cap is no decline (#2064)', () => {
+    const two = (d, w, a, b) => ({ id: d + w, d, entries: [{ id: 'x', sets: [{ w, r: a, done: true }, { w, r: b, done: true }] }, { id: 'y', sets: [{ w: 75, r: a, done: true }, { w: 75, r: b, done: true }] }] })
+    const S = { weekStart: 1, workouts: [two('2026-11-24', 60, 12, 10), two('2026-12-08', 60, 13, 10)] }
+    expect(performanceTrend(S, '2026-12-15')).toMatchObject({ trend: 'flat', down: 0, compared: 2 })
+    const high = { weekStart: 1, workouts: [two('2026-11-24', 60, 18, 15), two('2026-12-08', 60, 20, 15)] }
+    expect(performanceTrend(high, '2026-12-15').down).toBe(0)
+  })
+
   it('suggests next week from performance alone without check-ins, once a week', () => {
     const S = falling()
     const sug = deloadSuggestion(S, '2026-11-04')
