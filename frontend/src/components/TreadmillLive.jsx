@@ -13,6 +13,7 @@ import { distUnitOf, fmtDist, fmtPace } from '../lib/distance.js'
 import { INCLINE_MAX, INCLINE_STEP } from '../lib/incline.js'
 import { fmtNum } from '../lib/format.ts'
 import { hrZone, heartNow } from '../lib/live-tiles.js'
+import { zoneSecondsOf } from '../lib/hr-zones.ts'
 import { liveHeartRate, onLiveHeartRate } from '../lib/phone-workout.js'
 import Icon from './Icon.jsx'
 import './TreadmillLive.css'
@@ -63,6 +64,7 @@ export default function TreadmillLive({ S, run, top }) {
   const zone = heart ? hrZone(heart.bpm, S, now) : null
   const pace = fmtPace({ speed: step.speed, min: 60 }, distUnitOf(S))
   const avg = st.km > 0 && st.sec > 0 ? fmtPace({ km: st.km, min: st.sec / 60 }, distUnitOf(S)) : ''
+  const zs = zoneSecondsOf(run.hr), zTotal = zs.reduce((a, v) => a + v, 0)
   const word = paused ? t('Paused') : prep ? t('Get ready') : segName(step.segK)
   const speedShown = toSpeed(step.speed, unit)
   const bumpSpeed = dir => c.adjustSeg({ speed: fromSpeed(Math.round((speedShown + dir * SPEED_STEP) * 100) / 100, unit) })
@@ -78,6 +80,8 @@ export default function TreadmillLive({ S, run, top }) {
       <div><dt>{t('Pace')}</dt><dd className="cp-num">{pace || '-'}{avg && <span className="tl-avg">{t('{0} average', avg)}</span>}</dd></div>
       <div><dt>{t('Heart rate')}</dt><dd className="cp-num">{heart ? <>{heart.bpm}{zone && <span className="tl-zone">{t('Zone {0}', zone)}</span>}</> : '-'}</dd></div>
     </dl>
+    {zTotal > 0 && <div className="tl-zones" role="img" aria-label={t('Time in heart rate zones') + ': ' + zs.map((v, i) => t('Zone {0}', i + 1) + ' ' + fmtClock(v)).join(', ')}>
+      {zs.map((v, i) => v > 0 && <span key={i} style={{ flexGrow: v, opacity: 0.25 + 0.15 * i }} />)}</div>}
     {!prep && <>
       <Adjuster label={t('Speed')} value={`${fmtNum(speedShown)} ${speedLabel(unit)}`} lessLabel={t('Slower')} moreLabel={t('Faster')}
         disabled={paused} lessOff={speedShown <= toSpeed(0.5, unit)} moreOff={speedShown >= toSpeed(30, unit)}

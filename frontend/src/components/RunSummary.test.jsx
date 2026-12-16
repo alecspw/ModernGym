@@ -58,6 +58,26 @@ describe('RunSummary', () => {
     expect(box.textContent).not.toContain('New run records')
   })
 
+  it('names a mile, not a kilometre, as the short record in a miles profile and the longest run in miles', () => {
+    const big = { id: 'new', d: '2026-11-06', entries: [{ id: '0685', sets: [{ min: 15, speed: 14, done: true, at: 1 }, { min: 18, speed: 12, done: true, at: 2 }] }] }
+    mount({ workouts: [prior], active: big, speedUnit: 'mph' })
+    expect(box.textContent).toContain('Fastest 1 mi')
+    expect(box.textContent).not.toContain('Fastest 1 km')
+    expect(box.textContent).toMatch(/Longest run[\d.]+ mi/)
+  })
+
+  it('uses the zones counted live, and the workout\'s own once it has them', () => {
+    const live = { ...run, hr: { ms: [0, 0, 120000, 60000, 0], last: [1, 140] } }
+    act(() => root?.unmount?.()); 
+    box = document.createElement('div'); document.body.appendChild(box); root = createRoot(box)
+    act(() => root.render(<RunSummary S={{ workouts: [], active: mine }} run={live} />))
+    expect(box.textContent).toContain('Zone 3')
+    expect(box.textContent).toContain('2:00')
+    act(() => root.render(<RunSummary S={{ workouts: [], active: { ...mine, hrZones: [600, 0, 0, 0, 0] } }} run={live} />))
+    expect(box.textContent).toContain('Zone 1')
+    expect(box.textContent).toContain('10:00 · 100%')
+  })
+
   it('draws the heart-rate zones when the workout has them', () => {
     mount({ workouts: [], active: { ...mine, hrZones: [0, 60, 600, 300, 0] } })
     expect(box.querySelector('[aria-label^="Time in heart rate zones:"]')).not.toBe(null)

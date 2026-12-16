@@ -73,6 +73,17 @@ describe('runRecords / runPrs', () => {
     expect(runPrs({ ...H, workouts: [...H.workouts, w] }, w).map(p => p.kind)).toEqual(['longest'])
     expect(runPrs(H, run('f', '2026-02-02', [row(5, 13.333333)])).map(p => p.kind)).toEqual(['k1', 'pace'])
   })
+  it('counts a mile as the shortest effort in a miles profile', () => {
+    // 5 km at 5:00 /km: a mile takes 8:02.3 (1.609344 km), and nothing shorter is a record
+    const r = runRecords(H, undefined, 'mi')
+    expect(r.k1?.v).toBeCloseTo(300 * 1.609344, 1)
+    expect(r.k5).toMatchObject({ v: 1500 })
+    expect(runRecords(H, undefined, 'km').k1?.v).toBe(300)
+    // a run that is quicker over a mile but not over a km (10 min at 12 km/h is 2 km: fine) beats the mile record
+    const faster = run('m', '2026-02-03', [row(8, 12.1)])
+    expect(runPrs(H, faster, 'mi').map(p => p.kind)).toContain('k1')
+    expect(runPrs(H, faster, 'mi')[0]!.v).toBeCloseTo(1.609344 / 12.1 * 3600, 1)
+  })
   it('a slower run beats nothing', () => {
     expect(runPrs(H, run('n', '2026-02-01', [row(20, 9)]))).toEqual([])
   })

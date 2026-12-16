@@ -8,6 +8,7 @@ import { fmtClock } from '../lib/circuit-copy.js'
 import { splitsOf, runPrs } from '../lib/run-records.ts'
 import { distUnitOf, fmtDist, fmtPace, distanceKmOf } from '../lib/distance.js'
 import { speedUnitOf, fmtSpeed, KMH_PER_MPH } from '../lib/speed.js'
+import { zoneSecondsOf } from '../lib/hr-zones.ts'
 import { StackBar } from './StatBars.jsx'
 import './RunSummary.css'
 
@@ -17,8 +18,9 @@ const paceOf = (v, unit) => fmtPace({ km: 100, min: v * 100 / 60 }, unit)
 function prText(p, unit) {
   if (p.kind === 'longest') return [t('Longest run'), fmtDist(p.v, unit)]
   if (p.kind === 'pace') return [t('Best pace'), paceOf(p.v, unit)]
-  const km = p.kind === 'k1' ? 1 : p.kind === 'k5' ? 5 : 10
-  return [t('Fastest {0}', fmtDist(km, 'km')), fmtClock(p.v)]
+  // The shortest record is a mile for a miles profile (lib/run-records.ts); 5 and 10 km are race names everywhere.
+  const label = p.kind === 'k1' ? (unit === 'mi' ? '1 mi' : '1 km') : p.kind === 'k5' ? '5 km' : '10 km'
+  return [t('Fastest {0}', label), fmtClock(p.v)]
 }
 
 export default function RunSummary({ S, run }) {
@@ -32,8 +34,10 @@ export default function RunSummary({ S, run }) {
   const widest = Math.max(...splits, 1)
   const A = S?.active
   // The run as a workout, for the records it beats in the history.
-  const prs = A ? runPrs(S, { id: A.id, d: A.d, entries: A.entries }) : []
-  const zones = Array.isArray(A?.hrZones) ? A.hrZones : []
+  const prs = A ? runPrs(S, { id: A.id, d: A.d, entries: A.entries }, unit) : []
+  // The workout's own zones (from the health data) win over what the run counted live.
+  const own = Array.isArray(A?.hrZones) ? A.hrZones : []
+  const zones = own.some(v => v > 0) ? own : zoneSecondsOf(run.hr)
   const zoneTotal = zones.reduce((a, v) => a + (Number(v) || 0), 0)
   const parts = zones.map((v, i) => ({ key: i, label: t('Zone {0}', i + 1), n: Number(v) || 0, share: (Number(v) || 0) / (zoneTotal || 1), color: 'var(--acc)', opacity: 0.25 + 0.15 * i }))
   return <div className="rs">

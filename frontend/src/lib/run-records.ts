@@ -3,6 +3,7 @@
 // counts when cardio-kind.js says its exercise is a run. Pure; distances are kilometres throughout.
 import { kindOfEntry, goalValue } from './cardio-goals.js'
 import { metricRowsForEntry, workoutDay } from './history.ts'
+import { KMH_PER_MPH } from './speed.js'
 
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
 export interface RunRow { min?: number; speed?: number; km?: number; at?: number }
@@ -15,6 +16,8 @@ export interface RunPr { kind: RunKind; v: number; prev: number }
 const last = (pts: [number, number][]): [number, number] => pts[pts.length - 1]!
 const num = (v: unknown): number => Number(v) || 0
 const EPS = 1e-9
+/** The distance of the "1" record: a kilometre, or a mile for a miles profile (lib/distance.js distUnitOf). */
+export const kOneKm = (unit: string | undefined): number => (unit === 'mi' ? KMH_PER_MPH : 1)
 
 // Breakpoints [cumulative km, cumulative seconds] of the run: each row is a stretch of its own
 // distance (km, else speed x time) over its own time. A row without a time or a distance is skipped.
@@ -76,7 +79,7 @@ function runsOf(S: Any, w: Any): RunRow[][] {
   return out
 }
 
-function fold(rec: RunRecords, rows: RunRow[], w: Any): void {
+function fold(rec: RunRecords, rows: RunRow[], w: Any, unit?: string): void {
   const pts = track(rows), km = last(pts)[0], sec = last(pts)[1]
   if (!(km > 0)) return
   const d = workoutDay(w), wid = w?.id ?? null
@@ -85,7 +88,7 @@ function fold(rec: RunRecords, rows: RunRow[], w: Any): void {
     const cur = rec[kind]
     if (!cur || (lower ? v < cur.v : v > cur.v)) rec[kind] = { v, d, wid }
   }
-  put('k1', bestEffort(rows, 1), true)
+  put('k1', bestEffort(rows, kOneKm(unit)), true)
   put('k5', bestEffort(rows, 5), true)
   put('k10', bestEffort(rows, 10), true)
   put('longest', Math.round(km * 1000) / 1000, false)
@@ -95,12 +98,12 @@ function fold(rec: RunRecords, rows: RunRow[], w: Any): void {
 
 const blank = (): RunRecords => ({ k1: null, k5: null, k10: null, longest: null, pace: null })
 
-/** The records over the whole history: times in seconds, longest in km, pace in s/km. */
-export function runRecords(S: Any, skipId?: string): RunRecords {
+/** The records over the whole history: times in seconds (the "1" one over a mile when `unit` is 'mi', else a km), longest in km, pace in s/km. */
+export function runRecords(S: Any, skipId?: string, unit?: string): RunRecords {
   const rec = blank()
   for (const w of Array.isArray(S?.workouts) ? S.workouts : []) {
     if (!w || (skipId != null && w.id === skipId)) continue
-    for (const rows of runsOf(S, w)) fold(rec, rows, w)
+    for (const rows of runsOf(S, w)) fold(rec, rows, w, unit)
   }
   return rec
 }
@@ -109,11 +112,11 @@ export function runRecords(S: Any, skipId?: string): RunRecords {
  * The records workout `w` sets against the history `H` (w itself left out of it): kinds it beats,
  * { kind, v, prev }. Nothing before the first run in the history: that is not a record.
  */
-export function runPrs(H: Any, w: Any): RunPr[] {
-  const before = runRecords(H, w?.id)
+export function runPrs(H: Any, w: Any, unit?: string): RunPr[] {
+  const before = runRecords(H, w?.id, unit)
   if (!RUN_KINDS.some(k => before[k])) return []
   const now = blank()
-  for (const rows of runsOf(H, w)) fold(now, rows, w)
+  for (const rows of runsOf(H, w)) fold(now, rows, w, unit)
   const out: RunPr[] = []
   for (const k of RUN_KINDS) {
     const a = now[k], b = before[k]

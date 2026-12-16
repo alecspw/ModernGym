@@ -50,6 +50,15 @@ describe('TreadmillLive', () => {
     click(btn('Less incline')); expect(m.actions.adjustSeg).toHaveBeenLastCalledWith({ incline: 1.5 })
   })
 
+  it('draws the zone bar only once the run has counted heart rate', () => {
+    mount(begun())
+    expect(box.querySelector('.tl-zones')).toBe(null)
+    act(() => root.unmount()); box.remove()
+    mount({ ...begun(), hr: { ms: [0, 60000, 120000, 0, 0], last: [1, 130] } })
+    expect(box.querySelector('.tl-zones')).not.toBe(null)
+    expect(box.querySelector('.tl-zones').getAttribute('aria-label')).toContain('Zone 3 2:00')
+  })
+
   it('follows the profile\'s unit and keeps the buttons a thumb wide', () => {
     mount(begun(), { speedUnit: 'mph' })
     expect(box.textContent).toContain('6.2 mph')

@@ -18,6 +18,8 @@ import { cueWords, segLine } from '../lib/circuit-copy.js'
 import { cueCrossed } from '../lib/countdown-cues.ts'
 import { cueTone, sayCount } from '../lib/cue-tone.js'
 import { speedUnitOf } from '../lib/speed.js'
+import { addZoneSample } from '../lib/hr-zones.ts'
+import { liveHeartRate } from '../lib/phone-workout.js'
 import { supersetMeta } from '../lib/superset-meta.js'
 import { modeOf, supersetUnits } from '../lib/history.ts'
 import { EXIDX } from '../lib/exercises.ts'
@@ -67,6 +69,16 @@ function cuesOfSegment(run, now) {
     cueTone(st)
     if (st?.spokenCues === true) sayCount(c === 'ten' ? 10 : c === 'five' ? 5 : c, st)
   }
+}
+
+// The live heart rate into the run's zone seconds (run.hr, kept with the run), about once a second;
+// each reading holds until the next, capped (lib/hr-zones.ts). Nothing without a birth year or a reading.
+function sampleHeart(run, now) {
+  const st = S()
+  const hr = st?.birthYear ? liveHeartRate(now) : null
+  const last = run.hr?.last
+  if (!hr || (last && now - last[0] < 1000)) return run
+  return { ...run, hr: addZoneSample(run.hr, now, hr.bpm, st) }
 }
 
 /** The group around entry `idx` of the running workout: { unit, sg, cfg, roundRest }, or null. */
@@ -212,6 +224,8 @@ export const useCircuit = create((set, get) => ({
   tick(now = Date.now()) {
     const run = get().run
     if (!run || run.ended || run.paused != null) return
+    const sampled = sampleHeart(run, now)
+    if (sampled !== run) { set({ run: sampled }); save(sampled); return get().tick(now) }
     // 3, 2, 1 before a fixed step ends: short beeps (and the numbers, with the voice on).
     if (run.cfg.mode === 'segments') cuesOfSegment(run, now)
     const left = leftOf(run, now)

@@ -8,6 +8,9 @@ import { buildLiveActivity } from '../lib/live-activity.js'
 import { watchRestTimer } from '../lib/watch-sync.ts'
 import { PREP_SEC } from '../lib/circuit.js'
 
+const hrNow = vi.hoisted(() => ({ v: null }))
+vi.mock('../lib/phone-workout.js', async orig => ({ ...(await orig()), liveHeartRate: () => hrNow.v }))
+
 const original = useStore.getState()
 const entry = (id, sg, cfg, sets, target = {}) => ({ id, sg, target: { mode: 'reps', reps: 10, sg, sgCircuit: cfg, ...target }, sets })
 const rows = (n, extra = {}) => Array.from({ length: n }, () => ({ w: 0, r: 10, done: false, ...extra }))
@@ -165,5 +168,35 @@ describe('a treadmill run on the circuit clock', () => {
     expect(A.entries[0].sets.map(s => [s.min, s.speed, s.incline])).toEqual([[1, 5, undefined], [2, 9, 1], [1, 10, 1]])
     expect(A.circuits[0]).toMatchObject({ mode: 'segments', ended: 'stopped' })
     expect(useCircuit.getState().ask).toBe(null)
+  })
+})
+
+describe('heart-rate zones counted during a run', () => {
+  const cfg = { mode: 'segments', segs: [{ k: 'run', sec: null, speed: 9, incline: 0 }] }
+  const T0 = 1_000_000
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(T0); useCircuit.getState().reset(); hrNow.v = { bpm: 150, at: T0 } })
+  afterEach(() => { hrNow.v = null; useCircuit.getState().reset(); vi.useRealTimers(); useStore.setState({ S: original.S }) })
+
+  const start = birthYear => {
+    seed(cfg, [entry('0685', 'g', cfg, [{ min: 0, speed: 0, done: false }], { mode: 'cardio' })])
+    useStore.setState({ S: { ...useStore.getState().S, birthYear } })
+    useCircuit.getState().openAt(0); useCircuit.getState().start()
+  }
+  it('adds the seconds a reading holds to its zone, once a second, and keeps them in the saved run', () => {
+    start(new Date().getFullYear() - 30)       // 150 bpm is zone 4
+    for (let s = 1; s <= 20; s++) { vi.setSystemTime(T0 + s * 1000); useCircuit.getState().tick() }
+    const z = useCircuit.getState().run.hr.ms
+    expect(z[3]).toBeGreaterThanOrEqual(18000)
+    expect(z[3]).toBeLessThanOrEqual(20000)
+    expect(JSON.parse(localStorage.getItem('gym_circuit_v1')).hr.ms[3]).toBe(z[3])
+  })
+  it('counts nothing without a birth year or a reading', () => {
+    start(undefined)
+    for (let s = 1; s <= 5; s++) { vi.setSystemTime(T0 + s * 1000); useCircuit.getState().tick() }
+    expect(useCircuit.getState().run.hr).toBeUndefined()
+    useCircuit.getState().reset(); hrNow.v = null
+    start(new Date().getFullYear() - 30)
+    vi.setSystemTime(T0 + 5000); useCircuit.getState().tick()
+    expect(useCircuit.getState().run.hr).toBeUndefined()
   })
 })
