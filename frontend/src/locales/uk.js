@@ -6210,4 +6210,8 @@ export default {
   "Timer": "Таймер",
   "Lap": "Коло",
   "Lap {0}": "Коло {0}",
+  "Running records": "Рекорди бігу",
+  "Hold records": "Рекорди утримання",
+  "{0} weeks in a row": "{0} тижнів поспіль",
+  "New hold record:": "Новий рекорд утримання:",
 }

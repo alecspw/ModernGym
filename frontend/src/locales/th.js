@@ -6224,4 +6224,8 @@ export default {
   "Timer": "ตัวตั้งเวลา",
   "Lap": "รอบ",
   "Lap {0}": "รอบที่ {0}",
+  "Running records": "สถิติการวิ่ง",
+  "Hold records": "สถิติการค้าง",
+  "{0} weeks in a row": "{0} สัปดาห์ติดต่อกัน",
+  "New hold record:": "สถิติการค้างใหม่:",
 }

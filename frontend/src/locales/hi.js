@@ -6213,4 +6213,8 @@ export default {
   "Timer": "टाइमर",
   "Lap": "लैप",
   "Lap {0}": "लैप {0}",
+  "Running records": "दौड़ के रिकॉर्ड",
+  "Hold records": "होल्ड रिकॉर्ड",
+  "{0} weeks in a row": "लगातार {0} हफ़्ते",
+  "New hold record:": "नया होल्ड रिकॉर्ड:",
 }

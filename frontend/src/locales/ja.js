@@ -6145,4 +6145,8 @@ export default {
   "Timer": "タイマー",
   "Lap": "ラップ",
   "Lap {0}": "ラップ {0}",
+  "Running records": "ランニング記録",
+  "Hold records": "ホールド記録",
+  "{0} weeks in a row": "{0}週連続",
+  "New hold record:": "ホールドの新記録:",
 }

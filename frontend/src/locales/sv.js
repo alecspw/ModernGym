@@ -6260,4 +6260,8 @@ export default {
   "Timer": "Timer",
   "Lap": "Varv",
   "Lap {0}": "Varv {0}",
+  "Running records": "Löprekord",
+  "Hold records": "Hållrekord",
+  "{0} weeks in a row": "{0} veckor i rad",
+  "New hold record:": "Nytt hållrekord:",
 }

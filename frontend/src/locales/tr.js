@@ -6213,4 +6213,8 @@ export default {
   "Timer": "Zamanlayıcı",
   "Lap": "Tur",
   "Lap {0}": "Tur {0}",
+  "Running records": "Koşu rekorları",
+  "Hold records": "Tutuş rekorları",
+  "{0} weeks in a row": "Üst üste {0} hafta",
+  "New hold record:": "Yeni tutma rekoru:",
 }

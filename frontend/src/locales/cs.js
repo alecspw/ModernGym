@@ -6179,4 +6179,8 @@ export default {
   "Timer": "Časovač",
   "Lap": "Kolo",
   "Lap {0}": "Kolo {0}",
+  "Running records": "Běžecké rekordy",
+  "Hold records": "Rekordy výdrží",
+  "{0} weeks in a row": "{0} týdnů v řadě",
+  "New hold record:": "Nový rekord ve výdrži:",
 }

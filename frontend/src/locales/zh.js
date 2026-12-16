@@ -6213,4 +6213,8 @@ export default {
   "Timer": "计时器",
   "Lap": "分圈",
   "Lap {0}": "第 {0} 圈",
+  "Running records": "跑步纪录",
+  "Hold records": "静态保持纪录",
+  "{0} weeks in a row": "连续 {0} 周",
+  "New hold record:": "新的支撑纪录：",
 }

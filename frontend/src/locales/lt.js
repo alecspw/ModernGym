@@ -6209,4 +6209,8 @@ export default {
   "Timer": "Laikmatis",
   "Lap": "Ratas",
   "Lap {0}": "Ratas {0}",
+  "Running records": "Bėgimo rekordai",
+  "Hold records": "Laikymo rekordai",
+  "{0} weeks in a row": "{0} savaitės iš eilės",
+  "New hold record:": "Naujas išlaikymo rekordas:",
 }

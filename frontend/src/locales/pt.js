@@ -6213,4 +6213,8 @@ export default {
   "Timer": "Temporizador",
   "Lap": "Volta",
   "Lap {0}": "Volta {0}",
+  "Running records": "Recordes de corrida",
+  "Hold records": "Recordes de isometria",
+  "{0} weeks in a row": "{0} semanas seguidas",
+  "New hold record:": "Novo recorde de sustentação:",
 }

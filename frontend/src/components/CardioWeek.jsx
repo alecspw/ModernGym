@@ -12,6 +12,7 @@ import {
   CARDIO_KINDS, KIND_LABEL, KIND_ICON, GOALS_MAX, GOAL_MAX, STEP, unitsOf, cardioGoalsOf, withCardioGoals,
   cardioWeekTotals, goalValue, shownUnit, toShown, fromShown, suggestedShown,
 } from '../lib/cardio-goals.js'
+import { goalStreak } from '../lib/run-records.ts'
 import Icon from './Icon.jsx'
 import { Button, Row, Section, Segmented, Stepper } from './ui.jsx'
 
@@ -109,6 +110,7 @@ export default function CardioWeekCard({ S }) {
   const top = Math.max(goal, ...series, 1)
   const cur = weeks[weeks.length - 1]
   const line = goal ? progressText(now, goal, mu) : amountText(now, mu)
+  const streak = goal ? goalStreak(weeks, main) : 0
   const label = goals.length === 1 ? amountText(goal, mu) : goals.length ? t('Goals') : t('Goal')
   return <div className="card cardio-week" data-cardio-week>
     <div className="row between" style={{ alignItems: 'flex-start' }}>
@@ -116,6 +118,7 @@ export default function CardioWeekCard({ S }) {
         <h2 style={{ margin: 0 }}>{t('Cardio this week')}</h2>
         {main.kind !== 'any' && <div className="small muted cardio-kind"><Icon name={KIND_ICON[main.kind]} />{t(KIND_LABEL[main.kind])}</div>}
         <div className="cardio-num">{line}</div>
+        {streak >= 2 && <div className="small muted" data-cardio-streak>{t('{0} weeks in a row', streak)}</div>}
         {goal > 0 && now >= goal && <div className="small cardio-done">{t('Goal reached. Your heart says thanks.')}</div>}
       </div>
       <Button size="sm" icon="target" onClick={goalSheet}>{label}</Button>

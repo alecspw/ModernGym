@@ -6179,4 +6179,8 @@ export default {
   "Timer": "Hẹn giờ",
   "Lap": "Vòng",
   "Lap {0}": "Vòng {0}",
+  "Running records": "Kỷ lục chạy",
+  "Hold records": "Kỷ lục giữ tư thế",
+  "{0} weeks in a row": "{0} tuần liên tiếp",
+  "New hold record:": "Kỷ lục giữ mới:",
 };

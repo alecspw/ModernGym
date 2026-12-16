@@ -6268,4 +6268,8 @@ export default {
   "Timer": "مؤقت",
   "Lap": "لفة",
   "Lap {0}": "لفة {0}",
+  "Running records": "سجلات الجري",
+  "Hold records": "سجلات التثبيت",
+  "{0} weeks in a row": "{0} أسابيع متتالية",
+  "New hold record:": "رقم قياسي جديد في التثبيت:",
 }

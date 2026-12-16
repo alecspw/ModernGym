@@ -6215,4 +6215,8 @@ export default {
   "Timer": "Таймер",
   "Lap": "Круг",
   "Lap {0}": "Круг {0}",
+  "Running records": "Рекорды бега",
+  "Hold records": "Рекорды удержания",
+  "{0} weeks in a row": "{0} недель подряд",
+  "New hold record:": "Новый рекорд удержания:",
 }

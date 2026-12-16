@@ -6120,4 +6120,8 @@ export default {
   "Timer": "Ajastin",
   "Lap": "Kierros",
   "Lap {0}": "Kierros {0}",
+  "Running records": "Juoksuennätykset",
+  "Hold records": "Pito-ennätykset",
+  "{0} weeks in a row": "{0} viikkoa putkeen",
+  "New hold record:": "Uusi pito-ennätys:",
 }

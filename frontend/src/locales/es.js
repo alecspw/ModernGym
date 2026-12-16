@@ -6213,4 +6213,8 @@ export default {
   "Timer": "Temporizador",
   "Lap": "Vuelta",
   "Lap {0}": "Vuelta {0}",
+  "Running records": "Récords de carrera",
+  "Hold records": "Récords de isométricos",
+  "{0} weeks in a row": "{0} semanas seguidas",
+  "New hold record:": "Nuevo récord de mantenimiento:",
 }

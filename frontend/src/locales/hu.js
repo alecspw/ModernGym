@@ -6216,4 +6216,8 @@ export default {
   "Timer": "Időzítő",
   "Lap": "Kör",
   "Lap {0}": "{0}. kör",
+  "Running records": "Futórekordok",
+  "Hold records": "Tartásrekordok",
+  "{0} weeks in a row": "{0} hét egymás után",
+  "New hold record:": "Új tartásrekord:",
 }

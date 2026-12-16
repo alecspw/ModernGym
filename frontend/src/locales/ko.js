@@ -6213,4 +6213,8 @@ export default {
   "Timer": "타이머",
   "Lap": "랩",
   "Lap {0}": "랩 {0}",
+  "Running records": "러닝 기록",
+  "Hold records": "버티기 기록",
+  "{0} weeks in a row": "{0}주 연속",
+  "New hold record:": "새 버티기 기록:",
 }

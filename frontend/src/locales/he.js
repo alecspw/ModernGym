@@ -6120,4 +6120,8 @@ export default {
   "Timer": "טיימר",
   "Lap": "הקפה",
   "Lap {0}": "הקפה {0}",
+  "Running records": "שיאי ריצה",
+  "Hold records": "שיאי החזקה",
+  "{0} weeks in a row": "{0} שבועות ברצף",
+  "New hold record:": "שיא החזקה חדש:",
 }

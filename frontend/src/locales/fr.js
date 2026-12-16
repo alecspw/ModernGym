@@ -6213,4 +6213,8 @@ export default {
   "Timer": "Minuteur",
   "Lap": "Tour",
   "Lap {0}": "Tour {0}",
+  "Running records": "Records de course",
+  "Hold records": "Records de maintien",
+  "{0} weeks in a row": "{0} semaines d’affilée",
+  "New hold record:": "Nouveau record de maintien :",
 }

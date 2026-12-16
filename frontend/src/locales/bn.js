@@ -6292,4 +6292,8 @@ export default {
   "Timer": "টাইমার",
   "Lap": "ল্যাপ",
   "Lap {0}": "ল্যাপ {0}",
+  "Running records": "দৌড়ের রেকর্ড",
+  "Hold records": "হোল্ডের রেকর্ড",
+  "{0} weeks in a row": "টানা {0} সপ্তাহ",
+  "New hold record:": "নতুন হোল্ড রেকর্ড:",
 }

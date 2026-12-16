@@ -6223,4 +6223,8 @@ export default {
   "Timer": "Timer",
   "Lap": "Giro",
   "Lap {0}": "Giro {0}",
+  "Running records": "Record di corsa",
+  "Hold records": "Record di tenuta",
+  "{0} weeks in a row": "{0} settimane di fila",
+  "New hold record:": "Nuovo record di tenuta:",
 }

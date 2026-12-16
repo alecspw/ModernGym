@@ -6178,4 +6178,8 @@ export default {
   "Timer": "Timer",
   "Lap": "Putaran",
   "Lap {0}": "Putaran {0}",
+  "Running records": "Rekor lari",
+  "Hold records": "Rekor tahan",
+  "{0} weeks in a row": "{0} minggu berturut-turut",
+  "New hold record:": "Rekor tahan baru:",
 };

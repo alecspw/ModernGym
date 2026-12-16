@@ -6242,4 +6242,8 @@ export default {
   "Timer": "Temporitzador",
   "Lap": "Volta",
   "Lap {0}": "Volta {0}",
+  "Running records": "Rècords de cursa",
+  "Hold records": "Rècords de manteniment",
+  "{0} weeks in a row": "{0} setmanes seguides",
+  "New hold record:": "Nou rècord de manteniment:",
 }
