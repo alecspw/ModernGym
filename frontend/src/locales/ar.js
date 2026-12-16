@@ -6274,4 +6274,5 @@ export default {
   "New hold record:": "رقم قياسي جديد في التثبيت:",
   'Create routines from these workouts ({0})': 'إنشاء روتينات من هذه التمارين ({0})',
   'Replaces your routine': 'يستبدل روتينك',
+  'Create routines from history': 'إنشاء روتينات من السجل',
 }

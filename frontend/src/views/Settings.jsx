@@ -75,6 +75,7 @@ import { bugReportUrl, environmentOf } from '../lib/bug-report.js'
 import { forgetCoach } from '../lib/coach-api.js'
 import { coachAvailable } from '../lib/coach.js'
 import { REST_MAX, REST_PAUSE_MIN, REST_PAUSE_MAX, fmtRest, fmtDuration } from '../lib/duration.js'
+import { routinesFromHistorySheet } from '../components/RoutinesFromHistory.jsx'
 import { starterPlanSheet, confirmSheet, importFromApp, importFromHevy, equipmentProfileSheet, plateInventorySheet, dumbbellInventorySheet, barDefaultsSheet, menuSheet } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
 import { durationSheet } from '../components/DurationWheel.jsx'
@@ -1275,6 +1276,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {!offline && <Row icon="key" iconTint="var(--teal)" title={t('Import from Hevy')}
           subtitle={t('Pull your history with a Hevy Pro API key')}
           accessory="chevron" onClick={importFromHevy} />}
+        <Row icon="download" iconTint="var(--teal)" title={t('Create routines from history')}
+          accessory="chevron" onClick={routinesFromHistorySheet} />
       </Section>
       {hasMedia && <Section><MediaRow /></Section>}
       <Section>

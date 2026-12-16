@@ -6230,4 +6230,5 @@ export default {
   "New hold record:": "สถิติการค้างใหม่:",
   'Create routines from these workouts ({0})': 'สร้างรูทีนจากเวิร์กเอาต์เหล่านี้ ({0})',
   'Replaces your routine': 'แทนที่รูทีนของคุณ',
+  'Create routines from history': 'สร้างรูทีนจากประวัติ',
 }

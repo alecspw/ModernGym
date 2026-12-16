@@ -6215,4 +6215,5 @@ export default {
   "New hold record:": "Naujas išlaikymo rekordas:",
   'Create routines from these workouts ({0})': 'Sukurti rutinas iš šių treniruočių ({0})',
   'Replaces your routine': 'Pakeičia tavo rutiną',
+  'Create routines from history': 'Sukurti rutinas iš istorijos',
 }

@@ -6222,4 +6222,5 @@ export default {
   "New hold record:": "Új tartásrekord:",
   'Create routines from these workouts ({0})': 'Rutinok létrehozása ezekből az edzésekből ({0})',
   'Replaces your routine': 'Lecseréli a rutinodat',
+  'Create routines from history': 'Rutinok létrehozása az előzményekből',
 }

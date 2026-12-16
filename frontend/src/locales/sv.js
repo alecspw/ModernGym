@@ -6266,4 +6266,5 @@ export default {
   "New hold record:": "Nytt hållrekord:",
   'Create routines from these workouts ({0})': 'Skapa rutiner från dessa pass ({0})',
   'Replaces your routine': 'Ersätter din rutin',
+  'Create routines from history': 'Skapa rutiner från historiken',
 }

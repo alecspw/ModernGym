@@ -6185,4 +6185,5 @@ export default {
   "New hold record:": "Kỷ lục giữ mới:",
   'Create routines from these workouts ({0})': 'Tạo giáo án từ các buổi tập này ({0})',
   'Replaces your routine': 'Thay thế giáo án của bạn',
+  'Create routines from history': 'Tạo giáo án từ lịch sử',
 };

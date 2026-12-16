@@ -6219,4 +6219,5 @@ export default {
   "New hold record:": "Yeni tutma rekoru:",
   'Create routines from these workouts ({0})': 'Bu antrenmanlardan rutin oluştur ({0})',
   'Replaces your routine': 'Rutinini değiştirir',
+  'Create routines from history': 'Geçmişten rutin oluştur',
 }

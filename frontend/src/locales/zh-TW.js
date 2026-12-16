@@ -6212,4 +6212,5 @@ export default {
   "New hold record:": "新的支撐紀錄：",
   'Create routines from these workouts ({0})': '從這些訓練建立計畫 ({0})',
   'Replaces your routine': '將取代你現有的計畫',
+  'Create routines from history': '從歷史記錄建立計畫',
 }

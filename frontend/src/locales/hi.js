@@ -6219,4 +6219,5 @@ export default {
   "New hold record:": "नया होल्ड रिकॉर्ड:",
   'Create routines from these workouts ({0})': 'इन वर्कआउट से रूटीन बनाएँ ({0})',
   'Replaces your routine': 'आपका रूटीन बदल देगा',
+  'Create routines from history': 'इतिहास से रूटीन बनाएँ',
 }

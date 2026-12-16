@@ -6219,4 +6219,5 @@ export default {
   "New hold record:": "새 버티기 기록:",
   'Create routines from these workouts ({0})': '이 운동으로 루틴 만들기 ({0})',
   'Replaces your routine': '기존 루틴을 대체합니다',
+  'Create routines from history': '기록으로 루틴 만들기',
 }

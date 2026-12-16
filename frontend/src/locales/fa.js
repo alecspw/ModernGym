@@ -6185,4 +6185,5 @@ export default {
   "New hold record:": "رکورد جدید نگه‌داشتن:",
   'Create routines from these workouts ({0})': 'ساخت برنامه از این تمرین‌ها ({0})',
   'Replaces your routine': 'برنامهٔ شما را جایگزین می‌کند',
+  'Create routines from history': 'ساخت برنامه از تاریخچه',
 }

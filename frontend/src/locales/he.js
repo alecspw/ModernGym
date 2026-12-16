@@ -6126,4 +6126,5 @@ export default {
   "New hold record:": "שיא החזקה חדש:",
   'Create routines from these workouts ({0})': 'יצירת שגרות מהאימונים האלה ({0})',
   'Replaces your routine': 'מחליף את השגרה שלך',
+  'Create routines from history': 'יצירת שגרות מההיסטוריה',
 }

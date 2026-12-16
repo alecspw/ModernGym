@@ -6229,4 +6229,5 @@ export default {
   "New hold record:": "Nuovo record di tenuta:",
   'Create routines from these workouts ({0})': 'Crea routine da questi allenamenti ({0})',
   'Replaces your routine': 'Sostituisce la tua routine',
+  'Create routines from history': 'Crea routine dalla cronologia',
 }

@@ -6184,4 +6184,5 @@ export default {
   "New hold record:": "Rekor tahan baru:",
   'Create routines from these workouts ({0})': 'Buat rutinitas dari latihan ini ({0})',
   'Replaces your routine': 'Menggantikan rutinitasmu',
+  'Create routines from history': 'Buat rutinitas dari riwayat',
 };

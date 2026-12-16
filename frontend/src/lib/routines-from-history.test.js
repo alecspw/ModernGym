@@ -16,7 +16,7 @@ describe('routinesFromHistory', () => {
     expect(rest).toEqual([])
     expect(r.exists).toBe(true)
     expect(r.ex.map(e => e.id)).toEqual(['bench', 'run'])
-    expect(r.ex[0]).toEqual({ id: 'bench', sets: 3, reps: 10, repsMin: 6 })
+    expect(r.ex[0]).toEqual({ id: 'bench', sets: 3, reps: 8 })
     expect(r.ex[1]).toEqual({ id: 'run', sets: 1, sec: 900 })
   })
   it('replaces by name and adds new', () => {

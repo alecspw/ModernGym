@@ -6151,4 +6151,5 @@ export default {
   "New hold record:": "ホールドの新記録:",
   'Create routines from these workouts ({0})': 'これらのワークアウトからルーティンを作成 ({0})',
   'Replaces your routine': '既存のルーティンを置き換えます',
+  'Create routines from history': '履歴からルーティンを作成',
 }

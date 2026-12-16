@@ -6216,4 +6216,5 @@ export default {
   "New hold record:": "Новий рекорд утримання:",
   'Create routines from these workouts ({0})': 'Створити програми з цих тренувань ({0})',
   'Replaces your routine': 'Замінить вашу програму',
+  'Create routines from history': 'Створити програми з історії',
 }

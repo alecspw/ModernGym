@@ -4539,6 +4539,7 @@ export const PT_BR_OVERRIDES = {
   "In the web app the cue plays over your music; the phone apps turn it down briefly.": "No app web o aviso toca por cima da sua música; os apps de celular baixam o volume dela por um instante.",
   'Create routines from these workouts ({0})': 'Criar rotinas a partir destes treinos ({0})',
   'Replaces your routine': 'Substitui a sua rotina',
+  'Create routines from history': 'Criar rotinas a partir do histórico',
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

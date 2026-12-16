@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useUI } from '../store/useUI.js'
 import { t, tn } from '../lib/i18n.js'
-import { routinesFromHistory } from '../lib/routines-from-history.js'
+import { routinesFromHistory, addRoutinesFromHistory } from '../lib/routines-from-history.js'
+import { useStore } from '../store/useStore.js'
+import { Button } from './ui.jsx'
 
 /** Import summary add-on: tick the workout titles to turn into routines. `onPick` gets the chosen ones. */
 export default function RoutinesFromHistory({ workouts, existing, onPick }) {
@@ -18,5 +21,25 @@ export default function RoutinesFromHistory({ workouts, existing, onPick }) {
         <span className="small dim">{r.exists ? t('Replaces your routine') + ' · ' : ''}{tn('{0} exercise', '{0} exercises', r.ex.length)}</span>
       </label>)}
     </div>
+  </>
+}
+
+/** Settings → Bring data in: routines rebuilt from the workouts already in the log, any source. */
+export function routinesFromHistorySheet() {
+  const { openSheet, toast } = useUI.getState()
+  openSheet(close => <FromLog close={close} toast={toast} />)
+}
+
+function FromLog({ close, toast }) {
+  const st = useStore(x => x.S)
+  const [picks, setPicks] = useState([])
+  const go = () => {
+    let n = 0
+    useStore.getState().update(s => { n = addRoutinesFromHistory(s, picks) })
+    close(); toast(tn('{0} routine imported', '{0} routines imported', n))
+  }
+  return <>
+    <RoutinesFromHistory workouts={st.workouts} existing={st.routines} onPick={setPicks} />
+    <Button variant="primary" onClick={go} disabled={!picks.length}>{t('Import')}</Button>
   </>
 }

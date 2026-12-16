@@ -6126,4 +6126,5 @@ export default {
   "New hold record:": "Uusi pito-ennätys:",
   'Create routines from these workouts ({0})': 'Luo rutiineja näistä treeneistä ({0})',
   'Replaces your routine': 'Korvaa rutiinisi',
+  'Create routines from history': 'Luo rutiineja historiasta',
 }
