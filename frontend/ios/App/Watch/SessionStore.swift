@@ -913,6 +913,8 @@ final class SessionStore: NSObject, ObservableObject, WCSessionDelegate, UNUserN
         // past) or from the future (a clock off between the two): no window to measure.
         guard at > setStartedAt, at <= Date().addingTimeInterval(60) else { return }
         let setFrom = setStartedAt
+        // The effort chips follow the set just ticked (Wear OS's followPhoneTick), not the one rated before.
+        lastLogged = SetRef(entry: t.entryIdx, set: t.setIdx); lastSide = nil; lastRated = nil
         closeRest(at: at)
         if let hr = health.stats(from: setFrom, to: at) {
             var ev: [String: Any] = [
