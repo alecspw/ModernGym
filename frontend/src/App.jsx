@@ -87,20 +87,22 @@ import { lazyView as lazyViewOf } from './components/LazyView.jsx'
 // in the same frame, as before; only a tap within the first moments can see one empty frame.
 // (components/LazyView.jsx: the same element tree before and after, so nothing remounts.)
 const views = []
-const lazyView = load => lazyViewOf(load, views)
-const Admin = lazyView(() => import('./views/Admin.jsx'))
-const CoachChat = lazyView(() => import('./views/CoachChat.jsx'))
+// `gate(S, user)` (optional) decides at idle time whether the chunk is worth prefetching.
+const lazyView = (load, gate) => lazyViewOf(load, { push: f => views.push({ f, gate }) })
+const forCoach = S => isOn(S, 'coach')
+const Admin = lazyView(() => import('./views/Admin.jsx'), (S, u) => !!u?.admin)
+const CoachChat = lazyView(() => import('./views/CoachChat.jsx'), forCoach)
 const Connect = lazyView(() => import('./views/Connect.jsx'))
 const Measurements = lazyView(() => import('./views/Measurements.jsx'))
-const CoachIntake = lazyView(() => import('./views/CoachIntake.jsx'))
-const CoachSetup = lazyView(() => import('./views/CoachSetup.jsx'))
+const CoachIntake = lazyView(() => import('./views/CoachIntake.jsx'), forCoach)
+const CoachSetup = lazyView(() => import('./views/CoachSetup.jsx'), forCoach)
 const Assistants = lazyView(() => import('./views/Assistants.jsx'))
 const StructuralBalance = lazyView(() => import('./views/StructuralBalance.jsx'))
 const Tools = lazyView(() => import('./views/Tools.jsx'))
 const Journal = lazyView(() => import('./views/Journal.jsx'))
 const ProgressPhotos = lazyView(() => import('./views/ProgressPhotos.jsx'))
 // The trainer dashboard (docs/TRAINERS.md): only for sessions that train someone or lead a gym.
-const Trainer = lazyView(() => import('./views/Trainer.jsx'))
+const Trainer = lazyView(() => import('./views/Trainer.jsx'), () => false)
 // The tabs and screens past Home (Stats, History, the Library, Settings, ...) as well: a start
 // only needs Home, and these are fetched right behind it the same way.
 const CheckIn = lazyView(() => import('./views/CheckIn.jsx'))
@@ -120,10 +122,13 @@ const Tour = lazy(loadTour)
 // First-run setup (components/FirstRun): once, on an empty profile.
 const FirstRun = lazy(() => import('./components/FirstRun/FirstRun.jsx'))
 let viewsPrefetched = false
-const prefetchViews = () => {
+export const prefetchViews = () => {
   if (viewsPrefetched) return
   viewsPrefetched = true
-  const run = () => { for (const f of views) f().catch(() => {}) }
+  const run = () => {
+    const { S, user } = useStore.getState()
+    for (const v of views) if (!v.gate || v.gate(S, user)) v.f().catch(() => {})
+  }
   if (typeof globalThis.requestIdleCallback === 'function') globalThis.requestIdleCallback(run, { timeout: 4000 })
   else setTimeout(run, 1500)
 }
@@ -151,7 +156,7 @@ function Shell() {
   const navigate = useNavigate()
   const loc = useLocation()
   const navType = useNavigationType()
-  const { S, user, ready } = useStore()
+  const S = useStore(s => s.S), user = useStore(s => s.user), ready = useStore(s => s.ready)
   // iOS: whether timer sounds get past the ring/silent switch (Settings → Sounds). Page-level,
   // so it is applied here on load and on change rather than at each beep.
   useEffect(() => { setPlayOnSilent(!!S.soundOnSilent) }, [S.soundOnSilent])
