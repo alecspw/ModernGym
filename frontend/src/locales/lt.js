@@ -3329,6 +3329,8 @@ export default {
   "Workout finished": "Treniruotė baigta",
   "New personal record": "Naujas asmeninis rekordas",
   "Weigh-in logged": "Svorio matavimas įrašytas",
+  "Rest started": "Poilsis prasidėjo",
+  "Rest finished": "Poilsis baigėsi",
   "Workout started": "Treniruotė pradėta",
   "Paste the URL your tool gave you.": "Įklijuokite URL, kurį pateikė jūsų įrankis.",
   "That does not look like a URL.": "Tai neatrodo kaip URL.",

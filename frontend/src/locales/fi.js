@@ -3290,6 +3290,8 @@ export default {
   "Workout finished": "Treeni valmis",
   "New personal record": "Uusi ennätys",
   "Weigh-in logged": "Punnitus kirjattu",
+  "Rest started": "Lepo alkoi",
+  "Rest finished": "Lepo päättyi",
   "Workout started": "Treeni aloitettu",
   "Paste the URL your tool gave you.": "Liitä työkalulta saamasi URL-osoite.",
   "That does not look like a URL.": "Tuo ei näytä URL-osoitteelta.",

@@ -3329,6 +3329,8 @@ export default {
   "Workout finished": "Edzés befejezve",
   "New personal record": "Új egyéni rekord",
   "Weigh-in logged": "Mérés rögzítve",
+  "Rest started": "Pihenő elkezdődött",
+  "Rest finished": "Pihenő véget ért",
   "Workout started": "Edzés elkezdve",
   "Paste the URL your tool gave you.": "Illeszd be az URL-t, amit az eszközöd adott.",
   "That does not look like a URL.": "Ez nem tűnik URL-nek.",

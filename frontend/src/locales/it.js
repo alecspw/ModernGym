@@ -3330,6 +3330,8 @@ export default {
   "Workout finished": "Allenamento finito",
   "New personal record": "Nuovo record personale",
   "Weigh-in logged": "Pesata registrata",
+  "Rest started": "Recupero iniziato",
+  "Rest finished": "Recupero finito",
   "Workout started": "Allenamento iniziato",
   "Paste the URL your tool gave you.": "Incolla l’URL che ti ha dato il tuo strumento.",
   "That does not look like a URL.": "Non sembra un URL.",

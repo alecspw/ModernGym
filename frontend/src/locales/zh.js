@@ -3326,6 +3326,8 @@ export default {
   "Workout finished": "训练结束",
   "New personal record": "新的个人纪录",
   "Weigh-in logged": "已记录称重",
+  "Rest started": "休息开始",
+  "Rest finished": "休息结束",
   "Workout started": "训练开始",
   "Paste the URL your tool gave you.": "粘贴你的工具给出的 URL。",
   "That does not look like a URL.": "这看起来不像 URL。",

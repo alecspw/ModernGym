@@ -3373,6 +3373,8 @@ export default {
   "Workout finished": "Pass avslutat",
   "New personal record": "Nytt personligt rekord",
   "Weigh-in logged": "Vägning loggad",
+  "Rest started": "Vilan startade",
+  "Rest finished": "Vilan slut",
   "Workout started": "Pass startat",
   "Paste the URL your tool gave you.": "Klistra in URL:en som ditt verktyg gav dig.",
   "That does not look like a URL.": "Det ser inte ut som en URL.",

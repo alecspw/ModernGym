@@ -3304,6 +3304,8 @@ export default {
   'Workout finished': 'تمرین تمام شد',
   'New personal record': 'رکورد شخصی جدید',
   'Weigh-in logged': 'وزن‌کشی ثبت شد',
+  'Rest started': 'استراحت شروع شد',
+  'Rest finished': 'استراحت تمام شد',
   'Workout started': 'تمرین شروع شد',
   'Paste the URL your tool gave you.': 'URL‌ای را که ابزارتان داده بچسبانید.',
   'That does not look like a URL.': 'این شبیه URL نیست.',

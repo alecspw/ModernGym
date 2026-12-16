@@ -3326,6 +3326,8 @@ export default {
   "Workout finished": "Antrenman bitti",
   "New personal record": "Yeni kişisel rekor",
   "Weigh-in logged": "Tartı kaydedildi",
+  "Rest started": "Dinlenme başladı",
+  "Rest finished": "Dinlenme bitti",
   "Workout started": "Antrenman başladı",
   "Paste the URL your tool gave you.": "Aracının verdiği URL'yi yapıştır.",
   "That does not look like a URL.": "Bu bir URL'ye benzemiyor.",

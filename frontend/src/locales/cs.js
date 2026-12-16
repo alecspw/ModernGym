@@ -3304,6 +3304,8 @@ export default {
   'Workout finished': 'Trénink dokončen',
   'New personal record': 'Nový osobní rekord',
   'Weigh-in logged': 'Vážení zapsáno',
+  'Rest started': 'Pauza začala',
+  'Rest finished': 'Pauza skončila',
   'Workout started': 'Trénink zahájen',
   'Paste the URL your tool gave you.': "Vlož URL adresu, kterou ti dal tvůj nástroj.",
   'That does not look like a URL.': 'Tohle nevypadá jako URL.',

@@ -2839,6 +2839,8 @@ export default {
   "Workout finished": "Entrenament finalitzat",
   "New personal record": "Nou rècord personal",
   "Weigh-in logged": "Pesatge registrat",
+  "Rest started": "Descans iniciat",
+  "Rest finished": "Descans acabat",
   "Paste the URL your tool gave you.": "Enganxa l'URL que t'ha proporcionat l'eina.",
   "That does not look like a URL.": "Això no sembla un URL.",
   "It has to start with https://.": "Ha de començar per https://.",

@@ -3289,6 +3289,8 @@ export default {
   "Workout finished": "האימון הסתיים",
   "New personal record": "שיא אישי חדש",
   "Weigh-in logged": "שקילה נרשמה",
+  "Rest started": "המנוחה התחילה",
+  "Rest finished": "המנוחה הסתיימה",
   "Workout started": "האימון התחיל",
   "Paste the URL your tool gave you.": "יש להדביק את הכתובת שהכלי שלך נתן.",
   "That does not look like a URL.": "זה לא נראה כמו כתובת URL.",
