@@ -16,3 +16,4 @@
 .sp-list .thumb{width:56px;height:56px}
 .sp-bar{position:sticky;bottom:0;z-index:2;margin-top:8px;padding:12px 0 calc(4px + var(--sab));background:var(--bg-el);box-shadow:0 calc(20px + var(--sab)) 0 var(--bg-el)}
 .sp-bar .btn{width:100%;min-height:50px}
+.sp-bar .sp-warm{margin-top:8px}
