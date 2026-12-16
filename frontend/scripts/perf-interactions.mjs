@@ -24,7 +24,8 @@ for (let r = 0; r < RUNS; r++) {
     return p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(performance.now() - window.__t)))))
   }
   await p.getByRole('button', { name: 'Start', exact: true }).click()
-  await p.getByRole('button', { name: 'Start without weighing in' }).click()
+  // The weigh-in prompt only shows in some states; skip it when absent.
+  await p.getByRole('button', { name: 'Start without weighing in' }).click({ timeout: 3000 }).catch(() => {})
   await p.waitForTimeout(2500)
   for (let i = 1; i <= 4; i++) {
     res.tick.push(await t(() => p.locator(`[aria-label="Set ${i} done"]`).click()))
