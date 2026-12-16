@@ -35,14 +35,26 @@ A self-hosted training log that plans your next lift and reads your progress bac
   - Auto-start picks the right side after a side switch in a superset, and the lock-screen card shows the side you are holding.
   - V-squat machines are no longer listed as hack squats.
 
+- **Treadmill and indoor running:** segments with their own speed and incline, a live screen with pace and heart-rate zones, spoken cues, and a finish screen with distance, splits and records (fastest 1 km or 1 mi, 5 km, 10 km, longest run, best pace).
+- **Holds such as dead hangs and planks:** a big circular hold timer with a count-in, and cues at 10 s, 5 s and 3-2-1 that lower your music in the phone apps (also with the phone locked). Hold records and a hold-time chart.
+- **Stopwatch and timer** from the workout and Home headers, with laps, presets and an end notification.
+- **Steps during gym sessions** from Apple Health or Health Connect, without the time spent on cardio.
+- **Records and stats:** running and hold records cards, a weekly cardio-goal streak, heart-rate zones on the workout summary.
+- **Readiness score** on Home: push, normal or go easy, from sleep, resting heart rate, HRV, muscle fatigue and your check-in, each against your own baseline.
+- **Plateau detector:** flags lifts with no progress for 3 weeks and suggests a deload, a rep-range change or a variation.
+- **Lyfta routine import:** rebuilds your Lyfta workouts as routines (exercise order, sets and typical rep range), also available from Settings for any imported history.
+- **Automatic backups:** daily, weekly or monthly, with a backup list to restore from. On the web, a reminder with a one-tap download.
+- **Faster:** a smaller startup download, faster exercise search, cached Stats and History calculations, and a smaller offline cache. A size budget check runs in CI.
+- **Removed:** the seasonal and holiday themes.
+
 The full list is in [docs/MODERNGYM.md](docs/MODERNGYM.md).
 
 ### Coming next
 
-- Treadmill and indoor running: segments with speed and incline, a live screen, splits, records (fastest 1, 5 and 10 km, longest run, best pace), heart-rate zones and a weekly goal streak.
-- Holds such as dead hangs and planks: a big hold timer whose countdown cues lower your music, plus records and progression.
-- A stopwatch and timer, and step counting during gym sessions.
-- A calmer, less crowded layout inspired by Lyfta's set table, and a cleaner look without seasonal decorations.
+- Undo for deletes, and an easy way to cancel an accidentally started workout.
+- Smarter swaps when a machine is busy, and a short first-run setup.
+- The 3D figure on the Apple Watch, and more speed work.
+- The ModernGym name throughout the app, then a calmer layout inspired by Lyfta's set table.
 
 ### Status
 
