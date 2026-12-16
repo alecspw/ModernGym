@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
-import { isCustomEx, figureOf } from '../lib/exercises.ts'
+import { isCustomEx, figureOf, mediaSourceOf } from '../lib/exercises.ts'
 import { musclesOf, levelsOf, rankOf } from '../lib/muscles.ts'
 import { figureSpecFor } from '../lib/figure3d/spec.js'
 import { t } from '../lib/i18n.js'
@@ -15,6 +15,7 @@ import Icon from './Icon.jsx'
 import { Segmented } from './ui.jsx'
 import ExerciseFigure3D from './ExerciseFigure3D.jsx'
 import { tempoOf } from '../lib/tempo.js'
+import './ExerciseViews.css'
 
 // The exercise's body map, one face at a time, turning between front and back: tap or swipe the
 // body, or use the button (the keyboard and a screen reader get the button). The target muscles
@@ -63,15 +64,15 @@ function livePlates(live, id) {
   return kind === 'pairs' && r ? r.plates : null
 }
 
-// Movement (3D figure) | Muscles (body map) in one fixed box, crossfaded. Both stay mounted, so
-// going back is instant and the figure keeps its angle. An exercise with no figure (your own, or
-// one the classifier does not know) keeps its picture, as does a device without WebGL.
+// Demo (the animation) | 3D (figure) | Muscles (body map) in one fixed box, crossfaded. All stay mounted, so
+// going back is instant and the figure keeps its angle. No figure (your own exercise, one the classifier
+// does not know, a device without WebGL) hides 3D; your own exercise with no media is Muscles only.
 // The figure's size in the detail sheet: compact by default (it leaves room for the rest of the sheet),
 // the expand button grows it; the choice is remembered per device.
 const BIG_KEY = 'gym_ex_fig_big'
 const readBig = () => { try { return localStorage.getItem(BIG_KEY) === '1' } catch { return false } }
 
-// peek: just the moving figure (the long-press quick look), without the Movement | Muscles switch or resize.
+// peek: just the moving figure (the long-press quick look), without the switch or resize.
 export default function ExerciseViews({ ex, peek = false, ...media }) {
   const id = !ex || ex.missing || isCustomEx(ex) ? null : ex.id
   const [got, setGot] = useState({ id: null, spec: undefined })
@@ -90,21 +91,30 @@ export default function ExerciseViews({ ex, peek = false, ...media }) {
     return () => { dead = true }
   }, [id])
   const spec = got.id === id ? got.spec : null
-  if (!spec || failed) return <Media ex={ex} {...media} />
-  if (peek) return <div className="fig-stage peek-stage">
-    <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} onError={() => setFailed(true)} />
-  </div>
-  return <div className={'figbox' + (!big && view === 'move' ? ' compact' : '')}>
-    <Segmented className="fig-seg" value={view} onChange={setView}
-      options={[{ value: 'move', label: t('Movement') }, { value: 'muscles', label: t('Muscles') }]} />
+  const has3d = !!spec && !failed
+  if (peek) return has3d
+    ? <div className="fig-stage peek-stage">
+      <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} onError={() => setFailed(true)} />
+    </div>
+    : <Media ex={ex} {...media} />
+  if (ex?.missing) return <Media ex={ex} {...media} />
+  // A catalogue exercise always has its animation; your own has one only with media, a link or a borrowed picture.
+  const hasDemo = !isCustomEx(ex) || !!(ex.media || ex.url || mediaSourceOf(ex))
+  const opts = [hasDemo && { value: 'demo', label: t('Demo') }, has3d && { value: '3d', label: t('3D') }, { value: 'muscles', label: t('Muscles') }].filter(Boolean)
+  const shown = opts.some(o => o.value === view) ? view : opts[0].value
+  return <div className={'figbox' + (!big && shown === '3d' ? ' compact' : '')}>
+    {opts.length > 1 && <Segmented className="fig-seg" value={shown} onChange={setView} options={opts} />}
     <div className="fig-stage">
-      <div className={'fig-layer' + (view === 'move' ? ' on' : '')} aria-hidden={view !== 'move' ? 'true' : undefined} inert={view !== 'move'}>
-        <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} active={view === 'move'} onError={() => setFailed(true)} />
+      {hasDemo && <div className={'fig-layer fig-demo' + (shown === 'demo' ? ' on' : '')} aria-hidden={shown !== 'demo' ? 'true' : undefined} inert={shown !== 'demo'}>
+        <Media ex={ex} {...media} />
+      </div>}
+      {has3d && <div className={'fig-layer' + (shown === '3d' ? ' on' : '')} aria-hidden={shown !== '3d' ? 'true' : undefined} inert={shown !== '3d'}>
+        <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} active={shown === '3d'} onError={() => setFailed(true)} />
         <button type="button" className="fig-size" aria-expanded={big} aria-label={big ? t('Show less') : t('Expand')} onClick={flipBig}>
           <Icon name={big ? 'minimize' : 'expand'} />
         </button>
-      </div>
-      <div className={'fig-layer' + (view === 'muscles' ? ' on' : '')} aria-hidden={view !== 'muscles' ? 'true' : undefined} inert={view !== 'muscles'}>
+      </div>}
+      <div className={'fig-layer' + (shown === 'muscles' ? ' on' : '')} aria-hidden={shown !== 'muscles' ? 'true' : undefined} inert={shown !== 'muscles'}>
         <TurningBodyMap ex={ex} />
       </div>
     </div>

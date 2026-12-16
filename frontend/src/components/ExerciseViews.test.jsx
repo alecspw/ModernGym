@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { builtinById } from '../lib/exercises.ts'
 import { figureSpecFor } from '../lib/figure3d/spec.js'
-import { useUI } from '../store/useUI.js'
+import { useUI, readExView } from '../store/useUI.js'
 import { useStore } from '../store/useStore.js'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -21,7 +21,7 @@ let container, root
 beforeAll(() => import('../lib/body-paths.js'))
 beforeEach(() => {
   container = document.createElement('div'); document.body.appendChild(container); root = createRoot(container)
-  useUI.setState({ exView: 'move' }); createFigure.mockClear(); fig.setActive.mockClear(); fig.setPlates.mockClear(); fig.dispose.mockClear()
+  useUI.setState({ exView: '3d' }); createFigure.mockClear(); fig.setActive.mockClear(); fig.setPlates.mockClear(); fig.dispose.mockClear()
 })
 afterEach(() => { act(() => root.unmount()); container.remove(); useStore.setState(s => ({ S: { ...s.S, active: null, modules: undefined } })) })
 
@@ -40,13 +40,28 @@ describe('ExerciseViews', () => {
     localStorage.removeItem('gym_ex_view')
     useUI.getState().setExView('muscles')
     expect(localStorage.getItem('gym_ex_view')).toBe('muscles')
-    useUI.getState().setExView('move')
-    expect(localStorage.getItem('gym_ex_view')).toBe('move')
+    useUI.getState().setExView('3d')
+    expect(localStorage.getItem('gym_ex_view')).toBe('3d')
+    expect(readExView()).toBe('3d')
   })
 
-  it('shows Movement by default and mounts the figure once', async () => {
+  it('opens on Demo by default, and a stored legacy move reads as 3D', async () => {
+    localStorage.removeItem('gym_ex_view')
+    expect(readExView()).toBe('demo')
+    localStorage.setItem('gym_ex_view', 'move')
+    expect(readExView()).toBe('3d')
+    localStorage.setItem('gym_ex_view', 'junk')
+    expect(readExView()).toBe('demo')
+    useUI.setState({ exView: 'demo' })
     await mount(bench())
-    expect(container.querySelector('[aria-pressed="true"]').textContent).toBe('Movement')
+    expect([...container.querySelectorAll('.seg button')].map(b => b.textContent)).toEqual(['Demo', '3D', 'Muscles'])
+    expect(container.querySelector('[aria-pressed="true"]').textContent).toBe('Demo')
+    expect(container.querySelector('[data-testid="media"]')).toBeTruthy()
+  })
+
+  it('shows 3D when chosen and mounts the figure once', async () => {
+    await mount(bench())
+    expect(container.querySelector('[aria-pressed="true"]').textContent).toBe('3D')
     expect(createFigure).toHaveBeenCalledTimes(1)
     expect(createFigure.mock.calls[0][1].pattern).toBe('bench_press')
     expect(fig.setActive).toHaveBeenLastCalledWith(true)
@@ -54,7 +69,7 @@ describe('ExerciseViews', () => {
 
   it('switches to Muscles without remounting the figure, and back', async () => {
     await mount(bench())
-    const [move, muscles] = container.querySelectorAll('.seg button')
+    const [, move, muscles] = container.querySelectorAll('.seg button')
     await act(async () => { muscles.click() })
     expect(useUI.getState().exView).toBe('muscles')
     expect(fig.setActive).toHaveBeenLastCalledWith(false)
@@ -66,7 +81,7 @@ describe('ExerciseViews', () => {
 
   it('shades target and supporting muscles and turns front to back', async () => {
     await mount(bench())
-    await act(async () => { container.querySelectorAll('.seg button')[1].click() })
+    await act(async () => { container.querySelectorAll('.seg button')[2].click() })
     await vi.waitFor(() => expect(container.querySelectorAll('.bm-v').length).toBe(2))
     expect(container.querySelector('.bm-m.l4')).toBeTruthy()
     expect(container.querySelector('.bm-m.l2')).toBeTruthy()
@@ -81,10 +96,17 @@ describe('ExerciseViews', () => {
     expect(card.dataset.side).toBe('front')
   })
 
-  it('keeps the picture for an exercise without a figure', async () => {
+  it('your own exercise with no media is Muscles only, without a switch', async () => {
     await mount({ id: 'mine-1', n: 'My lift', custom: true })
-    expect(container.querySelector('[data-testid="media"]')).toBeTruthy()
     expect(container.querySelector('.seg')).toBeNull()
+    expect(container.querySelector('[data-testid="media"]')).toBeNull()
+    expect(container.querySelector('.fig-card')).toBeTruthy()
+    expect(createFigure).not.toHaveBeenCalled()
+  })
+
+  it('your own exercise with a link keeps Demo | Muscles, no 3D', async () => {
+    await mount({ id: 'mine-2', n: 'My row', custom: true, url: 'https://example.com/row' })
+    expect([...container.querySelectorAll('.seg button')].map(b => b.textContent)).toEqual(['Demo', 'Muscles'])
     expect(createFigure).not.toHaveBeenCalled()
   })
 
@@ -116,6 +138,6 @@ describe('ExerciseViews', () => {
   it('falls back to the picture when the figure cannot start', async () => {
     createFigure.mockImplementationOnce(() => { throw new Error('no webgl') })
     await mount(bench())
-    await vi.waitFor(() => expect(container.querySelector('[data-testid="media"]')).toBeTruthy())
+    await vi.waitFor(() => expect([...container.querySelectorAll('.seg button')].map(b => b.textContent)).toEqual(['Demo', 'Muscles']))
   })
 })

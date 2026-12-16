@@ -20,9 +20,10 @@ import { holdCuesOn } from '../lib/hold-cues.js'
 import { restNextLine, restOverTitle } from '../lib/rest-next.js'
 import { rowAfterPhaseMove } from '../lib/history.ts'
 
-// The exercise detail's Movement/Muscles tab comes back next launch: per device, never synced.
+// The exercise detail's Demo/3D/Muscles tab comes back next launch: per device, never synced.
 export const EX_VIEW_KEY = 'gym_ex_view'
-const readExView = () => { try { return localStorage.getItem(EX_VIEW_KEY) === 'muscles' ? 'muscles' : 'move' } catch { return 'move' } }
+// 'demo' | '3d' | 'muscles'; the legacy 'move' is the 3D figure, anything else Demo
+export const readExView = () => { try { const v = localStorage.getItem(EX_VIEW_KEY); return v === 'muscles' ? 'muscles' : v === '3d' || v === 'move' ? '3d' : 'demo' } catch { return 'demo' } }
 
 // Timed holds that run themselves (lib/auto-holds.js): the workout screen hands in what comes
 // next and how to start it (bindAuto, views/Workout.jsx), this store runs the clocks. Without the
@@ -361,7 +362,7 @@ function endTone(enabled, kind, at = 0) {
 export const useUI = create((set, get) => ({
   sheets: [],          // { id, render:(close)=>JSX, kind:'sheet'|'center', locked, wide }
   toastMsg: '',
-  exView: readExView(), // the exercise detail's last tab: 'move' (3D figure) or 'muscles' (body map), remembered per device
+  exView: readExView(), // the exercise detail's last tab: 'demo', '3d' or 'muscles', remembered per device
   setExView: v => { try { localStorage.setItem(EX_VIEW_KEY, v) } catch { /* private mode */ } set({ exView: v }) },
   toastAction: null,   // { label, run, id } while the toast offers an action (Undo)
   swipeHint: null,     // { idx, i, id }: the set row showing the one-time swipe hint (Workout.jsx)
