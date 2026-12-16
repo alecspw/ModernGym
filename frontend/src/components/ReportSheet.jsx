@@ -1,6 +1,7 @@
 // "Performance report (PDF)": pick a stretch of days, get everything it adds up to on paper
 // (lib/report-print.js). Opened from Stats, History and Settings > Data.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { warmPrint, withPrint } from '../lib/report-print-lazy.js'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t, tn } from '../lib/i18n.js'
@@ -12,6 +13,7 @@ import { Button, Segmented, Row } from './ui.jsx'
 import DateField from './DateField.jsx'
 
 export function ReportSheet({ close }) {
+  useEffect(() => { warmPrint() }, [])
   const S = useStore(s => s.S)
   const today = todayISO()
   const [range, setRange] = useState('4w')
@@ -23,10 +25,10 @@ export function ReportSheet({ close }) {
   // fetched while the sheet is open (printing has to start from the tap, it cannot wait on the network).
   const food = useNutritionLink({ from: r.from, to: r.to })
   const withFood = !!food && food.show.report !== false
-  const make = async () => {
+  const make = () => {
     const owner = useStore.getState().user?.name || ''
     close()
-    ;(await import('../lib/report-print.js')).printReport(S, { range, from: r.from, to: r.to, owner, nutrition: withFood ? daysIn(food, r.from, r.to) : null })
+    withPrint(m => m.printReport(S, { range, from: r.from, to: r.to, owner, nutrition: withFood ? daysIn(food, r.from, r.to) : null }))
   }
   return <>
     <h3>{t('Performance report')}</h3>

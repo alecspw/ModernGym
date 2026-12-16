@@ -84,6 +84,7 @@ import { exerciseMuscleSnapshot, loadOfWorkouts, rankOf, MUSCLES, MUSCLE_NAME, m
 import { mergeImport, importHasWeighIn, measurementImportPlan } from './lib/import-csv.js'
 import { addWeighIn, editWeighIn, removeWeighIn, restoreWeighIn, readingsOf, readingTime, allReadings, defaultTimeFor, cleanTime, timeOf, dailyModeOf, weighInSource, readingAt, DEFAULT_TIME } from './lib/weigh-ins.js'
 // The app importers load on demand (about 100 kB off startup); the sheets below open only after this has run.
+import { warmPrint, withPrint } from './lib/report-print-lazy.js'
 let APPS, HEVY
 const loadApps = async () => { APPS = await import('./lib/import-apps.js') }
 const loadHevy = async () => { HEVY = await import('./lib/import-hevy.js') }
@@ -4053,6 +4054,7 @@ function WorkoutDurationEdit({ w, onDone, close }) {
 export const workoutDurationSheet = (w, onDone) => ui().openSheet(close => <WorkoutDurationEdit w={w} onDone={onDone} close={close} />)
 
 function WorkoutDetail({ w, close, again }) {
+  useEffect(() => { warmPrint() }, [])
   const noteRef = useRef(null)
   const onNoteFocus = useSheetKeyboard(noteRef)
   const st = useStore(s => s.S)
@@ -4161,11 +4163,10 @@ function WorkoutDetail({ w, close, again }) {
     catch (e) { toast(t('Could not create the file')); return }
     saveFitFile(new Blob([bytes], { type: 'application/vnd.ant.fit' }), fitFileName(rec))
   }
-  const saveAsPdf = async () => {
+  const saveAsPdf = () => {
     saveNote()
     const rec = { ...(st.workouts.find(x => sameWorkout(x, w)) || w), note: note.trim() }
-    const { printWorkout } = await import('./lib/report-print.js')
-    printWorkout(st, rec, { owner: useStore.getState().user?.name || '' })
+    withPrint(m => m.printWorkout(st, rec, { owner: useStore.getState().user?.name || '' }))
   }
   const shareAsImage = () => shareWorkoutSheet(st.workouts.find(x => sameWorkout(x, w)) || w)
   // A combined session's entries carry a `rid`; group them into per-routine sections in merge

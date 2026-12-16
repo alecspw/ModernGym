@@ -1,6 +1,8 @@
 // "Your week" / "Your month" (lib/recap.js): the Home card, and the sheet behind it with the
 // numbers, Share as image (components/ShareCard.jsx) and Save as PDF (the performance report for
 // that stretch, lib/report-print.js).
+import { useEffect } from 'react'
+import { warmPrint, withPrint } from '../lib/report-print-lazy.js'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t, tn } from '../lib/i18n.js'
@@ -48,6 +50,7 @@ export function RecapHomeCard({ S }) {
 }
 
 function RecapSheet({ period, close }) {
+  useEffect(() => { warmPrint() }, [])
   const S = useStore(s => s.S)
   const user = useStore(s => s.user)
   const r = recapOf(S, period)
@@ -55,7 +58,7 @@ function RecapSheet({ period, close }) {
   const words = { title: titleOf(r), dates: datesOf(r), tiles, top: topOf(r) }
   const shareImage = () => useUI.getState().openSheet(c => <ShareCardSheet title={titleOf(r)} close={c} toast={m => useUI.getState().toast(m)}
     name={`opengym-${r.kind}-${r.from}.png`} shareTitle={titleOf(r)} render={pref => recapCardImage(words, pref)} />)
-  const pdf = async () => (await import('../lib/report-print.js')).printReport(S, { range: 'custom', from: r.from, to: r.to, owner: user?.name || '' })
+  const pdf = () => withPrint(m => m.printReport(S, { range: 'custom', from: r.from, to: r.to, owner: user?.name || '' }))
   return <>
     <div className="lbl2">{datesOf(r)}</div>
     <h3 style={{ marginTop: 2 }}>{titleOf(r)}</h3>
