@@ -3,7 +3,6 @@
 // tall editor for a long message and back. The height is worked out from the space above the
 // keyboard (lib/native-keyboard.js visibleBottom: the visual viewport on iOS, the layout viewport
 // less the keyboard the Android app reports), so it never grows under the keyboard.
-import '../coach.css'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { t } from '../lib/i18n.js'
 import { visibleBottom, NATIVE_KEYBOARD_EVENT } from '../lib/native-keyboard.js'

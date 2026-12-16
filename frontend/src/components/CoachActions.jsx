@@ -2,7 +2,6 @@
 // that opens a preview, and nothing happens until "yes" there. Routines and plan edits never come
 // this way; they arrive as the plan card or the review card with their own Apply and Undo.
 // Also: the pages a web-researched answer used, as links under it.
-import '../coach.css'
 import { t, tn } from '../lib/i18n.js'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'

@@ -4598,10 +4598,6 @@ export const PT_BR_OVERRIDES = {
   "Connect my server": "Conectar meu servidor",
   "Your training log. Your data.": "Seu registro de treino. Seus dados.",
   "Remove from workout": "Remover do treino",
-  "Machine settings": "Configurações da máquina",
-  "Machine settings at {0}": "Configurações da máquina em {0}",
-  "Warm up first": "Aqueça primeiro",
-  "Skip warm-up": "Pular aquecimento",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

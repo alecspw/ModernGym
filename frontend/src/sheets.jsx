@@ -102,7 +102,6 @@ import { StrengthLevelBlock } from './components/StrengthLevel.jsx'
 import { exerciseHistory } from './lib/exercise-history.js'
 import { relativeSeries } from './lib/relative-strength.js'
 import { isBellEx, dbLoadOf, dbLoadFor, withDbLoad, entryDbLoad, currentDbLoad, isOneArm, isGoblet, dumbbellsOf, ownsDumbbells, withDumbbells, ownsNoDumbbells, withNoDumbbells, presetWeights, cleanWeights, canHaveStack, stackOf, withStack, stackFromStep, stackCountTo, parseWeightList, ownedWeightsFor, stepOwned } from './lib/dumbbells.ts'
-import { machineOf, withMachine } from './lib/machine-settings.ts'
 import { nextStep } from './lib/weight-step.js'
 import { mergeSlotEdit } from './lib/slot-edit.ts'
 import { policyFor, profileRule, defaultIncrement, weightIncrement, POLICIES_FOR, POLICY_NAME, POLICY_DESC, MAX_BW_SETS, MAX_TRIPLE_SETS, DENSITY_FLOOR, dupReps } from './lib/progression.ts'
@@ -4434,15 +4433,13 @@ function Calendar({ start, close, help = false }) {
 export const calendarSheet = (start, { help = false } = {}) => ui().openSheet(close => <Calendar start={start} close={close} help={help} />)
 
 /* shared small workout row (used in lists) */
-// History grows as it is scrolled; rows far off screen skip layout and paint (size remembered once seen).
-const OFFSCREEN_ROW = { contentVisibility: 'auto', containIntrinsicSize: 'auto 68px' }
 export function WorkoutRow({ w, onClick, tour }) {
   const st = useStore(s => s.S)
   const glyph = glyphOf((st.routines.find(r => r.id === w.routineId) || {}).emoji)
   const mediaN = workoutMediaCount(w)
   // The gym it was done at, with two gyms or more (#1097): the same house as the workout's gym chip.
   const gym = workoutGymLabel(st, w)
-  return <div className="item" data-tour={tour} style={OFFSCREEN_ROW} {...tappable(onClick)}>
+  return <div className="item" data-tour={tour} {...tappable(onClick)}>
     <span className="lrow-i" style={{ width: 34, height: 34, borderRadius: 8, fontSize: 19 }}><Icon name={glyph} /></span>
     <div className="grow"><div className="tt">{w.name}</div>
       <div className="ss">{[fmtDate(w.d, true), ...durPart(w.end - w.start), tn('{0} set', '{0} sets', setsDone(w)), fmtVol(sessionVolume(w, st), st.unit)].join(' · ')}</div>
@@ -4836,28 +4833,6 @@ function ExerciseNote({ entryIdx, close }) {
   </>
 }
 export const exerciseNoteSheet = entryIdx => ui().openSheet(close => <ExerciseNote entryIdx={entryIdx} close={close} />)
-
-// Seat height, pin, handle and a note for one machine at the gym in use (lib/machine-settings.ts),
-// shown as a line under the exercise's name in the workout.
-function MachineSheet({ exId, close }) {
-  const ex = exOr(exId)
-  const live = useStore(s => s.S)
-  const gym = activeGym(live)
-  const [m, setM] = useState(() => machineOf(useStore.getState().S, exId))
-  const field = (k, label, ph) => <label className="small muted" style={{ display: 'block', marginBottom: 12 }}>{label}
-    <input className="input" maxLength={200} value={m[k] || ''} placeholder={ph} style={{ marginTop: 4 }}
-      onChange={e => setM(x => ({ ...x, [k]: e.target.value }))} /></label>
-  return <>
-    <h3 className={exerciseNameClass(ex)}>{exerciseNameFor(ex)}</h3>
-    <div className="small muted" style={{ marginBottom: 14 }}>{gym ? t('Machine settings at {0}', gymLabel(gym)) : t('Machine settings')}</div>
-    {field('seat', t('Seat height'), '4')}
-    {field('pin', t('Pin'), '7')}
-    {field('handle', t('Handle'), 'B')}
-    {field('note', t('Note'), t('Anything else about this machine'))}
-    <Button variant="primary" onClick={() => { update(s => { s.machineSettings = withMachine(s, exId, m) }); close() }}>{t('Save')}</Button>
-  </>
-}
-export const machineSheet = exId => ui().openSheet(close => <MachineSheet exId={exId} close={close} />)
 
 // A note on one set (lib/set-notes.js): the set menu's Note, or a tap on the note under the row.
 // Saved on the row, so it goes with the workout when it is finished, and with the set when the

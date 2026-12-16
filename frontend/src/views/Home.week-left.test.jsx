@@ -53,14 +53,3 @@ describe('the sync button in the Home header', () => {
     expect(btns.map(b => b.getAttribute('aria-label'))).toEqual(['All synced', 'Stopwatch and timer', 'Settings'])
   })
 })
-
-describe('Home while boot asks the server', () => {
-  it('is aria-busy for a signed-in copy that is not ready, and clear once it is', () => {
-    mountWith({})
-    useStore.setState({ user: { id: 'u', name: 'U' }, ready: false })
-    act(() => root.render(<Home />))
-    expect(host.querySelector('.narrow').getAttribute('aria-busy')).toBe('true')
-    act(() => useStore.setState({ ready: true }))
-    expect(host.querySelector('.narrow').hasAttribute('aria-busy')).toBe(false)
-  })
-})

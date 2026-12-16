@@ -9,7 +9,6 @@
 // imports from the Coach core are the provider table and the five category names — the
 // catalogue, the prompts and the validator arrive through one dynamic import, behind a
 // progress line that reports real steps rather than a pretend byte counter.
-import '../coach.css'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'

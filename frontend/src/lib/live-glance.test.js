@@ -389,12 +389,3 @@ describe('elapsed clock after a pause (#1915)', () => {
     }
   })
 })
-
-describe('a treadmill run beside the hold clock', () => {
-  const st = (tv, extra = {}) => ({ name: 'Run', cur: { exName: 'Treadmill', setLine: 'Set 1', sh: '25 min' }, ahead: [], holdEndsAt: NOW + 60000, holdTotal: 90, done: 0, total: 1, g: { lk: 'clean', sx: ['hr', 'seg', 'pace', 'nxt'] }, tv, ...extra })
-  it('draws the block, pace and next block, and nothing else of the session', () => {
-    const v = G.glanceView({}, st({ hr: '130 bpm', seg: 'Run · 9 km/h', pace: '6:40 /km', nxt: 'Up next: Walk' }), 'lock', NOW)
-    expect(v.phase).toBe('hold')
-    expect(v.chips.map(c => c.k)).toEqual(['seg', 'pace'])
-  })
-})

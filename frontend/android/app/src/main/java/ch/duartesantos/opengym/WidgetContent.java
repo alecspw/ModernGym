@@ -13,7 +13,7 @@ import org.json.JSONObject;
  * start?r=<routine ids>. Keep the three in step.
  */
 final class WidgetContent {
-    static final String[] KINDS = {"streak", "weight", "week", "next", "records", "volume", "challenges", "readiness", "plateaus"};
+    static final String[] KINDS = {"streak", "weight", "week", "next", "records", "volume", "challenges"};
     static final String DEFAULT_KIND = "streak";
 
     /** The drawable each kind shows (res/drawable/ic_widget_*). */
@@ -122,24 +122,6 @@ final class WidgetContent {
                 String value = c == null ? "–" : c.optInt("done", 0) + " / " + c.optInt("total", 0);
                 String caption = c == null ? null : (str(c, "next") != null ? str(c, "next") : str(c, "line"));
                 return new WidgetContent(kind, Icon.MEDAL, label(labels, "challenges", "Challenges"), value, caption, "opengym://home", null, 0);
-            }
-            case "readiness": {
-                // Today's readiness (lib/widgets.js readinessOfWidget): the level in words and why.
-                JSONObject r = snap.optJSONObject("readiness");
-                return new WidgetContent(kind, Icon.FLAME, label(labels, "readiness", "Readiness"), r == null ? "–" : str(r, "title"), r == null ? null : str(r, "line"), "opengym://home", null, 0);
-            }
-            case "plateaus": {
-                // The stuck lifts (plateausOfWidget): how many, and the first few by name.
-                JSONObject p = snap.optJSONObject("plateaus");
-                JSONArray items = p == null ? null : p.optJSONArray("items");
-                StringBuilder names = new StringBuilder();
-                for (int i = 0; items != null && i < items.length(); i++) {
-                    String n = str(items.optJSONObject(i), "name");
-                    if (n == null) continue;
-                    if (names.length() > 0) names.append(", ");
-                    names.append(n);
-                }
-                return new WidgetContent(kind, Icon.CHART, label(labels, "plateaus", "Plateaus"), p == null ? "0" : String.valueOf(p.optInt("n", 0)), names.length() == 0 ? null : names.toString(), "opengym://stats", null, 0);
             }
             default: {
                 JSONObject st = snap.optJSONObject("streakInfo");

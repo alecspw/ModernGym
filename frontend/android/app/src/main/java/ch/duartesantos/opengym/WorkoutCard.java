@@ -263,22 +263,6 @@ final class WorkoutCard {
         return out.size() > room ? new java.util.ArrayList<>(out.subList(0, room)) : out;
     }
 
-    /** A treadmill run's block, pace and next block (lib/live-activity.js segmentTiles), beside a hold. */
-    static java.util.List<String> segChips(JSONObject state) {
-        java.util.List<String> out = new java.util.ArrayList<>();
-        JSONObject g = glance(state);
-        JSONArray sx = g == null ? null : g.optJSONArray("sx");
-        JSONObject stv = state.optJSONObject("tv");
-        for (int i = 0; sx != null && stv != null && i < sx.length(); i++) {
-            String k = sx.optString(i, "");
-            if (!("seg".equals(k) || "pace".equals(k) || "nxt".equals(k))) continue;
-            String v = stv.optString(k, "");
-            if (!v.isEmpty()) out.add(v);
-        }
-        int room = g != null && "clean".equals(g.optString("lk")) ? 2 : 4;
-        return out.size() > room ? new java.util.ArrayList<>(out.subList(0, room)) : out;
-    }
-
     private static final String[] PRIORITY = {"log", "wDown", "wUp", "rDown", "rUp", "effort", "restAdd", "restSkip", "next", "pause", "warm", "addSet", "finish"};
 
     private static int rank(String k) {
@@ -346,7 +330,6 @@ final class WorkoutCard {
             String word = "countin".equals(state.optString("holdKind")) ? label(attrs, "getReady", "Get ready") : label(attrs, "hold", "Hold");
             parts.add(cur.optString("setLine", ""));
             parts.add(big(cur));
-            parts.addAll(segChips(state));
             return new String[] {word + " \u00b7 " + cur.optString("exName", ""), join(parts)};
         }
         parts.add(cur.optString("setLine", ""));

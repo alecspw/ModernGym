@@ -26,11 +26,6 @@ import { isFav, sortFavouritesFirst, sortYoursFirst, usageOf } from '../lib/favo
 import { libraryOn } from '../lib/shared-api.js'
 import { isOn } from '../lib/modules.js'
 
-// Rows far from the screen skip layout and paint (the list pages in as it is scrolled, so it can grow
-// long); the size is remembered once a row has been seen, so the scrollbar and scroll restoration hold.
-const OFFSCREEN_ROW = { contentVisibility: 'auto', containIntrinsicSize: 'auto 64px' }
-const OFFSCREEN_CARD = { contentVisibility: 'auto', containIntrinsicSize: 'auto 210px' }
-
 export default function Library() {
   const nav = useNavigate()
   const S = useStore(s => s.S)
@@ -95,7 +90,7 @@ export default function Library() {
     const best = bestWeightFor(S, e.id)
     // The row is not a button: its name is, stretched over the row (.tap-main), with Add to my plan
     // a sibling above it (card dismiss pass), so neither tap can land on the other.
-    return <div key={e.id} className="item tap-host" style={S.exerciseView === 'cards' ? OFFSCREEN_CARD : OFFSCREEN_ROW}>
+    return <div key={e.id} className="item tap-host">
       <Thumb ex={e} />
       <button type="button" className="grow item-open tap-main" data-peek aria-haspopup="dialog" {...holdBind(e)} onClick={() => { if (!holdUsed()) exerciseDetailSheet(e) }}><span className={`tt ${exerciseNameClass(e)}`}>{isFav(S, e.id) && <Icon name="starFill" className="fav-star" />}<bdi>{exerciseNameFor(e)}</bdi></span><span className="ss capitalize">{t(MUSCLE_NAME[e.tg] || e.tg || e.bp)} · {t(e.eq)}</span></button>
       {best > 0 && <span className="tag acc">{fmtNum(best)}</span>}

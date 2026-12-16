@@ -252,13 +252,4 @@ public class WorkoutCardTest {
         st.getJSONObject("cur").put("img", "exercise-media/gif/0025.mp4");
         assertNull(WorkoutCard.stillPath(st));
     }
-
-    @Test
-    public void aTreadmillRunsBlockAndPaceComeBesideTheHold() throws Exception {
-        JSONObject st = laid();
-        st.put("holdEndsAt", NOW + 30_000);
-        st.getJSONObject("g").put("sx", new org.json.JSONArray("[\"hr\",\"seg\",\"pace\"]"));
-        st.put("tv", new JSONObject().put("hr", "130 bpm").put("seg", "Run \u00b7 9 km/h").put("pace", "6:40 /km"));
-        assertEquals(java.util.Arrays.asList("Run \u00b7 9 km/h", "6:40 /km"), WorkoutCard.segChips(st));
-    }
 }

@@ -42,7 +42,7 @@ export default function AppIconRow() {
       {APP_ICON_VARIANTS.map(v => (
         <button key={v.id} type="button" role="radio" aria-checked={v.id === state.name} disabled={busy}
           className={'app-icon' + (v.id === state.name ? ' on' : '')} onClick={() => pick(v.id)} aria-label={t(v.name)}>
-          <img src={`app-icons/${v.id}.png`} alt="" width="56" height="56" decoding="async" draggable="false" />
+          <img src={`app-icons/${v.id}.png`} alt="" width="56" height="56" draggable="false" />
         </button>
       ))}
     </div>

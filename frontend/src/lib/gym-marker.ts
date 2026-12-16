@@ -24,7 +24,7 @@ const clone = <T>(v: T): T => (v === undefined ? v : JSON.parse(JSON.stringify(v
 const stampOf = (v: unknown): number => (isMap(v) ? Number(v._ts) || 0 : 0)
 
 /** The gym lists whose entries carry their own stamp. */
-export const MARKED: string[] = ['plates', 'dumbbells', 'stackWeights', 'machineSettings']
+export const MARKED: string[] = ['plates', 'dumbbells', 'stackWeights']
 
 /** Whether the entry's marker is in force. */
 export const marked = (e: unknown): e is MarkedEntry => isMap(e) && e._ts != null && Array.isArray(e._l) && e._l.length === 3 && e._l[0] === e._ts

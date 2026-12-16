@@ -7,7 +7,6 @@ import { durationSheet } from './DurationWheel.jsx'
 import { Button } from './ui.jsx'
 import Icon from './Icon.jsx'
 import { holdRingSheet } from './HoldRing.jsx'
-import { startNextMediaWarm } from '../lib/next-media.js'
 
 const clock = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')
 
@@ -97,7 +96,6 @@ function AutoRow({ paused, restart = true, manual = false }) {
 }
 
 export default function RestTimer() {
-  useEffect(() => startNextMediaWarm(useStore), [])
   const timer = useUI(s => s.timer)
   const work = useUI(s => s.work)
   const countIn = useUI(s => s.countIn)

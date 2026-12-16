@@ -258,11 +258,6 @@ server {
         add_header Content-Security-Policy "${CONTENT_SECURITY_POLICY}" always;
     }
 
-    # Serve the build-time .gz twin (web/precompress.mjs) when the client accepts gzip; falls back
-    # to on-the-fly gzip below for anything without one. Brotli is not offered: stock nginx lacks
-    # brotli_static; put the proxy in front (Caddy, Cloudflare) or build nginx with the module.
-    # HTTP/2 is likewise the TLS-terminating proxy's job: this server listens in plain HTTP.
-    gzip_static on;
     gzip on;
     gzip_types text/plain text/css application/json application/javascript image/svg+xml;
     gzip_vary on;

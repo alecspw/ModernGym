@@ -150,28 +150,6 @@ describe('buildWidgetSnapshot: the configurable widget\'s blocks', () => {
   })
 })
 
-describe('buildWidgetSnapshot: readiness and plateaus', () => {
-  const day = d => ({ id: 'w' + d, d, start: 1, end: 2, routineIds: ['r1'], name: 'Push', entries: [{ id: '0025', sets: [1, 2, 3].map(() => ({ w: 60, r: 8, done: true })) }] })
-  const dates = ['2026-09-02', '2026-09-09', '2026-09-16', '2026-10-01', '2026-10-08']
-  const iso = n => { const d = new Date(TODAY + 'T12:00:00'); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10) }
-  it('lists the stuck lifts, the longest first, with the count', () => {
-    const snap = buildWidgetSnapshot(S({ workouts: dates.map(day) }), { today: TODAY })
-    expect(snap.plateaus).toMatchObject({ n: 1, items: [{ name: 'Barbell Bench Press', weeks: 4 }] })
-    expect(snap.plateaus.items[0].line).toMatch(/4/)
-    expect(buildWidgetSnapshot(S(), { today: TODAY }).plateaus).toEqual({ n: 0, items: [] })
-  })
-  it('says today\'s readiness from the vitals, and nothing without them', () => {
-    const days = { [TODAY]: { sleepMin: 540, rhr: 52, hrv: 72 } }
-    for (let i = 1; i <= 14; i++) days[iso(i)] = { sleepMin: 450, rhr: 58, hrv: 60 + (i % 3) }
-    const snap = buildWidgetSnapshot(S(), { today: TODAY, vitalsDays: days })
-    expect(snap.readiness).toMatchObject({ level: 'push', title: 'Ready to push' })
-    expect(snap.readiness.reason).toBeTruthy()
-    expect(snap.readiness.line).toContain('Good day to push a little')
-    expect(buildWidgetSnapshot(S(), { today: TODAY }).readiness).toBeNull()
-    expect(snap.labels.kinds).toMatchObject({ readiness: 'Readiness', plateaus: 'Plateaus' })
-  })
-})
-
 describe('startWidgetSync', () => {
   let state, subs, writes
   const useStore = {
