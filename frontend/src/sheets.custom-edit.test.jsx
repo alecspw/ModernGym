@@ -87,12 +87,15 @@ describe('a custom exercise stored without the flag', () => {
       workouts: [{ d: '2026-09-01', entries: [{ id: 'cx1', sets: [{ r: 8, w: 40, done: true }] }] }],
     })
     exerciseDetailSheet(ex)
-    // a red row at the end of the sheet since 1.4.5 (P6), still with its confirmation
+    // a red row at the end of the sheet since 1.4.5 (P6); an Undo toast in place of a confirmation
     click(renderTop(), 'button', 'Delete exercise')
-    click(renderTop(), 'button', 'Delete')   // the confirmation
     expect(S().customEx).toEqual([])
     expect(S().routines[0].ex.map(e => e.id)).toEqual(['0027'])
     expect(S().workouts[0].entries[0].n).toBe('My row')
+    // Undo puts it back in the routine at its old place, with its load
+    useUI.getState().runToastAction()
+    expect(S().customEx.map(e => e.id)).toEqual(['cx1'])
+    expect(S().routines[0].ex).toEqual([{ id: 'cx1', sets: 3, reps: 8, w: 40 }, { id: '0027', sets: 3, reps: 8, w: 40 }])
   })
 
   it('the routine exercise settings offer "Edit or delete this exercise"', () => {

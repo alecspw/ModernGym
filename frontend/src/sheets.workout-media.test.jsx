@@ -234,23 +234,19 @@ describe('a workout\'s photos and videos', () => {
     await settle()
   })
 
-  it('Delete workout in the detail sheet says its photos and videos go with it', async () => {
-    useStore.setState(s => ({ S: { ...s.S, workouts: [workout({ media: [refOf(1)] })] } }))
+  it('Delete workout in the detail sheet removes it with an Undo that brings back its photo reference', async () => {
+    const before = workout({ media: [refOf(1)] })
+    useStore.setState(s => ({ S: { ...s.S, workouts: [before] } }))
     workoutDetailSheet(S().workouts[0])
     const host = renderTop()
     const option = workoutOption(host, 'Delete workout')
     act(() => option.click())
-    expect(renderTop().textContent).toContain('This removes it from your history for good. Its photo or video is deleted with it.')
+    expect(S().workouts).toHaveLength(0)
+    expect(useUI.getState().toastMsg).toBe('Workout deleted')
+    act(() => useUI.getState().runToastAction())
+    expect(S().workouts).toEqual([before])
     // Let the media store's async answers land inside act, not after the test.
     await settle()
-  })
-
-  it('Delete workout without any says nothing about them', () => {
-    workoutDetailSheet(S().workouts[0])
-    const host = renderTop()
-    const option = workoutOption(host, 'Delete workout')
-    act(() => option.click())
-    expect(renderTop().textContent).not.toContain('deleted with it')
   })
 
   it('the history row shows how many a workout has', () => {

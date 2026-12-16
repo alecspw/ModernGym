@@ -149,22 +149,22 @@ describe('active-session exercise removal', () => {
     expect(useUI.getState().timer).not.toBeNull()
   })
 
-  it('does not mutate before confirmation, leaves state unchanged on Cancel, and removes on Confirm', () => {
-    renderWorkout([entry('1001'), entry('1002')])
+  it('removes at once with an Undo that puts the exercise back at its place, sets and superset link included', () => {
+    renderWorkout([entry('1001', 'pair'), entry('1002', 'pair'), entry('1003')])
+    useStore.getState().update(s => { s.active.entries[0].sets[0].done = true; s.active.entries[0].sets[0].w = 77 }, false)
 
     act(() => removeButton().click())
-    expect(useStore.getState().S.active.entries.map(e => e.id)).toEqual(['1001', '1002'])
+    const chooser = renderTopSheet()
+    act(() => chooser.querySelectorAll('.item')[0].click())
+    expect(useStore.getState().S.active.entries.map(e => e.id)).toEqual(['1002', '1003'])
+    expect(useStore.getState().S.active.entries[0].sg).toBeUndefined()
+    expect(useUI.getState().toastAction.label).toBe('Undo')
 
-    let dialog = renderTopSheet()
-    const cancel = [...dialog.querySelectorAll('button')].find(button => button.textContent === 'Cancel')
-    act(() => cancel.click())
-    expect(useStore.getState().S.active.entries.map(e => e.id)).toEqual(['1001', '1002'])
-
-    act(() => removeButton().click())
-    dialog = renderTopSheet()
-    const confirm = [...dialog.querySelectorAll('button')].find(button => button.textContent === 'Remove')
-    act(() => confirm.click())
-    expect(useStore.getState().S.active.entries.map(e => e.id)).toEqual(['1002'])
+    act(() => useUI.getState().runToastAction())
+    const active = useStore.getState().S.active
+    expect(active.entries.map(e => e.id)).toEqual(['1001', '1002', '1003'])
+    expect(active.entries[0].sets[0]).toMatchObject({ done: true, w: 77 })
+    expect(active.entries.map(e => e.sg)).toEqual(['pair', 'pair', undefined])
   })
 
   it('uses the selected superset member occurrence rather than its exercise id', () => {
@@ -179,10 +179,6 @@ describe('active-session exercise removal', () => {
     const choices = [...chooser.querySelectorAll('.item')]
     expect(choices).toHaveLength(2)
     act(() => choices[1].click())
-
-    const dialog = renderTopSheet()
-    const confirm = [...dialog.querySelectorAll('button')].find(button => button.textContent === 'Remove')
-    act(() => confirm.click())
 
     const active = useStore.getState().S.active
     expect(active.entries.map(e => e.id)).toEqual(['1001', '1002'])

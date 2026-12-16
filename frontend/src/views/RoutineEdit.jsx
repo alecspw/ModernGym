@@ -22,8 +22,9 @@ import { shareRoutineSheet } from '../components/RoutineShare.jsx'
 import SwipeRow from '../components/SwipeRow.jsx'
 import { RoutineFolderRow } from '../components/RoutineFolder.jsx'
 import { workoutControls } from '../lib/workout-controls.js'
-import { copyRoutine, deleteRoutine, replaceSlotExercise } from '../lib/routines.ts'
+import { copyRoutine, replaceSlotExercise } from '../lib/routines.ts'
 import { markEntryUndone } from '../lib/sync-merge.ts'
+import { deleteRoutineWithUndo } from '../lib/routine-undo.js'
 import { speedUnitOf } from '../lib/speed.js'
 import { ROUTINE_POLICIES, POLICY_NAME, POLICY_DESC, profileRule, tmAtFor } from '../lib/progression.ts'
 import { mergeSlotEdit, EDITOR_KEYS } from '../lib/slot-edit.ts'
@@ -696,13 +697,7 @@ export default function RoutineEdit() {
       <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={printRoutine}><Icon name="download" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Print / Save as PDF')}</span></span></button>
     </div>
     <div className="sect-b re-acts re-danger">
-      <button type="button" className="lrow tap danger" onClick={() => confirmSheet({
-        title: t('Delete routine?'), message: t('“{0}” and its exercises will be removed.', r.name), confirmText: t('Delete'), danger: true,
-        onConfirm: () => {
-          update(s => { deleteRoutine(s, id) })
-          nav('/plan')
-        }
-      })}><Icon name="trash" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Delete routine')}</span>
+      <button type="button" className="lrow tap danger" onClick={() => { if (deleteRoutineWithUndo(id)) nav('/plan') }}><Icon name="trash" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Delete routine')}</span>
         <span className="lrow-s">{t('“{0}” and its exercises will be removed.', r.name)}</span></span></button>
     </div>
   </div>

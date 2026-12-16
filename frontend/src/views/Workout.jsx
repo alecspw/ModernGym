@@ -74,7 +74,9 @@ import { hasConsent } from '../lib/coach.js'
 import { sessionNoProg, setSessionNoProg, setEntryNoProg, joinSessionNoProg } from '../lib/session-noprog.js'
 import { glyphOf } from '../lib/glyphs.js'
 import { markAllSetsDone, sessionHistory } from '../lib/backfill.js'
-import { bindWatchActions, markDiscarded, watchTickRest, applyRestStep, restAtFor, setStamp } from '../lib/watch-sync.ts'
+import { withUndo } from '../lib/undo.js'
+import { discardActiveWorkout, canCancelEmpty } from '../lib/cancel-workout.js'
+import { bindWatchActions, watchTickRest, applyRestStep, restAtFor, setStamp } from '../lib/watch-sync.ts'
 import { bestSetFor } from '../lib/exercise-history.js'
 import { bindLiveActions, applyWarmToggle } from '../lib/live-activity.js'
 import { bindWidgetActions } from '../lib/widget-logger.js'
@@ -1309,6 +1311,23 @@ export function copyActiveSet(idx, i) {
 }
 
 /* ---------- active workout ---------- */
+/** removeActiveExercise with an Undo: the entry back at its old place with its sets, and the
+ *  superset links (sg) cleanupSg cut as they were. */
+export function removeActiveExerciseWithUndo(idx, label) {
+  const A = useStore.getState().S.active
+  const entry = A?.entries?.[idx]
+  if (!entry) return false
+  const gone = structuredClone(entry), sgs = A.entries.map(e => [e.id, e.sg]), cur = A.cur
+  return withUndo(label, () => { removeActiveExercise(idx) }, () => {
+    useStore.getState().update(s => {
+      const en = s.active?.entries
+      if (!en || en.some(e => e.id === gone.id)) return
+      en.splice(Math.min(idx, en.length), 0, gone)
+      for (const [id, sg] of sgs) { const e = en.find(x => x.id === id); if (e && sg !== undefined) e.sg = sg }
+      if (cur === idx) s.active.cur = Math.min(idx, en.length - 1)
+    }, true)
+  })
+}
 export function removeActiveExercise(idx) {
   // Clear the work callback before indexes can shift. This also protects a confirmation sheet
   // that was opened first and confirmed after a timed hold started.
@@ -2108,8 +2127,12 @@ function ActiveWorkout() {
   // the two got mixed up (#751).
   // Named for the watch first: gone from its snapshot it would look finished, and be saved to Apple Health (#776).
   // The watch's own Discard (confirmed there) runs this too.
-  const discardNow = () => { markDiscarded(useStore.getState().S.active?.id); update(s => { s.active = null }); stopRest(); stopWork(); nav('/home') }
-  const discardWorkout = () => confirmSheet({
+  const discardNow = () => { discardActiveWorkout(); nav('/home') }
+  // Nothing logged yet (#2070): "Cancel", with nothing to lose, and the header menu offers it too.
+  const discardWorkout = () => confirmSheet(canCancelEmpty(useStore.getState().S.active) ? {
+    title: t('Cancel workout?'), message: t('Nothing is saved, and your plan and streak stay as they were.'), confirmText: t('Cancel workout'), cancelText: t('Keep going'), danger: true,
+    onConfirm: discardNow,
+  } : {
     title: t('Discard workout?'), message: t('The sets you logged in this session will be lost.'), confirmText: t('Discard'), danger: true,
     onConfirm: discardNow,
   })
@@ -2164,6 +2187,7 @@ function ActiveWorkout() {
           onClick: workoutSettingsSheet },
       ] },
       { items: [
+        !editing && canCancelEmpty(A) && { icon: 'trash', danger: true, label: t('Cancel workout'), sub: t('Nothing logged yet, so nothing is saved'), onClick: discardWorkout },
         canPause(A) && { icon: paused ? 'play' : 'pause', label: paused ? t('Resume workout') : t('Pause workout'),
           sub: paused ? undefined : t('The clock and the rest wait for you'), onClick: togglePause },
         A.backfill && A.entries.length > 0 && { icon: 'checkCircle', label: t('Mark all sets done'), onClick: markAllDone },
@@ -2278,18 +2302,12 @@ function ActiveWorkout() {
 
   // Remove a whole exercise from the session. The confirmation always asks first; in a
   // superset it asks WHICH exercise of the group to remove.
-  const removeExercise = idx => { focusPointerEpoch.current++; removeActiveExercise(idx) }
+  // No confirm: the toast's Undo puts the exercise back, its logged sets and superset link included.
   const confirmRemoveExercise = idx => {
     const e = A.entries[idx]
     if (!e) return
-    const hasDone = (e.sets || []).some(s => s.done)
-    confirmSheet({
-      title: t('Remove {0}?', exerciseNameText(exOr(e.id))),
-      message: hasDone
-        ? t('The sets you logged for this exercise in this session will be lost.')
-        : t('This removes the exercise from your current session.'),
-      confirmText: t('Remove'), danger: true, onConfirm: () => removeExercise(idx)
-    })
+    focusPointerEpoch.current++
+    removeActiveExerciseWithUndo(idx, t('“{0}” removed.', exerciseNameText(exOr(e.id))))
   }
   const removeExerciseSheet = () => {
     if (unit.length > 1) {

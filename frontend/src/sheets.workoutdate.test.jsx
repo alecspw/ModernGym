@@ -175,8 +175,8 @@ describe('changing the date of a saved workout', () => {
     const b = { d: '2026-08-25', start: 1767636000000, end: 1767639600000, name: 'B', vol: 0, entries: [], prs: [] }
     setHistory([a, b, history()[1]])
     const host = render(() => workoutDetailSheet(b))
-    const confirm = render(() => workoutOption(host, 'Delete workout').click())
-    act(() => { button(confirm, 'Delete').click() })
+    const del = workoutOption(host, 'Delete workout')   // opens the options menu
+    act(() => { del.click() })
     expect(history().map(w => w.name)).toEqual(['A', 'late'])
   })
 

@@ -143,6 +143,8 @@ import { workoutsOn, backfillStart, backfillEnd, completeBackfill, historyAsOf, 
 import { moveWorkout, sameWorkout, startTimeOf, durationMinOf, setWorkoutDuration, rebuildPrHistory, MAX_DURATION_MIN, endsInFuture } from './lib/workout-date.ts'
 import { editCompletedSession, editLeftEmpty, editedRecord, editChangesNothing } from './lib/session-edit.js'
 import { stampWorkout } from './lib/sync-merge.ts'
+import { withUndo, takeOut, restoreKept } from './lib/undo.js'
+import { offerStartUndo } from './lib/cancel-workout.js'
 import { hrLabel } from './lib/heart-rate.js'
 import { weeklyWeights } from './lib/bodyweight.js'
 import { workoutText } from './lib/workout-text.js'
@@ -2072,28 +2074,45 @@ export const customExSheet = (existing, onDone, prefill, copy = false) => ui().o
 
 export function deleteCustomEx(ex, afterDelete) {
   if (S().active?.entries.some(e => e.id === ex.id)) { toast(t('Finish your current workout first')); return }
-  confirmSheet({
-    title: t('Delete “{0}”?', ex.n),
-    message: t('It will be removed from your routines. Already-logged workouts keep their sets.'),
-    confirmText: t('Delete'), danger: true,
-    onConfirm: () => {
-      update(s => {
-        // Keep display and muscle metadata in history before the custom catalogue row disappears.
-        const snapshot = exerciseMuscleSnapshot(ex)
-        s.workouts.forEach(w => w.entries.forEach(e => {
-          if (e.id !== ex.id) return
-          e.n = ex.n
-          if (!e.muscleSnapshot || !Object.keys(e.muscleSnapshot).length) e.muscleSnapshot = snapshot
-        }))
-        s.customEx = (s.customEx || []).filter(x => x.id !== ex.id)
-        s.routines.forEach(r => { r.ex = r.ex.filter(e => e.id !== ex.id); cleanupSg(r.ex) })
-        delete s.exWeights[ex.id]
-        s.favEx = (s.favEx || []).filter(id => id !== ex.id)
+  withUndo(t('Exercise deleted'), () => {
+    const gone = { ex: null, at: -1, routines: [], weight: undefined, fav: -1 }
+    update(s => {
+      // Keep display and muscle metadata in history before the custom catalogue row disappears.
+      const snapshot = exerciseMuscleSnapshot(ex)
+      s.workouts.forEach(w => w.entries.forEach(e => {
+        if (e.id !== ex.id) return
+        e.n = ex.n
+        if (!e.muscleSnapshot || !Object.keys(e.muscleSnapshot).length) e.muscleSnapshot = snapshot
+      }))
+      s.customEx = s.customEx || []
+      gone.at = s.customEx.findIndex(x => x.id === ex.id)
+      if (gone.at >= 0) gone.ex = structuredClone(s.customEx[gone.at])
+      s.customEx = s.customEx.filter(x => x.id !== ex.id)
+      s.routines.forEach(r => {
+        const had = structuredClone(r.ex)
+        r.ex = r.ex.filter(e => e.id !== ex.id); cleanupSg(r.ex)
+        if (r.ex.length !== had.length) gone.routines.push({ id: r.id, had, after: JSON.stringify(r.ex) })
       })
-      toast(t('Exercise deleted'))
-      afterDelete && afterDelete()
+      gone.weight = s.exWeights[ex.id]
+      delete s.exWeights[ex.id]
+      s.favEx = s.favEx || []
+      gone.fav = s.favEx.indexOf(ex.id)
+      s.favEx = s.favEx.filter(id => id !== ex.id)
+    })
+    return gone
+  }, gone => update(s => {
+    if (gone.ex && !(s.customEx || []).some(x => x.id === ex.id)) { s.customEx = s.customEx || []; s.customEx.splice(Math.min(gone.at, s.customEx.length), 0, gone.ex) }
+    for (const g of gone.routines) {
+      const r = s.routines.find(x => x.id === g.id)
+      if (!r) continue
+      // Exactly as it was while nothing else touched the list; otherwise the slots go back at their places.
+      if (JSON.stringify(r.ex) === g.after) r.ex = g.had
+      else g.had.forEach((slot, i) => { if (slot.id === ex.id && !r.ex.some(x => x.id === ex.id)) r.ex.splice(Math.min(i, r.ex.length), 0, slot) })
     }
-  })
+    if (gone.weight !== undefined) s.exWeights[ex.id] = gone.weight
+    if (gone.fav >= 0 && !s.favEx.includes(ex.id)) s.favEx.splice(Math.min(gone.fav, s.favEx.length), 0, ex.id)
+  }))
+  afterDelete && afterDelete()
 }
 
 // Merge into… (#656): pick the exercise this one's history goes to, see what moves, confirm; the
@@ -4177,7 +4196,15 @@ function WorkoutDetail({ w, close, again }) {
   }
   // Matched the way the edits above are, not by id: a workout from before ids has none, and
   // filtering on `x.id !== undefined` took every other one of them with it.
-  const deleteWorkout = () => confirmSheet({ title: t('Delete workout?'), message: t('This removes it from your history for good.') + mediaGoesToo(S().workouts.find(x => sameWorkout(x, w))), confirmText: t('Delete'), danger: true, onConfirm: () => { update(s => { s.workouts = s.workouts.filter(x => !sameWorkout(x, w)) }); close(); toast(t('Workout deleted')) } })
+  // An Undo, not a confirm: the record comes back at its old place with its media references (the
+  // files are only swept once nothing refers to them), and the removal's stamp is overtaken by the
+  // add-back, so other devices keep it too.
+  const deleteWorkout = () => {
+    withUndo(t('Workout deleted'),
+      () => { let kept; update(s => { kept = takeOut(s.workouts, x => sameWorkout(x, w)) }); return kept.length ? kept : false },
+      kept => update(s => { restoreKept(s.workouts, kept, sameWorkout) }))
+    close()
+  }
   // The once-in-a-while things, in one menu over this sheet: when it happened, keeping it as a
   // routine, getting it out of the app (on paper: the browser's print dialog or the phone's
   // print sheet; .fit for Garmin Connect), and Delete on its own at the end.
@@ -4494,6 +4521,9 @@ export function beginWorkout(routineIds, bw, { id = null, start = null, lead = n
   // Today's rows from a coach or planner that did not fit this routine (#972): said, not applied.
   const refused = refusalsFor(st, routines, todayISO(), { modeOf, isPerSide })
   if (refused.length) toast(t('Today’s planned rows for {0} didn’t fit, so the routine’s own are up: {1}', refused[0].routine, refused[0].errors[0]))
+  // A tap that started it by mistake (#2070); not a watch start (it has its own Discard), and not
+  // over the toasts above, which each have something to say.
+  else if (!id && !lighter) offerStartUndo(S().active?.id)
 }
 
 // "Repeat today" (#58): a saved workout's exercises as a new freestyle session dated today, each
@@ -5316,8 +5346,10 @@ export function finishWorkoutSheet({ onDiscard } = {}) {
     subtitle: !done ? t('You haven’t checked off any sets. Finish the workout anyway?')
       : done < total ? tn('{0} set still unchecked. Finish the workout now?', '{0} sets still unchecked. Finish the workout now?', total - done) : null,
     sections: [
+      // Nothing logged: cancelling is the likelier ask, so it comes first (#2070).
+      ...(!done && onDiscard ? [{ items: [{ icon: 'trash', danger: true, label: t('Cancel workout'), onClick: onDiscard }] }] : []),
       { items: [{ icon: 'flag', accent: true, label: t('Finish and save'), onClick: doFinishWorkout }] },
-      { items: [onDiscard && { icon: 'trash', danger: true, label: t('Discard workout'), onClick: onDiscard }] },
+      ...(done && onDiscard ? [{ items: [{ icon: 'trash', danger: true, label: t('Discard workout'), onClick: onDiscard }] }] : []),
     ],
   })
 }

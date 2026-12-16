@@ -14,7 +14,7 @@ import SyncIcon from '../components/SyncIcon.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import { Button, Row, Section, Segmented } from '../components/ui.jsx'
 import SwipeRow from '../components/SwipeRow.jsx'
-import { copyRoutine, deleteRoutine, restoreRoutine, routineSnapshot } from '../lib/routines.ts'
+import { copyRoutine, deleteRoutine } from '../lib/routines.ts'
 import MiniBodyMap from '../components/MiniBodyMap.jsx'
 import { workoutControls } from '../lib/workout-controls.js'
 import { tappable } from '../lib/use-sheet-keyboard.js'
@@ -36,6 +36,7 @@ import { isOn } from '../lib/modules.js'
 import { groupRoutines, folderOpen, setFolderOpen } from '../lib/routine-folders.js'
 import { isFavRoutine } from '../lib/routine-favs.js'
 import { routineFromWorkoutSheet } from '../components/RoutineFromWorkout.jsx'
+import { deleteRoutineWithUndo } from '../lib/routine-undo.js'
 import { routineSources } from '../lib/session-routines.js'
 
 // Plan has two views (v1.3.11): Schedule (how you train, and when) and Routines (what you
@@ -49,27 +50,7 @@ const readView = () => {
 /* Undo for Plan's two removals (v1.3.11). Both go through the store's normal update, so sync
    sees an ordinary edit (a routine put back clears its own removal stamp, lib/sync-merge.js). */
 
-/** Deletes a routine with an Undo toast in place of a confirm: the toast puts it back exactly,
- *  list place, weekdays, reschedules and loop included (lib/routines.js routineSnapshot). */
-export function deleteRoutineWithUndo(id) {
-  const st = useStore.getState()
-  const snap = routineSnapshot(st.S, id)
-  if (!snap) return false
-  const before = st.S
-  st.update(s => { deleteRoutine(s, id) })
-  // What the removal moved (weekdays, reschedules, the loop), for the Undo to mark as put back:
-  // a change another device made to one of them before it saw the removal then still wins.
-  snap.marks = undoMarks(before, useStore.getState().S)
-  useUI.getState().toast(t('“{0}” gone.', snap.routine.name), { action: t('Undo'), onAction: () => undoDeleteRoutine(snap) })
-  return true
-}
-export function undoDeleteRoutine(snap) {
-  let ok = false
-  useStore.getState().update(s => { ok = restoreRoutine(s, snap); if (ok && snap.marks) markUndone(s, snap.marks) })
-  // False when a sync brought it back first (another device's Undo, or its later edit).
-  if (!ok) useUI.getState().toast(t('It’s already back.'))
-  return ok
-}
+export { deleteRoutineWithUndo, undoDeleteRoutine } from '../lib/routine-undo.js'
 
 /** Takes a routine out of the loop (the swipe and the edit-mode minus), with an Undo. The removal
  *  is the editor's own (`setSeq`), which may sweep the routine's future pins or roll a finished

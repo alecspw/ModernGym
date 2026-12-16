@@ -107,7 +107,7 @@ describe('logging body measurements', () => {
     expect(entries()[0].waist).toBe(88)
   })
 
-  it('deleting a check-in asks first and then removes only that day', () => {
+  it('deleting a check-in removes only that day, and the toast’s Undo brings it back', () => {
     seed({ measurements: [
       { d: '2026-09-01', t: 1, waist: 92, chest: null, bodyFat: null, other: [] },
       { d: '2026-09-15', t: 2, waist: 90, chest: null, bodyFat: null, other: [] },
@@ -118,9 +118,9 @@ describe('logging body measurements', () => {
     expect(del).toHaveLength(2)
     expect(new Set([...del].map(b => b.getAttribute('aria-label'))).size).toBe(2)
     act(() => del[0].click())           // newest first: 2026-09-15
-    expect(entries()).toHaveLength(2)   // nothing gone before the answer
-    click(topSheet(), 'Delete')
     expect(entries().map(e => e.d)).toEqual(['2026-09-01'])
+    act(() => useUI.getState().runToastAction())
+    expect(entries().map(e => e.d)).toEqual(['2026-09-01', '2026-09-15'])
   })
 })
 

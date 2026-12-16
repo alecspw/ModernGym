@@ -15,6 +15,7 @@ import { CheckinReminderRow } from '../components/CheckinReminder.jsx'
 import { fmtDate, fmtNum, todayISO, uid } from '../lib/format.ts'
 import { t } from '../lib/i18n.js'
 import { nameIn } from '../lib/a11y-name.js'
+import { withUndo, takeOut, restoreKept } from '../lib/undo.js'
 import LineChart from '../components/LineChart.jsx'
 import Icon from '../components/Icon.jsx'
 import HealthBodyCard from '../components/HealthBodyCard.jsx'
@@ -293,12 +294,11 @@ export default function Measurements() {
   const latestBp = isBp && latest ? bpOf(S.measurements.find(e => e.d === latest.d)) : null
   const recent = [...S.measurements].reverse()
 
-  const remove = entry => confirmSheet({
-    title: t('Delete measurements?'),
-    message: t('Deletes the measurements logged on {0}.', fmtDate(entry.d, true)),
-    confirmText: t('Delete'), danger: true,
-    onConfirm: () => { update(state => { state.measurements = state.measurements.filter(e => e.d !== entry.d) }); toast(t('Measurements deleted')) },
-  })
+  // Undo instead of a confirm: the day's readings come back at their old places, as they were.
+  const sameReading = (x, y) => x.d === y.d && x.t === y.t
+  const remove = entry => withUndo(t('Measurements deleted'),
+    () => { let kept; update(state => { kept = takeOut(state.measurements, e => e.d === entry.d) }); return kept.length ? kept : false },
+    kept => update(state => { restoreKept(state.measurements, kept, sameReading) }))
 
   return <div className="narrow">
     <div className="hdr">

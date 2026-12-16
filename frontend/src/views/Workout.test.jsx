@@ -2620,15 +2620,15 @@ describe('workout view header menu', () => {
     const menu = await openMenu()
     // v1.4.4: four rows on show, the once-in-a-while ones in one More fold.
     expect(menu.sections.map(g => g.more ? 'more' : g.items.filter(Boolean).map(it => it.label))).toEqual([
-      ['Workout settings'], ['Pause workout', 'Add exercise', 'Add session note', 'Layout'], 'more',
+      ['Workout settings'], ['Cancel workout', 'Pause workout', 'Add exercise', 'Add session note', 'Layout'], 'more',
     ])
     expect(menuItemsOf({ sections: menu.sections[2].more }).map(it => it.label)).toEqual(['Add routine', 'Rename workout', 'Mark all sets done', 'Don’t count for progression'])
-    // No Discard here: it ended this menu as a red trash, right where the exercise ⋯ keeps
-    // Remove exercise, and got hit by mistake (#751). The Finish sheet has it.
+    // Discard is not here (it got hit by mistake, #751), but with nothing logged yet Cancel workout
+    // is (#2070); the Finish sheet has Discard.
     expect(menuItemsOf(menu).map(it => it.label)).toEqual([
-      'Workout settings', 'Pause workout', 'Add exercise', 'Add session note', 'Layout', 'Add routine', 'Rename workout', 'Mark all sets done', 'Don’t count for progression',
+      'Workout settings', 'Cancel workout', 'Pause workout', 'Add exercise', 'Add session note', 'Layout', 'Add routine', 'Rename workout', 'Mark all sets done', 'Don’t count for progression',
     ])
-    expect(menuItemsOf(menu).some(it => it.danger)).toBe(false)
+    expect(menuItemsOf(menu).filter(it => it.danger).map(it => it.label)).toEqual(['Cancel workout'])
     expect(item(menu, 'Workout settings').sub).toBe('1:30 rest · Silent')
     expect(item(menu, 'Don’t count for progression')).toMatchObject({ sub: 'Every exercise in this workout', on: false })
     expect(item(menu, 'Layout').sub).toBe('List')
@@ -3023,7 +3023,8 @@ describe('workout controls: the more menu and the set menu', () => {
     expect(mocks.S.active.entries[0].sets.some(s => s.phase === 'warmup' || s.warmup)).toBe(true)
 
     await act(async () => { item('Remove exercise').onClick() })
-    expect(mocks.confirmSheet).toHaveBeenCalled()
+    expect(mocks.S.active.entries.map(e => e.id)).toEqual(['plain-row'])   // gone at once, with an Undo
+    expect(mocks.toast.mock.calls.at(-1)[1]).toMatchObject({ action: 'Undo' })
   })
 
   it('adds an in-session warm-up at the bar, never under it', async () => {
@@ -3931,7 +3932,8 @@ describe('the workout screen chrome (v1.3.11)', () => {
     await click(pill)
     expect(finishWorkoutSheet).toHaveBeenCalledOnce()
     finishWorkoutSheet.mock.calls[0][0].onDiscard()
-    expect(mocks.confirmSheet.mock.calls.at(-1)[0].title).toBe('Discard workout?')
+    // nothing logged yet: it is a Cancel (#2070)
+    expect(mocks.confirmSheet.mock.calls.at(-1)[0].title).toBe('Cancel workout?')
     await click(container.querySelector('button[aria-label="Minimize"]'))
     expect(mocks.nav).toHaveBeenCalledWith('/home')
     expect(mocks.S.active).not.toBeNull()
