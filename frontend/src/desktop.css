@@ -57,7 +57,7 @@
 }
 
 @media (min-width:768px) and (min-height:540px) and (hover:hover){
-  html.desktop-layout #tabbar button:not(.start):not(.on):hover{background:color-mix(in srgb,var(--glass-pill) 55%,transparent)}
+  html.desktop-layout #tabbar button:not(.start):not(.on):hover{background:var(--surface-2);background:color-mix(in srgb,var(--glass-pill) 55%,transparent)}
 }
 
 /* From 1000px the rest timer is a 520px card in the middle of the window (index.css), clear of the
