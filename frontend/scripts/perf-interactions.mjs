@@ -29,7 +29,9 @@ for (let r = 0; r < RUNS; r++) {
   if (await start.isVisible({ timeout: 3000 }).catch(() => false)) await start.click()
   else {
     await p.getByRole('button', { name: 'Choose a different workout' }).first().click()
+    console.log('DBG1', await p.evaluate(() => [...document.querySelectorAll('button,[role=dialog]')].map((x) => (x.innerText || x.ariaLabel || x.role).slice(0, 30)).join('|')))
     await p.getByText('Push Day').first().click()
+    console.log('DBG2', await p.evaluate(() => location.hash + [...document.querySelectorAll('button')].map((x) => (x.innerText || x.ariaLabel || '').slice(0, 30)).join('|')))
     // With a weigh-in already logged today the preview sheet opens instead.
     await p.getByRole('button', { name: /^Start Push Day/ }).click({ timeout: 3000 }).catch(() => {})
   }
