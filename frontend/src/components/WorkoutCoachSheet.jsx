@@ -15,7 +15,7 @@ import { useCoachStatus, requestAdapt, resolvePending, jobErrorText, isDeclined 
 import { adaptFor, markAdaptStale, applyAdapt, adaptLogEntry } from '../lib/coach-adapt.js'
 import Icon from './Icon.jsx'
 import { Button, Check, TextField } from './ui.jsx'
-import '../coach.css'
+import '../coach-base.css'
 
 export const ADAPT_REASONS = ['pain', 'busy', 'short', 'great', 'tired', 'other']
 const REASON = {

@@ -6,10 +6,10 @@ import { useStore } from './store/useStore.js'
 import { startMediaSync } from './lib/media-sync.js'
 import { startNativeKeyboard } from './lib/native-keyboard.js'
 import { registerDailyFormSource } from './lib/daily-form.js'
-// The Coach's and the admin dashboard's styles stay in the main stylesheet, in the place they
-// always had (before index.css), although their screens are now loaded on demand (App.jsx).
-import './admin.css'
-import './coach.css'
+// The Coach rules the rest of the app shares stay in the main stylesheet, in the place they
+// always had (before index.css). The Coach-only and admin styles load with their screens (App.jsx).
+
+import './coach-base.css'
 import './index.css'
 // Settings → Look & Home → Desktop layout (Beta): every rule there waits for html.desktop-layout.
 import './desktop.css'

@@ -1,3 +1,4 @@
+import '../admin.css'
 import { useEffect, useState } from 'react'
 import { useUI } from '../store/useUI.js'
 import { useStore } from '../store/useStore.js'

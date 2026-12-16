@@ -1,6 +1,7 @@
 // Admin → "Sign in with your identity provider": what the server was told (OIDC_*) and what it
 // found at the provider, with a button that asks again. Renders nothing on an instance without
 // OIDC. Uses the admin locale packs; English is the fallback.
+import '../admin.css'
 import { useEffect, useState } from 'react'
 import { api } from '../lib/api.js'
 import { useStore } from '../store/useStore.js'

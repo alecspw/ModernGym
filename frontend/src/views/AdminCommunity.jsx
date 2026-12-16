@@ -1,6 +1,7 @@
 // Admin → Community (library design 6.2): what was reported, what waits for a look (SHARE_REVIEW),
 // and everything shared. Approve, hide, restore, remove, and pause sharing for a person, each with
 // a short reason that lands in the activity log. Uses the admin locale packs; English is the fallback.
+import '../admin.css'
 import { useEffect, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
