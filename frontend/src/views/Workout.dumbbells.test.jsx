@@ -33,6 +33,7 @@ afterEach(() => {
 
 function mount(entries, patch = {}) {
   const S = clone(DEF)
+  S.wc = { ...S.wc, steppers: true }
   S.unit = 'kg'
   S.workoutView = 'list'
   Object.assign(S, patch)

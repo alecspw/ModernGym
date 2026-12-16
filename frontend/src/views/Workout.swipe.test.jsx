@@ -25,7 +25,7 @@ let container
 
 function setActive(entries, { cur = 0, wc, hints = { swipeSets: true }, editing = false } = {}) {
   const S = clone(DEF)
-  if (wc) S.wc = { ...S.wc, ...wc }
+  S.wc = { ...S.wc, steppers: true, ...wc }
   S.hints = hints
   S.active = {
     id: 'swipe-test', d: '2026-10-06', start: Date.now(), routineId: null,

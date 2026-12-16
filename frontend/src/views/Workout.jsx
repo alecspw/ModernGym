@@ -91,7 +91,11 @@ import { isPaused, canPause, pauseWorkout, resumeWorkout } from '../lib/workout-
 import { entryDbLoad, bellsIn, ownedWeightsFor, stepOwned } from '../lib/dumbbells.ts'
 import { sessionGymView, gymsOf, activeGym, gymLabel, switchGym, reRoundOpenSets } from '../lib/gym-inventory.ts'
 import { gymNoteFor } from '../lib/journal.js'
-import { exView, viewEntry, inEntryUnit, shownWeight } from '../lib/ex-unit.js'
+import { exView, viewEntry, inEntryUnit, shownWeight, exUnitPin, withExUnit, profileUnit } from '../lib/ex-unit.js'
+import { setTypeSheet } from '../components/SetTypeSheet.jsx'
+import { reorderSheet } from '../components/ReorderSheet.jsx'
+import { setKindOf, applySetKind } from '../lib/set-kind.js'
+import './Workout.css'
 import { setTrendOn, setTrendsFor, trendGlyph, trendLabel } from '../lib/set-trend.js'
 import { formulaOf } from '../lib/onerm.ts'
 import { cues } from '../lib/spoken-cues.js'
@@ -645,13 +649,40 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     const at = setSpanAt(entry.sets, i)[0]
     filmSetSheet({ entry: entryIdx, set: at }, t('Film {0}', setTitle(entry.sets[at], at)))
   }
+  // One tap when only one neighbour can take it, else the choice (the two rows under More name them).
+  const addToSuperset = () => {
+    if (!onPairPrev || !onPairNext) return (onPairPrev || onPairNext)()
+    menuSheet({ title: t('Add to superset'), items: [
+      { icon: 'link', label: t('Make superset with previous'), onClick: onPairPrev },
+      { icon: 'link', label: t('Make superset with next'), onClick: onPairNext },
+    ] })
+  }
+  // This exercise's own weight unit (#657, lib/ex-unit.js), the same pin the exercise sheet sets.
+  const openExUnit = () => {
+    const pin = exUnitPin(useStore.getState().S, entry.id) || ''
+    const set = v => update(s => { s.exUnit = withExUnit(s.exUnit, entry.id, v || null) })
+    menuSheet({ title: t('Weight unit'), items: [
+      { label: t('Profile default ({0})', profileUnit(useStore.getState().S)), on: pin === '', onClick: () => set('') },
+      { label: 'kg', on: pin === 'kg', onClick: () => set('kg') },
+      { label: 'lb', on: pin === 'lb', onClick: () => set('lb') },
+    ] })
+  }
   const openMore = () => menuSheet({
     title: exerciseNameFor(ex),
     titleClass: exerciseNameClass(ex),
     sections: [
+      // What you reach for mid-workout, in this order; the rest folds under More.
       { items: [
-        { icon: 'note', label: entry.note ? t('Edit note') : t('Add note'), sub: entry.note || undefined, onClick: () => exerciseNoteSheet(entryIdx) },
-        onSwap && { icon: 'swap', label: t('Swap exercise'), onClick: onSwap, disabled: busy },
+        { icon: 'play', label: t('Video and history'), onClick: () => exerciseDetailSheet(ex) },
+        (onPairPrev || onPairNext) && { icon: 'link', label: t('Add to superset'), chevron: true, onClick: addToSuperset },
+        onSwap && { icon: 'swap', label: t('Replace exercise'), onClick: onSwap, disabled: busy },
+        { icon: 'pin', label: t('Pin note'), sub: entry.note || undefined, onClick: () => exerciseNoteSheet(entryIdx) },
+        { icon: 'scale', label: t('Change weight unit'), sub: exUnitPin(live, entry.id) || undefined, onClick: openExUnit },
+        onRemoveExercise && { icon: 'trash', label: t('Remove from workout'), onClick: onRemoveExercise, danger: true, disabled: busy },
+      ] },
+      { more: [
+        { items: [
+          { icon: 'note', label: entry.note ? t('Edit note') : t('Add note'), sub: entry.note || undefined, onClick: () => exerciseNoteSheet(entryIdx) },
         // The slot's planned backups (#649), one tap each: the machine is taken, the plan says what next.
         ...(onSwapBackup ? backups.map(b => ({ icon: 'swap', label: t('Swap to {0}', exerciseNameText(b)), sub: entry.target?.subCfg?.[b.id] ? t('Planned backup, with its own plan') : t('Planned backup, same sets and reps'), onClick: () => onSwapBackup(b.id), disabled: busy })) : []),
         { icon: 'sunrise', label: t('Add warm-up set'), onClick: onAddWarmup },
@@ -661,8 +692,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
         { icon: 'history', label: t('History'), sub: last ? t('Last time') + ' ' + fmtDate(last.d) : undefined, onClick: () => exerciseHistorySheet(entry.id) },
         // The Coach on this exercise, for the rest of this workout (components/WorkoutCoachSheet.jsx).
         onAskCoach && { icon: 'sparkles', label: t('Ask the Coach'), sub: t('It hurts, it’s taken, no time, feeling great'), onClick: onAskCoach },
-      ] },
-      { more: [
+        ] },
         { title: t('Exercise'), items: [
           onProgressionSettings && { icon: 'slider', label: t('Exercise settings'), sub: guidance ? t(guidance.policyLabel) : t('Sets, reps, rest, progression'), onClick: onProgressionSettings },
           plateLoading && { icon: 'plate', label: t('Plate loading'), sub: loadSummary, onClick: () => barWeightSheet(entry.id, cfg) },
@@ -682,9 +712,6 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
           filmAt >= 0 && { icon: 'camera', label: t('Film a set'), sub: setTitle(entry.sets[filmAt], filmAt), onClick: () => filmSet(filmAt) },
           onNoProg && { icon: 'chartLineSlash', label: t('Don’t count for progression'), sub: t('This exercise, this session only'), on: entry.noProg === true, onClick: () => onNoProg(entry.noProg !== true) },
         ] },
-      ] },
-      { items: [
-        onRemoveExercise && { icon: 'trash', label: t('Remove exercise'), onClick: onRemoveExercise, danger: true, disabled: busy },
       ] },
     ],
   })
@@ -763,27 +790,35 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     const noteHere = setNoteOf(entry.sets[spanStart])
     const tagHere = setTagOf(entry.sets[spanStart])
     const tagItem = { icon: 'palette', label: t('Colour tag'), sub: tagHere ? `${tagHere.shape} ${setTagName(tagHere.id)}` : t('Your own code for this set'), onClick: () => tagSheet(spanStart, warm ? t('Warm-up') : t('Set {0}', setNumOf(s, i))) }
-    menuSheet({
-      title: warm ? t('Warm-up') : sideTag ? t('Set {0} ({1})', setNumOf(s, i), sideTag) : t('Set {0}', setNumOf(s, i)),
+    // Tapping the number picks the kind of set (components/SetTypeSheet.jsx, lib/set-kind.js);
+    // what the menu used to hold up front (copy, note, film, tag, tempo, rest) sits under More.
+    const row = entry.sets[spanStart]
+    // Picking a kind that is already on takes it away. A warm-up goes through setPhaseAt, so one
+    // work set always stays; failure is a toggle on the pair of a timed per-side hold too.
+    const chooseKind = (kind, wasOn) => {
+      if (kind === 'warmup') return setPhaseAt(i, !wasOn)
+      if (warm) return setPhaseAt(i, false)
+      if (kind === 'failure') return toggleFailureAt(i)
+      if (kind === 'normal' || wasOn) return mutSet(spanStart, r => applySetKind(r, 'normal'))
+      if (kind === 'dropset') return addDropRow(spanStart)
+      mutSet(spanStart, r => applySetKind(r, kind, { restSec: S.restPauseSec || 15 }))
+    }
+    setTypeSheet({
+      row, title: warm ? t('Warm-up') : sideTag ? t('Set {0} ({1})', setNumOf(s, i), sideTag) : t('Set {0}', setNumOf(s, i)),
       subtitle: setLabel(entry.id, s, entry.target, speedUnit),
-      // What you do to a set mid-workout comes first (failure, a drop or a burst on top, a copy);
-      // the phase and the set's own rest are rarer and fold under More (v1.4.4). Remove stays last.
-      sections: [
-        { items: [
-          // Taken to failure: a toggle with its check, like the menu's other on/off rows. It counts
-          // as RIR 0 wherever effort is read, unless a rating was logged on the set. A timed
-          // per-side pair is one set, so both halves get it.
-          !warm && mode !== 'cardio' && { icon: 'gauge', label: t('Taken to failure'), sub: t('Nothing left in the tank'), on: isFailureSet(s), onClick: () => toggleFailureAt(i) },
+      canFailure: !warm && mode !== 'cardio',
+      // Reps sets only, the kind a warm-up is added as; one work set always stays (also per side, #575).
+      canWarm: mode === 'reps' && canBeWarmup(s) && entry.sets.some((x, j) => j !== i && !isWarmupRow(x)), canShape: !warm && mode === 'reps', canRest: !warm && mode === 'reps' && !isSideSet(s),
+      onKind: chooseKind,
+      more: [
           // Cardio's effort lives here, not in a column (the third one is the incline): RPE only,
           // whatever the profile logs, since reps in reserve mean nothing on a treadmill. Stored as
           // `rpe` on the set, which the fatigue model already reads (recovery.js via rirOf). A timed
           // hold gets the same row (Discord, "RIR/RPE for timed holds?"): no reps to count down
           // from, but how hard 60 s of plank felt is worth logging.
           !warm && (cardio || mode === 'time') && { icon: 'gauge', label: t('How hard it felt'), sub: s.rpe != null ? t(EFFORT.rpe.hd) + ' ' + fmtNum(s.rpe) : t('Not rated yet'), onClick: () => effortPickerSheet('rpe', s.rpe ?? null, nv => onField(i, 'rpe', nv), { cardio: true }) },
-          !warm && mode === 'reps' && !isRestPauseSet(s) && { icon: 'arrowDown', label: t('Drop set'), sub: t('+ Drop'), onClick: () => addDropRow(i) },
-          !warm && mode === 'reps' && !isDropSet(s) && (isClusterSet(s)
-            ? { icon: 'bolt', label: t('One more mini-set'), sub: t('+ Mini-set'), onClick: () => addBurstRow(i) }
-            : { icon: 'bolt', label: t('Rest-pause burst'), sub: t('+ Burst'), onClick: () => addBurstRow(i) }),
+          !warm && mode === 'reps' && isDropSet(s) && { icon: 'arrowDown', label: t('+ Drop'), onClick: () => addDropRow(i) },
+          !warm && mode === 'reps' && isRestPauseSet(s) && { icon: 'bolt', label: isClusterSet(s) ? t('One more mini-set') : t('Rest-pause burst'), sub: isClusterSet(s) ? t('+ Mini-set') : t('+ Burst'), onClick: () => addBurstRow(i) },
           onCopySetAt && { icon: 'copy', label: t('Copy this set'), onClick: () => onCopySetAt(i) },
           // Your own form video (v1.4.4). Up here rather than under More: it is filmed while the
           // set happens, one tap from the number; once there is one, the same row plays it.
@@ -795,13 +830,6 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
           // A colour of your own for this set (lib/set-tags.js): up here once the set has one, under
           // More until then, so the menu stays as it was for everyone who never uses it.
           tagHere && tagItem,
-        ] },
-        { more: [{ items: [
-          // A warm-up logged as a work set (or the other way round) changes phase here. Reps sets
-          // only, the kind a warm-up is added as; one work set always stays. A per-side set keeps
-          // its two sides either way (#575), so it goes back and forth like any other.
-          !warm && mode === 'reps' && canBeWarmup(s) && entry.sets.some((x, j) => j !== i && !isWarmupRow(x)) && { icon: 'sunrise', label: t('Make it a warm-up set'), onClick: () => setPhaseAt(i, true) },
-          warm && mode === 'reps' && { icon: 'dumbbell', label: t('Count it as a working set'), onClick: () => setPhaseAt(i, false) },
           // Just this set's tempo, this session (#572): a slow first set, a paused one at the end.
           !warm && mode === 'reps' && { icon: 'stopwatch', label: t('Tempo'), sub: tempoOf(entry.target, entry.sets[spanStart]) || t('None'), onClick: () => tempoSheet({
             title: t('Tempo for this set'), value: tempoOf(entry.target, entry.sets[spanStart]),
@@ -810,12 +838,10 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
           }) },
           // Just this set's rest, this session (#609): a long one before the top set, none after a light one.
           !editing && { icon: 'timer', label: t('Rest after this set'), sub: ownRestHere == null ? t('Default ({0})', fmtRest(setRestDefault(i))) : ownRestHere === 0 ? t('No timer') : fmtRest(ownRestHere), onClick: () => openSetRest(i) },
-          !tagHere && tagItem,
-        ] }] },
-        { items: [
-          { icon: 'trash', label: t('Remove this set'), danger: true, disabled: !editing && entry.sets.length <= setSpanAt(entry.sets, i)[1], onClick: () => onRemoveSetAt(i) },
-        ] },
-      ],
+          !tagHere && tagItem
+      ].filter(Boolean),
+      onRemove: () => onRemoveSetAt(i),
+      removeDisabled: !editing && entry.sets.length <= setSpanAt(entry.sets, i)[1],
     })
   }
   // The effort cell is a single button, not a stepper: it shows the rating in the profile's
@@ -951,17 +977,37 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   // hold draws two of them, L then R, inside one swipe so the pair slides as the one set it is.
   // A set taken to failure wears a small "F" on its number, the button every row's menu opens
   // from. The button's own label speaks for it, so a screen reader hears it with the set number.
-  const failMark = s => isFailureSet(s) ? <span className="failmark" aria-hidden="true">{t('F')}</span> : null
+  const failMark = s => isFailureSet(s) && setKindOf(s) !== 'failure' ? <span className="failmark" aria-hidden="true">{t('F')}</span> : null
   // The set's colour tag: its shape in its colour, beside the number; said with the number.
+  // The number wears the letter of warm-up, failure and drop sets, coloured (Workout.css); the
+  // numbering of the others carries on without it.
+  const kindOf = s => { const k = setKindOf(s); return k === 'warmup' || k === 'failure' || k === 'dropset' ? k : null }
+  const numFace = (s, n) => ({ warmup: t('W'), failure: t('F'), dropset: t('D') })[kindOf(s)] || n
+  const kindCls = s => (kindOf(s) ? ' k-' + kindOf(s) : '')
+  // PREVIOUS: the same set last time ("75 kg × 8"), a tap copies it into the row. Only where the
+  // row is weight and reps alone: an effort column, a hold or two sides leave no room for it.
+  const showPrev = mode === 'reps' && !col3 && !perSide
+  const prevFor = (s, i) => {
+    // "Last time" holds the work sets only (lib/history/lookups.ts), so a warm-up has none.
+    if (isWarmupRow(s)) return null
+    return last?.sets?.[entry.sets.slice(0, i + 1).filter(x => !isWarmupRow(x)).length - 1] || null
+  }
+  const prevCell = (s, i) => {
+    const p = prevFor(s, i)
+    const text = p ? (p.w > 0 ? fmtNum(p.w) + ' ' + S.unit + ' × ' + fmtNum(p.r) : fmtNum(p.r)) : '-'
+    return <button type="button" className="wk-prev" disabled={!p} aria-label={inSet(s, i, t('Previous') + ': ' + text)}
+      onClick={() => { onField(i, 'w', p.w); onField(i, 'r', p.r) }}>{text}</button>
+  }
   const tagMark = s => { const tag = setTagOf(s); return tag ? <span className="settag" style={{ '--tag': tag.color }} aria-hidden="true">{tag.shape}</span> : null }
   const failSay = (s, label) => { const tag = setTagOf(s); const l = isFailureSet(s) ? label + ', ' + t('Taken to failure') : label; return tag ? l + ', ' + setTagName(tag.id) : l }
   const plainRow = (s, i) => (
     <div ref={el => onSetRowRef?.(i, el)} data-tour="set" className={'setrow' + (s.done ? ' done' : '') + (col3 ? ' eff3' : '') + (timed ? ' timed' : '')}>
-      <button type="button" className="n" aria-label={inEx(trendSay(i, failSay(s, setSay(s, i))))} aria-describedby={optsId} title={t('More')} onClick={() => openSetMenu(s, i)}>{setNumOf(s, i)}{failMark(s)}{tagMark(s)}{trendMark(i)}</button>
+      <button type="button" className={'n' + kindCls(s)} aria-label={inEx(trendSay(i, failSay(s, setSay(s, i))))} aria-describedby={optsId} title={t('Set type')} onClick={() => openSetMenu(s, i)}>{numFace(s, setNumOf(s, i))}{failMark(s)}{tagMark(s)}{trendMark(i)}</button>
       {/* Both words sit in the pill's one grid cell (::before/::after, hidden), so Left and
           Right are as wide as the longer of the two in every language and the inputs
           after them line up (#322). */}
       {sideTagOf(s) && <span className="tag acc nocap sidepill" data-l={t('Left')} data-r={t('Right')}><span className="full">{sideTagOf(s)}</span><span className="short" aria-hidden="true">{s.side === 'L' ? t('L') : t('R')}</span></span>}
+      {showPrev && prevCell(s, i)}
       {cell(s, i, col1, 'w')}
       {col2 && cell(s, i, col2, col2.dec ? 'r dec' : 'r')}
       {col3 && (col3.eff ? effortCell(s, i, col3) : cell(s, i, col3, 'r inc'))}
@@ -999,15 +1045,23 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     {/* Animations set to Small: a thumbnail beside the name instead of a strip above it, so the
         first set is on screen without scrolling; a tap brings the full animation back. */}
     {!dense && !thumb && <Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} />}
-    <div className="row between exhd" style={{ marginBottom: 8 }}>
-      {thumb && <WorkoutThumb ex={ex} dense={dense} sayAs={exSay} onExpand={dense ? () => exerciseDetailSheet(ex) : () => update(s => { s.gifSize = 'full' })} />}
-      <div style={{ flex: 1, minWidth: 0, fontSize: (compact || dense) ? 'var(--fs-body)' : 'var(--fs-title3)', fontWeight: 600, letterSpacing: '-.02em', lineHeight: 1.2 }} className={exerciseNameClass(ex)}>{exerciseNameFor(ex)}</div>
+    <div className="row between exhd wk-exhd">
+      {thumb && <WorkoutThumb ex={ex} dense sayAs={exSay} onExpand={() => exerciseDetailSheet(ex)} />}
+      <div className="wk-exname">
+        <div style={{ fontSize: (compact || dense) ? 'var(--fs-body)' : 'var(--fs-title3)' }} className={'wk-exn ' + exerciseNameClass(ex)}>{exerciseNameFor(ex)}</div>
+        {!dense && <div className="muted small wk-exsub">{t('{0} sets', entry.sets.filter(x => x.done).length + '/' + entry.sets.length)}</div>}
+      </div>
       <div className="row" style={{ gap: 2, flex: 'none' }}>
-        {entry.note && <button className="iconbtn" aria-label={inEx(t('Note'))} title={t('Note')} style={{ color: 'var(--acc-ink)' }}
-          onClick={() => exerciseNoteSheet(entryIdx)}><Icon name="note" /></button>}
         <button className="iconbtn" aria-label={inEx(t('More'))} title={t('More')} onClick={openMore}><Icon name="more" /></button>
       </div>
     </div>
+    {/* Notes and the rest timer, one line each under the name: a tap writes the note, or sets the
+        exercise's rest. */}
+    {!dense && <div className="wk-meta">
+      <button type="button" className="wk-meta-b" aria-label={inEx(t('Note'))} onClick={() => exerciseNoteSheet(entryIdx)}>
+        <Icon name="note" /><span>{entry.note || t('Notes…')}</span></button>
+      {onRest && <button type="button" className="wk-meta-b acc" onClick={onRest}><Icon name="timer" /><span>{t('Rest timer: {0}', restSub)}</span></button>}
+    </div>}
     {/* Kept out of progression: by hand for this session (the ⋯ menu, with its undo right here),
         or by a deload or rehab routine, which owns that choice and offers no undo. On in every
         view, compact included: it changes what the next session is built from. */}
@@ -1065,10 +1119,10 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     {/* The skill ladder (lib/ladders.js): the next rung, and one tap to put it in the routine. */}
     {plan?.kind === 'ladder' && plan.next && EXIDX[plan.next] && <LadderNext entry={entry} next={plan.next} />}
     </>}
-    <div className="card" style={{ marginTop: 12, marginBottom: 0 }}>
+    <div className="card wk-sets" style={{ marginTop: 12, marginBottom: 0 }}>
       {/* the header carries the same eff3/timed sizing as the rows, or the labels drift off their
           columns; over L/R rows it also has to skip the side badge that sits in front of the weight cell */}
-      <div className={'sethead' + (col3 ? ' eff3' : '') + (timed ? ' timed' : '') + (perSide ? ' per-side' : '') + (wc.steppers ? '' : ' plain')}><span className="n-sp" /><span className="w-sp">{col1.hd}</span>{col2 && <span className={col2.dec ? 'r-sp dec' : 'r-sp'}>{cardio && !editing
+      <div className={'sethead' + (col3 ? ' eff3' : '') + (timed ? ' timed' : '') + (perSide ? ' per-side' : '') + (wc.steppers ? '' : ' plain')}><span className="n-sp" />{showPrev && <span className="wk-prev-sp">{t('Previous')}</span>}<span className="w-sp">{col1.hd}</span>{col2 && <span className={col2.dec ? 'r-sp dec' : 'r-sp'}>{cardio && !editing
         ? <button type="button" className="hd-swap" onClick={switchCardioBy} aria-label={byDist ? t('Log speed instead') : t('Log distance instead')}
           title={byDist ? t('Log speed instead') : t('Log distance instead')}>{col2.hd}<Icon name="swap" /></button>
         : col2.hd}</span>}{col3 && <span className={col3.eff ? 'eff-sp' : 'r-sp inc-sp'}>{col3.hd}</span>}{timed && <span className="ck-sp" />}<span className="ck-sp" /></div>
@@ -1099,7 +1153,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
             // ticked on its own (issue #60). Warm-ups split the same way as the work sets they
             // ramp toward, so a warm-up side set shows L/R too (#388).
             <div ref={el => onSetRowRef?.(i, el)} className={'setrow-side' + (s.done ? ' done' : '')}>
-              <button type="button" className="n" aria-label={inEx(trendSay(i, failSay(s, warm ? t('Warm-up {0}', phaseNum) : t('Set {0}', phaseNum))))} aria-describedby={optsId} title={t('More')} onClick={() => openSetMenu(s, i)}>{phaseNum}{failMark(s)}{tagMark(s)}{trendMark(i)}</button>
+              <button type="button" className={'n' + kindCls(s)} aria-label={inEx(trendSay(i, failSay(s, warm ? t('Warm-up {0}', phaseNum) : t('Set {0}', phaseNum))))} aria-describedby={optsId} title={t('Set type')} onClick={() => openSetMenu(s, i)}>{numFace(s, phaseNum)}{failMark(s)}{tagMark(s)}{trendMark(i)}</button>
               <div className="side-rows">
                 {sideRow(s, i, 'L', col1, col2, col3)}
                 {sideExtras(s, i, 'L')}
@@ -1171,7 +1225,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
         const burstBtn = rp >= 0 && mode === 'reps'
           ? <Button className="wk-add" size="sm" icon="bolt" style={{ marginLeft: 'auto' }} aria-label={inSet(entry.sets[rp], rp, burstLabel)} onClick={() => addBurstRow(rp)}>{burstLabel}</Button>
           : null
-        const addBtn = <Button className="wk-add" size="sm" icon="plus" aria-label={several ? inEx(t('Add set')) : undefined} onClick={onAddSet}>{t('Add set')}</Button>
+        const addBtn = <Button className="wk-addset" variant="tinted" aria-label={several ? inEx(t('Add set')) : undefined} onClick={onAddSet}>{t('+ Add set')}</Button>
         return wc.setShortcuts ? <div className="row" style={{ flexWrap: 'wrap' }}>
           <Button className="wk-add" size="sm" icon="sunrise" aria-label={several ? inEx(t('Add warm-up set')) : undefined} onClick={onAddWarmup}>{t('Add warm-up set')}</Button>
           <Button className="wk-add" size="sm" icon="minus" aria-label={several ? inEx(t('Remove set')) : undefined} disabled={entry.sets.length <= setSpanAt(entry.sets, entry.sets.length - 1)[1]} onClick={onRemoveSet}>{t('Remove set')}</Button>
@@ -2179,6 +2233,11 @@ function ActiveWorkout() {
       ui.pauseAuto()
     }
   }
+  // #1957: the session's exercises as a list to drag into order; a superset is one row.
+  const openReorder = () => reorderSheet({
+    units: units.map((u, k) => ({ key: unitKeys[k], name: u.map(idx => exerciseNameText(exOr(A.entries[idx].id))).join(' + ') })),
+    onMove: moveUnitTo,
+  })
   const openViewMenu = () => menuSheet({
     sections: [
       { items: [
@@ -2192,6 +2251,7 @@ function ActiveWorkout() {
           sub: paused ? undefined : t('The clock and the rest wait for you'), onClick: togglePause },
         A.backfill && A.entries.length > 0 && { icon: 'checkCircle', label: t('Mark all sets done'), onClick: markAllDone },
         { icon: 'plusCircle', label: t('Add exercise'), onClick: addExercise },
+        units.length > 1 && !working && { icon: 'grip', label: t('Reorder exercises'), onClick: openReorder },
         { icon: 'note', label: A.note ? t('Edit session note') : t('Add session note'), onClick: sessionNoteSheet },
         { icon: 'layout', label: t('Layout'), sub: LAYOUT_LABEL[workoutView] || LAYOUT_LABEL.cards, onClick: openLayoutMenu },
       ] },
@@ -3001,29 +3061,35 @@ function ActiveWorkout() {
         rather than a check that looked like a set tick: it opens the Finish sheet (Finish and save,
         Discard, the only way to discard, #751), the editor's Save saves at once. */}
     <div className="hdr whdr-bar">
+      <div className="wk-lefts">
       {editing
         ? <button className="iconbtn" aria-label={t('Close editor')} title={t('Close editor')} onClick={() => exitWorkoutEdit()}><Icon name="xmark" /></button>
         : <button className="iconbtn" aria-label={t('Minimize')} title={t('Minimize')} onClick={() => nav('/home')}><Icon name="chevronDown" /></button>}
-      <div className="whdr-mid"><div className="whdr-name"><span className="whdr-title">{A.name}</span></div><div className="sub">{(A.backfill || editing) ? fmtDate(A.d, true) : <>{paused && <span className="whdr-paused">{t('Paused')} </span>}<Elapsed start={A.start} pausedAt={A.pausedAt} /></>} · {t('{0} sets', done + '/' + total)}{!(A.backfill || editing) && isOn(S, 'health') && <LiveHeartRate />}</div>{gymShown && (gymSwitchable
-        ? <button type="button" className="whdr-gym" onClick={openGymMenu} aria-label={t('Gym: {0}', gymShown)}><Icon name="house" />{gymShown}</button>
-        : <span className="whdr-gym"><Icon name="house" />{gymShown}</span>)}</div>
+      <ClockButton />
+      </div>
+      <span className="wk-fill" />
       {/* One glass capsule for the header's actions, so they blur once, not one by one. */}
       <div className="hdr-actions whdr-acts">
       {!chipRow && sessionMap}
       {showLinkSign(A, editing, tourSandbox) && <LinkSign />}
-      <ClockButton />
       <button className="iconbtn" data-tour="workout-more" aria-label={t('Workout options')} title={t('Workout options')} onClick={openViewMenu}><Icon name="more" /></button>
       <button className="btn primary pill whdr-finish" data-tour="finish" aria-label={editing ? t('Save changes') : undefined}
         onClick={() => (editing ? finishWorkout() : finishWorkoutSheet({ onDiscard: discardWorkout }))}>{editing ? t('Save') : t('Finish')}</button>
       </div>
     </div>
-    {/* The volume so far rides at the end of the progress bar (#774): one line that never wraps,
-        so a growing number cannot reflow the header the way a third item in the line above did
-        on a 320 px phone. */}
-    {weighable
-      ? <div className="wprog-row"><div className="wprog"><i style={{ width: (total ? done / total * 100 : 0) + '%' }} /></div>
-        <span className="wvol" data-session-volume>{fmtVol(vol, S.unit)}</span></div>
-      : <div className="wprog"><i style={{ width: (total ? done / total * 100 : 0) + '%' }} /></div>}
+    {/* The name is the page title under the bar; the gym and whatever only some sessions have sit under it. */}
+    <div className="whdr-mid wk-title"><div className="whdr-name"><span className="whdr-title">{A.name}</span></div>
+      {(A.backfill || editing || paused || isOn(S, 'health')) && <div className="sub">{(A.backfill || editing) ? fmtDate(A.d, true) : paused ? <span className="whdr-paused">{t('Paused')}</span> : null}{!(A.backfill || editing) && isOn(S, 'health') && <LiveHeartRate />}</div>}
+      {gymShown && (gymSwitchable
+        ? <button type="button" className="whdr-gym" onClick={openGymMenu} aria-label={t('Gym: {0}', gymShown)}><Icon name="house" />{gymShown}</button>
+        : <span className="whdr-gym"><Icon name="house" />{gymShown}</span>)}</div>
+    {/* Duration | Volume | Sets in one glass card, the progress bar thin under it. */}
+    <div className="card wk-sum" style={{ '--cells': weighable ? 3 : 2 }}>
+      <div className="wk-dur"><b>{(A.backfill || editing) ? '–' : <Elapsed start={A.start} pausedAt={A.pausedAt} />}</b><span>{t('Duration')}</span></div>
+      {weighable && <div><b data-session-volume>{fmtVol(vol, S.unit)}</b><span>{t('Volume')}</span></div>}
+      <div><b>{done}</b><span>{t('Sets')}</span></div>
+    </div>
+    <div className="wprog"><i style={{ width: (total ? done / total * 100 : 0) + '%' }} /></div>
     {/* In the list the chips ride in the pinned header, so any exercise is one tap away from
         anywhere in a long stack. */}
     {listMode && chipRow}
@@ -3180,19 +3246,9 @@ function ActiveWorkout() {
         one inset list of two rows, not two centred text buttons 40px apart, so the finish button
         under them is the one thing that stands out. Wrapping up is when you know how the session
         went, so the note sits here with the finish rather than in the header. */}
-    <div className="sect-b wk-end">
-      <button type="button" className="lrow tap wk-end-row acc" onClick={addExercise}>
-        <Icon name="plusCircle" className="wk-end-i" />
-        <span className="lrow-m"><span className="lrow-t">{t('Add exercise')}</span></span>
-      </button>
-      <button type="button" className={'lrow tap wk-end-row' + (A.note ? ' has-note' : '')} onClick={sessionNoteSheet}>
-        <Icon name="note" className="wk-end-i" />
-        <span className="lrow-m">
-          <span className="lrow-t">{A.note ? t('Edit session note') : t('Add session note')}</span>
-          {A.note && <span className="lrow-s wk-end-note">{A.note}</span>}
-        </span>
-        <Icon name="chevronRight" className="lrow-c" />
-      </button>
+    <div className="wk-end2">
+      <Button variant="primary" icon="plus" onClick={addExercise}>{t('Add exercises')}</Button>
+      <Button onClick={openViewMenu}>{t('More')}</Button>
     </div>
     {wc.exerciseButtons && A.entries.length > 0 && <>
       <div style={{ height: 6 }} />

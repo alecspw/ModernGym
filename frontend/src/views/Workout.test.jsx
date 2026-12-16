@@ -162,12 +162,14 @@ function exercise(id, sets, extra = {}) {
 }
 
 function workout(entries, cur = 0, overrides = {}) {
-  const { active: activeOverrides = {}, ...stateOverrides } = overrides
+  // The +/- buttons are off by default now; most of these tests step with them.
+  const { active: activeOverrides = {}, wc: wcOverrides = {}, ...stateOverrides } = overrides
   return {
     unit: 'kg', restSec: 90, sound: false, effort: 'none', gifSize: 'full',
     workouts: [], exWeights: {}, routines: [],
     active: { id: 'active', name: 'Test workout', start: Date.now(), cur, entries, ...activeOverrides },
     ...stateOverrides,
+    wc: { steppers: true, ...wcOverrides },
   }
 }
 
@@ -255,7 +257,7 @@ async function rerender() {
 
 async function addExerciseThroughSheets(ex = { id: 'added-exercise' }, cfg = { mode: 'reps', sets: 1, reps: 5, weight: 0 }) {
   const addButton = [...container.querySelectorAll('button')]
-    .find(button => button.textContent.trim() === 'Add exercise')
+    .find(button => button.textContent.trim() === 'Add exercises')
   expect(addButton).toBeTruthy()
   await act(async () => { addButton.dispatchEvent(new dom.Event('click', { bubbles: true })) })
 
@@ -3002,7 +3004,7 @@ describe('workout controls: the more menu and the set menu', () => {
     for (const label of ['Move up', 'Swap exercise']) expect(container.querySelector(`button[aria-label="${label}"]`)).toBeNull()
     expect([...container.querySelectorAll('button')].some(b => b.textContent.trim() === 'Remove exercise')).toBe(false)
     expect([...container.querySelectorAll('button')].some(b => b.textContent.trim() === '+ Drop')).toBe(false)
-    expect([...container.querySelectorAll('button')].some(b => b.textContent.trim() === 'Add set')).toBe(true)
+    expect([...container.querySelectorAll('button')].some(b => b.textContent.trim() === '+ Add set')).toBe(true)
   })
 
   it('routes swap, move, remove, warm-up and details through the More menu of that exercise', async () => {
@@ -3010,19 +3012,19 @@ describe('workout controls: the more menu and the set menu', () => {
     await act(async () => { container.querySelector('button[aria-label="More"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
     expect(mocks.menuSheet).toHaveBeenCalledOnce()
     expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(expect.arrayContaining([
-      'Add note', 'How to do it', 'Add warm-up set', 'Make superset with next', 'Swap exercise', 'Move up', 'Move down', 'Remove exercise',
+      'Add note', 'How to do it', 'Add warm-up set', 'Make superset with next', 'Replace exercise', 'Move up', 'Move down', 'Remove from workout',
     ]))
     expect(item('Move up').disabled).toBe(true)
     expect(item('Move down').disabled).toBe(false)
-    expect(item('Remove exercise').danger).toBe(true)
+    expect(item('Remove from workout').danger).toBe(true)
 
-    item('Swap exercise').onClick()
+    item('Replace exercise').onClick()
     expect(mocks.swapActiveWorkoutExercise).toHaveBeenCalledWith(0)
 
     await act(async () => { item('Add warm-up set').onClick() })
     expect(mocks.S.active.entries[0].sets.some(s => s.phase === 'warmup' || s.warmup)).toBe(true)
 
-    await act(async () => { item('Remove exercise').onClick() })
+    await act(async () => { item('Remove from workout').onClick() })
     expect(mocks.S.active.entries.map(e => e.id)).toEqual(['plain-row'])   // gone at once, with an Undo
     expect(mocks.toast.mock.calls.at(-1)[1]).toMatchObject({ action: 'Undo' })
   })
@@ -3186,14 +3188,14 @@ describe('workout controls: the more menu and the set menu', () => {
   it('opens a per-set menu from the set number with drop, burst and remove', async () => {
     await mount([exercise('plain-bench', [false, false])])
     await act(async () => { container.querySelector('button[aria-label="Set 2"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
-    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Taken to failure', 'Drop set', 'Rest-pause burst', 'Copy this set', 'Film this set', 'Note', 'Make it a warm-up set', 'Tempo', 'Rest after this set', 'Colour tag', 'Remove this set'])
-    expect(item('Make it a warm-up set').icon).toBe('sunrise')
+    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Warm-up', 'Failure', 'Drop set', 'Rest-pause', 'Cluster', 'Copy this set', 'Film this set', 'Note', 'Tempo', 'Rest after this set', 'Colour tag', 'Remove set'])
+    expect(lastMenu().title).toBe('Set type')
 
     await act(async () => { item('Drop set').onClick() })
     expect(mocks.S.active.entries[0].sets[1].drops?.length).toBe(1)
 
     await act(async () => { container.querySelector('button[aria-label="Set 2"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
-    await act(async () => { item('Remove this set').onClick() })
+    await act(async () => { item('Remove set').onClick() })
     expect(mocks.S.active.entries[0].sets.length).toBe(1)
   })
 
@@ -3203,7 +3205,7 @@ describe('workout controls: the more menu and the set menu', () => {
       sets: [{ sec: 60, done: true }],
     })], 0, { effort: 'rir' })
     await act(async () => { container.querySelector('button[aria-label="Set 1"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
-    expect(item('Taken to failure')).toBeTruthy()
+    expect(item('Failure')).toBeTruthy()
     await act(async () => { item('How hard it felt').onClick() })
     const [scale, value, onPick, opts] = mocks.effortPickerSheet.mock.calls.at(-1)
     expect([scale, value, opts]).toEqual(['rpe', null, { cardio: true }])
@@ -3220,7 +3222,7 @@ describe('workout controls: the more menu and the set menu', () => {
     })], 0, { effort: 'rir' })
     const openSet = async () => { await act(async () => { container.querySelector('button[aria-label="Set 1"]').dispatchEvent(new dom.Event('click', { bubbles: true })) }) }
     await openSet()
-    expect(item('Taken to failure')).toBeUndefined()
+    expect(item('Failure')).toBeUndefined()
     expect(item('How hard it felt').sub).toBe('Not rated yet')
     mocks.effortPickerSheet.mockClear()
     await act(async () => { item('How hard it felt').onClick() })
@@ -3330,16 +3332,17 @@ describe('workout controls: the more menu and the set menu', () => {
     await mount([exercise('plain-bench', [false, false])])
     const openSet = async label => { await act(async () => { container.querySelector(`button[aria-label="${label}"]`).dispatchEvent(new dom.Event('click', { bubbles: true })) }) }
     await openSet('Set 2')
-    expect(item('Taken to failure').on).toBe(false)
-    await act(async () => { item('Taken to failure').onClick() })
+    expect(item('Failure').on).toBe(false)
+    await act(async () => { item('Failure').onClick() })
     expect(mocks.S.active.entries[0].sets[1].failure).toBe(true)
     expect(mocks.S.active.entries[0].sets[0].failure).toBeUndefined()
     await rerender()
     const n = container.querySelector('button[aria-label="Set 2, Taken to failure"]')
-    expect(n.querySelector('.failmark').textContent).toBe('F')
+    expect(n.textContent).toBe('F')   // the number wears the letter, in red
+    expect(n.classList.contains('k-failure')).toBe(true)
     await openSet('Set 2, Taken to failure')
-    expect(item('Taken to failure').on).toBe(true)
-    await act(async () => { item('Taken to failure').onClick() })
+    expect(item('Failure').on).toBe(true)
+    await act(async () => { item('Failure').onClick() })
     expect('failure' in mocks.S.active.entries[0].sets[1]).toBe(false)
   })
 
@@ -3348,7 +3351,7 @@ describe('workout controls: the more menu and the set menu', () => {
     // a warm-up's number button is "Set 1" too, so rows are picked by position
     const openSet = async k => { await act(async () => { container.querySelectorAll('button.n')[k].dispatchEvent(new dom.Event('click', { bubbles: true })) }) }
     await openSet(1)
-    await act(async () => { item('Make it a warm-up set').onClick() })
+    await act(async () => { item('Warm-up').onClick() })
     const sets = () => mocks.S.active.entries[0].sets
     // moved in front of the work sets, in the shape Add warm-up set gives one
     expect(sets()[0]).toEqual({ w: 60, r: 5, done: false, phase: 'warmup', warmup: true, edited: true })
@@ -3358,11 +3361,11 @@ describe('workout controls: the more menu and the set menu', () => {
     // the last work set cannot become one too
     await rerender()
     await openSet(1)
-    expect(item('Make it a warm-up set')).toBeUndefined()
+    expect(item('Warm-up')).toBeUndefined()
     // and a warm-up counts as a working set again
     await openSet(0)
-    expect(lastMenu().title).toBe('Warm-up')
-    await act(async () => { item('Count it as a working set').onClick() })
+    expect(item('Warm-up').on).toBe(true)
+    await act(async () => { item('Warm-up').onClick() })
     expect(sets().every(x => !isWarmupRow(x))).toBe(true)
     expect(sets()[0]).toEqual({ w: 60, r: 5, done: false })
   })
@@ -3373,13 +3376,13 @@ describe('workout controls: the more menu and the set menu', () => {
     await mount([{ id: 'plain-lunge', target: { mode: 'reps', reps: 10, weight: 20, side: true }, sets: [side(5, 5), side(4, 6)] }])
     const openSet = async k => { await act(async () => { container.querySelectorAll('button.n')[k].dispatchEvent(new dom.Event('click', { bubbles: true })) }) }
     await openSet(1)
-    await act(async () => { item('Make it a warm-up set').onClick() })
+    await act(async () => { item('Warm-up').onClick() })
     const sets = () => mocks.S.active.entries[0].sets
     expect(isWarmupRow(sets()[0])).toBe(true)
     expect(sets()[0].sides).toEqual({ L: { w: 20, r: 4, done: false }, R: { w: 20, r: 6, done: false } })
     await rerender()
     await openSet(0)
-    await act(async () => { item('Count it as a working set').onClick() })
+    await act(async () => { item('Warm-up').onClick() })
     expect(sets().every(x => !isWarmupRow(x))).toBe(true)
     expect(sets()[0].sides).toEqual({ L: { w: 20, r: 4, done: false }, R: { w: 20, r: 6, done: false } })
   })
@@ -3970,18 +3973,18 @@ describe('the workout screen chrome (v1.3.11)', () => {
 
   // v1.4.4 ("the ⋯ menu has a lot lot lot"): the five reached for at the gym on show, the rest in
   // one More fold, grouped, and Remove on its own at the end.
-  it('groups the exercise menu: five on show, the rest under More, and Remove on its own', async () => {
+  it('groups the exercise menu: what you reach for on show (Remove last, red), the rest under More', async () => {
     await mount([exercise('plain-bench', [false]), exercise('plain-row', [false])])
     await openMore()
     const groupsOf = sections => sections.map(g => g.more ? ['More', groupsOf(g.more)] : [g.title, g.items.filter(Boolean).map(it => it.label)])
     expect(groupsOf(lastMenu().sections)).toEqual([
-      [undefined, ['Add note', 'Swap exercise', 'Add warm-up set', 'Rest timer', 'History']],
+      [undefined, ['Video and history', 'Add to superset', 'Replace exercise', 'Pin note', 'Change weight unit', 'Remove from workout']],
       ['More', [
+        [undefined, ['Add note', 'Add warm-up set', 'Rest timer', 'History']],
         ['Exercise', ['Exercise settings', 'Plate loading', 'How to do it']],
         ['Order and supersets', ['Make superset with next', 'Move up', 'Move down']],
         ['This session', ['Film a set', 'Don’t count for progression']],
       ]],
-      [undefined, ['Remove exercise']],
     ])
   })
 
@@ -3990,9 +3993,9 @@ describe('the workout screen chrome (v1.3.11)', () => {
     const { exerciseNameText } = await import('../lib/format.ts')
     await mount([exercise('0025', [false], { target: { mode: 'reps', sets: 3, reps: 5, weight: 60, subs: ['0047', 'gone', '0025'] } })])
     await openMore()
-    const today = lastMenu().sections[0].items.filter(Boolean)
+    const today = lastMenu().sections[1].more[0].items.filter(Boolean)
     const name = exerciseNameText(EXIDX['0047'])
-    expect(today.map(it => it.label)).toEqual(['Add note', 'Swap exercise', 'Swap to ' + name, 'Add warm-up set', 'Rest timer', 'History'])
+    expect(today.map(it => it.label)).toEqual(['Add note', 'Swap to ' + name, 'Add warm-up set', 'Rest timer', 'History'])
     expect(item('Swap to ' + name).sub).toBe('Planned backup, same sets and reps')
     item('Swap to ' + name).onClick()
     expect(mocks.swapActiveWorkoutToBackup).toHaveBeenCalledWith(0, '0047')
@@ -4035,22 +4038,22 @@ describe('the workout screen chrome (v1.3.11)', () => {
     expect(item('Rest timer')).toBeUndefined()
   })
 
-  it('groups the set menu: effort and what goes on top first, the phase and rest under More, Remove on its own', async () => {
+  it('groups the Set type sheet: the kinds first, the older set rows under More, Remove on its own', async () => {
     await mount([exercise('plain-bench', [false, false])])
     await click(container.querySelector('button[aria-label="Set 1"]'))
     expect(lastMenu().sections.map(g => g.more ? ['More', menuItemsOf({ sections: g.more }).map(it => it.label)] : g.items.filter(Boolean).map(it => it.label))).toEqual([
-      ['Taken to failure', 'Drop set', 'Rest-pause burst', 'Copy this set', 'Film this set', 'Note'],
-      ['More', ['Make it a warm-up set', 'Tempo', 'Rest after this set', 'Colour tag']],
-      ['Remove this set'],
+      ['Warm-up', 'Failure', 'Drop set'],
+      ['More', ['Rest-pause', 'Cluster', 'Copy this set', 'Film this set', 'Note', 'Tempo', 'Rest after this set', 'Colour tag']],
+      ['Remove set'],
     ])
   })
 
-  it('shows a thumbnail instead of the animation when animations are Small, and a tap brings it back', async () => {
+  it('shows a thumbnail instead of the animation when animations are Small, and a tap opens the exercise', async () => {
     await mount([exercise('plain-bench', [false])], 0, { gifSize: 'mini' })
     const thumb = container.querySelector('.wthumb')
     expect(thumb).toBeTruthy()
     await click(thumb)
-    expect(mocks.S.gifSize).toBe('full')
+    expect((await import('../sheets.jsx')).exerciseDetailSheet).toHaveBeenCalled()   // the thumbnail opens How to do it
   })
 
   it('has no thumbnail with full animations', async () => {
@@ -4149,7 +4152,7 @@ describe('a set\'s own form video (v1.4.4)', () => {
     await click(container.querySelector('button[aria-label="Set 2"]'))
     const film = label('Film this set')
     expect(film.sub).toBe('Check your form later')
-    expect(lastMenuOf().sections[0].items.filter(Boolean).map(it => it.label)).toContain('Film this set')
+    expect(menuItemsOf(lastMenuOf()).map(it => it.label)).toContain('Film this set')
     film.onClick()
     expect(filmMocks.filmSetSheet).toHaveBeenCalledWith({ entry: 0, set: 1 }, 'Film Set 2')
   })

@@ -1,0 +1,68 @@
+/* The workout screen, redesigned for room to breathe (P3): the summary card under the bar, a taller
+   exercise block, big number boxes and the Set type colours. Spacing comes from the shell tokens in
+   index.css (--pad, --sect-gap, --row-min); this file only adds the workout's own pieces. */
+
+/* title under the bar: the name, the gym, then what only some sessions have */
+.whdr-mid.wk-title{text-align:start;margin:0 0 12px}
+.wk-title .whdr-name{justify-content:flex-start;font-size:var(--fs-title2, 1.375rem);font-weight:700;letter-spacing:-.02em}
+.wk-title .sub{font-size:var(--fs-footnote);color:var(--label-2)}
+.hdr.whdr-bar .wk-lefts{display:flex;align-items:center;gap:8px;flex:none}
+.hdr.whdr-bar .wk-fill{flex:1}
+
+/* Duration | Volume | Sets */
+.wk-sum{display:grid;grid-template-columns:repeat(var(--cells, 3),1fr);padding:14px 4px;margin:0 0 12px;text-align:center}
+.wk-sum>div{min-width:0;padding:0 6px}
+.wk-sum>div+div{border-inline-start:1px solid var(--sep)}
+.wk-sum b{display:block;font-size:var(--fs-title3);font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-sum span{display:block;font-size:var(--fs-caption);color:var(--label-2);margin-top:2px}
+.wk-sum b *{font:inherit;color:inherit}
+.wk-sum .wk-dur b{color:var(--acc-ink)}
+.whdr.stick .wk-sum{padding:6px 4px;margin-bottom:6px}
+.whdr.stick .wk-sum b{font-size:var(--fs-body)}
+.whdr .wprog{margin-bottom:16px}
+.whdr.stick .wprog{margin-bottom:10px}
+
+/* exercise block head: picture, name with progress, menu */
+.wk-exhd{gap:12px;margin-bottom:12px}
+.wk-exhd .wthumb.dense,.wk-exhd .wthumb.dense .thumb{width:56px;height:56px;border-radius:12px}
+.wk-exname{flex:1;min-width:0}
+.wk-exn{font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.wk-exsub{margin-top:2px;font-variant-numeric:tabular-nums}
+.wk-meta{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.wk-meta-b{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;padding:0;background:none;border:0;font:inherit;font-size:var(--fs-subhead);color:var(--label-2);text-align:start;cursor:pointer}
+.wk-meta-b.acc{color:var(--acc-ink)}
+.wk-meta-b span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* the table: PREVIOUS column, taller rows, big boxes */
+.wk-sets .setrow{min-height:var(--row-min)}
+/* 32 px numbers where there is room; an effort column keeps the 24 px that fits 320 px */
+.wk-sets .setrow:not(.eff3)>.n,.wk-sets .setrow-side:not(:has(.eff3))>.n{width:32px;height:32px;font-size:var(--fs-subhead)}
+.wk-sets .sethead:not(.eff3) .n-sp{width:32px}
+.wk-sets .sethead{text-transform:none;font-weight:600}
+.wk-prev,.wk-prev-sp{flex:0 0 68px;min-width:0;text-align:center}
+.wk-prev{font:inherit;font-size:var(--fs-caption);color:var(--label-2);background:none;border:0;padding:0;min-height:44px;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-prev:disabled{cursor:default}
+.setrow.done .wk-prev{opacity:.6}
+@media (max-width:340px){.wk-prev,.wk-prev-sp{display:none}}
+.wk-sets .setrow:not(.eff3):not(.timed) .stp{min-height:48px;border-radius:12px}
+.wk-sets .setrow:not(.eff3):not(.timed) .stp .num{font-size:var(--fs-title3);font-weight:600;min-height:48px}
+.wk-addset{width:100%;margin-top:8px}
+
+/* the set number wears its kind */
+.setrow .n.k-warmup,.setrow-side>.n.k-warmup{color:var(--yellow);background:color-mix(in srgb,var(--yellow) 18%,transparent);font-weight:700}
+.setrow .n.k-failure,.setrow-side>.n.k-failure{color:var(--red);background:color-mix(in srgb,var(--red) 18%,transparent);font-weight:700}
+.setrow .n.k-dropset,.setrow-side>.n.k-dropset{color:var(--blue);background:color-mix(in srgb,var(--blue) 18%,transparent);font-weight:700}
+.setk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:var(--fs-subhead)}
+.setk-warmup{color:var(--yellow);background:color-mix(in srgb,var(--yellow) 18%,transparent)}
+.setk-failure{color:var(--red);background:color-mix(in srgb,var(--red) 18%,transparent)}
+.setk-dropset{color:var(--blue);background:color-mix(in srgb,var(--blue) 18%,transparent)}
+
+/* the end of the screen */
+.wk-end2{display:grid;gap:10px;margin:var(--sect-gap) 0 0}
+
+/* Reorder exercises */
+.wk-reorder{margin:12px 0 20px}
+.wk-reorder-row{display:flex;align-items:center;gap:6px;min-height:var(--row-min);padding:0 12px 0 4px;margin-bottom:8px;background:var(--surface-2);border-radius:12px}
+.wk-reorder-row[data-held]{box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wk-grip{display:grid;place-items:center;flex:none;width:40px;height:44px;color:var(--label-3);background:none;border:0;touch-action:none;cursor:grab}
+.wk-reorder-n{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
