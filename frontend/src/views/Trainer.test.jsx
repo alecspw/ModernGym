@@ -97,6 +97,17 @@ describe('the trainer list', () => {
     await click(byText(host, 'PRs'))
     expect([...host.querySelectorAll('.tr-row-t')].map(n => n.textContent)).toEqual(['Lea Sommer'])
   })
+  it('types into the search field (#2088)', async () => {
+    const host = render(<TrainerPage />)
+    await settle()
+    const input = host.querySelector('.searchf input')
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'lea')
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    expect(input.value).toBe('lea')
+    expect([...host.querySelectorAll('.tr-row-t')].map(n => n.textContent)).toEqual(['Lea Sommer'])
+  })
   it('opens a member, and assigns to several at once', async () => {
     const host = render(<TrainerPage />)
     await settle()
