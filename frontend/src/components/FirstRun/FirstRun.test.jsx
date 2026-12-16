@@ -70,6 +70,16 @@ describe('FirstRun', () => {
     expect(host.querySelector('#fr-h').textContent).toBe('Your basics')
     vi.restoreAllMocks()
   })
+  it('keeps a unit and week start the profile already has', () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US')
+    useStore.setState({ S: clone({ ...DEF, workouts: [], routines: [], unit: 'kg', unitSet: { at: 1, convert: true }, weekStart: 6 }) })
+    host = document.createElement('div'); document.body.appendChild(host)
+    root = createRoot(host)
+    act(() => root.render(<MemoryRouter><FirstRun /></MemoryRouter>))
+    expect(useStore.getState().S.unit).toBe('kg')
+    expect(useStore.getState().S.weekStart).toBe(6)
+    vi.restoreAllMocks()
+  })
   it('I\u2019ll build my own finishes without a plan', () => {
     mount()
     act(() => byText('Next').click())

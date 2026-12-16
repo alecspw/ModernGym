@@ -48,11 +48,12 @@ export default function FirstRun() {
   const [kit, setKit] = useState(() => new Set(['dumbbell', 'bench']))
   const headRef = useRef(null)
   useEffect(() => { headRef.current?.focus() }, [step])
-  // An empty, never-set-up profile: start from what the region uses instead of asking.
+  // An empty, never-set-up profile: start from what the region uses instead of asking. A unit
+  // someone chose (setUnit stamps unitSet) or a week start off the default stays as it is.
   useEffect(() => {
     const d = localeDefaults()
-    if ((S.unit || 'kg') !== d.unit) useStore.getState().setUnit(d.unit)
-    if ((S.weekStart ?? MONDAY) !== d.weekStart) update(s => { s.weekStart = d.weekStart })
+    if (!S.unitSet && (S.unit || 'kg') !== d.unit) useStore.getState().setUnit(d.unit)
+    if ((S.weekStart ?? MONDAY) === MONDAY && d.weekStart !== MONDAY) update(s => { s.weekStart = d.weekStart })
   }, [])
 
   const pickUnit = u => { if ((S.unit || 'kg') !== u) useStore.getState().setUnit(u) }
