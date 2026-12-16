@@ -258,7 +258,7 @@ function concentrationCurl(params) {
   const base = { root: [0, SEAT_Y + 0.135, 0], rot: [p, 0, 0], neck: [-16, 0, 0], aux: [0, 32], fL: [0.3, 0.075, 0.38], fR: [-0.3, 0.075, 0.38], kL: [0.7, 0.1, 1], kR: [-0.7, 0.1, 1],
     hR: [-0.24, 0.56, 0.36], eR: [-1, 0, -0.3] };
   const f = (s) => ({ ...base, ...arm(p - 6, -12, lerp(12, 135, s), [0, 0.4, 1]) });
-  return { keys: arc(f, { ecc: 'BA' }), frames: { hR: 'w' }, cam: { az: 40, el: 14 }, props: [['bench', { y: SEAT_Y, pz: 0.2, back: 0, z1: 0.3, len: 0.6 }]],
+  return { keys: arc(f, { ecc: 'BA' }), frames: { hR: 'w' }, cam: { az: 40, el: 14 }, props: [['bench', { y: SEAT_Y, pz: -0.1, back: 0, z1: 0.05, len: 0.7 }]], // sat on the end, the bench behind: the weight hangs clear in front
     ...hold(k === 'cable' || k === 'band' ? k : 'dumbbell', { uni: true, axis: 'x' }) }; // one hand: a dumbbell, whatever the catalogue says
 }
 // Preacher curl: the upper arms lie down a 45 degree pad in front of the chest; only the forearms move.
