@@ -17,8 +17,8 @@ import WatchPill from '../components/WatchPill.jsx'
 
 // The two rest screens as the watch draws them (simulator screenshots of the effort screen from #1100, in public/watch/).
 const REST_LOOKS = [
-  { value: 'ring', label: 'Progress bar', img: 'watch/rest-bar.png', alt: 'Watch rest screen: the countdown with a thin progress bar under it' },
-  { value: 'plain', label: 'Countdown only', img: 'watch/rest-plain.png', alt: 'Watch rest screen: just the big countdown' },
+  { value: 'ring', label: 'Progress bar', img: 'watch/rest-bar.webp', alt: 'Watch rest screen: the countdown with a thin progress bar under it' },
+  { value: 'plain', label: 'Countdown only', img: 'watch/rest-plain.webp', alt: 'Watch rest screen: just the big countdown' },
 ]
 
 // How often the page asks the phone about its watch while it is open.
@@ -38,7 +38,7 @@ function RestPicker({ value, onChange }) {
       const on = o.value === value
       return <button key={o.value} type="button" role="radio" aria-checked={on} data-v={o.value} tabIndex={on ? 0 : -1}
         className={'look' + (on ? ' on' : '')} onClick={() => onChange(o.value)} onKeyDown={e => onKey(e, i)}>
-        <img src={o.img} alt={t(o.alt)} width="110" height="131" draggable="false" />
+        <img src={o.img} alt={t(o.alt)} width="110" height="131" loading="lazy" decoding="async" draggable="false" />
         <span className="look-t">{t(o.label)}</span>
         <span className="look-k" aria-hidden="true">{on && <Icon name="check" />}</span>
       </button>
