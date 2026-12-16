@@ -6219,4 +6219,6 @@ export default {
   "Hold records": "Рекорды удержания",
   "{0} weeks in a row": "{0} недель подряд",
   "New hold record:": "Новый рекорд удержания:",
+  'Create routines from these workouts ({0})': 'Создать программы из этих тренировок ({0})',
+  'Replaces your routine': 'Заменит вашу программу',
 }

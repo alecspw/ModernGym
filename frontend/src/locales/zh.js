@@ -6217,4 +6217,6 @@ export default {
   "Hold records": "静态保持纪录",
   "{0} weeks in a row": "连续 {0} 周",
   "New hold record:": "新的支撑纪录：",
+  'Create routines from these workouts ({0})': '从这些训练创建计划 ({0})',
+  'Replaces your routine': '将替换你现有的计划',
 }

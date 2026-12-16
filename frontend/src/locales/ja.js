@@ -6149,4 +6149,6 @@ export default {
   "Hold records": "ホールド記録",
   "{0} weeks in a row": "{0}週連続",
   "New hold record:": "ホールドの新記録:",
+  'Create routines from these workouts ({0})': 'これらのワークアウトからルーティンを作成 ({0})',
+  'Replaces your routine': '既存のルーティンを置き換えます',
 }

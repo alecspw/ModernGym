@@ -6183,4 +6183,6 @@ export default {
   "Hold records": "Rekordy výdrží",
   "{0} weeks in a row": "{0} týdnů v řadě",
   "New hold record:": "Nový rekord ve výdrži:",
+  'Create routines from these workouts ({0})': 'Vytvořit rutiny z těchto tréninků ({0})',
+  'Replaces your routine': 'Nahradí vaši rutinu',
 }

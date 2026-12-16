@@ -6296,4 +6296,6 @@ export default {
   "Hold records": "হোল্ডের রেকর্ড",
   "{0} weeks in a row": "টানা {0} সপ্তাহ",
   "New hold record:": "নতুন হোল্ড রেকর্ড:",
+  'Create routines from these workouts ({0})': 'এই ওয়ার্কআউট থেকে রুটিন তৈরি করুন ({0})',
+  'Replaces your routine': 'আপনার রুটিন প্রতিস্থাপন করে',
 }

@@ -6183,4 +6183,6 @@ export default {
   "Hold records": "رکوردهای نگه‌داشتن",
   "{0} weeks in a row": "{0} هفته پیاپی",
   "New hold record:": "رکورد جدید نگه‌داشتن:",
+  'Create routines from these workouts ({0})': 'ساخت برنامه از این تمرین‌ها ({0})',
+  'Replaces your routine': 'برنامهٔ شما را جایگزین می‌کند',
 }

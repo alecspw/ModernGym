@@ -6217,4 +6217,6 @@ export default {
   "Hold records": "Recordes de isometria",
   "{0} weeks in a row": "{0} semanas seguidas",
   "New hold record:": "Novo recorde de sustentação:",
+  'Create routines from these workouts ({0})': 'Criar rotinas a partir destes treinos ({0})',
+  'Replaces your routine': 'Substitui a tua rotina',
 }

@@ -6217,4 +6217,6 @@ export default {
   "Hold records": "Tutuş rekorları",
   "{0} weeks in a row": "Üst üste {0} hafta",
   "New hold record:": "Yeni tutma rekoru:",
+  'Create routines from these workouts ({0})': 'Bu antrenmanlardan rutin oluştur ({0})',
+  'Replaces your routine': 'Rutinini değiştirir',
 }

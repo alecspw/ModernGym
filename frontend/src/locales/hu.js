@@ -6220,4 +6220,6 @@ export default {
   "Hold records": "Tartásrekordok",
   "{0} weeks in a row": "{0} hét egymás után",
   "New hold record:": "Új tartásrekord:",
+  'Create routines from these workouts ({0})': 'Rutinok létrehozása ezekből az edzésekből ({0})',
+  'Replaces your routine': 'Lecseréli a rutinodat',
 }

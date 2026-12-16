@@ -6217,4 +6217,6 @@ export default {
   "Hold records": "होल्ड रिकॉर्ड",
   "{0} weeks in a row": "लगातार {0} हफ़्ते",
   "New hold record:": "नया होल्ड रिकॉर्ड:",
+  'Create routines from these workouts ({0})': 'इन वर्कआउट से रूटीन बनाएँ ({0})',
+  'Replaces your routine': 'आपका रूटीन बदल देगा',
 }

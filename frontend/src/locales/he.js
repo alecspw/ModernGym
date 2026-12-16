@@ -6124,4 +6124,6 @@ export default {
   "Hold records": "שיאי החזקה",
   "{0} weeks in a row": "{0} שבועות ברצף",
   "New hold record:": "שיא החזקה חדש:",
+  'Create routines from these workouts ({0})': 'יצירת שגרות מהאימונים האלה ({0})',
+  'Replaces your routine': 'מחליף את השגרה שלך',
 }

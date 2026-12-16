@@ -6157,4 +6157,6 @@ export default {
   "Hold records": "Hold-rekorder",
   "{0} weeks in a row": "{0} uger i træk",
   "New hold record:": "Ny hold-rekord:",
+  'Create routines from these workouts ({0})': 'Opret rutiner ud fra disse træninger ({0})',
+  'Replaces your routine': 'Erstatter din rutine',
 }

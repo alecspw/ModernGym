@@ -6210,4 +6210,6 @@ export default {
   "Hold records": "靜態維持紀錄",
   "{0} weeks in a row": "連續 {0} 週",
   "New hold record:": "新的支撐紀錄：",
+  'Create routines from these workouts ({0})': '從這些訓練建立計畫 ({0})',
+  'Replaces your routine': '將取代你現有的計畫',
 }

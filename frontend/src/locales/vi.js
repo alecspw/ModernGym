@@ -6183,4 +6183,6 @@ export default {
   "Hold records": "Kỷ lục giữ tư thế",
   "{0} weeks in a row": "{0} tuần liên tiếp",
   "New hold record:": "Kỷ lục giữ mới:",
+  'Create routines from these workouts ({0})': 'Tạo giáo án từ các buổi tập này ({0})',
+  'Replaces your routine': 'Thay thế giáo án của bạn',
 };

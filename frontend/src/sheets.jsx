@@ -4,6 +4,8 @@ import { CircuitResults } from './components/CircuitCard.jsx'
 import { COUNT_IN_CHOICES } from './lib/auto-holds.js'
 import { normalizeTempo, repSec } from './lib/tempo.js'
 import { cleanRepHold, REP_HOLD_MAX } from './lib/rep-hold.ts'
+import RoutinesFromHistory from './components/RoutinesFromHistory.jsx'
+import { addRoutinesFromHistory } from './lib/routines-from-history.js'
 import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from './store/useStore.js'
 import { workoutHr } from './lib/share-card.js'
@@ -623,6 +625,7 @@ const effortLine = (effort, n, scale) => effort === 'none'
 // are all on screen before the confirm button.
 function ImportSummary({ parsed: initial, text, close }) {
   const st = useStore(s => s.S)
+  const [histRoutines, setHistRoutines] = useState([])
   // What you chose under "Check and choose" (#931, #849): the file is read again with it, so the
   // tiles and lines below show what Import will do. Nothing is written before Import.
   const [choices, setChoices] = useState(freshChoices)
@@ -657,6 +660,7 @@ function ImportSummary({ parsed: initial, text, close }) {
     update(s => {
       res = mergeImport(s, parsed)
       if (plans) planRes = mergeImportedRoutines(s, plans)
+      if (histRoutines.length) planRes = { added: (planRes?.added || 0) + addRoutinesFromHistory(s, histRoutines) }
       rememberPicks(s, choices.picks)
     })
     close()
@@ -727,6 +731,7 @@ function ImportSummary({ parsed: initial, text, close }) {
         {unmatched.length > 12 && <span className="mchip">+{unmatched.length - 12}</span>}
       </div>
     </>}
+    {!isBW && parsed.source === 'Lyfta' && <RoutinesFromHistory workouts={parsed.workouts} existing={st.routines} onPick={setHistRoutines} />}
     {!isBW && <ImportChoicesFor parsed={parsed} plans={plans} bounds={initial} choices={choices} setChoices={setChoices} st={st} />}
 
     <Button variant="primary" onClick={doImport} disabled={!fresh}>

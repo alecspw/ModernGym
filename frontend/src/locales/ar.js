@@ -6272,4 +6272,6 @@ export default {
   "Hold records": "سجلات التثبيت",
   "{0} weeks in a row": "{0} أسابيع متتالية",
   "New hold record:": "رقم قياسي جديد في التثبيت:",
+  'Create routines from these workouts ({0})': 'إنشاء روتينات من هذه التمارين ({0})',
+  'Replaces your routine': 'يستبدل روتينك',
 }
