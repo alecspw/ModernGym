@@ -43,11 +43,12 @@ describe('ReportSheet', () => {
     expect(summary()).toContain('2 workouts')
   })
 
-  it('switches range and prints exactly that range for the signed-in person', () => {
+  it('switches range and prints exactly that range for the signed-in person', async () => {
     act(() => button('7 days').click())
     expect(summary()).toContain('1 workout')
     act(() => button('Create PDF').click())
     expect(close).toHaveBeenCalled()
+    await vi.waitFor(() => expect(mocks.printReport).toHaveBeenCalled())
     const [S, opts] = mocks.printReport.mock.calls[0]
     expect(S).toBe(mocks.S)
     expect(opts).toMatchObject({ range: '7d', owner: 'Ana', from: reportRange('7d', { today: todayISO() }).from, to: todayISO() })

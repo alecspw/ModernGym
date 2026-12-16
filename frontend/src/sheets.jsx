@@ -83,13 +83,14 @@ import { isGymSplit, brandAt, withExGym, currentGymId, cleanBrand, BRAND_MAX, pl
 import { exerciseMuscleSnapshot, loadOfWorkouts, rankOf, MUSCLES, MUSCLE_NAME, muscleWeightsOf, muscleGroupsOf, hasExplicitMuscleMetadata, inMuscleOrder, canonicalMuscle, MUSCLE_MODEL } from './lib/muscles.ts'
 import { mergeImport, importHasWeighIn, measurementImportPlan } from './lib/import-csv.js'
 import { addWeighIn, editWeighIn, removeWeighIn, restoreWeighIn, readingsOf, readingTime, allReadings, defaultTimeFor, cleanTime, timeOf, dailyModeOf, weighInSource, readingAt, DEFAULT_TIME } from './lib/weigh-ins.js'
-import { parseImportFile, mergeImportedRoutines, freshRoutines } from './lib/import-apps.js'
-import { importHevyData, parseHevyAccount, HevyApiError, HEVY_DEV_SETTINGS, mergeHevyRoutines, hevySummaryCounts } from './lib/import-hevy.js'
+// The app importers load on demand (about 100 kB off startup); the sheets below open only after this has run.
+let APPS, HEVY
+const loadApps = async () => { APPS = await import('./lib/import-apps.js') }
+const loadHevy = async () => { HEVY = await import('./lib/import-hevy.js') }
 import { aliasMatches, choiceOpts, combineNames, rememberPicks } from './lib/import-choices.js'
 import ImportChoices, { freshChoices, choicesChanged } from './components/ImportChoices.jsx'
 import { buildPlanBundle, buildProgrammeBundle, parsePlan, mergePlan } from './lib/plan-share.js'
 import PrintPlanSheet from './components/PrintPlanSheet.jsx'
-import { printWorkout } from './lib/report-print.js'
 import { estimate1RM, best1RM, is1RMRecord, REP_CAP, formulaOf, FORMULA_NAMES } from './lib/onerm.ts'
 import { setTrendOn, setTrendsFor, lastTimeBefore, trendGlyph, trendLabel } from './lib/set-trend.js'
 import { mergeExercise, undoMerge, mergePreview, mergeBlocked } from './lib/exercise-merge.js'
@@ -635,7 +636,7 @@ function ImportSummary({ parsed: initial, text, close }) {
   const parsed = useMemo(() => {
     if (text == null || !choicesChanged(choices)) return initial
     try {
-      const p = parseImportFile(text, choiceOpts(S(), choices))
+      const p = APPS.parseImportFile(text, choiceOpts(S(), choices))
       return p && !p.error ? p : initial
     } catch { return initial }
   }, [text, choices, initial])
@@ -650,7 +651,7 @@ function ImportSummary({ parsed: initial, text, close }) {
     : parsed.workouts.filter(w => st.workouts.some(x => x.d === w.d)).length) + haveM
   // Liftosaur and Liftoff bring plans as well (lib/import-apps.js); one already imported stays as it is.
   const plans = !isBW && parsed.routines?.routines?.length ? parsed.routines : null
-  const newPlans = plans ? freshRoutines(st, plans) : 0
+  const newPlans = plans ? APPS.freshRoutines(st, plans) : 0
   // Activities from an Apple Health export or a Strava archive (lib/activities.js). Counted by the
   // merge itself on a copy, so a session already here from the health store is not "new" either.
   const newActs = parsed.activities?.length ? mergeImportedActivities({ workouts: st.workouts, activities: { ...st.activities } }, parsed.activities) : 0
@@ -662,7 +663,7 @@ function ImportSummary({ parsed: initial, text, close }) {
     let res, planRes
     update(s => {
       res = mergeImport(s, parsed)
-      if (plans) planRes = mergeImportedRoutines(s, plans)
+      if (plans) planRes = APPS.mergeImportedRoutines(s, plans)
       if (histRoutines.length) planRes = { added: (planRes?.added || 0) + addRoutinesFromHistory(s, histRoutines) }
       rememberPicks(s, choices.picks)
     })
@@ -761,10 +762,11 @@ function ImportChoicesFor({ parsed, plans, bounds, choices, setChoices, st, extr
 /** Read a CSV/XML/JSON export, then show what it would do. */
 export function importFromApp(file, onDone) {
   const rd = new FileReader()
-  rd.onload = () => {
+  rd.onload = async () => {
     let parsed
+    try { await loadApps() } catch { toast(t('Could not read that file')); return }
     // Read with the names you already gave exercises, so a pick made on an earlier import holds.
-    try { parsed = parseImportFile(String(rd.result), choiceOpts(S(), freshChoices())) }
+    try { parsed = APPS.parseImportFile(String(rd.result), choiceOpts(S(), freshChoices())) }
     catch (e) { toast(t('Could not read that file')); return }
     if (parsed.error === 'empty') { toast(t('That file is empty')); return }
     // It looks like that app's export but does not read as one: say so rather than guess.
@@ -787,7 +789,8 @@ export function importFromApp(file, onDone) {
 // written to the store / localStorage / the server. After a successful fetch the user
 // picks workouts and/or weigh-ins before anything is merged.
 
-export function importFromHevy() {
+export async function importFromHevy() {
+  try { await loadHevy() } catch { toast(t('Couldn’t reach Hevy. Check the key and try again')); return }
   ui().openSheet(close => <HevyImportSheet close={close} />)
 }
 
@@ -811,7 +814,7 @@ function HevyImportSheet({ close }) {
   // Read again from what Hevy sent when a choice changes (#931, #849); the key is long gone.
   const view = useMemo(() => {
     if (!payload || !choicesChanged(choices)) return payload
-    try { return parseHevyAccount(payload.raw, choiceOpts(S(), choices)) } catch { return payload }
+    try { return HEVY.parseHevyAccount(payload.raw, choiceOpts(S(), choices)) } catch { return payload }
   }, [payload, choices])
   const [wantWorkouts, setWantWorkouts] = useState(true)
   const [wantRoutines, setWantRoutines] = useState(true)
@@ -830,7 +833,7 @@ function HevyImportSheet({ close }) {
     setProgress({ stage: 'templates', page: 1, pageCount: 1 })
     setPayload(null)
     try {
-      const data = await importHevyData(key, { ...choiceOpts(S(), freshChoices()), onProgress: setProgress })
+      const data = await HEVY.importHevyData(key, { ...choiceOpts(S(), freshChoices()), onProgress: setProgress })
       wipeKey()
       const empty = !data.workouts.workouts.length && !data.routines.routines.length && !data.bodyweight.bodyweight.length
       if (empty) {
@@ -843,9 +846,9 @@ function HevyImportSheet({ close }) {
       setChoices(freshChoices())
       setPayload(data)
     } catch (e) {
-      if (e instanceof HevyApiError && e.message === 'auth') toast(t('That Hevy API key was refused'))
-      else if (e instanceof HevyApiError && e.message === 'rate-limit') toast(t('Hevy is rate-limiting requests. Wait a minute and try again'))
-      else if (e instanceof HevyApiError && e.message === 'empty') toast(t('Paste your Hevy API key first'))
+      if (e instanceof HEVY.HevyApiError && e.message === 'auth') toast(t('That Hevy API key was refused'))
+      else if (e instanceof HEVY.HevyApiError && e.message === 'rate-limit') toast(t('Hevy is rate-limiting requests. Wait a minute and try again'))
+      else if (e instanceof HEVY.HevyApiError && e.message === 'empty') toast(t('Paste your Hevy API key first'))
       else toast(t('Couldn’t reach Hevy. Check the key and try again'))
     } finally {
       setBusy(false)
@@ -865,7 +868,7 @@ function HevyImportSheet({ close }) {
         parts.push(tn('{0} workout imported', '{0} workouts imported', res.added))
       }
       if (wantRoutines && payload.routines.routines.length) {
-        const res = mergeHevyRoutines(s, payload.routines)
+        const res = HEVY.mergeHevyRoutines(s, payload.routines)
         addedR = res.added
         parts.push(tn('{0} routine imported', '{0} routines imported', res.added))
       }
@@ -900,7 +903,7 @@ function HevyImportSheet({ close }) {
         onKeyDown={e => { if (e.key === 'Enter' && !busy) fetchAccount() }}
       />
       <div className="small" style={{ margin: '10px 0 16px', lineHeight: 1.45 }}>
-        <a href={HEVY_DEV_SETTINGS} target="_blank" rel="noopener noreferrer">{t('Get your API key')}</a>
+        <a href={HEVY.HEVY_DEV_SETTINGS} target="_blank" rel="noopener noreferrer">{t('Get your API key')}</a>
         <span className="dim"> · {t('Hevy → Settings → Developer')}</span>
       </div>
       {busy && <div className="small dim" style={{ marginBottom: 12 }}>{hevyProgressLabel(progress)}</div>}
@@ -926,7 +929,7 @@ function HevyImportSheet({ close }) {
     ...(wantWorkouts ? w.unmatchedNames : []),
     ...(wantRoutines ? r.unmatchedNames : []),
   ])].sort()
-  const counts = hevySummaryCounts(w, r, { workouts: wantWorkouts, routines: wantRoutines })
+  const counts = HEVY.hevySummaryCounts(w, r, { workouts: wantWorkouts, routines: wantRoutines })
 
   return <>
     <h3>{t('Import from Hevy')}</h3>
@@ -4158,9 +4161,10 @@ function WorkoutDetail({ w, close, again }) {
     catch (e) { toast(t('Could not create the file')); return }
     saveFitFile(new Blob([bytes], { type: 'application/vnd.ant.fit' }), fitFileName(rec))
   }
-  const saveAsPdf = () => {
+  const saveAsPdf = async () => {
     saveNote()
     const rec = { ...(st.workouts.find(x => sameWorkout(x, w)) || w), note: note.trim() }
+    const { printWorkout } = await import('./lib/report-print.js')
     printWorkout(st, rec, { owner: useStore.getState().user?.name || '' })
   }
   const shareAsImage = () => shareWorkoutSheet(st.workouts.find(x => sameWorkout(x, w)) || w)

@@ -30,7 +30,7 @@ beforeEach(() => {
 afterEach(() => { act(() => { mounted.splice(0).forEach(r => r.unmount()) }); vi.useRealTimers() })
 
 describe('Your week on Home', () => {
-  it('shows last week on a Monday, opens the sheet with Share and PDF, and the × puts it away', () => {
+  it('shows last week on a Monday, opens the sheet with Share and PDF, and the × puts it away', async () => {
     const host = render(<RecapHomeCard S={useStore.getState().S} />)
     expect(host.querySelector('.card-head-title').textContent).toBe('Your week')
     expect(host.querySelector('.card-head-sub').textContent).toBe('2 workouts · 1,000 kg · 2 new bests')
@@ -39,6 +39,7 @@ describe('Your week on Home', () => {
     const sh = render(sheet.render(() => {}))
     expect([...sh.querySelectorAll('.recap-v')].map(e => e.textContent)).toEqual(['2', '1,000 kg', '2', '1'])
     act(() => [...sh.querySelectorAll('button')].find(b => b.textContent.includes('Save as PDF')).click())
+    await vi.waitFor(() => expect(printReport).toHaveBeenCalled())
     expect(printReport).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ range: 'custom', from: '2026-10-19', to: '2026-10-25' }))
     act(() => host.querySelector('[aria-label="Put it away"]').click())
     expect(useStore.getState().S.recapSeen).toBe('w:2026-10-19')

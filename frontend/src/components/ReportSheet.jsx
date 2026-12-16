@@ -6,7 +6,6 @@ import { useUI } from '../store/useUI.js'
 import { t, tn } from '../lib/i18n.js'
 import { todayISO, fmtDate } from '../lib/format.ts'
 import { reportRange, inRange } from '../lib/report.js'
-import { printReport } from '../lib/report-print.js'
 import { useNutritionLink } from './SisterApps.jsx'
 import { daysIn } from '../lib/sister-nutrition.js'
 import { Button, Segmented, Row } from './ui.jsx'
@@ -24,10 +23,10 @@ export function ReportSheet({ close }) {
   // fetched while the sheet is open (printing has to start from the tap, it cannot wait on the network).
   const food = useNutritionLink({ from: r.from, to: r.to })
   const withFood = !!food && food.show.report !== false
-  const make = () => {
+  const make = async () => {
     const owner = useStore.getState().user?.name || ''
     close()
-    printReport(S, { range, from: r.from, to: r.to, owner, nutrition: withFood ? daysIn(food, r.from, r.to) : null })
+    ;(await import('../lib/report-print.js')).printReport(S, { range, from: r.from, to: r.to, owner, nutrition: withFood ? daysIn(food, r.from, r.to) : null })
   }
   return <>
     <h3>{t('Performance report')}</h3>

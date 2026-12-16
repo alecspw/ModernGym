@@ -10,9 +10,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 
-// Ratchet: 950 kB now (measured 947.6 kB after the routine-index-url split), down to 880 kB once
-// the lazy importers (fix 5) land.
-export const BUDGET_GZIP = 950 * 1000
+// Ratchet: 910 kB (measured 895.9 kB after the lazy importers and report print; was 947.6 kB).
+export const BUDGET_GZIP = 910 * 1000
 
 /** The startup files named in index.html, relative to dist (no leading slash). */
 export function startupFiles(html) {

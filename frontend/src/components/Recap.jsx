@@ -7,7 +7,6 @@ import { t, tn } from '../lib/i18n.js'
 import { fmtNum, fmtVol, fmtDateRange } from '../lib/format.ts'
 import { recapDue, recapOf } from '../lib/recap.js'
 import { recapCardImage } from '../lib/recap-card.js'
-import { printReport } from '../lib/report-print.js'
 import ShareCardSheet from './ShareCard.jsx'
 import Icon from './Icon.jsx'
 import CardHead from './CardHead.jsx'
@@ -56,7 +55,7 @@ function RecapSheet({ period, close }) {
   const words = { title: titleOf(r), dates: datesOf(r), tiles, top: topOf(r) }
   const shareImage = () => useUI.getState().openSheet(c => <ShareCardSheet title={titleOf(r)} close={c} toast={m => useUI.getState().toast(m)}
     name={`opengym-${r.kind}-${r.from}.png`} shareTitle={titleOf(r)} render={pref => recapCardImage(words, pref)} />)
-  const pdf = () => printReport(S, { range: 'custom', from: r.from, to: r.to, owner: user?.name || '' })
+  const pdf = async () => (await import('../lib/report-print.js')).printReport(S, { range: 'custom', from: r.from, to: r.to, owner: user?.name || '' })
   return <>
     <div className="lbl2">{datesOf(r)}</div>
     <h3 style={{ marginTop: 2 }}>{titleOf(r)}</h3>
