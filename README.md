@@ -4,7 +4,28 @@
 
 A self-hosted training log that plans your next lift and reads your progress back to you. ModernGym is a modified fork of [openGym](https://github.com/DuarteSantos8/openGym) by Duarte Santos.
 
+<table>
+<tr>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-dark.png"><img src="assets/screenshots/home-light.png" alt="Home" width="180"></picture></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/plan-routines-dark.png"><img src="assets/screenshots/plan-routines-light.png" alt="Plan" width="180"></picture></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/workout-dark.png"><img src="assets/screenshots/workout-light.png" alt="Workout" width="180"></picture></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/stats-dark.png"><img src="assets/screenshots/stats-light.png" alt="Stats" width="180"></picture></td>
+</tr>
+<tr>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/exercise-3d-dark.png"><img src="assets/screenshots/exercise-3d-light.png" alt="Exercise, 3D figure" width="180"></picture></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/exercise-muscles-dark.png"><img src="assets/screenshots/exercise-muscles-light.png" alt="Exercise, muscles" width="180"></picture></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/settings-dark.png"><img src="assets/screenshots/settings-light.png" alt="Settings" width="180"></picture></td>
+<td><img src="assets/screenshots/welcome.png" alt="Sign in" width="180"></td>
+</tr>
+</table>
+
+Screenshots follow your light or dark setting on GitHub. The demo data is made up.
+
 ## What's new in ModernGym
+
+- **Redesigned app:** a calmer layout with a floating tab bar, a simpler Home, and a workout screen built around a set table. Light and dark themes.
+- **Simpler sign-in and first run:** one sign-in screen (passkey, create a profile or guest) and a short setup.
+- **Undo** for deletes and for a workout you started by mistake.
 
 - **3D movement figure** for every catalogue exercise: a cartoon mannequin you can drag to rotate, its movements checked one by one against the catalogue animations.
   - Real equipment: lever machines whose arms swing with the rep, weight stacks that lift with the cable, rings and bands that hang from a bar, post or your feet, and the real plates for your next set on the bar.
@@ -51,10 +72,8 @@ The full list is in [docs/MODERNGYM.md](docs/MODERNGYM.md).
 
 ### Coming next
 
-- Undo for deletes, and an easy way to cancel an accidentally started workout.
-- Smarter swaps when a machine is busy, and a short first-run setup.
+- Smarter swaps when a machine is busy.
 - The 3D figure on the Apple Watch, and more speed work.
-- The ModernGym name throughout the app, then a calmer layout inspired by Lyfta's set table.
 
 ### Status
 
@@ -91,6 +110,10 @@ The prebuilt images in `docker-compose.yml` are published by upstream openGym, n
 - **As a web app (PWA):** open your server in Safari, tap Share, then Add to Home Screen. This needs no Apple developer account.
 - **Sideload the native app:** build it in Xcode and install it on your own device, or use AltStore to install and refresh the build. A free Apple ID works with a 7-day signing limit. See [docs/APP_STORES.md](docs/APP_STORES.md) for the build steps.
 - **App Store and Google Play:** not possible for this fork. The store exception in [NOTICE.md](NOTICE.md) covers only builds published by the upstream copyright holder, not forks.
+
+## Install on iPhone (from Windows)
+
+No Mac needed. Open the repo's Actions tab, then iOS, then the latest run, and download the `ModernGym-ipa` artifact. It holds `ModernGym-full.ipa` (app, Apple Watch app and widgets) and `ModernGym-phone-only.ipa` (the app alone). Try the full one first, and follow [docs/INSTALL-IPHONE.md](docs/INSTALL-IPHONE.md) to install it with AltStore.
 
 ## Development
 

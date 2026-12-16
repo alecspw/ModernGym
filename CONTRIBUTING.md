@@ -1,7 +1,20 @@
-# Contributing to openGym
+# Contributing to ModernGym
 
 Thanks for taking a look. openGym is deliberately small and light on dependencies, and the aim is
 to keep it that way: easy to read, easy to self-host.
+
+ModernGym is a fork of [openGym](https://github.com/DuarteSantos8/openGym). Issues and pull requests
+for the fork go to [alecspw/ModernGym](https://github.com/alecspw/ModernGym); a fix that also applies
+to upstream is better sent there. Upstream changes are merged into the `moderngym` branch from time to
+time, so keep changes small and avoid reformatting files you do not otherwise touch.
+
+## Quick checklist
+
+- Tests: `cd frontend && npm test` (and `npm run typecheck`), `cd api && npm test`, `cd mcp && npm test`.
+  Run the one file you changed first, for example `npx vitest run src/lib/progression.test.js`.
+- Line endings are LF (`.gitattributes`). Do not commit CRLF.
+- New UI strings go through `t()` and into all 29 locale packs in `frontend/src/locales/`. After any
+  change to the Portuguese pack, update the pt-BR fingerprint. `node scripts/check-locales.mjs` checks the packs.
 
 ## Project layout
 
