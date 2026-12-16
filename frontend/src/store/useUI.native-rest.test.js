@@ -313,3 +313,15 @@ describe('a hold started by hand on a locked phone', () => {
     expect(armRestAlert).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('extendWork on a booked hold', () => {
+  it('moves the end and books the native alarm again for it', () => {
+    const endsAt = Date.now() + 20_000
+    useUI.setState({ work: { left: 20, total: 30, endsAt, label: 'Plank', booked: true } })
+    armRestAlert.mockClear()
+    useUI.getState().extendWork(10)
+    expect(useUI.getState().work).toMatchObject({ endsAt: endsAt + 10_000, total: 40, left: 30 })
+    expect(armRestAlert).toHaveBeenCalledWith(endsAt + 10_000, expect.objectContaining({ totalSec: 40 }))
+    useUI.getState().stopWork()
+  })
+})

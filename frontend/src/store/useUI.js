@@ -5,6 +5,7 @@ import { restSoundOf } from '../lib/rest-sounds.js'
 import { toneFor, REST_KINDS } from '../lib/user-sounds.js'
 import { api } from '../lib/api.js'
 import { t } from '../lib/i18n.js'
+import { tn } from '../lib/i18n-core.ts'
 import { deviceId } from '../lib/push.js'
 import { MOBILE } from '../lib/mobile.js'
 import { armRestAlert, bindNativeRest, disarmRestAlert, holdRestAlert, toneNative } from '../lib/rest-alert.js'
@@ -48,7 +49,10 @@ const autoWords = {
   ready: n => t('Get ready: {0}', n),
   go: n => t('Go! {0}', n),
   done: n => t('Hold done: {0}', n),
+  left: n => (n === 10 ? tn('{0} second', '{0} seconds', 10) : String(n)),
 }
+// "10 s" and "5 s left" for a locked phone: the app's phone builds only, with the setting on.
+const warnOn = S => MOBILE && holdCuesOn(S)
 // A hold never starts under a sheet, or while a field has the keyboard (lib/auto-holds.js shouldWait).
 const autoMustWait = () => {
   const a = typeof document !== 'undefined' ? document.activeElement : null
@@ -83,7 +87,7 @@ const bookRestEnd = (endsAt, totalSec, kind, pausedLeft) => {
   // The rest before a hold that starts by itself: its end is the count-in, and the alerts after
   // it (go, hold done, the next ones) are booked with it, for a phone that stays locked.
   const next = autoPeek()
-  const chain = next ? chainCues({ start: 'rest', at: endsAt, name: next.label, plan: next.plan, countIn: next.countIn, forecast: autoForecast(next), words: autoWords }) : null
+  const chain = next ? chainCues({ start: 'rest', at: endsAt, name: next.label, plan: next.plan, countIn: next.countIn, forecast: autoForecast(next), words: autoWords, warn: warnOn(S) }) : null
   const title = chain ? chain.title : switching ? t('Switch sides') : restOverTitle(line)
   // The notification can resume without waking the page. Update its words without arming it.
   if (pausedLeft != null) return holdRestAlert(pausedLeft, totalSec, { title, cues: chain?.cues })
@@ -128,8 +132,8 @@ const bookAutoChain = (start, at, owner, { manual = false } = {}) => {
   if (!MOBILE || !owner || useStore.getState().tourSandbox) return
   const { S } = useStore.getState()
   const goOnly = manual && !autoHoldsFor(S, S.active?.entries?.[owner.idx]?.target)
-  const chain = chainCues({ start, at, name: owner.label, plan: owner.plan, forecast: autoForecast(owner), words: autoWords })
-  armRestAlert(at, { title: chain.title, totalSec: Math.max(1, Math.round((at - Date.now()) / 1000)), countdown: false, cues: goOnly ? [] : chain.cues, ...alertPrefs(S) })
+  const chain = chainCues({ start, at, name: owner.label, plan: owner.plan, forecast: autoForecast(owner), words: autoWords, warn: warnOn(S) })
+  armRestAlert(chain.at, { title: chain.title, totalSec: Math.max(1, Math.round((at - Date.now()) / 1000)), countdown: false, cues: goOnly ? [] : chain.cues, ...alertPrefs(S) })
 }
 
 const notificationsSupported = () => typeof window !== 'undefined' && 'Notification' in window
@@ -692,6 +696,17 @@ export const useUI = create((set, get) => ({
     const left = Math.max(1, Math.ceil((wk.endsAt - Date.now()) / 1000))
     set({ work: { ...wk, left, paused: true } })
     if (MOBILE) disarmRestAlert()
+  },
+  // +sec on a hold: the end moves out, and what was booked for the old end (the phone's alarm and
+  // the chain's cues) is booked again for the new one, as resumeWork does.
+  extendWork(sec = 10) {
+    const wk = get().work
+    if (!wk) return
+    if (wk.paused) { set({ work: { ...wk, total: wk.total + sec, left: wk.left + sec } }); return }
+    const endsAt = wk.endsAt + sec * 1000, total = wk.total + sec
+    set({ work: { ...wk, endsAt, total, left: Math.max(wk.left, Math.round((endsAt - Date.now()) / 1000)) } })
+    if (wk.auto && wk.owner) bookAutoChain('hold', endsAt, { ...wk.owner, label: wk.label, plan: total })
+    else if (wk.booked && MOBILE) armRestAlert(endsAt, { title: autoWords.done(wk.label || t('Hold')), totalSec: total, countdown: false, ...alertPrefs(useStore.getState().S) })
   },
   resumeWork() {
     const wk = get().work

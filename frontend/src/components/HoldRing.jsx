@@ -26,8 +26,7 @@ export default function HoldRing({ close }) {
   const frac = ph.total > 0 ? Math.max(0, Math.min(1, left / ph.total)) : 0
   const over = !countIn && left < 0
   const pause = () => (countIn ? (countIn.paused ? useUI.getState().resumeAuto() : useUI.getState().pauseAuto()) : (work.paused ? useUI.getState().resumeWork() : useUI.getState().pauseWork()))
-  // +10 s moves the end out; the work's own tick reads it again. shortcut: a phone alarm booked for the old end is not moved, re-arm on the next pause and resume.
-  const plus = () => useUI.setState(s => s.work ? { work: { ...s.work, endsAt: s.work.endsAt + 10000, total: s.work.total + 10, left: s.work.left + 10 } } : s)
+  const plus = () => useUI.getState().extendWork(10)
   const stop = () => { if (countIn) useUI.getState().stopAuto(); else useUI.getState().stopWork(); close() }
   return (
     <div className={'hr' + (countIn ? ' hr-in' : '')} role="timer" aria-label={countIn ? t('Get ready') : (work.label || t('Hold'))}>

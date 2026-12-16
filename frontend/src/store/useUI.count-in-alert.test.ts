@@ -24,7 +24,7 @@ const owner = { idx: 0, i: 0, id: 'plank', plan: 30, label: 'Plank' }
 const booked = () => vi.mocked(armRestAlert).mock.calls.at(-1)?.[1] as { cues: { dt: number }[] }
 let original: ReturnType<typeof useStore.getState>['S']
 const start = (autoHolds: boolean) => {
-  useStore.setState({ S: { ...original, autoHolds, countInSec: 5, active: { id: 'w', cur: 0, entries: [{ id: 'plank', target: { mode: 'time' }, sets: [{ sec: 30, done: false }] }] } } })
+  useStore.setState({ S: { ...original, autoHolds, countInSec: 5, holdCues: false, active: { id: 'w', cur: 0, entries: [{ id: 'plank', target: { mode: 'time' }, sets: [{ sec: 30, done: false }] }] } } })
   useUI.getState().startCountIn(owner, { manual: true })
 }
 beforeEach(() => {

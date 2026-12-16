@@ -205,3 +205,26 @@ describe('what a locked phone is told', () => {
     expect(forecastHolds(off, { idx: 0, i: 0 }, { isTimed: isTimedIn(off) })).toEqual([])
   })
 })
+
+describe('countdown warnings for a locked phone', () => {
+  const words = { ready: n => `ready ${n}`, go: n => `go ${n}`, done: n => `done ${n}`, left: n => `left ${n}` }
+  it('adds 10 and 5 s left before each hold end, in time order', () => {
+    const c = chainCues({ start: 'rest', at: 0, name: 'P', plan: 30, forecast: [{ restBefore: 60, plan: 40 }], words, warn: true, now: -1 })
+    expect(c.cues.map(x => `${x.dt / 1000} ${x.title}`)).toEqual(['3 go P', '23 left 10', '28 left 5', '33 done P', '93 ready P', '96 go P', '126 left 10', '131 left 5', '136 done P'])
+  })
+  it('puts a running hold’s first warning at the head and skips ones already past', () => {
+    const c = chainCues({ start: 'hold', at: 100_000, name: 'P', plan: 30, words, warn: true, now: 92_000 })
+    expect(c).toEqual({ at: 95_000, title: 'left 5', cues: [{ dt: 5000, title: 'done P' }] })
+  })
+  it('drops later holds’ warnings first and never an end cue at the limit', () => {
+    const fc = [{ restBefore: 60, plan: 40 }, { restBefore: 60, plan: 40 }]
+    const c = chainCues({ start: 'rest', at: 0, name: 'P', plan: 30, forecast: fc, words, warn: true, maxCues: 12, now: -1 })
+    expect(c.cues.length).toBeLessThanOrEqual(12)
+    expect(c.cues.filter(x => x.title === 'done P').length).toBe(3)
+    expect(c.cues.filter(x => x.title.startsWith('left')).length).toBe(4)   // 9 events of 13 allowed leave room for 4
+    expect(c.cues.filter(x => x.title === 'left 10')[0].dt).toBe(23_000)
+  })
+  it('is off without warn', () => {
+    expect(chainCues({ start: 'countin', at: 0, name: 'P', plan: 30, words }).cues).toHaveLength(1)
+  })
+})

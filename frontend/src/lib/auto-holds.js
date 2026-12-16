@@ -1,3 +1,4 @@
+import { cueAt } from './countdown-cues.ts'
 // Timed holds that run themselves (Settings → Workout → "Timed holds start by themselves").
 //
 // Without it a hold waits for its play button after every rest. With it the chain goes on its
@@ -209,8 +210,9 @@ export function forecastHolds (S, from, { isTimed, switchSec = 10, max = 4 } = {
  * ready", the hold just begins. `words` are the titles, already in the app's language:
  * { ready(name), go(name), done(name) }.
  */
-export function chainCues ({ start, at, name, plan, countIn = COUNT_IN_SEC, forecast = [], words, maxCues = 12 }) {
+export function chainCues ({ start, at, name, plan, countIn = COUNT_IN_SEC, forecast = [], words, maxCues = 12, warn = false, now = Date.now() }) {
   const cues = []
+  const ends = []   // each hold's end (dt), for the "10 s" and "5 s left" warnings
   let dt = 0
   const push = (ms, title) => { dt += ms; cues.push({ dt, title }) }
   let title
@@ -219,12 +221,12 @@ export function chainCues ({ start, at, name, plan, countIn = COUNT_IN_SEC, fore
       title = words.ready(name)
       push(countIn * 1000, words.go(name))
     } else title = words.go(name)
-    push(plan * 1000, words.done(name))
+    push(plan * 1000, words.done(name)); ends.push({ dt, plan })
   } else if (start === 'countin') {
     title = words.go(name)
-    push(plan * 1000, words.done(name))
+    push(plan * 1000, words.done(name)); ends.push({ dt, plan })
   } else {
-    title = words.done(name)
+    title = words.done(name); ends.push({ dt: 0, plan })
   }
   for (const f of forecast) {
     if (cues.length + 3 > maxCues) break
@@ -233,7 +235,22 @@ export function chainCues ({ start, at, name, plan, countIn = COUNT_IN_SEC, fore
       push(f.restBefore * 1000, words.ready(name))
       push(ci * 1000, words.go(name))
     } else push(f.restBefore * 1000, words.go(name))
-    push(f.plan * 1000, words.done(name))
+    push(f.plan * 1000, words.done(name)); ends.push({ dt, plan: f.plan })
   }
-  return { at, title, cues }
+  if (!warn || !words.left) return { at, title, cues }
+  // Locked-phone countdown (AirPods): "10 seconds" and "5" before each hold's end, earliest holds
+  // first, so the limit drops the later holds' warnings and never an end cue. A warning already
+  // past (a hold under way) is skipped. shortcut: the first alert moves to the first warning when
+  // the running hold's own end was the first, so its title is the warning's.
+  const ev = [{ t: 0, title }, ...cues.map(c => ({ t: c.dt, title: c.title }))]
+  let room = maxCues + 1 - ev.length
+  for (const h of ends) {
+    for (const n of [10, 5]) {
+      if (room <= 0 || cueAt(n, h.plan) === null || at + h.dt - n * 1000 <= now) continue
+      ev.push({ t: h.dt - n * 1000, title: words.left(n) }); room--
+    }
+  }
+  ev.sort((a, b) => a.t - b.t)   // stable: equal times keep their order
+  const t0 = ev[0].t
+  return { at: at + t0, title: ev[0].title, cues: ev.slice(1).map(e => ({ dt: e.t - t0, title: e.title })) }
 }
