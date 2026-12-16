@@ -6245,4 +6245,16 @@ export default {
   "Pick a starter plan": "Pilih rencana awal",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta, dan lainnya",
   "I’ll build my own": "Saya susun sendiri",
+  // --- First-run setup ---
+  "Units and week": "Satuan dan minggu",
+  "Where do you train?": "Di mana kamu berlatih?",
+  "Commercial gym": "Gym komersial",
+  "Home gym": "Gym rumahan",
+  "Bodyweight only": "Hanya berat badan",
+  "Barbell": "Barbel",
+  "Pull-up bar": "Palang pull-up",
+  "Start training": "Mulai latihan",
+  "Pick a starter plan": "Pilih rencana awal",
+  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta, dan lainnya",
+  "I’ll build my own": "Saya susun sendiri",
 };

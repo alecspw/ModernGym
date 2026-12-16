@@ -6291,4 +6291,16 @@ export default {
   "Pick a starter plan": "เลือกแผนเริ่มต้น",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta และอื่น ๆ",
   "I’ll build my own": "ฉันจะสร้างเอง",
+  // --- First-run setup ---
+  "Units and week": "หน่วยและสัปดาห์",
+  "Where do you train?": "คุณฝึกที่ไหน",
+  "Commercial gym": "ฟิตเนสเชิงพาณิชย์",
+  "Home gym": "ฟิตเนสที่บ้าน",
+  "Bodyweight only": "น้ำหนักตัวอย่างเดียว",
+  "Barbell": "บาร์เบล",
+  "Pull-up bar": "บาร์ดึงข้อ",
+  "Start training": "เริ่มฝึก",
+  "Pick a starter plan": "เลือกแผนเริ่มต้น",
+  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta และอื่น ๆ",
+  "I’ll build my own": "ฉันจะสร้างเอง",
 }

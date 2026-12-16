@@ -6246,4 +6246,16 @@ export default {
   "Pick a starter plan": "Chọn kế hoạch khởi đầu",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta và hơn thế",
   "I’ll build my own": "Tôi tự xây dựng",
+  // --- First-run setup ---
+  "Units and week": "Đơn vị và tuần",
+  "Where do you train?": "Bạn tập ở đâu?",
+  "Commercial gym": "Phòng gym thương mại",
+  "Home gym": "Phòng gym tại nhà",
+  "Bodyweight only": "Chỉ dùng trọng lượng cơ thể",
+  "Barbell": "Tạ đòn",
+  "Pull-up bar": "Xà đơn",
+  "Start training": "Bắt đầu tập",
+  "Pick a starter plan": "Chọn kế hoạch khởi đầu",
+  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta và hơn thế",
+  "I’ll build my own": "Tôi tự xây dựng",
 };

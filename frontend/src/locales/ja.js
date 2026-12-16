@@ -6212,4 +6212,16 @@ export default {
   "Pick a starter plan": "スタータープランを選ぶ",
   "Strong, Hevy, Lyfta and more": "Strong、Hevy、Lyftaなど",
   "I’ll build my own": "自分で作る",
+  // --- First-run setup ---
+  "Units and week": "単位と週",
+  "Where do you train?": "どこでトレーニングしますか？",
+  "Commercial gym": "商業ジム",
+  "Home gym": "ホームジム",
+  "Bodyweight only": "自重のみ",
+  "Barbell": "バーベル",
+  "Pull-up bar": "懸垂バー",
+  "Start training": "トレーニングを始める",
+  "Pick a starter plan": "スタータープランを選ぶ",
+  "Strong, Hevy, Lyfta and more": "Strong、Hevy、Lyftaなど",
+  "I’ll build my own": "自分で作る",
 }

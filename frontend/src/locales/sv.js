@@ -6327,4 +6327,16 @@ export default {
   "Pick a starter plan": "Välj en startplan",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta och fler",
   "I’ll build my own": "Jag bygger själv",
+  // --- First-run setup ---
+  "Units and week": "Enheter och vecka",
+  "Where do you train?": "Var tränar du?",
+  "Commercial gym": "Gym",
+  "Home gym": "Hemmagym",
+  "Bodyweight only": "Bara kroppsvikt",
+  "Barbell": "Skivstång",
+  "Pull-up bar": "Räcke för chins",
+  "Start training": "Börja träna",
+  "Pick a starter plan": "Välj en startplan",
+  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta och fler",
+  "I’ll build my own": "Jag bygger själv",
 }

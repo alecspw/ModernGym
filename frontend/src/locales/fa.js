@@ -6246,4 +6246,16 @@ export default {
   "Pick a starter plan": "یک برنامه شروع انتخاب کن",
   "Strong, Hevy, Lyfta and more": "Strong، Hevy، Lyfta و بیشتر",
   "I’ll build my own": "خودم می‌سازم",
+  // --- First-run setup ---
+  "Units and week": "واحدها و هفته",
+  "Where do you train?": "کجا تمرین می‌کنی؟",
+  "Commercial gym": "باشگاه تجاری",
+  "Home gym": "باشگاه خانگی",
+  "Bodyweight only": "فقط وزن بدن",
+  "Barbell": "هالتر",
+  "Pull-up bar": "بارفیکس",
+  "Start training": "شروع تمرین",
+  "Pick a starter plan": "یک برنامه شروع انتخاب کن",
+  "Strong, Hevy, Lyfta and more": "Strong، Hevy، Lyfta و بیشتر",
+  "I’ll build my own": "خودم می‌سازم",
 }

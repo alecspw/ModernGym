@@ -6359,4 +6359,16 @@ export default {
   "Pick a starter plan": "একটি স্টার্টার প্ল্যান বেছে নিন",
   "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ও আরও",
   "I’ll build my own": "আমি নিজে বানাব",
+  // --- First-run setup ---
+  "Units and week": "একক ও সপ্তাহ",
+  "Where do you train?": "কোথায় ব্যায়াম করেন?",
+  "Commercial gym": "কমার্শিয়াল জিম",
+  "Home gym": "হোম জিম",
+  "Bodyweight only": "শুধু শরীরের ওজন",
+  "Barbell": "বারবেল",
+  "Pull-up bar": "পুল-আপ বার",
+  "Start training": "ব্যায়াম শুরু করুন",
+  "Pick a starter plan": "একটি স্টার্টার প্ল্যান বেছে নিন",
+  "Strong, Hevy, Lyfta and more": "Strong, Hevy, Lyfta ও আরও",
+  "I’ll build my own": "আমি নিজে বানাব",
 }
