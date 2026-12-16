@@ -4551,6 +4551,27 @@ export const PT_BR_OVERRIDES = {
   'Plateaus': 'Platôs',
   'Deload for a week': 'Faça um deload de uma semana',
   'Make next week a deload': 'Tornar a próxima semana um deload',
+  // --- Readiness card on Home ---
+  "Ready to push": "Pronto para pegar pesado",
+  "Go easy today": "Pegue leve hoje",
+  "Normal day": "Dia normal",
+  "Good day to push a little": "Bom dia para puxar um pouco mais",
+  "Consider a lighter session or swap": "Considere um treino mais leve ou uma troca",
+  "Keep today’s weights": "Mantenha as cargas de hoje",
+  "Slept {0} h, {1} h above your usual": "Dormiu {0} h, {1} h a mais que o habitual",
+  "Slept {0} h, {1} h below your usual": "Dormiu {0} h, {1} h a menos que o habitual",
+  "Resting heart rate {0} bpm, {1} below your usual": "FC em repouso {0} bpm, {1} abaixo do habitual",
+  "Resting heart rate {0} bpm, {1} above your usual": "FC em repouso {0} bpm, {1} acima do habitual",
+  "HRV {0} ms, {1} above your usual": "VFC {0} ms, {1} acima do habitual",
+  "HRV {0} ms, {1} below your usual": "VFC {0} ms, {1} abaixo do habitual",
+  "Today’s muscles are well rested": "Os músculos de hoje estão bem descansados",
+  "Today’s muscles are still recovering": "Os músculos de hoje ainda estão se recuperando",
+  "Your check-in says a good day": "Seu check-in diz que é um bom dia",
+  "Your check-in says a rough day": "Seu check-in diz que é um dia puxado",
+  "HRV": "VFC",
+  "Muscle recovery": "Recuperação muscular",
+  "Readiness": "Prontidão",
+  "A rough guide from your own numbers, not medical advice.": "Um guia aproximado com seus próprios números, não é orientação médica.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

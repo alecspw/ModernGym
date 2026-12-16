@@ -1,0 +1,5 @@
+.rdy-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--sep, rgba(128, 128, 128, .2)); }
+.rdy-row:last-of-type { border-bottom: 0; }
+.rdy-k { font-weight: 600; }
+.rdy-v { text-align: end; color: var(--muted, inherit); }
+.rdy-note { margin: 4px 0 8px; }
