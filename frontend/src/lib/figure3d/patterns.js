@@ -235,10 +235,12 @@ export const PATTERNS = {
     if (k === 'machine' && (!params.machine || params.machine === 'hack')) return hackSquat(); // pendulum / belt squats are stood
     const bar = HEAVY(k), goblet = k === 'kettlebell' || k === 'plate' || k === 'medball' || k === 'cable' || k === 'band';
     // the load stays over the feet: hips travel back as the torso leans in
-    const p0 = bar ? 5 : 2, p1 = bar ? 40 : 34, bz = bar ? -0.13 : 0, z0 = bar ? -0.085 : 0.018;
+    // knees travel forward over the toes (shins about 30 degrees), toes turned out, thighs to parallel
+    const p0 = bar ? 5 : 2, p1 = bar ? 32 : 28, bz = bar ? -0.13 : 0, z0 = bar ? -0.085 : 0.018, fwd = k === 'smith' ? 0 : 0.03, out = k === 'dumbbell' ? 8 : 18;
     const f = (s) => {
       const p = lerp(p0, p1, s);
-      const P = { root: [0, lerp(0.835, 0.47, s), z0 - 0.52 * sin(p) - bz * cos(p)], rot: [p, 0, 0], neck: [-p * 0.6, 0, 0], fL: [k === 'dumbbell' ? 0.13 : 0.17, 0.075, -0.02], kL: [k === 'dumbbell' ? 0.15 : 0.45, 0, 1] };
+      const P = { root: [0, lerp(0.835, 0.45, s), z0 + fwd * s - 0.52 * sin(p) - bz * cos(p)], rot: [p, 0, 0], neck: [-p * 0.6, 0, 0], aux: [0, out],
+        fL: [k === 'dumbbell' ? 0.13 : 0.17, 0.075, -0.02], kL: [sin(out), 0, cos(out)] }; // knees track over the toes
       if (bar) Object.assign(P, ON_BACK);
       else if (k === 'dumbbell') { P.hL = hangW(P, lerp(0.3, 0.37, s)); P.eL = [0.3, 0, -1]; }
       else if (goblet) { P.hL = [0.07, 0.13, 0.2]; P.eL = [0.5, -1, 0]; }
@@ -255,14 +257,14 @@ export const PATTERNS = {
     const arms = bar ? ON_BACK : SIDES(k) ? arm(2, 9, 8) : DOWN;
     const A = { ...STAND, ...arms };
     const Mid = { root: [0, 0.8, 0.12], fL: [0.12, 0.22, 0.32], fR: [-0.11, 0.09, 0.0], pitch: [0, 10], ground: [0.4, 1], ...arms };
-    const B = { root: [0, 0.5, 0.2], rot: [4, 0, 0], fL: [0.12, 0.075, 0.55], fR: [-0.12, 0.12, -0.22], pitch: [0, 60], kL: [0.12, 0, 1], ...arms };
+    const B = { root: [0, 0.5, 0.2], rot: [4, 0, 0], fL: [0.12, 0.075, 0.55], fR: [-0.12, 0.145, -0.24], pitch: [0, 78], kL: [0.12, 0, 1], ...arms };
     return { keys: [{ t: 0, p: A }, { t: 0.08, p: A }, { t: 0.28, stop: false, p: Mid }, { t: 0.5, p: B }, { t: 0.58, p: B }, { t: 0.8, stop: false, p: Mid }], period: 3.6, cam: { az: 55 }, ...hold(bar ? 'barbell' : SIDES(k) ? k : 'none', { axis: 'z' }) };
   },
 
   split_squat(params) {
     const k = kind(params.equipment), bar = HEAVY(k);
     const arms = bar ? ON_BACK : SIDES(k) ? arm(2, 9, 8) : DOWN;
-    const feet = { fL: [0.12, 0.075, 0.3], fR: [-0.12, 0.12, -0.3], pitch: [0, 60] };
+    const feet = { fL: [0.12, 0.075, 0.3], fR: [-0.12, 0.145, -0.3], pitch: [0, 78] };
     const A = { root: [0, 0.76, 0], ...feet, ...arms };
     const B = { root: [0, 0.5, 0], rot: [4, 0, 0], ...feet, ...arms };
     return { keys: rep(A, B, { ecc: 'AB' }), cam: { az: 60 }, ...hold(bar ? 'barbell' : SIDES(k) ? k : 'none', { axis: 'z' }) };
@@ -282,8 +284,8 @@ export const PATTERNS = {
   deadlift(params) {
     const k = kind(params.equipment), db = SIDES(k);
     const f = (s) => {
-      const p = 60 * (1 - smooth((s - 0.2) / 0.8)), shz = lerp(0.155, 0.02, smooth(s)), bz = db ? shz : lerp(0.135, 0.15, s); // clear of the shins at the floor, of the hips at lockout
-      const P = { root: [0, lerp(0.5, 0.835, Math.pow(s, 0.85)), shz - 0.46 * sin(p)], rot: [p, 0, 0], neck: [-p * 0.55, 0, 0], fL: [0.13, 0.075, 0], kL: [0.25, 0, 1], eL: [0.3, 0, -1] };
+      const p = 68 * (1 - smooth((s - 0.2) / 0.8)), shz = lerp(0.155, 0.02, smooth(s)), bz = db ? shz : lerp(0.135, 0.15, s); // clear of the shins at the floor, of the hips at lockout
+      const P = { root: [0, lerp(0.553, 0.835, Math.pow(s, 0.85)), shz - 0.46 * sin(p)], rot: [p, 0, 0], neck: [-p * 0.5, 0, 0], aux: [0, 8], fL: [0.13, 0.075, 0], kL: [0.14, 0, 1], eL: [0.3, 0, -1] };
       P.hL = hangW(P, db ? 0.3 : 0.27, bz - shz);
       return P;
     };

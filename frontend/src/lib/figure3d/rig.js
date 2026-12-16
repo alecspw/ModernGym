@@ -151,8 +151,8 @@ export class Mannequin {
 
     this.arm('L', 1, c, 15, 27, frames.hL, c[43]);
     this.arm('R', -1, c, 18, 30, frames.hR, c[44]);
-    this.leg('L', 1, c, 21, 33, frames.fL, c[39], c[41]);
-    this.leg('R', -1, c, 24, 36, frames.fR, c[40], c[42]);
+    this.leg('L', 1, c, 21, 33, frames.fL, c[39], c[41], c[46]);
+    this.leg('R', -1, c, 24, 36, frames.fR, c[40], c[42], c[46]);
   }
 
   target(out, c, i, frame) {
@@ -177,7 +177,7 @@ export class Mannequin {
     this.hand[s].copy(_v[4]);
   }
 
-  leg(s, sx, c, ti, pi, frame, pitch, ground) {
+  leg(s, sx, c, ti, pi, frame, pitch, ground, turnout) { // turnout: toes out, degrees (aux[1])
     const L = this.side[s];
     const A = _v[0].set(DIM.hip[0] * sx, DIM.hip[1], 0).applyMatrix4(this.pelvis.matrixWorld);
     const T = this.target(_v[1], c, ti, frame);
@@ -201,6 +201,7 @@ export class Mannequin {
     }
     if (fz.lengthSq() < 1e-6) fz.set(0, 0, 1);
     fz.normalize();
+    if (turnout) fz.applyAxisAngle(UP, turnout * sx * D2R);
     const X = _v[7].crossVectors(UP, fz);
     basisQ(_q[1], X, UP, fz);
     _q[2].copy(L.shin.quaternion);
@@ -214,7 +215,11 @@ export class Mannequin {
   solve(A, T, pole, l1, l2, side, upper, lower) {
     const dir = _v[3].subVectors(T, A);
     const dist = dir.length();
-    const d = Math.min(Math.max(dist, Math.abs(l1 - l2) + 1e-3), l1 + l2 - 1e-4);
+    // Soft lockout: the last few percent of reach are eased, so a knee or elbow glides straight; a hard
+    // clamp makes the joint angle race as the limb locks, which reads as a snap.
+    const L = l1 + l2, soft = 0.035 * L, hard = L - soft;
+    const eased = dist > hard ? hard + soft * (1 - Math.exp(-(dist - hard) / soft)) : dist;
+    const d = Math.min(Math.max(eased, Math.abs(l1 - l2) + 1e-3), L - 1e-4);
     dir.multiplyScalar(1 / Math.max(dist, 1e-6));
     const perp = _v[8].copy(pole).addScaledVector(dir, -pole.dot(dir));
     if (perp.lengthSq() < 1e-8) perp.set(0, 0, 1).addScaledVector(dir, -dir.z);
