@@ -7,7 +7,7 @@ import { newProfile } from '../../lib/equipment.js'
 import { PRESETS, presetOf, applyPreset } from '../../lib/modules.js'
 import { presetCopy } from '../../lib/modules-copy.js'
 import { starterPlanOptions, AWAY_PLANS } from '../../lib/starter.js'
-import { loadStarterPlan, importFromApp, starterPlanName } from '../../sheets.jsx'
+import { loadStarterPlan, importFromApp } from '../../sheets.jsx'
 import './FirstRun.css'
 
 // Same names as the starter plan sheet (sheets.jsx), so the existing translations apply.
