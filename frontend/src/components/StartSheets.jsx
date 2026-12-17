@@ -15,7 +15,8 @@ import { speedUnitOf } from '../lib/speed.js'
 import { glyphOf } from '../lib/glyphs.js'
 import { leftoversBefore } from '../lib/leftovers.js'
 import { navToWorkout } from '../lib/nav.js'
-import { Button, Row } from './ui.jsx'
+import { Button, Row, SearchField } from './ui.jsx'
+import { filterRoutines, ROUTINE_SEARCH_MIN } from '../lib/routine-search.js'
 import './StartSheets.css'
 import MiniBodyMap from './MiniBodyMap.jsx'
 import { Thumb } from './Media.jsx'
@@ -72,19 +73,24 @@ function askLeftovers(left, ids) {
 // or a sauna for today (#1545): the day sheet's two rows, here too because a rotation shows no
 // week strip on Home to open that sheet from.
 // Starred routines first, then the rest in Plan's folders (same fold state as Plan and Workout, #2091).
-function PickerRoutines({ routines, go }) {
+function PickerRoutines({ routines: all, go }) {
   const [openF, setOpenF] = useState({})
+  const [q, setQ] = useState('')
+  const searching = !!q.trim()
+  const routines = searching ? filterRoutines(all, q) : all
   const row = r => <Row key={r.id} icon={glyphOf(r.emoji)} title={isFavRoutine(r) ? <><Icon name="starFill" className="fav-star" />{r.name}</> : r.name} subtitle={exCount((r.ex || []).length)}
     accessory="chevron" onClick={() => go([r.id])} />
   const toggle = (f, open) => { setFolderOpen(f, open); setOpenF(o => ({ ...o, [f.toLowerCase()]: open })) }
   const list = rows => <div className="list menu-list" style={{ marginBottom: 14 }}>{rows.map(row)}</div>
   const favs = routines.filter(isFavRoutine)
   return <>
+    {all.length > ROUTINE_SEARCH_MIN && <SearchField value={q} onChange={e => setQ(e.target.value)} onClear={() => setQ('')} placeholder={t('Search')} aria-label={t('Search')} style={{ marginBottom: 10 }} />}
+    {searching && !routines.length && <p className="muted small">{t('No match')}</p>}
     {favs.length > 0 && list(favs)}
     {groupRoutines(routines.filter(r => !isFavRoutine(r))).map(g => {
       if (!g.routines.length) return null
       if (!g.folder) return <Fragment key="loose">{list(g.routines)}</Fragment>
-      const open = openF[g.folder.toLowerCase()] ?? folderOpen(g.folder)
+      const open = searching || (openF[g.folder.toLowerCase()] ?? folderOpen(g.folder))
       return <div key={'f' + g.folder} className="plan-folder-sect" data-folder={g.folder}>
         <button type="button" className="plan-folder" aria-expanded={open} onClick={() => toggle(g.folder, !open)}>
           <Icon name="folder" /><span className="grow">{g.folder}</span><span className="n">{g.routines.length}</span>

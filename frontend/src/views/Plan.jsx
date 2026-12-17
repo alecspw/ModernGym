@@ -12,7 +12,8 @@ import {
 import Icon from '../components/Icon.jsx'
 import SyncIcon from '../components/SyncIcon.jsx'
 import EmptyState from '../components/EmptyState.jsx'
-import { Button, Row, Section, Segmented } from '../components/ui.jsx'
+import { Button, Row, Section, Segmented, SearchField } from '../components/ui.jsx'
+import { filterRoutines, ROUTINE_SEARCH_MIN } from '../lib/routine-search.js'
 import SwipeRow from '../components/SwipeRow.jsx'
 import { copyRoutine, deleteRoutine } from '../lib/routines.ts'
 import MiniBodyMap from '../components/MiniBodyMap.jsx'
@@ -466,7 +467,9 @@ function Routines({ S, update, nav }) {
   const [openFolders, setOpenFolders] = useState({})
   const toggleFolder = (f, open) => { setFolderOpen(f, open); setOpenFolders(o => ({ ...o, [f.toLowerCase()]: open })) }
   const swipe = workoutControls(S).swipeSets
-  const routines = S.routines
+  const [q, setQ] = useState('')
+  const searching = !edit && !!q.trim()
+  const routines = searching ? filterRoutines(S.routines, q) : S.routines
   // The order of this list is the order of `S.routines`, and every other screen reads the same
   // array (the Start screen, the day sheets, the routine pickers), so moving a routine here moves
   // it everywhere (#142). A hold moves one, in Edit too (EditRoutines, HeldRoutines).
@@ -500,12 +503,14 @@ function Routines({ S, update, nav }) {
 
   return <>
     <div className="row between plan-sec-h plan-routines-bar">
-      {routines.length > 0
+      {S.routines.length > 0
         ? <button className="plan-textbtn" aria-pressed={edit} onClick={() => setEdit(e => !e)}>{edit ? t('Done') : t('Edit')}</button>
         : <span />}
       <Button size="sm" variant="tinted" icon="plus" data-tour="plan-new" onClick={addRoutine}>{t('New routine')}</Button>
     </div>
-    {routines.length ? <>
+    {S.routines.length > ROUTINE_SEARCH_MIN && !edit && <SearchField value={q} onChange={e => setQ(e.target.value)} onClear={() => setQ('')} placeholder={t('Search')} aria-label={t('Search')} style={{ marginBottom: 10 }} />}
+    {searching && !routines.length && <p className="muted small">{t('No match')}</p>}
+    {S.routines.length ? <>
       {edit
         // Edit keeps the folders (#1534): each one under its header, open and not folding while
         // you edit, a drag moving a routine within its folder as the hold does outside Edit.
@@ -525,7 +530,7 @@ function Routines({ S, update, nav }) {
         : [...(routines.some(isFavRoutine) ? [{ folder: '', fav: true, routines: routines.filter(isFavRoutine) }] : []),
           ...groupRoutines(routines.filter(r => !isFavRoutine(r)))].map(g => {
           if (!g.routines.length) return null
-          const open = !g.folder || (openFolders[g.folder.toLowerCase()] ?? folderOpen(g.folder))
+          const open = !g.folder || searching || (openFolders[g.folder.toLowerCase()] ?? folderOpen(g.folder))
           const list = open && <HeldRoutines key={'l' + (g.fav ? '*' : g.folder)} list={g.routines} update={update} className="list routine-list plan-routines"
             data={{ 'data-folder': g.folder || undefined, 'data-favs': g.fav || undefined }}>{(r, canSwipe) => {
           const row = <div className="item plan-routine" {...tappable(() => nav('/plan/r/' + r.id))}>
