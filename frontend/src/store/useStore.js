@@ -1372,6 +1372,13 @@ export const useStore = create((set, get) => {
     await writeStashes(all)
     set({ keptRev: get().keptRev + 1 })
   }
+  // The profile with a kept copy merged in, field by field (lib/sync-merge.ts). The copy's own
+  // reset and removals are its own history, not the account's: carried in, they would wipe the
+  // account's settings or name its entries of the same day (as in the sign-in merge).
+  const mergeKept = (S, state) => {
+    const { resetAt, resetIds, deleted, ...kept } = state
+    return Object.assign(clone(DEF), mergeStates(S, kept))
+  }
   const keepDeviceCopy = () => keepAside(get().S, t('This device, before signing in'))
 
   // adoptProfile's work (see there). Every way out answers the question — releaseAdopt — before
@@ -2063,6 +2070,48 @@ export const useStore = create((set, get) => {
     async keptState(server, uid) {
       const all = await readStashes()
       return all[stashKey(server, uid)]?.state || null
+    },
+    // What adding a kept copy to the profile would bring back, for the menu to say before it
+    // happens (#1730): the workouts and routines the merge would add. Null without such a copy.
+    async keptPreview(server, uid) {
+      const state = (await readStashes())[stashKey(server, uid)]?.state
+      if (!state) return null
+      const now = get().S
+      const after = mergeKept(now, state)
+      const fresh = f => { const had = new Set((now[f] || []).map(x => x.id)); return (after[f] || []).filter(x => !had.has(x.id)).length }
+      return { workouts: fresh('workouts'), routines: fresh('routines') }
+    },
+    // A kept copy added to the profile this device is signed in to (#1730): "Keep profile as is"
+    // sets what the device held aside, and nothing brings it back on its own, so the way back is
+    // here. Merged like a conflict between two devices (the union of workouts, the later edit of
+    // each setting, deletions stay deleted), marked owed and pushed through the normal 409 path;
+    // the kept copy goes only once that is saved. False when nobody is signed in, there is no such
+    // copy, or the save did not land (the copy stays, to try again).
+    async addKept(server, uid) {
+      const user = get().user
+      if (!user) return false
+      const tok = currentSession()
+      const key = stashKey(server, uid)
+      const all = await readStashes()
+      if (!isCurrent(tok) || !all[key]?.state) return false
+      const S = get().S
+      const merged = mergeKept(S, all[key].state)
+      // Either running workout comes in the merged profile's unit: the kept copy may have switched it.
+      merged.active = carryActive(S, merged) || carryActive(all[key].state, merged) || null
+      persist(merged, false)
+      markOwed(true)
+      if (MOBILE) await nativePersist(true)   // the durable copy holds it before the kept one goes
+      await get().pushState()
+      if (!isCurrent(tok)) return false
+      // persist and pushState both swallow their errors: a device out of storage that could not
+      // reach the server holds these workouts in memory only. A running workout never reaches the
+      // server either, so with one in the copy the push landing is no save of it.
+      if (storeLag || metaOf().owed || merged.active) return false
+      const now = await readStashes()
+      delete now[key]
+      await writeStashes(now)
+      set({ keptRev: get().keptRev + 1 })
+      return true
     },
     // The copy kept for one account thrown away, from Settings (#1269): for a server that is not
     // coming back, where "added back when it connects" never happens. Its photos and videos go

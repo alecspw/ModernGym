@@ -73,3 +73,69 @@ describe('another account on a copy whose session ended', () => {
     expect(await useStore.getState().keptChanges()).toEqual([])
   })
 })
+
+// #1730 data safety: what adding the set-aside copy may and may not do to the profile.
+describe('adding the "Keep profile as is" copy: merge rules', () => {
+  // The device holds `device`, the profile `server`; "Keep profile as is" sets the device's aside.
+  const keepAsideThen = async (device, server) => {
+    localStorage.removeItem('gym_owner')
+    useStore.setState({ S: { ...clone(DEF), _ts: 500, ...device }, user: null, ready: true })
+    let rev = 4
+    const puts = []
+    api.mockImplementation(async (p, o) => {
+      if (o?.method === 'PUT') { puts.push(JSON.parse(o.body).state); return { ok: true, rev: ++rev } }
+      return { state: { ...clone(DEF), _ts: 400, ...clone(server), _rev: 4 }, rev: 4 }
+    })
+    useStore.getState().setUser({ id: 'me', name: 'Me' }, { adopt: true })
+    await useStore.getState().adoptProfile(async () => false)
+    const [k] = await useStore.getState().keptChanges()
+    return { k, puts }
+  }
+
+  it('previews what it would bring back, and brings back workouts logged only on the device', async () => {
+    const { k } = await keepAsideThen(
+      { workouts: [w('d1', '2026-12-01'), w('d2', '2026-12-02')], routines: [{ id: 'r9', name: 'Pull', ex: [], _ts: 450 }] },
+      { workouts: [w('s1', '2026-11-20')] })
+    expect(await useStore.getState().keptPreview(k.server, k.uid)).toEqual({ workouts: 2, routines: 1 })
+    expect(await useStore.getState().keptPreview(k.server, 'device-nothing')).toBe(null)
+    expect(ids(useStore.getState().S.workouts)).toEqual(['s1'])   // a preview changes nothing
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(true)
+    expect(ids(useStore.getState().S.workouts)).toEqual(['d1', 'd2', 's1'])
+    expect(useStore.getState().S.routines.map(r => r.id)).toEqual(['r9'])
+  })
+
+  it('a setting edited more recently on the server wins', async () => {
+    const { k } = await keepAsideThen(
+      { restSec: 90, edited: { restSec: 450 }, workouts: [w('d1', '2026-12-01')] },
+      { restSec: 60, edited: { restSec: 1000 } })
+    await useStore.getState().addKept(k.server, k.uid)
+    expect(useStore.getState().S.restSec).toBe(60)
+  })
+
+  it('a workout deleted on the server stays deleted', async () => {
+    const { k } = await keepAsideThen(
+      { workouts: [w('d1', '2026-12-01'), w('d2', '2026-12-02')] },
+      { workouts: [w('s1', '2026-11-20')], deleted: { workouts: { d1: 1000 } } })
+    expect(await useStore.getState().keptPreview(k.server, k.uid)).toEqual({ workouts: 1, routines: 0 })
+    await useStore.getState().addKept(k.server, k.uid)
+    expect(ids(useStore.getState().S.workouts)).toEqual(['d2', 's1'])
+  })
+
+  it('the set-aside copy goes only after the push lands, and merging again adds nothing twice', async () => {
+    const { k, puts } = await keepAsideThen({ workouts: [w('d1', '2026-12-01')] }, { workouts: [w('s1', '2026-11-20')] })
+    const ok = api.getMockImplementation()
+    // the server cannot be reached: the profile owes the workout, the copy stays
+    api.mockImplementation(async (p, o) => { if (o?.method === 'PUT') throw new Error('offline'); return ok(p, o) })
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(false)
+    expect(await useStore.getState().keptChanges()).toHaveLength(1)
+    expect(ids(useStore.getState().S.workouts)).toEqual(['d1', 's1'])
+    // back online: merging again is idempotent and now the copy goes
+    api.mockImplementation(ok)
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(true)
+    expect(ids(useStore.getState().S.workouts)).toEqual(['d1', 's1'])
+    expect(await useStore.getState().keptChanges()).toEqual([])
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(false)
+    expect(ids(useStore.getState().S.workouts)).toEqual(['d1', 's1'])
+    expect(puts.at(-1).workouts.map(x => x.id).sort()).toEqual(['d1', 's1'])
+  })
+})
