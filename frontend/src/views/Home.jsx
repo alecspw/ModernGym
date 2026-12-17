@@ -257,7 +257,7 @@ export default function Home() {
           weigh-in is switched off. This is that door, and it starts nothing on its own. */}
       {!S.active && <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>
         {/* A rest day with nothing logged: a gentle suggestion, into the Library's stretching and mobility exercises. */}
-        {restDay && <Button size="sm" variant="tinted" icon="sparkles" onClick={() => nav('/library', { state: { cat: ['stretching', 'mobility'] } })}>{t('Do a mobility session?')}</Button>}
+        {restDay && <Button size="sm" variant="ghost" className="dim" icon="sparkles" onClick={() => nav('/library', { state: { cat: ['stretching', 'mobility'] } })}>{t('Do a mobility session?')}</Button>}
         <Button size="sm" variant="ghost" className="dim" icon="swap" onClick={startPickerSheet}>
           {t('Choose a different workout')}
         </Button>
@@ -275,7 +275,7 @@ export default function Home() {
 
     {!S.routines.length && !S.active && (
       <div className="card">
-        <CardHead icon="calendar" title={t('Welcome!')} sub={t('Set up your weekly routine to get going, or grab a ready-made starter plan.')} />
+        <CardHead icon="calendar" title={t('Welcome')} sub={t('Set up your weekly routine to get going, or grab a ready-made starter plan.')} />
         <Button variant="primary" icon="clipboard" onClick={starterPlanSheet}>{t('Load starter plan')}</Button>
         <div style={{ height: 8 }} /><Button onClick={() => nav('/plan')}>{t('Build my own plan')}</Button>
       </div>
@@ -328,7 +328,7 @@ export default function Home() {
         {S.targetW && (
           <div className="small row" style={{ color: 'var(--gold-ink)', marginTop: 4, gap: 5 }}>
             <Icon name="target" style={{ fontSize: 'var(--fs-footnote)' }} />
-            <span>{t('Goal')} {fmtNum(S.targetW)} {S.unit} · {Math.abs(S.targetW - bw.w) < 0.05 ? t('reached!') : t(S.targetW > bw.w ? '{0} to gain' : '{0} to lose', fmtNum(Math.abs(S.targetW - bw.w)) + ' ' + S.unit)}</span>
+            <span>{t('Goal')} {fmtNum(S.targetW)} {S.unit} · {Math.abs(S.targetW - bw.w) < 0.05 ? t('reached') : t(S.targetW > bw.w ? '{0} to gain' : '{0} to lose', fmtNum(Math.abs(S.targetW - bw.w)) + ' ' + S.unit)}</span>
           </div>
         )}
         <div className="chart" style={{ marginTop: 8 }}><LineChart points={bwPoints} h={130} unit={S.unit} goal={S.targetW} ariaLabel={t('Body weight')} /></div>

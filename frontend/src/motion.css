@@ -1,0 +1,87 @@
+/* ============================================================================
+   Motion and Liquid Glass behaviour (loaded after index.css).
+   One curve (--ease), a spring only where Apple's glass moves like liquid (the tab drop, a
+   switch's knob), and transform/opacity only. index.css's prefers-reduced-motion rule turns every
+   animation and transition here off; lib/liquid-glass.js does not start its listeners then.
+   ========================================================================== */
+
+/* -------------------------------------------------- the tab bar's glass drop -- */
+/* The pill slides from tab to tab; the drop inside it is remounted on every move (TabBar.jsx,
+   key) and stretches along the way, then settles: the selection flows like liquid. Pressing a
+   tab swells the drop and clears it a little, the way iOS lifts the selection under a finger. */
+.tab-pill{background:none;box-shadow:none;transition:transform 380ms var(--ease)}
+@supports (animation-timing-function:linear(0,1)){.tab-pill{transition-timing-function:var(--spring)}}
+.tab-drop{
+  position:absolute;inset:0;border-radius:inherit;
+  background:var(--glass-pill);box-shadow:var(--glass-inner),0 1px 6px rgba(0,0,0,.14);
+  animation:lg-drop 520ms var(--ease) both;
+  transition:scale 220ms var(--ease),background-color 220ms var(--ease);
+}
+@keyframes lg-drop{
+  0%{scale:1.22 .82}
+  45%{scale:.95 1.06}
+  75%{scale:1.02 .99}
+  100%{scale:1 1}
+}
+#tabbar:has(>button:not(.start):active) .tab-drop{scale:1.1 1.12}
+
+/* ------------------------------------------------- minimized while scrolling -- */
+/* lib/liquid-glass.js sets .lg-min while a long page scrolls down. Individual transform
+   properties (scale, translate), so the wide layout's own transform (translateX(-50%)) stays. */
+#tabbar{transform-origin:50% 100%;transition:scale 360ms var(--ease),translate 360ms var(--ease)}
+#tabbar>button>span:last-child{transition:opacity 200ms var(--ease)}
+#tabbar.lg-min{scale:.86;translate:0 8px}
+#tabbar.lg-min>button>span:last-child{opacity:0}
+#tabbar.lg-min>button.start>span:last-child{opacity:1}
+
+/* --------------------------------------------- a switch's knob turns to glass -- */
+/* HIG: "the knob transforms into Liquid Glass during interaction". */
+.sw .knob{transition:transform var(--med) var(--ease),width var(--fast) var(--ease),scale var(--fast) var(--ease),background-color var(--fast) var(--ease)}
+.sw:active .knob{
+  scale:1.22 1.12;background:rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(2px) saturate(180%);backdrop-filter:blur(2px) saturate(180%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 1px 2px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.22);
+}
+
+/* ------------------------------------------------------- content entrances -- */
+/* A page's blocks fade and rise into place with a short stagger, once, when they mount; a
+   sheet's rows do the same a beat faster. Eight steps at most, so a long page is never slow. */
+@keyframes lg-rise{from{opacity:0;translate:0 12px}}
+@keyframes lg-pop{from{opacity:0;scale:.96}}
+.page-in>.narrow>:not(.whdr):not(.hdr),
+.page-in>.narrow>.arr>*{animation:lg-rise 440ms var(--ease) both}
+.page-in>.narrow>:nth-child(2),.page-in>.narrow>.arr>:nth-child(1){animation-delay:30ms}
+.page-in>.narrow>:nth-child(3),.page-in>.narrow>.arr>:nth-child(2){animation-delay:60ms}
+.page-in>.narrow>:nth-child(4),.page-in>.narrow>.arr>:nth-child(3){animation-delay:90ms}
+.page-in>.narrow>:nth-child(5),.page-in>.narrow>.arr>:nth-child(4){animation-delay:120ms}
+.page-in>.narrow>:nth-child(6),.page-in>.narrow>.arr>:nth-child(5){animation-delay:150ms}
+.page-in>.narrow>:nth-child(7),.page-in>.narrow>.arr>:nth-child(6){animation-delay:180ms}
+.page-in>.narrow>:nth-child(n+8),.page-in>.narrow>.arr>:nth-child(n+7){animation-delay:210ms}
+
+.sheet>*:not(.grab){animation:lg-rise 360ms var(--ease) both}
+.sheet>:nth-child(3){animation-delay:30ms}
+.sheet>:nth-child(4){animation-delay:60ms}
+.sheet>:nth-child(5){animation-delay:90ms}
+.sheet>:nth-child(n+6){animation-delay:120ms}
+.sheet .menu-list>*{animation:lg-rise 320ms var(--ease) both}
+.sheet .menu-list>:nth-child(2){animation-delay:25ms}
+.sheet .menu-list>:nth-child(3){animation-delay:50ms}
+.sheet .menu-list>:nth-child(4){animation-delay:75ms}
+.sheet .menu-list>:nth-child(5){animation-delay:100ms}
+.sheet .menu-list>:nth-child(n+6){animation-delay:125ms}
+
+/* Dialogs and toasts pop from where they sit. */
+.center{animation:lg-pop 260ms var(--ease) both}
+
+/* ------------------------------------------------------ the workout screen -- */
+/* A new set row slides in; ticking a set fills the circle and the row eases into its done state. */
+.setrow{animation:lg-rise 300ms var(--ease) both}
+.chk{transition:background-color var(--med) var(--ease),color var(--med) var(--ease),box-shadow var(--med) var(--ease),transform var(--fast) var(--ease)}
+.chk.on .icn{animation:lg-tick 420ms var(--ease) both}
+@keyframes lg-tick{0%{scale:.4;opacity:0}55%{scale:1.18;opacity:1}100%{scale:1}}
+.wchip{transition:background-color var(--med) var(--ease),color var(--med) var(--ease),border-color var(--med) var(--ease),transform var(--fast) var(--ease)}
+.wchip.cur{animation:lg-pop 260ms var(--ease) both}
+.wprog>*{transition:width var(--slow) var(--ease),transform var(--slow) var(--ease)}
+
+/* Chips, segments and rows answer the press with the same curve everywhere. */
+.chip,.seg button{transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease),transform var(--fast) var(--ease)}

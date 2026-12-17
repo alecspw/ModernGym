@@ -28,7 +28,7 @@ function DeleteWorkouts({ close, onBackup, signedIn }) {
     let removed = []
     update(s => { removed = deleteWorkoutsOnly(s, onlyBefore ? { before } : {}) })
     close()
-    toast(tn('{0} workout deleted. Fresh start!', '{0} workouts deleted. Fresh start!', removed.length), {
+    toast(tn('{0} workout deleted. Fresh start.', '{0} workouts deleted. Fresh start.', removed.length), {
       action: t('Undo'),
       ms: 12000,
       onAction: () => { update(s => { restoreWorkouts(s, removed) }); toast(t('Workouts are back')) },

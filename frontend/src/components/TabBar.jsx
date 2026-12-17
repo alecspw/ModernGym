@@ -95,7 +95,9 @@ export default function TabBar({ onStart, onPick }) {
 
   return (
     <nav id="tabbar">
-      {pillAt >= 0 && <span className="tab-pill" aria-hidden="true" style={{ '--i': pillAt }} />}
+      {/* The pill slides; the drop inside it is keyed by the tab, so every move replays its stretch
+          (Liquid Glass: the selection flows from tab to tab like a drop of liquid, motion.css). */}
+      {pillAt >= 0 && <span className="tab-pill" aria-hidden="true" style={{ '--i': pillAt }}><span key={pillAt} className="tab-drop" /></span>}
       <Tab active={on('home')} icon="house" label={t('Home')} dot={trouble} onClick={() => switchTab('/home')} tour="tab-home" />
       <Tab active={on('plan')} icon="calendar" label={t('Plan')} onClick={() => switchTab('/plan')} tour="tab-plan" />
       {/* On the workout screen itself there is nothing to resume, so the button reads as the

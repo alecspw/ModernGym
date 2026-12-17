@@ -139,7 +139,7 @@ export function CommentSheet({ member, workout, close, done }) {
   return <>
     <h3>{t('Comment on {0}', workout.name || t('Workout'))}</h3>
     <p className="intg-lead">{fmtDate(workout.d)}. {t('{0} reads it in their inbox.', member.name)}</p>
-    <TextArea rows={4} maxLength={1000} value={text} onChange={e => setText(e.target.value)} placeholder={t('Clean reps! Add 2.5 next time.')} aria-label={t('Comment')} autoFocus />
+    <TextArea rows={4} maxLength={1000} value={text} onChange={e => setText(e.target.value)} placeholder={t('Clean reps. Add 2.5 next time.')} aria-label={t('Comment')} autoFocus />
     <div style={{ height: 12 }} />
     <Button variant="primary" disabled={busy || !text.trim()} onClick={go}>{t('Send')}</Button>
   </>

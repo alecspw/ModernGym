@@ -339,7 +339,7 @@ export function StreakParty ({ S, info, tally }) {
   }, [party])
   if (!party) return null
   const text = party.kind === 'badge'
-    ? t('{0} weeks in a row. New badge!', party.weeks)
+    ? t('{0} weeks in a row. New badge', party.weeks)
     : t('Week done. The flame lives on.')
   const tier = TIERS[STREAK_BADGES.indexOf(party.weeks)] || 'gold'
   return <PartyBanner text={text} className={party.kind === 'badge' ? 'is-badge' : 'is-week'} onClose={() => setParty(null)}

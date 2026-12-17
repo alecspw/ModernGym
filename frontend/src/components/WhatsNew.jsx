@@ -18,7 +18,7 @@ function WhatsNewSheet({ version, rows, close }) {
       </div>)}
     </div>
     <div style={{ display: 'flex', flexDirection: 'column', marginTop: 14 }}>
-      <Button variant="primary" onClick={close}>{t('Nice!')}</Button>
+      <Button variant="primary" onClick={close}>{t('Nice')}</Button>
     </div>
   </>
 }

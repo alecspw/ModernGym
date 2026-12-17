@@ -45,10 +45,10 @@
   --glass-tint: rgba(30,30,32,.55);
   --glass-fill: #1c1c1e;
   --glass-blur: blur(20px) saturate(190%) brightness(.94);
-  --glass-rim: linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.2));
+  --glass-rim: linear-gradient(var(--lg-a,135deg),rgba(255,255,255,.5),rgba(255,255,255,.1) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.2));
   --glass-inner: inset 0 1px 0 rgba(255,255,255,.22),inset 1px 0 0 rgba(255,255,255,.1);
   --glass-shadow: 0 8px 24px rgba(0,0,0,.45);
-  --glass-band: radial-gradient(120% 70% at 30% -10%,rgba(255,255,255,.16),transparent 55%);
+  --glass-band: radial-gradient(120% 70% at var(--lg-x,30%) -10%,rgba(255,255,255,.16),transparent 55%);
   --glass-pill: rgba(255,255,255,.14);
   --glass-label-2: rgba(235,235,245,.8);
   --glass-text-shadow: 0 1px 2px rgba(0,0,0,.35);
@@ -155,10 +155,10 @@
   --glass-tint: rgba(255,255,255,.55);
   --glass-fill: #ffffff;
   --glass-blur: blur(20px) saturate(190%) brightness(1.06);
-  --glass-rim: linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.45) 35%,rgba(255,255,255,.25) 65%,rgba(255,255,255,.75));
+  --glass-rim: linear-gradient(var(--lg-a,135deg),rgba(255,255,255,.95),rgba(255,255,255,.45) 35%,rgba(255,255,255,.25) 65%,rgba(255,255,255,.75));
   --glass-inner: inset 0 1px 0 rgba(255,255,255,.9),inset 1px 0 0 rgba(255,255,255,.5);
   --glass-shadow: 0 0 0 .5px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.1);
-  --glass-band: radial-gradient(120% 70% at 30% -10%,rgba(255,255,255,.55),transparent 55%);
+  --glass-band: radial-gradient(120% 70% at var(--lg-x,30%) -10%,rgba(255,255,255,.55),transparent 55%);
   /* the selected tab's lens: near-white, lifted by its shadow (a grey one took the ink under 4.5:1) */
   --glass-pill: rgba(255,255,255,.9);
   --glass-label-2: rgba(60,60,67,.9);
@@ -562,6 +562,12 @@ h4.sec{
 /* one line of icon, words and chevron: the words wrap inside their own box, the chevron stays at the end */
 .bw-rate{flex-wrap:nowrap}
 .bw-rate-t{min-width:0}
+/* Text buttons at a card's edge sit on the card's text line: their 14px inner padding hung the
+   Goal and All weigh-ins words off the edge the text above them starts on. */
+.btn.sm.ghost.bw-goal{margin-inline-start:-14px}
+.bw-goal~.btn.sm.ghost{margin-inline-end:-14px}
+/* A page's subtitle and a row's second line never end on one lonely word. */
+.hdr .sub,.lrow-s,.muted.small{text-wrap:pretty}
 .rate-range{display:grid;gap:8px;margin:14px 0 8px}
 
 /* ----------------------------------------------------------------- card -- */
@@ -2062,7 +2068,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .swpane:not(.armed) .lab{opacity:.85}
 .swpane .lab b{font-weight:500}
 .swpane.armed .lab .icn{transform:scale(1)}
-.swpane.armed .lab b{font-weight:800}
+.swpane.armed .lab b{font-weight:600}
 /* The last set cannot go: the delete side shows grey and never fills. */
 .swpane.del.dis{background:var(--surface-3)}
 .swpane.del.dis button{background:var(--surface-3);color:var(--label-3)}
@@ -3755,7 +3761,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .plan-day-n.today{color:var(--acc-ink)}
 /* Arabic names the whole day: one column wide enough for the longest keeps the glyphs aligned */
 [dir="rtl"] .plan-day-n{min-width:88px}
-.item .lrow-i.rest{background:var(--surface-3);color:var(--label-2)}
+.item .lrow-i.rest{background:transparent;color:var(--label-3)}   /* a rest day: the same bare glyph as a routine, one step quieter */
 /* the loop: a numbered position, lit when up next, a tick once done this round */
 .plan-order{
   width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;
@@ -5040,11 +5046,14 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .hdr>.iconbtn:active,#totop:active,.hdr>.hdr-actions .iconbtn:active{transform:scale(.97)}
 .hdr>.iconbtn:active::after,#totop:active::after,.hdr>.hdr-actions:active::after{opacity:1}
 .hdr>.iconbtn .icn,.hdr>.hdr-actions .icn,#totop .icn{filter:drop-shadow(var(--glass-text-shadow))}
-/* Chromium (Android, desktop) bends the backdrop at the edges through one small displacement
-   filter; Safari and the iOS WebView cannot take url() in backdrop-filter and keep the blur and
-   the highlights. Only the two large capsules, to keep it cheap. */
-:root[data-refract] #tabbar,:root[data-refract] #timer{
-  -webkit-backdrop-filter:var(--glass-blur) url(#lg);backdrop-filter:var(--glass-blur) url(#lg);
+/* Lensing: Chromium (Android, desktop) bends the backdrop at the rim through a displacement map
+   drawn for each surface's own size and radius (lib/liquid-glass.js sets --lg-url and data-lg).
+   The bend comes first and a lighter blur after it, so the middle stays calm and legible while
+   the edge visibly refracts. Safari and the iOS WebView cannot take url() in backdrop-filter and
+   keep the blur, the rim and the highlights. */
+:root[data-refract] :is(#tabbar,#timer,#totop,.hdr>.iconbtn,.hdr>.hdr-actions)[data-lg]{
+  -webkit-backdrop-filter:var(--lg-url) blur(10px) saturate(190%) brightness(.94);
+  backdrop-filter:var(--lg-url) blur(10px) saturate(190%) brightness(.94);
 }
 
 /* ---------------------------------------------------- translucency fallbacks -- */
@@ -5065,7 +5074,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
    Same opaque fills, on every translucent surface. */
 @media (prefers-reduced-transparency: reduce){
   .lay-row.held{box-shadow:0 0 0 1px var(--separator)}
-  #tabbar,#timer,#toast,#totop,.tr-bulk,.hdr>.iconbtn,.hdr>.hdr-actions,:root .stats-index .seg,.sheet,:root[data-refract] #tabbar,:root[data-refract] #timer{-webkit-backdrop-filter:none;backdrop-filter:none}
+  #tabbar,#timer,#toast,#totop,.tr-bulk,.hdr>.iconbtn,.hdr>.hdr-actions,:root .stats-index .seg,.sheet,:root[data-refract] :is(#tabbar,#timer,#totop,.hdr>.iconbtn,.hdr>.hdr-actions)[data-lg]{-webkit-backdrop-filter:none;backdrop-filter:none}
   .pp-pill{background:rgba(0,0,0,.78)}
   #tabbar,#timer,#toast,#totop,.tr-bulk,.hdr>.iconbtn,.hdr>.hdr-actions,:root .stats-index .seg,.sheet{background:var(--glass-fill)}
   /* The badges over an animation: a darker pill, so its white text no longer depends on what the

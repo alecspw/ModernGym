@@ -517,7 +517,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   const layout = ['list', 'compact', 'focus'].includes(S.workoutView) ? S.workoutView : 'cards'
   const layoutLabel = { cards: t('Cards'), list: t('List'), compact: t('Compact'), focus: t('Focus') }[layout] || t('Cards')
   const activeProfile = (S.equipProfiles || []).find(p => p.id === S.activeEquipId)
-  const themeLabel = { dark: t('Dark'), light: t('Light'), system: t('System') }[S.theme || 'dark'] || t('Dark')
+  const themeLabel = { dark: t('Dark'), light: t('Light'), modern: t('Modern'), system: t('System') }[S.theme || 'dark'] || t('Dark')
   // The value a root row shows, so most questions are answered without opening the page.
   const preview = {
     workout: () => (S.restSec > 0 ? t('{0} rest', fmtRest(S.restSec)) : t('No rest timer')) + ' · ' + layoutLabel,
@@ -526,7 +526,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     plan: () => (mode === 'rotation' ? t('Rotation') : t('Fixed Week')) + ' · ' + shortWeekday(weekStartOf(S)),
     units: () => (S.unit || 'kg') + ' · ' + (LANGS[lang] || lang),
     equipment: () => (S.equipFilterOn && activeProfile ? activeProfile.name : activeEquipment(S)?.name || t('Everything')),
-    look: () => themeLabel + ' · ' + accentLabel(S),
+    look: () => S.theme === 'modern' ? themeLabel : themeLabel + ' · ' + accentLabel(S),
     modules: () => { const p = presetOf(S); return p === 'custom' ? t('Custom') : presetCopy()[p][0] },
     coach: () => (coachLocal?.mode === 'server' ? t('Your server') : coachLocal?.mode === 'byok' ? t('Your API key') : t('Off')),
     data: () => '',
@@ -1206,18 +1206,20 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             options={[
               { value: 'dark', icon: 'moon', label: t('Dark') },
               { value: 'light', icon: 'sun', label: t('Light') },
+              { value: 'modern', icon: 'sparkles', label: t('Modern') },
               { value: 'system', icon: 'gear', label: t('System') },
             ]}
             value={S.theme || 'dark'}
             onChange={v => update(s => { s.theme = v })}
           />
         </Row>
-        <div className="lrow" style={{ flexWrap: 'wrap', rowGap: 12, paddingBottom: 14 }}>
+        {/* Modern brings its own blue, so the accent choice waits until another theme is picked. */}
+        {S.theme !== 'modern' && <div className="lrow" style={{ flexWrap: 'wrap', rowGap: 12, paddingBottom: 14 }}>
           <span className="lrow-i" style={{ '--tint': 'var(--purple)' }}><Icon name="palette" /></span>
           <span className="lrow-m"><span className="lrow-t">{t('Accent color')}</span></span>
           <span className="lrow-v">{accentLabel(S)}</span>
           <AccentSwatches S={S} update={update} />
-        </div>
+        </div>}
         {/* The little pictures in the app (the streak flame, medals, freezes):
             openGym's own icons by default, which follow the accent and the theme, or the phone's
             emoji for those who like them (components/Glyph.jsx). Synced like the theme. */}
@@ -1893,7 +1895,7 @@ function PushCard({ S, update, toast }) {
     setBusy(false)
   }
   const test = async () => {
-    try { await sendTestPush(); toast(t('Test sent! Should pop up any second')) }
+    try { await sendTestPush(); toast(t('Test sent. Should pop up any second')) }
     catch (e) { toast(e.message || t('Test failed')) }
   }
 

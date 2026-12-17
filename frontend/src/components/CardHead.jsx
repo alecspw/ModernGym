@@ -11,7 +11,8 @@ import Icon from './Icon.jsx'
 //           subtitle         13-15px, secondary grey (optional)
 //                    [action]  at most one trailing control (×, a chevron, Log)
 //
-// `icon` is a glyph name drawn in the app's tinted square (`tint`, default the accent), or `glyph`
+// `icon` is a glyph name drawn in the secondary label colour like every row icon (`tint` is kept for
+// the destructive red only, index.css .lrow-i), or `glyph`
 // any node drawn bare (the streak's flame). `toggle` makes the icon, text and a chevron one button
 // that folds the card (Challenges). The heading is a div, not an h2: the cards are peers on a
 // scrolling page and the screen's one heading is the page title.
@@ -27,7 +28,7 @@ export default function CardHead({ icon, tint, glyph, eyebrow, title, sub, actio
   const id = useId()
   const hasEyebrow = eyebrow != null && eyebrow !== false, hasSub = sub != null && sub !== false
   const lead = glyph ? <span className="card-head-g" aria-hidden="true">{glyph}</span>
-    : icon ? <span className="lrow-i" style={tint ? { background: tint } : undefined} aria-hidden="true"><Icon name={icon} /></span>
+    : icon ? <span className="lrow-i" style={tint ? { '--tint': tint } : undefined} aria-hidden="true"><Icon name={icon} /></span>
       : null
   const text = <span className="card-head-t">
     {hasEyebrow && <span className="lbl2" id={id + 'e'}>{eyebrow}</span>}

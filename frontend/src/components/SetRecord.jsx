@@ -20,7 +20,7 @@ export function RecordMark({ kinds, assisted }) {
   const text = recordKindsText(kinds, assisted)
   if (!text) return null
   return <div className="setrec" role="status">
-    <Icon name="trophy" /><span><b>{t('Record!')}</b> {text}</span>
+    <Icon name="trophy" /><span><b>{t('Record')}</b> {text}</span>
   </div>
 }
 

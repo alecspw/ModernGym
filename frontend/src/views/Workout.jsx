@@ -480,7 +480,11 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   // The folded line: last time's heaviest-to-last set and what progression asks today.
   const foldable = !!(refSets.length || guidance)
   const open = !foldable || infoOpen
-  const summary = [refSets.length ? refLabel + ' ' + refSets[refSets.length - 1] : null, guidance ? progressionReasonText(guidance.why) : null].filter(Boolean).join(' · ')
+  // With nothing logged yet the line only said so in a full sentence on every exercise: it reads
+  // "Details" then, and the sentence waits inside, one tap away.
+  const summary = refSets.length
+    ? [refLabel + ' ' + refSets[refSets.length - 1], guidance ? progressionReasonText(guidance.why) : null].filter(Boolean).join(' · ')
+    : t('Details')
   const refAction = refBest ? t('Show last time instead') : t('Show your best set instead')
   // The button's text is the reference, which says nothing about what a tap does; its name
   // carries both, the reference first as it reads on screen, then the switch.
@@ -3320,13 +3324,14 @@ function ActiveWorkout() {
       </div>
     </>}
     <div style={{ height: 16 }} />
-    {/* Finish is a full-width primary button once every set is done; before that it is the quiet
-        "Finish workout early" line, since the header's Finish already covers the early way out. */}
+    {/* Finish is a full-width primary button once every set is done (or Save while editing). Before
+        that there is no second way out down here: the header's Finish already is the early one. */}
     {(() => {
       const exDone = A.entries.filter(e => e.sets.length && e.sets.every(s => s.done)).length
       const allDone = A.entries.length > 0 && exDone === A.entries.length
-      return <button className={allDone ? 'btn primary' : 'btn ghost dim'} onClick={() => { haptic('medium'); finishWorkout() }}>
-        {editing ? t('Save changes') : allDone ? t('Finish workout') : t('Finish workout early · {0} exercises', exDone + '/' + A.entries.length)}
+      if (!allDone && !editing) return null
+      return <button className="btn primary" onClick={() => { haptic('medium'); finishWorkout() }}>
+        {editing ? t('Save changes') : t('Finish workout')}
       </button>
     })()}
     <div className="workout-end-spacer" />

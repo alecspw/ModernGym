@@ -116,7 +116,7 @@ describe('Home party', () => {
     _setNative(buzz)
     const el = render(<Party inf={info()} />)
     const party = el.querySelector('.streak-party')
-    expect(party.textContent).toContain('12 weeks in a row. New badge!')
+    expect(party.textContent).toContain('12 weeks in a row. New badge')
     // announced from a live region around it, and still a button
     expect(party.parentElement.getAttribute('role')).toBe('status')
     expect(party.getAttribute('role')).toBeNull()

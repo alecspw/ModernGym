@@ -1,13 +1,13 @@
 /* Welcome / sign-in (views/Login.jsx, views/MobileOnboarding.jsx) and the first-run setup
-   (FirstRun/): a glass card on a plain page, one lime primary, everything else tucked away. */
+   (FirstRun/): a plain card on a plain page, one primary, everything else tucked away. The card is
+   content, so it is a surface with a hairline, not glass (HIG: no Liquid Glass in the content layer). */
 .ob{display:flex;flex-direction:column;justify-content:center;min-height:78vh;padding-top:56px;text-align:center}
 .ob-brand{margin:0 0 20px;display:flex;justify-content:center}
 .ob-card{
-  border:1px solid transparent;border-radius:28px;padding:24px var(--pad);
-  background:linear-gradient(var(--glass-tint),var(--glass-tint)) padding-box,var(--glass-rim) border-box;
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  box-shadow:var(--glass-inner),var(--glass-shadow);
+  border:1px solid var(--raised-line);border-radius:24px;padding:24px var(--pad);
+  background:var(--surface);
 }
+:root[data-theme="light"] .ob-card{border-color:rgba(0,0,0,.06);box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .ob-tag{margin:0 0 24px;font-size:var(--fs-title2);line-height:var(--lh-title);font-weight:600;letter-spacing:-.015em;color:var(--label)}
 .ob-card .btn{min-height:50px}
 .ob-card .btn+.btn{margin-top:10px}

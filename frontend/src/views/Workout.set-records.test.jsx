@@ -53,7 +53,7 @@ describe('records on the set in the workout', () => {
     const tick = container.querySelectorAll('.setrow')[1].querySelector('[role="checkbox"], input[type="checkbox"], button.ck, .ck')
     act(() => { tick.click() })
     const rec = container.querySelector('.setrec')
-    expect(rec.textContent).toContain('Record!')
+    expect(rec.textContent).toContain('Record')
     expect(rec.textContent).toContain('Heaviest yet')
     expect(rec.textContent).toContain('Best e1RM')
     expect(rec.textContent).toContain('Biggest set')

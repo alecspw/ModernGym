@@ -57,7 +57,7 @@ function confirmStart(p) {
     confirmText: t('Start programme'),
     onConfirm: () => {
       useStore.getState().update(s => { startProgramme(s, p.id) })
-      useUI.getState().toast(t('Week 1 starts now. Have fun!'))
+      useUI.getState().toast(t('Week 1 starts now. Have fun.'))
     },
   })
 }

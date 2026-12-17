@@ -238,7 +238,7 @@ export default function CoachChat() {
     confirmText: t('Undo'),
     onConfirm: () => {
       let ok = false
-      update(s => { ok = revertLast(s); if (ok) appendChat(s, { role: 'coach', kind: 'reverted', text: t('Done! Your plan is back to how it was before my last changes.') }) })
+      update(s => { ok = revertLast(s); if (ok) appendChat(s, { role: 'coach', kind: 'reverted', text: t('Done. Your plan is back to how it was before my last changes.') }) })
       toast(ok ? t('Plan restored') : t('Nothing to undo'))
     }
   })
@@ -380,10 +380,10 @@ function PlanCard({ p, S, update, toast, nav, refresh }) {
         const res = applyCreatedPlan(s, p, { schedule: schedule && canSchedule })
         n = res?.routines?.length || b.routines.length
         appendChat(s, { role: 'coach', kind: 'applied', ref: res.logId, text: res.rotation
-          ? t('Imported! {0} routines are in your plan and your rotation starts over with them. See you at the next session.', n)
+          ? t('Imported. {0} routines are in your plan and your rotation starts over with them. See you at the next session.', n)
           : schedule && canSchedule
-          ? t('Imported! {0} routines are in your plan and your week is set. See you at the next session.', n)
-          : t('Imported! {0} routines are in your plan. Your week is unchanged; schedule them whenever you like.', n) })
+          ? t('Imported. {0} routines are in your plan and your week is set. See you at the next session.', n)
+          : t('Imported. {0} routines are in your plan. Your week is unchanged; schedule them whenever you like.', n) })
       })
       resolvePending({ id: p.id, accepted: ['plan'] }).catch(() => {}).finally(refresh)
       toast(t('Your plan is live'))
@@ -793,7 +793,7 @@ function CohortSheet({ S, update, toast }) {
     </Section>
     {!d && <div className="chat-empty">{t('Loading…')}</div>}
     {d && sharing && !d.ok && <div className="chat-empty">{d.people != null
-      ? t('Not enough people are sharing yet ({0} of {1} needed). Rope in your gym mates!', d.people, d.minPeople)
+      ? t('Not enough people are sharing yet ({0} of {1} needed). Rope in your gym mates.', d.people, d.minPeople)
       : t('Not available right now.')}</div>}
     {d && sharing && d.ok && <div className="ins" style={{ padding: 0 }}>
       <div className="ins-tiles">

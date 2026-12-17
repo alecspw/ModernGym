@@ -51,9 +51,9 @@ describe('a sheet as a dialog', () => {
     expect(d.className).toBe('sheet')
     expect(d.getAttribute('aria-modal')).toBe('true')
     expect(d.getAttribute('aria-label')).toBe('Log body weight')
-    await set([{ id: 2, kind: 'center', render: () => <><h3>Workout complete!</h3><button>Nice!</button></> }])
+    await set([{ id: 2, kind: 'center', render: () => <><h3>Workout complete</h3><button>Nice</button></> }])
     expect(dialogs()[0].className).toContain('center')
-    expect(dialogs()[0].getAttribute('aria-label')).toBe('Workout complete!')
+    expect(dialogs()[0].getAttribute('aria-label')).toBe('Workout complete')
   })
 
   it('takes the focus when it opens, on the sheet itself and not on its first field', async () => {

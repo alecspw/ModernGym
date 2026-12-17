@@ -349,7 +349,7 @@ export default function CoachSetup() {
         </div>)}
       </div>}
 
-      {models && step === 2 && <div className="cs-ok" role="status"><Icon name="checkCircle" /> {tn('It works! {0} model to pick from.', 'It works! {0} models to pick from.', models.length)}</div>}
+      {models && step === 2 && <div className="cs-ok" role="status"><Icon name="checkCircle" /> {tn('It works. {0} model to pick from.', 'It works. {0} models to pick from.', models.length)}</div>}
 
       {models && <Section title={t('Model')}>
         <div style={{ padding: '8px 12px' }}>

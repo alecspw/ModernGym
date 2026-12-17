@@ -144,13 +144,24 @@ const scrollPositions = new Map()
 bindUI(useUI)   // lets the shared controls open sheets without importing the store at module scope
 
 // theme === 'system' follows the OS/browser preference instead of a fixed choice.
+// theme === 'modern' is the dark theme with its own look (theme-modern.css): flat black, outlined
+// boxes, white pill buttons and a blue accent of its own, whatever accent is picked.
 const resolveTheme = theme => theme === 'light' || theme === 'dark'
   ? theme
+  : theme === 'modern' ? 'dark'
   : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+const MODERN_ACCENT = '#1e9bf0'
+let modernCss = null
 
 function applyPrefs(theme, accent) {
   const de = document.documentElement
   de.dataset.theme = resolveTheme(theme)
+  if (theme === 'modern') {
+    // The stylesheet loads only for those who pick the look, so the startup bundle stays as it was.
+    modernCss ||= import('./theme-modern.css').catch(() => { modernCss = null })
+    de.dataset.look = 'modern'
+    accent = MODERN_ACCENT
+  } else delete de.dataset.look
   applyAccent(de, accent, de.dataset.theme)
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) meta.content = de.dataset.theme === 'light' ? '#f2f2f7' : '#000000'

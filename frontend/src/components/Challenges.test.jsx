@@ -56,7 +56,7 @@ describe('Home card', () => {
     expect(row().classList.contains('done')).toBe(true)
     expect(S().challenges[KEY].done).toEqual(['workouts'])
     const party = el.querySelector('.streak-party')
-    expect(party.textContent).toContain('Challenge done: 3 workouts this month. New badge!')
+    expect(party.textContent).toContain('Challenge done: 3 workouts this month. New badge')
     expect(party.classList.contains('still')).toBe(false)
     // the month's first badge is bronze, and the burst flies
     expect(party.querySelector('.medal-bronze')).toBeTruthy()
@@ -100,7 +100,7 @@ describe('Home card', () => {
     const el = render()
     act(() => { useStore.getState().update(s => { s.workouts.push(wo(9)) }) })
     const party = el.querySelector('.streak-party')
-    expect(party.textContent).toContain('All three done. Gold month!')
+    expect(party.textContent).toContain('All three done. Gold month')
     expect(party.classList.contains('still')).toBe(true)
     expect(party.querySelector('.sparks')).toBeNull()
     expect(el.textContent).toContain('Gold month. Take a bow.')

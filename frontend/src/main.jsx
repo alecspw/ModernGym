@@ -13,6 +13,7 @@ import './coach-base.css'
 import './index.css'
 // Settings → Look & Home → Desktop layout (Beta): every rule there waits for html.desktop-layout.
 import './desktop.css'
+import './motion.css'
 import { hideBoot, handOverFromLaunchScreen } from './lib/boot.js'
 import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
@@ -35,9 +36,13 @@ applyDisplay()
 // Desktop layout (Beta), off unless switched on on this device: before anything draws, too.
 applyLayout()
 
-// Liquid Glass refraction (index.css :root[data-refract], the #lg filter in index.html): only Chromium
-// can run an SVG filter in backdrop-filter, and only Chromium has userAgentData.
+// Liquid Glass refraction (index.css :root[data-refract], lib/liquid-glass.js): only Chromium can run
+// an SVG filter in backdrop-filter, and only Chromium has userAgentData.
 if (navigator.userAgentData) document.documentElement.dataset.refract = ''
+// The glass's lensing, moving light and minimizing tab bar: after the first paint, off the startup bundle.
+const lgStart = () => import('./lib/liquid-glass.js').then(m => m.startLiquidGlass()).catch(() => {})
+if (typeof requestIdleCallback === 'function') requestIdleCallback(lgStart, { timeout: 1500 })
+else setTimeout(lgStart, 400)
 
 // Settings → About → Network log (lib/net-log.js): from the very first request on.
 if (MOBILE) startNetLog()

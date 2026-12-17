@@ -3698,7 +3698,7 @@ export async function exportPlanFile() {
   if (MOBILE) { try { await shareExport(json, name) } catch (e) { /* dismissed */ } return }
   const blob = new Blob([json], { type: 'application/json' })
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href)
-  toast(t('Plan file saved. Send it to a friend!'))
+  toast(t('Plan file saved. Send it to a friend.'))
 }
 // One programme as a plan file (lib/plan-share.js buildProgrammeBundle): its routines, its
 // weekdays and its weeks, the same kind of file the import below reads.
@@ -3710,7 +3710,7 @@ export async function exportProgrammeFile(id) {
   if (MOBILE) { try { await shareExport(json, name) } catch (e) { /* dismissed */ } return }
   const blob = new Blob([json], { type: 'application/json' })
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href)
-  toast(t('Programme file saved. Send it to a friend!'))
+  toast(t('Programme file saved. Send it to a friend.'))
 }
 // The print step (components/PrintPlanSheet.jsx): "With pictures", then the browser's print
 // dialog (→ Save as PDF) on the web or the OS print flow via the native Print plugin in the app
@@ -3913,7 +3913,7 @@ function DayNote({ iso, close }) {
     const clean = text.trim().slice(0, NOTE_MAX)
     if (!tag && !clean && !had) { close(); return }
     write({ tag, text: clean })
-    toast(tag || clean ? t('Noted. See you next session!') : t('Note removed'))
+    toast(tag || clean ? t('Noted. See you next session.') : t('Note removed'))
   }
   const remove = () => { write(null); toast(t('Note removed')) }
   return <>
@@ -5039,8 +5039,8 @@ export const supersetSheet = (meta, onSave, opts = {}) => ui().openSheet(close =
 function WorkoutComplete({ close }) {
   return <div style={{ textAlign: 'center', padding: '8px 0' }}>
     <div style={{ fontSize: '2.75rem', display: 'flex', justifyContent: 'center', color: 'var(--acc-ink)' }}><Icon name="checkCircle" /></div>
-    <h3 style={{ margin: '8px 0' }}>{t("That's the whole workout!")}</h3>
-    <div className="muted small" style={{ marginBottom: 16 }}>{t('All exercises done. Nice work! Finish up, or add another one if you’ve got more in you.')}</div>
+    <h3 style={{ margin: '8px 0' }}>{t("That's the whole workout")}</h3>
+    <div className="muted small" style={{ marginBottom: 16 }}>{t('All exercises done. Nice work. Finish up, or add another one if you’ve got more in you.')}</div>
     <Button variant="primary" icon="flag" onClick={() => { close(); finishWorkout() }}>{t('Finish workout')}</Button>
     <div style={{ height: 8 }} />
     <Button onClick={() => { close(); useUI.getState().toast(t('Keep going: tap “+ Add exercise” below')) }}>{t('Continue workout')}</Button>
@@ -5317,7 +5317,7 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
     {/* Sticky, so the summary can be left from the top however far it has been scrolled. */}
     <div className="fin-x"><button type="button" className="iconbtn" aria-label={t('Close')} onClick={() => closeThenNav(close, '/home')}><Icon name="xmark" /></button></div>
     <div style={{ fontSize: '2.75rem', display: 'flex', justifyContent: 'center', color: 'var(--acc-ink)', position: 'relative' }}><Icon name="trophy" /></div>
-    <h3 style={{ margin: '8px 0' }}>{t('Workout complete!')}</h3>
+    <h3 style={{ margin: '8px 0' }}>{t('Workout complete')}</h3>
     <AutoEndedNote w={w} />
     <div className="tiles fin" style={{ textAlign: 'start' }}>
       <div className="tile"><div className="l">{t('Duration')}</div><div className="v v-sm">{fmtDur(w.end - w.start)}</div></div>
@@ -5340,7 +5340,7 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
     {/* Done is one tap away right under the numbers: the body map, what's next and the photo
         corner sit below it for whoever wants them, nobody has to scroll to leave (Discord). */}
     <div className="fin-actions">
-      <Button variant="primary" onClick={() => closeThenNav(close, '/home')}>{t('Nice!')}</Button>
+      <Button variant="primary" onClick={() => closeThenNav(close, '/home')}>{t('Nice')}</Button>
       {/* The workout as a picture for a Story or a chat (components/ShareCard.jsx), the same
           card History's Share as image makes. */}
       {isOn(st, 'motivation') && <Button variant="tinted" icon="share" data-fin-share onClick={() => shareWorkoutSheet(S().workouts.find(x => x.id === w.id) || w)}>{t('Share')}</Button>}

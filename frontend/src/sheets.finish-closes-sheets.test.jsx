@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Finished on the watch while the phone showed "That's the whole workout!": the summary is the
+// Finished on the watch while the phone showed "That's the whole workout": the summary is the
 // only sheet left, so closing it does not uncover a second Finish for a workout already saved.
 import { beforeEach, expect, it } from 'vitest'
 import { DEF, useStore } from './store/useStore.js'
@@ -19,7 +19,7 @@ beforeEach(() => {
 })
 
 it('a finish from the watch closes the sheets about the workout and shows only the summary', () => {
-  useUI.getState().openSheet(() => null, { kind: 'center' }) // the phone's "That's the whole workout!"
+  useUI.getState().openSheet(() => null, { kind: 'center' }) // the phone's "That's the whole workout"
   finishWorkoutNow({ end: Date.now() })
   expect(useStore.getState().S.active).toBe(null)
   expect(useUI.getState().sheets).toHaveLength(1)

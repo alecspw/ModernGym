@@ -41,7 +41,7 @@ function ChallengeParty({ party, onClose }) {
     const tm = setTimeout(onClose, PARTY_MS)
     return () => clearTimeout(tm)
   }, [party, onClose])
-  const text = party.gold ? t('All three done. Gold month!') : t('Challenge done: {0}. New badge!', party.title)
+  const text = party.gold ? t('All three done. Gold month') : t('Challenge done: {0}. New badge', party.title)
   const icon = party.gold ? <Icon name="crown" className="ch-crown" /> : <Medal tier={TIERS[Math.max(0, Math.min(2, (party.n || 1) - 1))]} />
   return <PartyBanner text={text} icon={icon} className={'ch-party' + (party.gold ? ' gold' : '')} onClose={onClose} />
 }

@@ -1,0 +1,99 @@
+/* ============================================================================
+   Theme "Modern" (Settings → Look & Home → Theme). Loaded only when picked (App.jsx applyPrefs),
+   on top of the dark theme, under :root[data-look="modern"].
+
+   The look of a clean iPhone training log: a true black page with no filled cards, content
+   in outlined boxes with a soft hairline, white pill buttons with black words for the main
+   action and graphite pills for the rest, a blue accent for the live numbers (the clock, a
+   set's number, Finish), column headings in small capitals, and round graphite icons in the
+   menus. The navigation layer stays Liquid Glass.
+   ========================================================================== */
+
+:root[data-look="modern"]{
+  --bg:#000;
+  --bg-el:#1c1c1e;
+  --surface:#000;
+  --surface-2:#1c1c1e;
+  --surface-3:#3a3a3c;
+  --surface-raised:#1c1c1e;
+  --sheet-body:#1c1c1e;
+  --m-line:#2e2e32;          /* the outline of a box */
+  --m-field:#3a3a3c;         /* the outline of a number field */
+  --m-pill:#262628;          /* the graphite pill */
+  --sep:rgba(255,255,255,.1);
+  --label-2:rgba(235,235,245,.62);
+  --r-card:18px;
+  --press-fill:#121214;
+}
+
+/* --------------------------------------------------------------- boxes -- */
+:root[data-look="modern"] .card{background:transparent;border:1px solid var(--m-line)}
+:root[data-look="modern"] .fold-h{background:transparent;border:1px solid var(--m-line)}
+:root[data-look="modern"] .fold.open:has(>.fold-b>.card:first-child) .fold-h{border-bottom:0}
+:root[data-look="modern"] .fold.open>.fold-b>.card:first-child{border-top:0}
+:root[data-look="modern"] .list{background:transparent;border:1px solid var(--m-line);border-radius:var(--r-card)}
+
+/* ------------------------------------------------------------- buttons -- */
+:root[data-look="modern"] .btn{border-radius:999px;font-weight:500;letter-spacing:-.01em}
+:root[data-look="modern"] .btn:not(.sm):not(.xs):not(.ghost):not(.plain):not(.pill){min-height:52px}
+:root[data-look="modern"] .btn.primary{background:#fff;color:#000}
+:root[data-look="modern"] .btn.primary:active{background:#d9d9de}
+:root[data-look="modern"] .btn.tinted,
+:root[data-look="modern"] .btn:not(.primary):not(.ghost):not(.plain):not(.danger){background:var(--m-pill);color:var(--label)}
+:root[data-look="modern"] .btn.sm,:root[data-look="modern"] .btn.xs{border-radius:999px}
+/* Finish in the workout header: the one blue pill. */
+:root[data-look="modern"] .btn.pill.whdr-finish{background:var(--acc);color:#fff;font-weight:600}
+/* Add exercises white, More graphite: the two pills at the end of a workout. */
+:root[data-look="modern"] .wk-end2{display:flex;flex-direction:column;gap:12px}
+:root[data-look="modern"] .wk-end2 .btn.ghost,:root[data-look="modern"] .wk-end2 .btn.plain{background:var(--m-pill);color:var(--label);min-height:52px;font-weight:500}
+
+/* ------------------------------------------------------------ workout -- */
+/* The summary box: the label over its number, the clock in blue. */
+:root[data-look="modern"] .card.wk-sum{padding:16px 12px}
+:root[data-look="modern"] .wk-sum .wk-dur,:root[data-look="modern"] .wk-sum>div{display:flex;flex-direction:column-reverse;gap:2px}
+:root[data-look="modern"] .wk-sum .wk-dur>:first-child{color:var(--acc)}
+/* The sets sit on the page, no box around them. */
+:root[data-look="modern"] .card.wk-sets{border:0;padding-inline:0;background:transparent}
+:root[data-look="modern"] .sethead{text-transform:uppercase;letter-spacing:.04em;font-size:var(--fs-footnote);font-weight:500;color:var(--label-2)}
+:root[data-look="modern"] .setrow .n,
+:root[data-look="modern"] .wk-sets .setrow:not(.eff3)>.n,:root[data-look="modern"] .wk-sets .setrow-side:not(:has(.eff3))>.n{background:transparent;color:var(--acc);font-size:var(--fs-title3);font-weight:600}
+:root[data-look="modern"] .setrow.done .n{background:transparent;color:var(--acc)}
+:root[data-look="modern"] .setrow .chk .icn{font-size:1.25rem}
+:root[data-look="modern"] .setrow .wk-prev{color:var(--label-2)}
+:root[data-look="modern"] .setrow .stp{background:transparent;border:1px solid var(--m-field);border-radius:10px}
+:root[data-look="modern"] .setrow .stp input{background:transparent}
+:root[data-look="modern"] .setrow .chk{width:52px;height:34px;border-radius:17px;background:#48484a;color:#fff;box-shadow:none}
+:root[data-look="modern"] .setrow .chk .icn{transform:none}
+:root[data-look="modern"] .setrow .chk.on{background:var(--acc);color:#fff}
+:root[data-look="modern"] .setrow.done{background:transparent}
+:root[data-look="modern"] .btn.wk-addset{background:var(--m-pill);color:var(--label);border-radius:999px}
+/* An exercise's picture: a white card with a soft edge. */
+:root[data-look="modern"] .wthumb img.thumb,:root[data-look="modern"] img.thumb{background:#fff;border-radius:12px;border:1px solid var(--m-line)}
+:root[data-look="modern"] .wk-meta-b.acc{color:var(--acc)}
+/* The exercise steps: outlined circles, the current one filled. */
+:root[data-look="modern"] .wchip{background:transparent;border:1px solid var(--m-field);color:var(--label-2)}
+:root[data-look="modern"] .wchip.cur{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* -------------------------------------------------------------- sheets -- */
+:root[data-look="modern"] .sheet{border-radius:38px 38px 0 0;padding-inline:20px}
+:root[data-look="modern"] .sheet h3{text-align:center;font-weight:600}
+/* Menu rows: a large round graphite icon, the words beside it. */
+:root[data-look="modern"] .menu-list .menu-item .lrow-i{width:52px;height:52px;border-radius:50%;background:var(--surface-3);color:#fff;font-size:1.375rem}
+:root[data-look="modern"] .menu-list .menu-item.danger .lrow-i{color:var(--red)}
+/* Choices in a sheet (set type, layout): outlined rows. */
+:root[data-look="modern"] .sheet .lp-opt,:root[data-look="modern"] .sheet .opt-row{background:transparent;border:1px solid var(--m-field);border-radius:16px}
+
+/* ------------------------------------------------------------- tab bar -- */
+/* Still Liquid Glass; the start disc follows the white main button. */
+:root[data-look="modern"] #tabbar button.start .cir{background:#fff;color:#000}
+:root[data-look="modern"] #tabbar button.start span{color:var(--label)}
+:root[data-look="modern"] #tabbar button.start.rec .cir{background:var(--acc);color:#fff}
+:root[data-look="modern"] #tabbar button.start.rec span{color:var(--acc)}
+
+/* ---------------------------------------------------------- the rest -- */
+:root[data-look="modern"] .seg{background:var(--m-pill);border-radius:999px}
+:root[data-look="modern"] .seg-sel,:root[data-look="modern"] .seg.seg-scroll>button.on{background:#48484a;border-radius:999px}
+:root[data-look="modern"] .chip{border-radius:999px}
+:root[data-look="modern"] .search .input,:root[data-look="modern"] .searchf .field{background:var(--m-pill);border-radius:999px}
+/* Inside a sheet the rows sit on the sheet itself, no box and no lines between them. */
+:root[data-look="modern"] .sheet .menu-list,:root[data-look="modern"] .sheet .list{background:transparent;border:0;--sep:transparent}

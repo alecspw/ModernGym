@@ -28,8 +28,10 @@
 .wk-exname{flex:1;min-width:0}
 .wk-exn{font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .wk-exsub{margin-top:2px;font-variant-numeric:tabular-nums}
-.wk-meta{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
-.wk-meta-b{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;padding:0;background:none;border:0;font:inherit;font-size:var(--fs-subhead);color:var(--label-2);text-align:start;cursor:pointer}
+/* Notes and the rest timer share one line (they wrap when a note is long), so the name, the line
+   and the sets read as three steps instead of five. */
+.wk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:0 0 8px}
+.wk-meta-b{display:flex;align-items:center;gap:6px;max-width:100%;min-height:36px;padding:0;background:none;border:0;font:inherit;font-size:var(--fs-subhead);color:var(--label-2);text-align:start;cursor:pointer}
 .wk-meta-b.acc{color:var(--acc-ink)}
 .wk-meta-b span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 

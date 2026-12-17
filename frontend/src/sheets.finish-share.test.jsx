@@ -44,7 +44,7 @@ describe('finish summary: Share', () => {
     const row = host.querySelector('.fin-actions')
     expect(row).toBeTruthy()
     const [done, share] = row.querySelectorAll('button')
-    expect(done.textContent).toBe('Nice!')
+    expect(done.textContent).toBe('Nice')
     expect(share.textContent).toBe('Share')
     // Nothing but the numbers and the records list between the title and the way out.
     const tiles = host.querySelector('.tiles.fin')
