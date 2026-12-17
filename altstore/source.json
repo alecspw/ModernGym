@@ -26,13 +26,7 @@
         }
       ],
       "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.associated-domains",
-          "com.apple.developer.healthkit",
-          "com.apple.developer.healthkit.access",
-          "com.apple.developer.nfc.readersession.formats",
-          "com.apple.security.application-groups"
-        ],
+        "entitlements": [],
         "privacy": {
           "NSLocalNetworkUsageDescription": "Used to reach your own ModernGym server or AI model on your home network, when you connect one.",
           "NSCameraUsageDescription": "Used to scan your gym membership QR code, to take progress photos and photos or videos of exercises you add yourself, and to film a set so you can check your form.",
