@@ -36,7 +36,7 @@ export function lastLoggedShape(S: StartState | null | undefined, id: string | n
   if (!work.length) return { time: false, side: false }
   return {
     time: work.every(s => !(s.r! > 0)) && work.some(s => s.sec! > 0),
-    side: work.every(isSideSet),
+    side: work.every(isSideSet) || (work.every(s => s.sec! > 0 && !(s.r! > 0)) && work.every(s => s.side === 'L' || s.side === 'R')),
   }
 }
 // What an exercise picked from the library starts with: `defaultConfig`, and per side for a

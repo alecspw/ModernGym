@@ -388,6 +388,10 @@ describe('pickedExerciseConfig', () => {
     const both = last([{ sec: 30, done: true, sides: { L: { sec: 30 }, R: { sec: 30 } } }])
     expect(pickedExerciseConfig(LIFT, undefined, both)).toMatchObject({ mode: 'time', side: true, sec: 45 })
   })
+  it('keeps per side for a timed hold logged as separate L and R rows (#2100)', () => {
+    const S = { workouts: [{ d: '2026-01-01', entries: [{ id: LIFT, sets: [{ sec: 25, side: 'L', done: true }, { sec: 30, side: 'R', done: true }] }] }] }
+    expect(lastLoggedShape(S, LIFT)).toEqual({ time: true, side: true })
+  })
   it('reads only the work sets, and lets a named mode win', () => {
     const S = { workouts: [{ d: '2026-01-01', entries: [{ id: LIFT, sets: [{ w: 20, r: 10, phase: 'warmup', warmup: true, done: true }, { sec: 40, done: true }] }] }] }
     expect(lastLoggedShape(S, LIFT).time).toBe(true)
