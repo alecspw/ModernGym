@@ -6,8 +6,8 @@ const row = { w: 80, r: 8, type: 'dropset', drops: [{ w: 60, r: 8 }, { w: 45, r:
 
 describe('dropChainText', () => {
   it('chains the main set and each drop', () => {
-    expect(dropChainText(row)).toBe('80×8 → 60×8 → 45×6')
-    expect(dropChainText(row, 'kg')).toBe('80 kg×8 → 60×8 → 45×6')
+    expect(dropChainText(row)).toBe('80×8 ↘ 60×8 ↘ 45×6')
+    expect(dropChainText(row, 'kg')).toBe('80 kg×8 ↘ 60×8 ↘ 45×6')
   })
   it('is the plain set without drops, reps alone at bodyweight, empty without a row', () => {
     expect(dropChainText({ w: 50, r: 5 })).toBe('50×5')

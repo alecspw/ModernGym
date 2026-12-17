@@ -88,6 +88,6 @@ describe('drop sub-rows', () => {
   it('PREVIOUS shows the whole chain of a drop set last time', () => {
     const past = [{ id: 'w1', d: '2026-10-01', start: 1, end: 2, name: 'Push', entries: [{ id: BENCH, target: { mode: 'reps' }, sets: [{ ...ABC[0], done: true }, { w: 70, r: 5, done: true }] }] }]
     mount([{ w: 80, r: 8, done: false }, { w: 80, r: 8, done: false }], past)
-    expect([...container.querySelectorAll('.setrow .wk-prev')].map(b => b.textContent)).toEqual(['80 kg×8 → 60×8 → 45×6', '70 kg × 5'])
+    expect([...container.querySelectorAll('.setrow .wk-prev')].map(b => b.textContent)).toEqual(['80 kg×8 ↘ 60×8 ↘ 45×6', '70 kg × 5'])
   })
 })

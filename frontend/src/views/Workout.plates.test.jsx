@@ -139,10 +139,10 @@ describe('plate line under set rows', () => {
     mount([entry(SQUAT, [dropped, work(145)], { w: 145 })])
     expect(lines()).toEqual([
       { text: '45 + 5 per side on a 45 lb bar', moves: null },
-      { text: '35 per side', moves: '−45 −5 +35' },
+      { text: '35 per side', moves: null },
       { text: '45 + 5 per side', moves: '−35 +45 +5' },
     ])
-    // The drop's line follows its sub-row, not the main row.
+    // The drop's line has the plate math but no strip/add chips (steppers off); it follows its sub-row, not the main row.
     const sub = container.querySelector('.subrow')
     expect((sub.closest('.swrow') || sub).nextElementSibling.classList.contains('plateline')).toBe(true)
   })
