@@ -345,7 +345,6 @@ mod core_tests {
 
     #[test]
     fn the_table_builds_without_duplicate_keys() {
-        // C1: every module is a stub, so nothing is answered yet and every route Node has is a 501
-        assert!(table().is_empty());
+        assert!(table().contains_key("GET /api/health"));
     }
 }

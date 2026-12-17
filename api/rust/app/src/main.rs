@@ -134,6 +134,10 @@ async fn run_core(cfg: env::Config) -> Result<u8, String> {
         eprintln!("mg-api: MG_TEST_COMMIT_DELAY_MS={}: every state write waits that long (a test setting)", cfg.test_commit_delay.as_millis());
     }
     let sh = core::Shared::new(cfg);
+    // server.js's boot order: secret, db (loadDb, migration, boot save), vapid.json, the audit log
+    boot_files::init(&sh.cfg.data)?;
+    db::boot(&sh).await?;
+    audit::init(&sh.cfg.data);
     let (stop_tx, stop_rx) = tokio::sync::watch::channel(false);
     let (done_tx, mut done_rx) = tokio::sync::mpsc::channel::<()>(1);
     tokio::spawn(serve_core(listener, sh, stop_rx, done_tx));
