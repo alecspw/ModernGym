@@ -48,7 +48,6 @@ import { syncMedia } from './lib/media-sync.js'
 import LineChart from './components/LineChart.jsx'
 import Stepper from './components/Stepper.jsx'
 import DateField from './components/DateField.jsx'
-import { TypedWorkout } from './components/TypedWorkoutSheet.jsx'
 import { durationSheet } from './components/DurationWheel.jsx'
 import { cleanBackups, cleanBackupConfigs, withBackups, MAX_BACKUPS, backupSlotConfig } from './lib/routine-backups.js'
 import { freeSwapConfig } from './lib/swap-plan.ts'
@@ -82,13 +81,12 @@ import { backupSuggestions } from './lib/backup-suggestions.js'
 import { refusalsFor, markUsed } from './lib/session-targets.js'
 import { isGymSplit, brandAt, withExGym, currentGymId, cleanBrand, BRAND_MAX, placesOf, onlyPlace } from './lib/gym-split.js'
 import { exerciseMuscleSnapshot, loadOfWorkouts, rankOf, MUSCLES, MUSCLE_NAME, muscleWeightsOf, muscleGroupsOf, hasExplicitMuscleMetadata, inMuscleOrder, canonicalMuscle, MUSCLE_MODEL } from './lib/muscles.ts'
-import { mergeImport, importHasWeighIn, measurementImportPlan } from './lib/import-csv.js'
 import { addWeighIn, editWeighIn, removeWeighIn, restoreWeighIn, readingsOf, readingTime, allReadings, defaultTimeFor, cleanTime, timeOf, dailyModeOf, weighInSource, readingAt, DEFAULT_TIME } from './lib/weigh-ins.js'
 // The app importers load on demand (about 100 kB off startup); the sheets below open only after this has run.
 import { warmPrint, withPrint } from './lib/report-print-lazy.js'
 let APPS, HEVY
 const loadApps = async () => { APPS = await import('./lib/import-apps.js') }
-const loadHevy = async () => { HEVY = await import('./lib/import-hevy.js') }
+const loadHevy = async () => { [HEVY, APPS] = await Promise.all([import('./lib/import-hevy.js'), import('./lib/import-apps.js')]) }
 import { aliasMatches, choiceOpts, combineNames, rememberPicks } from './lib/import-choices.js'
 import ImportChoices, { freshChoices, choicesChanged } from './components/ImportChoices.jsx'
 import { buildPlanBundle, buildProgrammeBundle, parsePlan, mergePlan } from './lib/plan-share.js'
@@ -647,10 +645,10 @@ function ImportSummary({ parsed: initial, text, close }) {
   // Our own body CSV brings measurement check-ins along (#718); a day that has one keeps its
   // values, and only one the file cannot add anything to counts as already here (#1206).
   const checkIns = isBW ? parsed.measurements || [] : []
-  const mPlan = isBW && checkIns.length ? measurementImportPlan(st, checkIns) : null
+  const mPlan = isBW && checkIns.length ? APPS.measurementImportPlan(st, checkIns) : null
   const haveM = mPlan ? [...mPlan].filter(([d, a]) => a === 'keep' && (st.measurements || []).some(x => x.d === d)).length : 0
   const have = (isBW
-    ? parsed.bodyweight.filter(b => importHasWeighIn(st, b)).length
+    ? parsed.bodyweight.filter(b => APPS.importHasWeighIn(st, b)).length
     : parsed.workouts.filter(w => st.workouts.some(x => x.d === w.d)).length) + haveM
   // Liftosaur and Liftoff bring plans as well (lib/import-apps.js); one already imported stays as it is.
   const plans = !isBW && parsed.routines?.routines?.length ? parsed.routines : null
@@ -665,7 +663,7 @@ function ImportSummary({ parsed: initial, text, close }) {
   const doImport = () => {
     let res, planRes
     update(s => {
-      res = mergeImport(s, parsed)
+      res = APPS.mergeImport(s, parsed)
       if (plans) planRes = APPS.mergeImportedRoutines(s, plans)
       if (histRoutines.length) planRes = { added: (planRes?.added || 0) + addRoutinesFromHistory(s, histRoutines) }
       rememberPicks(s, choices.picks)
@@ -866,7 +864,7 @@ function HevyImportSheet({ close }) {
     let addedW = 0, addedR = 0, addedB = 0
     update(s => {
       if (wantWorkouts && payload.workouts.workouts.length) {
-        const res = mergeImport(s, payload.workouts)
+        const res = APPS.mergeImport(s, payload.workouts)
         addedW = res.added
         parts.push(tn('{0} workout imported', '{0} workouts imported', res.added))
       }
@@ -876,7 +874,7 @@ function HevyImportSheet({ close }) {
         parts.push(tn('{0} routine imported', '{0} routines imported', res.added))
       }
       if (wantBody && payload.bodyweight.bodyweight.length) {
-        const res = mergeImport(s, payload.bodyweight)
+        const res = APPS.mergeImport(s, payload.bodyweight)
         addedB = res.added
         parts.push(tn('{0} weigh-in imported', '{0} weigh-ins imported', res.added))
       }
@@ -923,7 +921,7 @@ function HevyImportSheet({ close }) {
   const b = view.bodyweight
   const haveW = w.workouts.filter(x => st.workouts.some(y => y.d === x.d)).length
   const freshW = w.workouts.length - haveW
-  const haveB = b.bodyweight.filter(x => importHasWeighIn(st, x)).length
+  const haveB = b.bodyweight.filter(x => APPS.importHasWeighIn(st, x)).length
   const freshB = b.bodyweight.length - haveB
   // Routines are always added as new copies (same as plan import).
   const freshR = r.routines.length
@@ -4678,9 +4676,11 @@ export function logPastWorkoutSheet(initial) {
   ui().openSheet(close => <LogPastWorkout initial={from} close={close} />)
 }
 // The same sheet's "Type it out instead": one exercise per line, filed through lib/log-workout.js.
-export function typedWorkoutSheet(initial) {
+// Loaded on demand: its name matching (lib/import-csv.js) is not needed at startup.
+export async function typedWorkoutSheet(initial) {
   if (S().active) { toast(t('Finish the current workout first.')); return }
   const pickExercise = (onPick, opts) => { const picker = exercisePicker(ex => { picker.close(); onPick(ex) }, opts) }
+  const { TypedWorkout } = await import('./components/TypedWorkoutSheet.jsx')
   ui().openSheet(close => <TypedWorkout initial={initial} close={close} pickExercise={pickExercise} />)
 }
 // A backfilled session is built the way a live one is (buildCombinedEntries → buildPlannedEntry),

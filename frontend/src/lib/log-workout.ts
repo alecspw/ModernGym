@@ -14,7 +14,7 @@
 import { EXIDX, canonicalExId, betterWeight, beatsWeight, isCardio, allExercises } from './exercises.ts'
 import { ALL_EQUIPMENT } from './equipment.js'
 import { mergedInto } from './exercise-merge.js'
-import { exerciseCandidates, importId, bpFromName } from './import-csv.js'
+import { exerciseCandidates, importId, bpFromName } from './exercise-match.js'
 import { bestWeightFor, bestWeightForEntry, workoutVolume, EFFORT } from './history.ts'
 import { buildCompletedWorkout } from './finish-workout.ts'
 import { supersetLabel, supersetUnits, misplacedLabels } from './history/supersets.ts'

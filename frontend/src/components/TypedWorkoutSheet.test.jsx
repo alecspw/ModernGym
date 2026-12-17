@@ -45,10 +45,11 @@ beforeEach(() => {
 afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) }); vi.useRealTimers() })
 
 describe('typing a past workout', () => {
-  it('opens from Log a past workout, on the day picked there', () => {
+  it('opens from Log a past workout, on the day picked there', async () => {
     logPastWorkoutSheet()
     const past = mountTopSheet()
     act(() => { button(past, 'Type it out instead').click() })
+    await vi.waitFor(() => expect(useUI.getState().sheets).toHaveLength(1))
     const sheets = useUI.getState().sheets
     expect(sheets).toHaveLength(1)
     const host = mountTopSheet()
@@ -58,8 +59,8 @@ describe('typing a past workout', () => {
     expect(save(host).disabled).toBe(true)
   })
 
-  it('shows every line as it was read, and Save waits for the one it cannot read', () => {
-    typedWorkoutSheet()
+  it('shows every line as it was read, and Save waits for the one it cannot read', async () => {
+    await typedWorkoutSheet()
     const host = mountTopSheet()
     type(host, 'Bench press 60x8, 60x8, 62.5x6\nSquat 100kg\nPlank 3x60s')
     expect(rows(host).map(r => r.dataset.typedRow)).toEqual(['ok', 'reps', 'ok'])
@@ -74,8 +75,8 @@ describe('typing a past workout', () => {
     expect(save(host).disabled).toBe(false)
   })
 
-  it('Save files the workout on the day, says so and closes', () => {
-    typedWorkoutSheet({ date: '2026-11-20', time: '07:30', dur: 45 })
+  it('Save files the workout on the day, says so and closes', async () => {
+    await typedWorkoutSheet({ date: '2026-11-20', time: '07:30', dur: 45 })
     const host = mountTopSheet()
     type(host, 'Bench press 60x8, 62,5x6\nPull-ups 3x8 felt strong')
     act(() => { save(host).click() })
@@ -90,12 +91,12 @@ describe('typing a past workout', () => {
     expect(useUI.getState().sheets).toHaveLength(0)
   })
 
-  it('the same workout twice is not filed again', () => {
-    typedWorkoutSheet({ date: '2026-11-20' })
+  it('the same workout twice is not filed again', async () => {
+    await typedWorkoutSheet({ date: '2026-11-20' })
     let host = mountTopSheet()
     type(host, 'Squat 100kg 5x5')
     act(() => { save(host).click() })
-    typedWorkoutSheet({ date: '2026-11-20' })
+    await typedWorkoutSheet({ date: '2026-11-20' })
     host = mountTopSheet()
     type(host, 'Squat 100kg 5x5')
     act(() => { save(host).click() })
@@ -103,8 +104,8 @@ describe('typing a past workout', () => {
     expect(toast).toHaveBeenLastCalledWith('That workout is already in your history.')
   })
 
-  it('a day that has not finished yet is refused, as on the other sheet', () => {
-    typedWorkoutSheet({ date: '2026-11-24', time: '20:30', dur: 60 })
+  it('a day that has not finished yet is refused, as on the other sheet', async () => {
+    await typedWorkoutSheet({ date: '2026-11-24', time: '20:30', dur: 60 })
     const host = mountTopSheet()
     type(host, 'Squat 100kg 5x5')
     act(() => { save(host).click() })
@@ -133,9 +134,9 @@ describe('typing a past workout', () => {
     expect(rows(host)[0].textContent).toContain('No exercise by that name.')
   })
 
-  it('not while a workout is running', () => {
+  it('not while a workout is running', async () => {
     useStore.setState(s => ({ S: { ...s.S, active: { id: 'a', entries: [] } } }))
-    typedWorkoutSheet()
+    await typedWorkoutSheet()
     expect(useUI.getState().sheets).toHaveLength(0)
     expect(toast).toHaveBeenCalledWith('Finish the current workout first.')
   })

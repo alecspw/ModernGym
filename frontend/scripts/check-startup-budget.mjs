@@ -10,8 +10,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 
-// Ratchet: 908 kB (measured 905.3 kB after the Coach-only CSS moved to the Coach chunk; 909.8 kB before; 895.9 kB earlier).
-export const BUDGET_GZIP = 908 * 1000
+// Ratchet: 888 kB (measured 886.6 kB after exercise matching left import-csv; 906.3 kB before; 905.3 kB earlier).
+export const BUDGET_GZIP = 888 * 1000
 
 /** The startup files named in index.html, relative to dist (no leading slash). */
 export function startupFiles(html) {
