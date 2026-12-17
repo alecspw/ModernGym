@@ -3,7 +3,11 @@
 # VERIFICATION only (plan 9a). The advisory is about private-key operations, which mg-api never does:
 # there is no private RSA key in it to time.
 [advisories]
-ignore = [{ id = "RUSTSEC-2023-0071", reason = "rsa is used only to verify public-key signatures (WebAuthn RS256), never to sign or decrypt" }]
+ignore = [
+  { id = "RUSTSEC-2023-0071", reason = "rsa is used only to verify public-key signatures (WebAuthn RS256), never to sign or decrypt" },
+  { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek AVX-512 backend bug: needs nightly plus a special cfg/target-feature; we build stable with default features" },
+  { id = "RUSTSEC-2026-0387", reason = "crypto-bigint timing variability: rsa/p384/p521 only verify; p256 also signs VAPID JWTs once push is ported (N1), server-initiated and not attacker-timed. Re-check when N1 lands; no compatible patched release for rsa 0.9 / p256 0.13 yet" },
+]
 
 [licenses]
 allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "CC0-1.0", "MPL-2.0", "CDLA-Permissive-2.0"]
