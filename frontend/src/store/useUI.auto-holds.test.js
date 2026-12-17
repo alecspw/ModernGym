@@ -424,6 +424,33 @@ describe('timed holds that run themselves', () => {
     expect(useUI.getState().countIn).toBeNull()
   })
 
+  describe('overtime and pausing (#2094)', () => {
+    const toHold = () => {
+      start([hold(30, { done: true }), hold(30), hold(30)], { timedSetOvertime: true })
+      useUI.getState().startRest(REST, 0)
+      vi.advanceTimersByTime((REST + 3) * 1000)
+    }
+    it('keeps the overtime held through a pause: 50 s in, paused 6 s, Done logs 50', () => {
+      toHold()
+      vi.advanceTimersByTime(50_000)
+      useUI.getState().pauseAuto()
+      expect(useUI.getState().work).toMatchObject({ paused: true, left: -20 })
+      vi.advanceTimersByTime(6000)
+      useUI.getState().finishWorkEarly()
+      expect(sets()[1]).toMatchObject({ done: true, sec: 50 })
+    })
+    it('resumes from the overtime it held: 10 s later Done logs 60', () => {
+      toHold()
+      vi.advanceTimersByTime(50_000)
+      useUI.getState().pauseAuto()
+      vi.advanceTimersByTime(60_000)
+      useUI.getState().resumeAuto()
+      vi.advanceTimersByTime(10_000)
+      useUI.getState().finishWorkEarly()
+      expect(sets()[1]).toMatchObject({ done: true, sec: 60 })
+    })
+  })
+
   // The guard that 4d6727458 added (`countIn ? null : autoPeek`) is gone: a set ticked by hand during
   // the count-in stops it, and the rest it starts still names the hold that counts in after it (#2104).
   it('names the hold on the rest started by a tick during the count-in, and the chain still runs', () => {

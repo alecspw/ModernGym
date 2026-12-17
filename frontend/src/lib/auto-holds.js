@@ -125,7 +125,8 @@ export function phaseLeft (ph, now = Date.now()) {
  * Pause does not count, so the hold logs what was actually held and the rest is as long as planned.
  */
 export function resumedEnd (ph, now = Date.now()) {
-  return now + Math.max(0, Math.round(ph && ph.left || 0)) * 1000
+  const left = Math.round(ph && ph.left || 0)
+  return now + (ph && ph.overtime ? left : Math.max(0, left)) * 1000
 }
 
 /**
