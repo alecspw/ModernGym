@@ -29,8 +29,8 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 - Drop sets keep their own weights.
 - Rest presets for quick timer choices.
 - Warm-up rows can use a fixed weight, not only a percentage.
-- Set up your exercise defaults once in your profile: weight units, plate loading and more (#1982).
-- Start your history from a date, and ignore anything older (#1385).
+- Exercise defaults in Settings: how dumbbell and kettlebell weights are read (as entered, each or total) and how plates load, for every exercise without its own choice (#1982).
+- Start your history from a date: older workouts stay saved and in backups, but leave History and stop counting toward records (#1385).
 - Search your routines.
 
 **Import and sync**
