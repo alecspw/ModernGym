@@ -273,6 +273,63 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
+  # The Rust front door (api/rust/app): its own tests, licences, and the whole api suite run
+  # through it. Does not build the images job's way: the Dockerfile is only built, never pushed.
+  api-rs:
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo/bin/cargo-deny
+            ~/.cargo/bin/rust-anything
+            api/rust/app/target
+          key: api-rs-${{ runner.os }}-${{ hashFiles('api/rust/app/Cargo.lock') }}
+          restore-keys: api-rs-${{ runner.os }}-
+      - name: Tools (cargo-deny, rust-anything)
+        run: |
+          command -v cargo-deny >/dev/null || cargo install --locked cargo-deny
+          command -v rust-anything >/dev/null || cargo install --locked rust-anything
+      # No `cargo fmt --check`: the tree is not rustfmt-formatted.
+      - name: cargo test
+        working-directory: api/rust/app
+        run: cargo test --release
+      - name: cargo deny
+        working-directory: api/rust/app
+        run: cargo deny check
+      - name: Build mg-api
+        working-directory: api/rust/app
+        run: cargo build --release
+      - run: npm ci --omit=optional --no-audit --no-fund
+        working-directory: api
+      - name: API suite through mg-api
+        working-directory: api
+        env:
+          API_SERVER_CMD: '["${{ github.workspace }}/api/rust/app/target/release/mg-api"]'
+        run: node --test --test-reporter=spec test/*.test.js
+      - name: Replay recording against mg-api
+        working-directory: api
+        run: sh rust/tools/replay.sh --build "$PWD/rust/app/target/release/mg-api"
+      - name: Build the image (not pushed)
+        run: |
+          start=$(date +%s)
+          docker build -f api/rust/Dockerfile api -t api-rs:ci
+          echo "built in $(( $(date +%s) - start ))s"
+          docker image ls api-rs:ci --format 'size: {{.Size}}'
+
   mcp:
     needs: changes
     if: needs.changes.outputs.mcp == 'true'
@@ -602,7 +659,7 @@ jobs:
   # The single required check. Green when every job that ran passed and the others were
   # skipped because nothing they check changed.
   tests-ok:
-    needs: [changes, frontend, api, mcp, catalogue, routines, images, android]
+    needs: [changes, frontend, api, api-rs, mcp, catalogue, routines, images, android]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2

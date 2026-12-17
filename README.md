@@ -120,6 +120,16 @@ Open <http://localhost:8080>, tap **Create profile**, and you're in. Building lo
 
 The prebuilt images in `docker-compose.yml` are published by upstream openGym, not by this fork, so build from source to get the ModernGym changes.
 
+## Optional: Rust front door (preview)
+
+`api/rust/Dockerfile` builds an api image whose entrypoint is `mg-api`, a small Rust server that starts `node server.js` on loopback and sits in front of it. Today it answers two read-only routes itself, proxies everything else to Node unchanged, and writes nothing, so your data stays exactly as Node keeps it. To try it:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.rs.yml up -d --build
+```
+
+To switch back, run `docker compose up -d --build` without the second file. Nothing in `data/` changes either way.
+
 ## Running on iPhone
 
 - **As a web app (PWA):** open your server in Safari, tap Share, then Add to Home Screen. This needs no Apple developer account.

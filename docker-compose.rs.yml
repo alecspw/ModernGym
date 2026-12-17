@@ -1,0 +1,10 @@
+# Optional: swap the api for the Rust front door (preview). Use it as an override:
+#   docker compose -f docker-compose.yml -f docker-compose.rs.yml up -d --build
+# Back to Node: drop the second -f and run `up -d --build` again. Same data, same env.
+services:
+  api:
+    image: ghcr.io/alecspw/moderngym-api-rs:latest
+    build:
+      context: ./api
+      dockerfile: rust/Dockerfile
+      target: !reset null
