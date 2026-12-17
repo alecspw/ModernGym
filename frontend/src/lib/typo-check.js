@@ -32,7 +32,8 @@ export function lastRowFor(lastSets, sets, i, side) {
   const n = sets.slice(0, i).filter(x => isWarmupRow(x) === warm).length
   const prev = lastSets.filter(x => isWarmupRow(x) === warm)[n]
   if (!prev || !!side !== isSideSet(prev)) return null
-  return side ? prev.sides?.[side] || null : prev
+  const row = side ? prev.sides?.[side] || null : prev
+  return row?.done ? row : null
 }
 
 /**

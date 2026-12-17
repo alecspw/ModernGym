@@ -16,13 +16,13 @@ describe('typo check', () => {
   })
 
   it('pairs a set with the same work set or warm-up last time', () => {
-    const last = [{ w: 20, r: 10, warmup: true, phase: 'warmup' }, { w: 60, r: 8 }, { w: 60, r: 7 }]
+    const last = [{ w: 20, r: 10, warmup: true, phase: 'warmup', done: true }, { w: 60, r: 8, done: true }, { w: 60, r: 7, done: true }]
     const now = [{ w: 20, r: 10, warmup: true, phase: 'warmup' }, { w: 60, r: 8 }, { w: 6, r: 7 }, { w: 60, r: 6 }]
-    expect(lastRowFor(last, now, 2, null)).toEqual({ w: 60, r: 7 })
+    expect(lastRowFor(last, now, 2, null)).toEqual({ w: 60, r: 7, done: true })
     expect(lastRowFor(last, now, 0, null)).toMatchObject({ w: 20 })
     expect(lastRowFor(last, now, 3, null)).toBeNull()
     expect(lastRowFor(last, now, 1, 'L')).toBeNull()
-    const sides = [makeSideSet({ w: 20, r: 20 })]
+    const sides = [{ ...makeSideSet({ w: 20, r: 20 }), sides: { L: { w: 20, r: 10, done: true }, R: { w: 20, r: 10, done: true } } }]
     expect(lastRowFor(sides, sides, 0, 'R')).toMatchObject({ w: 20, r: 10 })
   })
 
@@ -53,9 +53,13 @@ describe('typo check', () => {
   })
 })
 
-describe('typo check, unchecked rows (#2101)', () => {
+describe('typo check, unchecked rows (#2101, #2102)', () => {
   it('ignores unchecked rows in the best', () => {
     const ws = [W('a', [{ w: 40, r: 7, done: true }, { w: 40, r: 12, done: false }])]
     expect(bestsFor(ws, 'a').r).toBe(7)
+  })
+  it('lastRowFor gives nothing for a row that was not done', () => {
+    expect(lastRowFor([{ w: 40, r: 8, done: false }], [{ w: 40, r: 3 }], 0, null)).toBe(null)
+    expect(lastRowFor([{ w: 40, r: 8, done: true }], [{ w: 40, r: 3 }], 0, null)).toEqual({ w: 40, r: 8, done: true })
   })
 })

@@ -7,6 +7,8 @@ export interface LastEntry {
   d: ISODate
   /** The done work sets only. */
   sets: SetRow[]
+  /** Every work row in order, done or not; only set when some were not done. */
+  work?: SetRow[]
   /** What the session prescribed; null for workouts older than targets. */
   target: Record<string, unknown> | null
   /** The routine it was planned by, when it was. */

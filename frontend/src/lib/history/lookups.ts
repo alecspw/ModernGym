@@ -123,7 +123,7 @@ function lastEntryIn(S: HistoryState, exId: string, rid: string | null | undefin
           k += pair ? 2 : 1
         }
       }
-      return { d: w.d, sets: done, target: en.target || null, ...(slot ? { rid: slot } : {}), ...(en.planned ? { planned: en.planned } : {}), ...(warmups.length ? { warmups } : {}), ...(sideTimeSets ? { sideTimeSets } : {}) }
+      return { d: w.d, sets: done, target: en.target || null, ...(slot ? { rid: slot } : {}), ...(en.planned ? { planned: en.planned } : {}), ...(done.length !== work.length ? { work } : {}), ...(warmups.length ? { warmups } : {}), ...(sideTimeSets ? { sideTimeSets } : {}) }
     }
   }
   return null

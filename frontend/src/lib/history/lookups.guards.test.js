@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { bestWeightFor, pinnedNoteFor } from '../history.ts'
+import { bestWeightFor, pinnedNoteFor, lastEntryFor } from '../history.ts'
 
 describe('history lookups on a ragged history', () => {
   it('bestWeightFor skips a workout without entries and an empty entry', () => {
@@ -38,5 +38,14 @@ describe('bestWeightFor cache stays right when the same array is edited in place
     expect(bestWeightFor(S, 'a')).toBe(50)
     S.workouts.sort(() => 0)
     expect(bestWeightFor(S, 'a')).toBe(50)
+  })
+})
+
+describe('lastEntryFor work rows (#2102)', () => {
+  it('returns every work row only when some were not done', () => {
+    const rows = [{ w: 40, r: 8, done: false }, { w: 40, r: 12, done: true }]
+    const mk = sets => ({ workouts: [{ id: 'a', d: '2026-01-01', entries: [{ id: '0025', sets }] }] })
+    expect(lastEntryFor(mk(rows), '0025').work).toEqual(rows)
+    expect(lastEntryFor(mk([rows[1]]), '0025').work).toBeUndefined()
   })
 })
