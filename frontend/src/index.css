@@ -3475,7 +3475,7 @@ button.cal-wk:active{background:var(--press-fill)}
   background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--acc-line);
 }
 .workout-swipe-surface{touch-action:pan-y}
-.workout-swipe-stack{position:relative;isolation:isolate;overflow:hidden}
+.workout-swipe-stack{position:relative;isolation:isolate;overflow:hidden;overflow:clip}/* clip, not hidden: hidden is still scrollable, and scrollIntoView on a set row nudged the stack 6 px sideways (the swipe labels sit outside it) */
 .workout-swipe-stack>.workout-swipe-card,.workout-swipe-stack>.workout-swipe-preview{min-width:0}
 .workout-swipe-card{position:relative;z-index:2;background:var(--bg)}
 .workout-swipe-preview{position:absolute;z-index:1;top:0;inset-inline-start:0;width:100%;pointer-events:none;background:var(--bg)}
