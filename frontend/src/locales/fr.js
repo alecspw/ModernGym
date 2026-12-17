@@ -6484,4 +6484,7 @@ export default {
   "{0} records": "{0} records",
   "+{0} rep": "+{0} répétition",
   "+{0} reps": "+{0} répétitions",
+  "Group by body part": "Grouper par partie du corps",
+  "Show as one list": "Afficher en une seule liste",
+  "Cardio and other": "Cardio et autres",
 }

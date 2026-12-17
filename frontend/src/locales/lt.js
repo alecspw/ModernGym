@@ -6480,4 +6480,7 @@ export default {
   "{0} records": { one: "{0} rekordas", few: "{0} rekordai", many: "{0} rekordo", other: "{0} rekordų" },
   "+{0} rep": "+{0} pakartojimas",
   "+{0} reps": { one: "+{0} pakartojimas", few: "+{0} pakartojimai", many: "+{0} pakartojimo", other: "+{0} pakartojimų" },
+  "Group by body part": "Group by body part",
+  "Show as one list": "Show as one list",
+  "Cardio and other": "Cardio and other",
 }

@@ -6539,4 +6539,7 @@ export default {
   "{0} records": "{0} records",
   "+{0} rep": "+{0} rep",
   "+{0} reps": "+{0} reps",
+  "Group by body part": "Group by body part",
+  "Show as one list": "Show as one list",
+  "Cardio and other": "Cardio and other",
 }

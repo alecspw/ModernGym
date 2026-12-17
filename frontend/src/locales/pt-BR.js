@@ -4721,6 +4721,9 @@ export const PT_BR_OVERRIDES = {
   "{0} records": "{0} recordes",
   "+{0} rep": "+{0} repetição",
   "+{0} reps": "+{0} repetições",
+  "Group by body part": "Agrupar por parte do corpo",
+  "Show as one list": "Mostrar como uma lista só",
+  "Cardio and other": "Cardio e outros",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }
