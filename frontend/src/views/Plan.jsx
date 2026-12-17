@@ -38,6 +38,8 @@ import { groupRoutines, folderOpen, setFolderOpen } from '../lib/routine-folders
 import { isFavRoutine } from '../lib/routine-favs.js'
 import { routineFromWorkoutSheet } from '../components/RoutineFromWorkout.jsx'
 import { deleteRoutineWithUndo } from '../lib/routine-undo.js'
+import { previewRoutine } from '../lib/context-preview.js'
+import { rightClick } from '../lib/right-click.js'
 import { routineSources } from '../lib/session-routines.js'
 
 // Plan has two views (v1.3.11): Schedule (how you train, and when) and Routines (what you
@@ -430,14 +432,14 @@ function Schedule({ S, update, nav, mode }) {
  * (lib/use-list-reorder.js), the way every list in the app moves. A move puts the routine where
  * the one it was dropped on sits in S.routines, so the routines of other folders keep their place.
  */
-function HeldRoutines({ list, className, data, update, locked, children }) {
+function HeldRoutines({ list, className, data, update, locked, onStill, children }) {
   const ids = list.map(r => r.id)
   const r = useListReorder(list.length, (from, to) => update(s => {
     const a = s.routines.findIndex(x => x.id === ids[from]), b = s.routines.findIndex(x => x.id === ids[to])
     if (a < 0 || b < 0 || a === b) return
     const [m] = s.routines.splice(a, 1)
     s.routines.splice(b, 0, m)
-  }))
+  }), i => onStill?.(list[i]))
   // locked (a search is on): a filtered subset must never write a partial order into S.routines.
   if (locked) return <div className={className} {...data}>{list.map(x => <div key={x.id}>{children(x, true)}</div>)}</div>
   return <div className={className} ref={r.listRef} {...data}>{list.map((x, i) =>
@@ -496,6 +498,10 @@ function Routines({ S, update, nav }) {
       update(s => { if (s.routines.some(x => x.id === copy.id)) deleteRoutine(s, copy.id) })
     } })
   }
+  // A hold let go without moving (or a right-click): the routine's preview, its actions under it
+  // (lib/context-preview.js). Start, Edit, Share and Delete are also on its page, Duplicate on
+  // the swipe, so the keyboard and a screen reader lose nothing.
+  const peek = r => previewRoutine(r, { edit: () => nav('/plan/r/' + r.id), duplicate: () => duplicate(r), remove: () => remove(r) })
   // The weekdays a routine is on, short, in the order the week runs.
   const order = weekOrder(weekStartOf(S))
   // None for a routine in the running loop: the loop says when it is trained (#1913).
@@ -534,9 +540,10 @@ function Routines({ S, update, nav }) {
           ...groupRoutines(routines.filter(r => !isFavRoutine(r)))].map(g => {
           if (!g.routines.length) return null
           const open = !g.folder || searching || (openFolders[g.folder.toLowerCase()] ?? folderOpen(g.folder))
-          const list = open && <HeldRoutines locked={searching} key={'l' + (g.fav ? '*' : g.folder)} list={g.routines} update={update} className="list routine-list plan-routines"
+          const list = open && <HeldRoutines locked={searching} onStill={peek} key={'l' + (g.fav ? '*' : g.folder)} list={g.routines} update={update} className="list routine-list plan-routines"
             data={{ 'data-folder': g.folder || undefined, 'data-favs': g.fav || undefined }}>{(r, canSwipe) => {
-          const row = <div className="item plan-routine" {...tappable(() => nav('/plan/r/' + r.id))}>
+          const row = <div className="item plan-routine" {...tappable(() => nav('/plan/r/' + r.id))}
+            {...rightClick(() => peek(r))}>
             <span className="lrow-i"><Icon name={glyphOf(r.emoji)} /></span>
             <div className="grow"><div className="tt">{isFavRoutine(r) && <Icon name="starFill" className="fav-star" />}{r.name}</div><div className="ss">{sub(r)}</div></div>
             <MiniBodyMap routines={[r]} body={S.body} />

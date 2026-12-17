@@ -39,6 +39,8 @@ import { viewTarget, exUnitOf } from '../lib/ex-unit.js'
 import { planLineTarget } from '../lib/session-start.js'
 import { HOLD_MS, SLOP, FLIP_MS, SLIDE_MS, EASE } from '../lib/use-list-reorder.js'
 import { haptic } from '../lib/haptics.js'
+import { previewExercise } from '../lib/context-preview.js'
+import { rightClick } from '../lib/right-click.js'
 import { scrollHostFor, autoScrollStep } from '../lib/drag-scroll.js'
 
 // The same hold and slop as every other list (lib/use-list-reorder.js): one feel app-wide.
@@ -80,7 +82,7 @@ function unitGeometry(list, exercises) {
   return geometry.every(Boolean) ? geometry : null
 }
 
-function useRoutineReorder(routineIdentity, exercises, onDrop) {
+function useRoutineReorder(routineIdentity, exercises, onDrop, onStill) {
   const listRef = useRef(null)
   const gestureRef = useRef(null)
   const exercisesRef = useRef(exercises)
@@ -96,6 +98,8 @@ function useRoutineReorder(routineIdentity, exercises, onDrop) {
   exercisesRef.current = exercises
   routineIdentityRef.current = routineIdentity
   onDropRef.current = onDrop
+  const onStillRef = useRef(onStill)
+  onStillRef.current = onStill
   const hasRows = exercises.length > 0
 
   useEffect(() => () => {
@@ -167,6 +171,9 @@ function useRoutineReorder(routineIdentity, exercises, onDrop) {
       const geometry = unitGeometry(list, exercisesRef.current)
       if (commit && inside && geometry && matchesSnapshot(gesture) && gesture.targetSlot !== gesture.sourcePosition) {
         onDropRef.current(gesture.sourceIndex, gesture.targetSlot)
+      } else if (commit && Math.hypot(x - gesture.startX, y - gesture.startY) <= ROUTINE_DRAG_SLOP) {
+        // Held and let go where it was: the exercise's preview (lib/context-preview.js).
+        onStillRef.current?.(gesture.sourceIndex)
       }
     }
     const updateDrag = (gesture, x, y, schedule = true) => {
@@ -408,7 +415,7 @@ export default function RoutineEdit() {
   const edit = fn => update(s => { fn(s.routines.find(x => x.id === id).ex) })
   const reorder = useRoutineReorder(r, r?.ex || [], (sourceIndex, targetSlot) => {
     edit(exercises => { reorderRoutineUnit(exercises, sourceIndex, targetSlot) })
-  })
+  }, i => { const slot = r?.ex[i]; if (slot) previewExercise(exOr(slot.id)) })
   // Each exercise's line shows the weight you are working at now, the one Start would open at,
   // not the one the slot was created with (lib/session-start.js planLineTarget). Built once per
   // change of the profile, not on every frame of a drag; and again on a new day, since a coach's
@@ -628,7 +635,7 @@ export default function RoutineEdit() {
       // neither opens the sheet nor fills the row. The long press treats it as the row
       // (data-row-open, useRoutineReorder).
       const openEx = () => exConfigSheet(ex, e, cfg => edit(x => { x[i] = { ...mergeSlotEdit(x[i], cfg), id: x[i].id }; cleanupSg(x) }), removeHere, r, null, () => replace(i), undefined, { backups: true })
-      const item = <div className={'item tap-host' + (inSS.has(i) ? ' in-ss' : '')}>
+      const item = <div className={'item tap-host' + (inSS.has(i) ? ' in-ss' : '')} {...rightClick(() => previewExercise(ex))}>
           {/* Shown on pointer devices only (index.css .routine-grip); the Move buttons and the
               long press stay the way in for a keyboard and a finger. */}
           <span className="routine-grip" data-drag-handle aria-hidden="true" title={t('Reorder exercises')}><Icon name="grip" /></span>

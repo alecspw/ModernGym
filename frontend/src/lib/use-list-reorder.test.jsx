@@ -8,13 +8,13 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
 // Rows of every height, the live workout's case: a superset card is three times an exercise's.
 let HEIGHTS = [60, 200, 60]
-let host, root, moves
+let host, root, moves, stills = []
 function List() {
-  const r = useListReorder(HEIGHTS.length, (from, to) => moves.push([from, to]))
+  const r = useListReorder(HEIGHTS.length, (from, to) => moves.push([from, to]), i => stills.push(i))
   return <div ref={r.listRef}>{HEIGHTS.map((h, i) => <div key={i} data-reorder-row data-reorder-key={'k' + i} style={r.rowStyle(i)} {...r.press(i)}>row {i}</div>)}</div>
 }
 function mount() {
-  moves = []
+  moves = []; stills = []
   host = document.createElement('div'); document.body.appendChild(host)
   root = createRoot(host)
   act(() => root.render(<List />))
@@ -63,5 +63,28 @@ describe('useListReorder with rows of every height', () => {
     at(rows[1], 'pointermove', 170 - 150)
     at(rows[1], 'pointerup', 170 - 150)
     expect(moves).toEqual([[1, 0]])
+  })
+})
+
+describe('useListReorder, a hold let go in place', () => {
+  it('reports the row for the long-press preview and moves nothing', () => {
+    vi.useFakeTimers()
+    HEIGHTS = [60, 60, 60]
+    const rows = mount()
+    at(rows[1], 'pointerdown', 100)
+    act(() => vi.advanceTimersByTime(HOLD_MS + 10))
+    at(rows[1], 'pointerup', 102)
+    expect(moves).toEqual([])
+    expect(stills).toEqual([1])
+  })
+  it('a drag back to where it started is not a preview', () => {
+    vi.useFakeTimers()
+    HEIGHTS = [60, 60, 60]
+    const rows = mount()
+    at(rows[1], 'pointerdown', 100)
+    act(() => vi.advanceTimersByTime(HOLD_MS + 10))
+    at(rows[1], 'pointermove', 125)
+    at(rows[1], 'pointerup', 125)
+    expect(stills).toEqual([])
   })
 })
