@@ -1,0 +1,97 @@
+# A debug-signed sideload APK of a ModernGym tag, kept as a workflow artifact. Manual only.
+# No keystore and no secrets: Gradle signs with the runner's standard Android debug key.
+# Only the repository's 180 px exercise media may be in it (NOTICE.md); the last step enforces it.
+name: Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag, branch or SHA to build
+        default: moderngym-v1.1.0
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        with:
+          cache-read-only: true
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: frontend
+      # Sideload channel = the APK: updater points at alecspw/ModernGym (lib/update.js default),
+      # no APP_MEDIA_DIR so stage-media.mjs copies only catalogue/media (180 px).
+      - name: Phone bundle
+        run: npm run build:mobile
+        working-directory: frontend
+        env:
+          VITE_APK_VARIANT: standard
+      - run: npx cap sync android
+        working-directory: frontend
+      - name: Build debug APK
+        run: ./gradlew --no-daemon assembleSideloadDebug
+        working-directory: frontend/android
+      - name: Name the APK
+        id: apk
+        working-directory: frontend/android
+        run: |
+          v=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle | head -1)
+          c=$(sed -n 's/.*versionCode \([0-9]*\).*/\1/p' app/build.gradle | head -1)
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app/build/outputs/apk/sideload/debug/*.apk "$RUNNER_TEMP/out/ModernGym-$v-debug.apk"
+          echo "file=$RUNNER_TEMP/out/ModernGym-$v-debug.apk" >> "$GITHUB_OUTPUT"
+          echo "ModernGym $v (versionCode $c): $(du -h "$RUNNER_TEMP/out/ModernGym-$v-debug.apk" | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+      # Reads the pixel size of every picture (WebP header) and clip (MP4 tkhd) in the APK.
+      - name: No exercise media wider than 180 px
+        env:
+          APK: ${{ steps.apk.outputs.file }}
+        run: |
+          python3 - <<'PY'
+          import os, re, struct, sys, zipfile
+          def webp(b):
+              t = b[12:16]
+              if t == b'VP8X': return 1 + int.from_bytes(b[24:27], 'little')
+              if t == b'VP8L': return 1 + (struct.unpack('<I', b[21:25])[0] & 0x3FFF)
+              if t == b'VP8 ': return struct.unpack('<H', b[26:28])[0] & 0x3FFF
+          def mp4(b):
+              w = 0
+              for m in re.finditer(b'tkhd', b):
+                  o = m.end() + (88 if b[m.end()] == 1 else 76)
+                  w = max(w, struct.unpack('>I', b[o:o + 4])[0] >> 16)
+              return w
+          n = bad = 0
+          for i in zipfile.ZipFile(os.environ['APK']).infolist():
+              if 'exercise-media/' not in i.filename: continue
+              b = zipfile.ZipFile(os.environ['APK']).read(i)
+              if i.filename.endswith('.webp'): w = webp(b)
+              elif i.filename.endswith('.mp4'): w = mp4(b)
+              else: continue
+              n += 1
+              if not w or w > 180:
+                  bad += 1; print('FAIL', i.filename, w)
+          print(f'{n} media files checked, {bad} wider than 180 px (or unreadable)')
+          sys.exit(1 if bad or n == 0 else 0)
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: ModernGym-apk
+          path: ${{ steps.apk.outputs.file }}
+          retention-days: 14
+          if-no-files-found: error
