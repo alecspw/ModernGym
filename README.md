@@ -141,7 +141,7 @@ To switch back, run `docker compose up -d --build` without the second file. Noth
 
 ## Install on iPhone (from Windows)
 
-No Mac needed. Open the repo's Actions tab, then iOS, then the latest run, and download the `ModernGym-ipa` artifact. It holds `ModernGym-full.ipa` (app, Apple Watch app and widgets) and `ModernGym-phone-only.ipa` (the app alone). Try the full one first, and follow [docs/INSTALL-IPHONE.md](docs/INSTALL-IPHONE.md) to install it with AltStore Classic. In AltStore you can also add the source `https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/altstore/source.json` and install from there.
+No Mac needed. Download `ModernGym-phone-only.ipa` from the [latest release](https://github.com/alecspw/ModernGym/releases/latest) and follow the step-by-step guide in [docs/INSTALL-IPHONE.md](docs/INSTALL-IPHONE.md). Sideloadly is the recommended way (tested on Windows 11); AltStore Classic also works, with the source `https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/altstore/source.json`.
 
 ## Development
 

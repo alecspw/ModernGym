@@ -1,54 +1,83 @@
-# Install ModernGym on an iPhone from Windows (AltStore Classic)
+# Install ModernGym on an iPhone from Windows
 
-ModernGym is not on the App Store. AltStore Classic signs it on your PC with your own Apple ID and
-puts it on the phone. No Mac needed. Not tested on a real device by the authors: treat the Apple-side
-limits below as "as far as we know".
+ModernGym is not on the App Store or TestFlight (the exercise media licence does not allow it, see
+NOTICE.md). You sign the app on your PC with your own Apple ID and put it on the phone. No Mac needed.
 
-**Not possible in the EU, Japan or Brazil via AltStore PAL.** PAL only carries notarized apps, which
-needs a paid Apple developer account. Use AltStore Classic (below); it works in those countries too.
+**Recommended: Sideloadly** (Part A). It was tested end to end on Windows 11 Home.
+**Alternative: AltStore Classic** (Part B).
 
-## 1. One-time setup on Windows
+## Which file to download
 
-1. Install **iTunes** (the Microsoft Store version is fine; iCloud is no longer required).
-2. Download **AltServer** from altstore.io. Unzip `AltInstaller.zip`, run `Setup.exe`, then start
-   AltServer as administrator and allow it on private networks. It lives in the system tray.
-3. Connect the iPhone by USB, unlock it, tap **Trust**. In iTunes sign in, select the phone and tick
-   *Sync with this iPhone over Wi-Fi*.
-4. Tray icon > **Install AltStore** > your iPhone > sign in with your Apple ID (a throwaway one is fine).
-5. On the phone: **Settings > General > VPN & Device Management** > trust your Apple ID.
-   On iOS 16+ also enable **Settings > Privacy & Security > Developer Mode** and restart.
+Go to https://github.com/alecspw/ModernGym/releases/latest and download:
 
-## 2. Install ModernGym
+- `ModernGym-phone-only.ipa`: **use this one with a free Apple ID.**
+- `ModernGym-full.ipa`: also has the Apple Watch app and extensions. It can hit Apple's app-ID limits
+  or crash AltStore on a free account.
 
-1. In AltStore open **Sources** > **+** and add:
+## Part A. Sideloadly (recommended)
+
+### A1. Install Apple's website versions of iTunes and iCloud
+
+Sideloadly needs the versions from Apple's website, not the Microsoft Store ones.
+
+1. Open **Settings > Apps > Installed apps**. Uninstall iTunes and iCloud if they came from the Store.
+2. Apple's support page now only links the Store iCloud, so download iCloud 7.21 directly:
+   https://secure-appldnld.apple.com/windows/061-91601-20200323-974a39d0-41fc-4761-b571-318b7d9205ed/iCloudSetup.exe
+3. Run it. If it installs, skip to step 7.
+4. If it says **"Your computer is missing Media features"** or **"Media Feature Pack"**, this happens
+   even on normal Windows 11 Home, where that pack does not exist. Install 7-Zip, then right-click
+   `iCloudSetup.exe` > **7-Zip > Extract to "iCloudSetup\"**.
+5. Install these from the extracted folder, in this order (double-click each):
+   1. `AppleApplicationSupport.msi`
+   2. `AppleApplicationSupport64.msi`
+   3. `Bonjour64.msi`
+6. Open **Command Prompt as administrator** and run (use your real path):
+   ```
+   msiexec /i "C:\Users\YOU\Downloads\iCloudSetup\iCloud64.msi" IGNORE_MEDIAFEATUREPACK=1
+   ```
+   If it complains about the Store app, add `IGNORE_STORE_APP=1` to the end.
+   Skip `iCloud.msi`, `Bonjour.msi`, `AppleSoftwareUpdate.msi` and `SetupAdmin.exe`.
+7. Check that **Apple Mobile Device Support** is installed (Installed apps list). If not, download
+   https://www.apple.com/itunes/download/win64, extract `iTunes64Setup.exe` with 7-Zip, and run only
+   `AppleMobileDeviceSupport64.msi` (plus `AppleApplicationSupport64.msi` if it is missing).
+8. Restart the PC.
+
+### A2. Install the app
+
+1. Download and install Sideloadly from https://sideloadly.io.
+2. Plug in the iPhone, unlock it, tap **Trust**.
+3. Drag the `.ipa` into Sideloadly, enter your Apple ID, click **Start**. Enter the password if asked.
+4. On the iPhone: **Settings > General > VPN & Device Management**, tap your Apple ID under
+   *Developer App*, tap **Trust**. This needs internet, and a wrong date or time breaks it.
+5. On iOS 16 and later: **Settings > Privacy & Security > Developer Mode**, turn it on, restart, then
+   tap **Turn On**. If Developer Mode is missing, it appears after a sideloaded app is installed.
+6. Open ModernGym.
+
+## Part B. AltStore Classic (alternative)
+
+1. Install iTunes and iCloud from Apple's website as in A1, then download **AltServer** from
+   altstore.io. Run `Setup.exe`, start AltServer as administrator, allow Private networks.
+2. Plug in the iPhone, trust the PC. Tray icon > **Install AltStore** > your iPhone > Apple ID.
+3. Trust your Apple ID and enable Developer Mode on the phone (A2 steps 4 and 5).
+4. In AltStore open **Sources** > **+** and add:
    `https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/altstore/source.json`
-2. Open ModernGym in that source and tap **Free** (or Install).
+5. Open ModernGym in that source and tap **Free**. Or open **My Apps** > **+** and pick a downloaded `.ipa`.
 
-Fallback: download `ModernGym-full.ipa` from the GitHub release (or the `ModernGym-ipa` artifact of the
-iOS workflow), get it onto the phone (iCloud Drive, a cloud folder or email), then in AltStore open
-**My Apps** > **+** and pick the file.
+AltStore PAL (EU, Japan, Brazil) does not work: it needs notarized apps. Use Classic.
 
-## 3. Keeping it alive
+## Keeping it working (free Apple ID)
 
-Free Apple IDs sign for **7 days** and allow **3 active sideloaded apps** (AltStore itself counts).
-Keep AltServer running on the PC (same Wi-Fi as the phone, or USB): AltStore refreshes in the
-background, or tap **Refresh All** in *My Apps*. If it lapses the app stops opening; refreshing
-restores it. Your data stays on the phone.
+- The signature lasts **7 days**. Re-sign before it ends: Sideloadly can auto-refresh over Wi-Fi, or plug
+  in and click **Start** again. In AltStore, keep AltServer running and tap **Refresh All**.
+- Your data stays on the phone. Re-signing does not erase it.
+- Max 3 sideloaded apps at once (AltStore counts as one).
+- Widgets, Live Activities, Apple Health and Watch data sharing may not work on a free account.
+- A paid developer account ($99/yr) lasts a year and supports all of these.
 
-## 4. Free vs paid Apple ID
+## Windows blockers
 
-- **Free:** max 10 new app IDs per rolling 7 days. The full build uses several (app, Watch app, widgets),
-  so repeated reinstalls can hit the limit: wait a week or use the phone-only build. App Groups
-  (shared storage for phone, widgets and Watch) generally cannot be provisioned for free accounts, so
-  **expect widgets, Live Activities and phone-to-watch data to be unreliable or missing**. The core
-  phone app should work.
-- **Paid ($99/yr):** apps last a year and App Groups work, so the full build should behave like the real app.
-
-## 5. Phone only and Apple Watch
-
-If the full `.ipa` fails to install (errors like "maximum app IDs" or entitlement errors), use
-`ModernGym-phone-only.ipa` from the iOS workflow artifact via **My Apps** > **+**. You lose the Watch
-app only; it is not in the AltStore source.
-
-Apple Watch: with the full build, open the iPhone **Watch** app > **Available Apps** > **Install**
-next to ModernGym.
+- SmartScreen: click **More info > Run anyway**.
+- Right-click the program > **Run as administrator**.
+- Firewall: allow the program on **Private** networks.
+- Antivirus: allow Sideloadly and AltServer.
+- Smart App Control has no per-app allow. Turn it off in Windows Security if it blocks the installers.
