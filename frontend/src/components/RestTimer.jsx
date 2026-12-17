@@ -103,7 +103,7 @@ export default function RestTimer() {
   const countIn = useUI(s => s.countIn)
   const autoSay = useUI(s => s.autoSay)
   const countOn = useStore(s => s.S.restOvertime !== false) // Settings > Workout: keep counting after Ready (#2063)
-  const { addRest, skipRest, pauseRest, resumeRest, finishWorkEarly, stopWork, goNow, stopAuto } = useUI()
+  const { addRest, skipRest, pauseRest, resumeRest, resumeWork, finishWorkEarly, stopWork, goNow, stopAuto } = useUI()
   const on = countIn || work || timer
   const actsRef = useRef(null)
   const skipFits = useSkipFits(actsRef, [!!timer && !work, t('Skip'), t('Dismiss')])
@@ -161,6 +161,7 @@ export default function RestTimer() {
       </div>
       <div className="acts">
         {!work.auto && <Button size="sm" onClick={stopWork}>{t('Cancel')}</Button>}
+        {!work.auto && work.paused && <Button size="sm" icon="play" onClick={resumeWork}>{t('Resume')}</Button>}
         <Button size="sm" variant="primary" icon="check" onClick={() => finishWorkEarly()}>{t('Done')}</Button>
       </div>
       {work.auto && <AutoRow paused={work.paused} />}

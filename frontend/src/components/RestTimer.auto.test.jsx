@@ -98,6 +98,13 @@ describe('a hold that runs itself', () => {
     expect(host.querySelector('#timer .lbl').textContent).toBe('Paused · Plank')
     expect(buttons()).toContain('Resume')
   })
+  it('gives a paused hand hold a Resume button that resumes it (#2106)', () => {
+    const s = show({ work: { left: 23, total: 30, endsAt: 0, label: 'Plank', owner, paused: true }, resumeWork: vi.fn() })
+    expect(buttons()).toEqual(['Cancel', 'Resume', 'Done'])
+    press('Resume')
+    expect(useUI.getState().resumeWork).toHaveBeenCalledOnce()
+    expect(s.stopWork).not.toHaveBeenCalled()
+  })
   it('keeps Cancel and nothing else for a hold started by hand without the setting', () => {
     show({ work: { left: 20, total: 30, endsAt: Date.now() + 20_000, label: 'Plank' } })
     expect(buttons()).toEqual(['Cancel', 'Done'])
