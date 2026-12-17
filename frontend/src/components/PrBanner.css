@@ -1,0 +1,19 @@
+/* The new-record banner (components/PrBanner.jsx), loaded with it. The glass of the toast and the
+   tab bar, at the top under the status bar. */
+.pr-banner{
+  position:fixed;left:50%;top:calc(10px + var(--sat,env(safe-area-inset-top)));z-index:210;
+  transform:translateX(-50%);width:min(420px,calc(100vw - 24px));
+  display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;text-align:start;
+  border-radius:var(--r-xl,22px);color:var(--label);
+  border:1px solid transparent;
+  background:linear-gradient(var(--glass-tint),var(--glass-tint)) padding-box,var(--glass-rim) border-box;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-inner),var(--glass-shadow);
+  animation:pr-banner-in 280ms var(--ease,ease-out) both;
+}
+.pr-banner-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,#c6a85a 22%,transparent);color:#9a7d33;font-size:18px}
+.pr-banner-tx{display:flex;flex-direction:column;min-width:0}
+.pr-banner-t{font-weight:600;font-size:var(--fs-subhead);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr-banner-d{font-size:var(--fs-footnote);color:var(--label-2);font-variant-numeric:tabular-nums}
+@keyframes pr-banner-in{from{opacity:0;transform:translateX(-50%) translateY(-12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@media (prefers-reduced-motion:reduce){.pr-banner{animation:none}}

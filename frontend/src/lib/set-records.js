@@ -27,7 +27,7 @@ export const RECORD_KINDS = ['weight', 'reps', 'e1rm', 'volume']
 
 const EPS = 1e-9
 const num = v => Number(v) || 0
-const sidesOf = s => (isSideSet(s) ? [s.sides.L, s.sides.R] : [s])
+export const sidesOf = s => (isSideSet(s) ? [s.sides.L, s.sides.R] : [s])
 
 /** Whether the trophies are on (Settings → Workout → Record trophies). On unless switched off. */
 export const liveRecordsOn = S => S?.liveRecords !== false
@@ -130,7 +130,7 @@ export function recordKindsOf(set, base, formula = DEFAULT_FORMULA) {
 }
 
 // The baseline with one more done set folded in, for the sets after it in the same session.
-function fold(base, set, formula) {
+export function fold(base, set, formula) {
   const w = num(set.w), r = Math.round(num(set.r))
   if (!(r > 0)) return base
   const est = !base.assisted && w > 0 ? estimate1RM(w, oneRmRepsOf(set, r), formula, set.rir ?? null) : null
@@ -182,7 +182,7 @@ export function savedEntryRecords(S, w, entry, { as = 'as', formula = DEFAULT_FO
 // One state object per "before" list would defeat the cache, so it is keyed on the workout list's
 // shape: the same S and the same cut point give the same array.
 const beforeCache = new WeakMap()
-function beforeView(S, before) {
+export function beforeView(S, before) {
   let byLen = beforeCache.get(S.workouts)
   if (!byLen) { byLen = new Map(); beforeCache.set(S.workouts, byLen) }
   const key = before.length + ':' + (before.at(-1)?.id ?? '') + ':' + (before[0]?.id ?? '')

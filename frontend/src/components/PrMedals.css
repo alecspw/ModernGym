@@ -1,0 +1,31 @@
+/* The PR timeline and medals sheets (components/PrMedals.jsx). Loaded with them, not at startup. */
+.prm-sub{margin-top:-4px;margin-bottom:6px}
+.prm-links{gap:8px;margin-bottom:8px}
+.prm-list{list-style:none;margin:0;padding:0}
+.prm-item{padding:12px 2px;border-bottom:.5px solid var(--sep)}
+.prm-item:last-child{border-bottom:0}
+.prm-what{display:flex;justify-content:space-between;gap:12px;margin-top:2px}
+.prm-name{font-weight:600;min-width:0}
+.prm-set{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prm-kinds{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.prm-kinds li{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-footnote);padding:3px 8px;border-radius:10px;background:var(--fill-3,rgba(120,120,128,.12));color:var(--label-2)}
+.prm-kinds .icn{color:var(--accent,var(--blue))}
+.prm-delta{font-weight:600;color:var(--label);font-variant-numeric:tabular-nums}
+.prm-h{margin:16px 2px 8px;font-size:var(--fs-subhead);font-weight:600}
+.prm-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.prm-medal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 8px;border-radius:var(--r-lg,14px);background:var(--card-2,var(--fill-3,rgba(120,120,128,.08)))}
+.prm-mt{font-weight:600;font-size:var(--fs-footnote);margin-top:4px;overflow-wrap:anywhere}
+.prm-tier{color:var(--label-2)}
+.prm-pt{font-variant-numeric:tabular-nums}
+.prm-prog{width:80%;height:4px;border-radius:2px;background:var(--fill-2,rgba(120,120,128,.2));overflow:hidden;margin-top:6px}
+.prm-prog span{display:block;height:100%;background:var(--label-2)}
+.prm-note{margin-top:14px}
+.prm-glyph{width:52px;height:52px}
+.prm-glyph .prm-ring{fill:none;stroke-width:1.5}
+.prm-glyph .prm-mark path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* Quiet metals: flat, a shade for the ring and a darker one for the mark. No glow. */
+.prm-bronze .prm-disc{fill:#b58a6a}.prm-bronze .prm-ring{stroke:#d8b89c}.prm-bronze .prm-mark path{stroke:#5e3f28}
+.prm-silver .prm-disc{fill:#a7adb4}.prm-silver .prm-ring{stroke:#d3d7db}.prm-silver .prm-mark path{stroke:#4a5058}
+.prm-gold .prm-disc{fill:#c6a85a}.prm-gold .prm-ring{stroke:#e5d29c}.prm-gold .prm-mark path{stroke:#5f4b17}
+.prm-locked .prm-disc{fill:var(--fill-2,rgba(120,120,128,.2))}.prm-locked .prm-ring{stroke:var(--sep,rgba(120,120,128,.3))}.prm-locked .prm-mark path{stroke:var(--label-3,#8e8e93)}
+.prm-medal.locked .prm-mt{color:var(--label-2)}

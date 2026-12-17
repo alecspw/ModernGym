@@ -107,6 +107,7 @@ import { cues } from '../lib/spoken-cues.js'
 import { recordBaseline, entryRecords, recordHint, liveRecordsOn, recordHintsOn, recordSoundOn } from '../lib/set-records.js'
 import RestCard from '../components/RestCard.jsx'
 import { RecordMark } from '../components/SetRecord.jsx'
+import { showPrBanner } from '../lib/pr-medals-open.js'
 import SetHints from '../components/SetHints.jsx'
 import { setNoteOf } from '../lib/set-notes.js'
 import { SET_TAGS, setTagOf, setTagName, withSetTag } from '../lib/set-tags.js'
@@ -2590,8 +2591,12 @@ function ActiveWorkout() {
     const e = st.active?.entries?.[idx]
     if (!e || !liveRecordsOn(st) || modeAt(idx) !== 'reps') return
     const formula = formulaOf(st)
-    const kinds = entryRecords(e, recordBaseline(sessionHistory(st), e.id, { as: entryDbLoad(e), formula }), formula)[i] || []
+    const base = recordBaseline(sessionHistory(st), e.id, { as: entryDbLoad(e), formula })
+    const kinds = entryRecords(e, base, formula)[i] || []
     if (!kinds.length) return
+    // The banner at the top (components/PrBanner.jsx, loaded on first use): the lift, the set and
+    // what it beat. Tapping it opens the PR timeline.
+    showPrBanner({ name: EXIDX[e.id] ? exerciseNameText(EXIDX[e.id]) : (e.n || String(e.id)), unit: st.unit, assisted: base.assisted, entry: e, base, formula, row: i })
     haptic('success')
     if (recordSoundOn(st)) { beep(st.sound, 1320, 0.1, 0.14); beep(st.sound, 1760, 0.22, 0.26) }
     // Spoken cues (Settings → Timer alerts → Voice): the style's line for a record, or a clip.
