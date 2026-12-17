@@ -74,6 +74,10 @@ AltStore PAL (EU, Japan, Brazil) does not work: it needs notarized apps. Use Cla
 - Widgets, Live Activities, Apple Health and Watch data sharing may not work on a free account.
 - A paid developer account ($99/yr) lasts a year and supports all of these.
 
+## Apple Watch
+
+The Watch app only comes with `ModernGym-full.ipa`. After installing it, open the iPhone **Watch** app, scroll to **Available Apps** and tap **Install** next to ModernGym. On a free Apple ID the Watch app may not get workout data from the phone.
+
 ## Windows blockers
 
 - SmartScreen: click **More info > Run anyway**.
