@@ -129,10 +129,11 @@ for (const impl of ['node', 'core']) {
   // The damaged file may be all there is: no copy kept aside, no boot from the .bak.
   test(`${impl}: an unreadable db.json whose copy cannot be kept aside refuses the boot`, { skip: NO_BUILD || cannotDenyWrites }, async t => {
     const d = seed(t, '{"users":[', { 'db.json.bak': JSON.stringify({ users: [{ id: 'u_x' }], subs: [], creds: [], invites: [] }) });
-    t.after(() => fs.chmodSync(d, 0o700));
     fs.chmodSync(d, 0o500);
     const [cmd, args] = IMPLS[impl];
-    const r = spawnSync(cmd, args, { cwd: API, env: bootEnv(d), encoding: 'utf8', timeout: 20000 });
+    let r;
+    // restored here, not in t.after: the temp dir's own cleanup hook is registered first and would run first
+    try { r = spawnSync(cmd, args, { cwd: API, env: bootEnv(d), encoding: 'utf8', timeout: 20000 }); } finally { fs.chmodSync(d, 0o700); }
     assert.equal(r.status, 1);
     assert.match(r.stderr + r.stdout, /could not be kept aside/);
     assert.doesNotMatch(r.stderr + r.stdout, /using db\.json\.bak/);
