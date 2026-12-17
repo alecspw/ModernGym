@@ -175,7 +175,7 @@ async fn run() -> Result<u8, String> {
     let listener = bind(cfg.port).map_err(|e| format!("cannot listen on port {}: {e}", cfg.port))?;
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
     let line = child::rewrite_boot(&booted.line, port).map(|(_, l)| l).unwrap_or(booted.line.clone());
-    let local = routes::Local::new(&cfg.data, cfg.secure);
+    let local = routes::Local::new(&cfg.data, cfg.secure, &cfg.origin);
     let app = routes::router().with_state(proxy::Front::new(booted.port, &secret, local));
     tokio::spawn(serve(listener, app));
     println!("{line}");

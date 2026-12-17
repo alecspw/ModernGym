@@ -215,3 +215,18 @@ fn data_rev_answers_only_a_valid_session_and_proxies_every_refusal() {
         assert!(r.contains(r#""front""#), "{h}: {r}");
     }
 }
+
+#[test]
+fn oauth_discovery_is_answered_only_with_mcp_on() {
+    let (run, _) = start("oauth-on", &[("MCP", "on"), ("ORIGIN", "https://g.test/"), ("BASE_PATH", "gym")]);
+    let r = get_path(run.port, "/.well-known/oauth-protected-resource/gym/mcp", "Origin: https://g.test\r\n");
+    assert!(r.contains(r#"{"resource":"https://g.test/gym/mcp","authorization_servers":["https://g.test/gym"]"#) && !r.contains(r#""front""#), "{r}");
+    assert!(r.to_ascii_lowercase().contains("access-control-allow-origin: https://g.test"), "{r}");
+    let r = get_path(run.port, "/.well-known/openid-configuration", "");
+    assert!(r.contains(r#""issuer":"https://g.test/gym""#), "{r}");
+    // a path Node has no route for still goes to Node
+    assert!(get_path(run.port, "/.well-known/oauth-authorization-server/gym/mcp", "").contains(r#""front""#));
+    drop(run);
+    let (run, _) = start("oauth-off", &[("ORIGIN", "https://g.test")]);
+    assert!(get_path(run.port, "/.well-known/oauth-authorization-server", "").contains(r#""front""#));
+}
