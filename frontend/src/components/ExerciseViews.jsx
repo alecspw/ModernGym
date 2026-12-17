@@ -80,6 +80,8 @@ export default function ExerciseViews({ ex, peek = false, floating = false, ...m
   const [got, setGot] = useState({ id: null, spec: undefined })
   const [failed, setFailed] = useState(false)
   const live = useStore(s => s.S)
+  // The worked muscles glow on the figure, as the Muscles tab shades them (Settings → Muscle glow on the 3D figure).
+  const muscles = useMemo(() => (live?.muscleGlow === false || !ex ? null : musclesOf(ex)), [ex, live?.muscleGlow])
   const plates = useMemo(() => livePlates(live, id), [live, id])
   // in a live workout the figure lifts at the tempo of this exercise's next set
   const tempo = useMemo(() => { const e = id && live?.active?.entries?.find(x => x?.id === id); return e ? tempoOf(e.target, e.sets?.find(x => !x.done)) : null }, [live, id])
@@ -93,10 +95,12 @@ export default function ExerciseViews({ ex, peek = false, floating = false, ...m
     return () => { dead = true }
   }, [id])
   const spec = got.id === id ? got.spec : null
+  // A stretch glows blue: where you should feel it pull, not a muscle working.
+  const glowTone = spec && (spec.pattern === 'stretch_static' || ex?.cat === 'stretching') ? 'stretch' : 'work'
   const has3d = !!spec && !failed
   if (peek) return has3d
     ? <div className="fig-stage peek-stage">
-      <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} onError={() => setFailed(true)} />
+      <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} muscles={muscles} glowTone={glowTone} onError={() => setFailed(true)} />
     </div>
     : <Media ex={ex} {...media} />
   if (ex?.missing) return <Media ex={ex} {...media} />
@@ -113,7 +117,7 @@ export default function ExerciseViews({ ex, peek = false, floating = false, ...m
         <Media ex={ex} {...media} />
       </div>}
       {has3d && <div className={'fig-layer' + (shown === '3d' ? ' on' : '')} aria-hidden={shown !== '3d' ? 'true' : undefined} inert={shown !== '3d'}>
-        <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} active={shown === '3d'} onError={() => setFailed(true)} />
+        <ExerciseFigure3D pattern={spec.pattern} params={spec.params} load={plates} tempo={tempo} muscles={muscles} glowTone={glowTone} active={shown === '3d'} onError={() => setFailed(true)} />
         <button type="button" className="fig-size" aria-expanded={big} aria-label={big ? t('Show less') : t('Expand')} onClick={flipBig}>
           <Icon name={big ? 'minimize' : 'expand'} />
         </button>

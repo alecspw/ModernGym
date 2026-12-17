@@ -6,16 +6,28 @@
 <div id="h"></div>
 <script>addEventListener('error', e => document.body.insertAdjacentHTML('beforeend', '<pre style="position:fixed;top:0;color:red">' + e.message + '</pre>'))</script>
 <script type="module">
-// Debug harness for the real app code: ?pattern=squat&params={"equipment":"leverage machine"}&u=0..1&az=deg
+// Debug harness for the real app code: ?pattern=squat&params={"equipment":"leverage machine"}&u=0..1&az=deg&muscles={"quadriceps":1}
 // Without u the figure animates. window.__diag() reports IK misses and sole heights.
+// &seek=1.5 pauses an animated figure that far on (one-arm work: the next rep is on the other side).
+// ?grid=squat,deadlift,...: one small animated figure per pattern, all through the one shared renderer.
 import { createFigure } from '../../frontend/src/lib/figure3d/scene.js'
 import { PATTERNS } from '../../frontend/src/lib/figure3d/patterns.js'
 const Q = new URLSearchParams(location.search)
+if (Q.has('grid')) {
+  const h = document.getElementById('h'); h.style.cssText = 'display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:25vh;width:100vw;height:100vh'
+  for (const p of Q.get('grid').split(',')) { const d = document.createElement('div'); h.appendChild(d); createFigure(d, { pattern: p, params: { equipment: 'barbell' } }) }
+  document.body.dataset.ready = '1'
+} else single()
+function single() {
 const fig = createFigure(document.getElementById('h'), {
   pattern: Q.get('pattern') || 'squat', params: JSON.parse(Q.get('params') || '{}'),
   freeze: Q.has('u') ? +Q.get('u') : null, az: Q.get('az') ? +Q.get('az') : undefined,
+  muscles: JSON.parse(Q.get('muscles') || 'null'), // {"quadriceps":1,"gluteal":0.4}: the muscle glow
+  glowTone: Q.get('tone') || 'work', // tone=stretch: the blue stretch glow
 })
 window.__fig = fig; window.__diag = (n) => fig.diag(n); window.__patterns = Object.keys(PATTERNS)
 if (Q.has('diag')) document.body.insertAdjacentHTML('beforeend', '<pre id=d>' + JSON.stringify(fig.diag(+Q.get('diag') || 40)) + '</pre>')
+if (Q.has('seek')) { fig.setPaused(true); fig.seek(+Q.get('seek')) }
 fig.render(); document.body.dataset.ready = '1'
+}
 </script>

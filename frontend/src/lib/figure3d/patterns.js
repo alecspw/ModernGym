@@ -339,6 +339,78 @@ function machineRow(params) {
     props: [pad, ['rod', { a: [0, 0.03, sh[2] + 0.24], c: [0, sh[1] - 0.2, sh[2] + 0.24], r: 0.03 }]], cam: { az: 65 } });
 }
 
+// World point for a chest-frame point of a sagittal pose (chestW), for hands that switch from hanging to the chest.
+const chestPt = (P, l) => chestW(P, l);
+
+// The clean and the snatch (see PATTERNS.clean). Barbell by default; dumbbells pull at the sides.
+function olympic(params, lift) {
+  const k = kind(params.equipment), db = SIDES(k), sn = lift === 'snatch';
+  const gx = db ? 0.3 : sn ? 0.42 : 0.27; // a snatch grip is wide
+  const pull = (s) => { // the deadlift's floor-to-hip path
+    const p = 68 * (1 - smooth((s - 0.2) / 0.8)), shz = lerp(0.155, 0.02, smooth(s)), bz = db ? shz : lerp(0.135, 0.15, s);
+    const P = { root: [0, lerp(0.553, 0.835, Math.pow(s, 0.85)), shz - 0.46 * sin(p)], rot: [p, 0, 0], neck: [-p * 0.5, 0, 0], aux: [0, 10], fL: [sn ? 0.16 : 0.13, 0.075, 0], kL: [0.14, 0, 1], eL: [0.3, 0, -1] };
+    P.hL = hangW(P, sn ? Math.min(gx, 0.36) : gx, bz - shz);
+    return P;
+  };
+  // the jump: tall on the toes, hips through, shoulders shrugged, the bar brushing the hips
+  const ext = { root: [0, 0.86, 0.03], rot: [-6, 0, 0], neck: [-4, 0, 0], aux: [0.06, 10], fL: [sn ? 0.16 : 0.13, 0.11, 0], pitch: 38, kL: [0.14, 0, 1], eL: [0.3, 0, -1] };
+  ext.hL = hangW(ext, sn ? 0.36 : gx, 0.05); ext.hL[1] += 0.06; // the arms start to bend as the shrug becomes the pull
+  // the elbows lead high and out as the body drops: the bar climbs the chest
+  const high = { root: [0, 0.8, 0.0], rot: [4, 0, 0], neck: [-4, 0, 0], aux: [0.05, 14], fL: [0.17, 0.075, -0.02], kL: [sin(14), 0, cos(14)], eL: db ? [1, 0.3, -0.4] : [1, 0.7, -0.3] };
+  high.hL = chestPt(high, [sn ? 0.36 : 0.24, 0.16, 0.2]);
+  // the catch: a quarter squat under the bar
+  const catchP = sn
+    ? { root: [0, 0.52, -0.06], rot: [24, 0, 0], neck: [-16, 0, 0], aux: [0.04, 18], fL: [0.18, 0.075, -0.02], kL: [sin(18), 0, cos(18)], eL: [1, -0.4, 0.2] }
+    : { root: [0, 0.66, -0.03], rot: [14, 0, 0], neck: [-10, 0, 0], aux: [0, 16], fL: [0.17, 0.075, -0.02], kL: [sin(16), 0, cos(16)], eL: db ? [0.6, -0.6, 0.6] : [0.25, -0.45, 1] };
+  const up = { ...STAND, fL: [0.15, 0.075, 0], aux: [sn ? 0.04 : 0, 10], eL: catchP.eL };
+  // the turnover: the bar keeps climbing past the face (snatch) or the elbows whip round under it (clean)
+  const turn = { ...mix(high, catchP, 0.5), eL: sn ? [1, 0.2, -0.1] : db ? [0.9, 0.1, -0.1] : [0.7, 0.2, 0.5] };
+  turn.hL = chestPt(turn, sn ? [gx * 0.9, 0.46, 0.1] : [0.23, 0.22, 0.22]);
+  const put = (P) => ({ ...P, hL: sn ? chestPt(P, [gx, 0.74, -0.02]) : chestPt(P, db ? [0.24, 0.27, 0.12] : [0.22, 0.26, 0.19]) });
+  const down = { ...pull(1), eL: [0.8, 0, -0.6] }; // back to the hips on the way down, the elbows turning back through the side
+  // halfway between two hanging-arm poses, with the hand put back where the arm can reach (a straight blend of
+  // the two world targets cuts inside the arc the hand really travels)
+  const between = (P, Q) => { const B = mix(P, Q, 0.5); B.hL = hangW(B, sn ? 0.36 : gx, 0.03); B.hL[1] += 0.03; return B; };
+  const keys = [
+    { t: 0, p: pull(0) }, { t: 0.12, p: pull(0) },
+    { t: 0.27, stop: false, p: pull(0.55) }, { t: 0.33, stop: false, p: pull(0.9) }, { t: 0.35, stop: false, p: between(pull(0.9), ext) },
+    { t: 0.37, stop: false, p: ext }, { t: 0.41, stop: false, p: high }, { t: 0.455, stop: false, p: turn },
+    { t: 0.505, p: put(catchP) }, { t: 0.545, p: put(catchP) },
+    { t: 0.62, p: put(up) }, { t: 0.72, p: put(up) },
+    { t: 0.77, stop: false, p: { ...up, hL: chestPt(up, [gx, sn ? 0.3 : 0.05, 0.2]), eL: [1, -0.35, 0.15] } }, { t: 0.82, stop: false, p: down }, { t: 0.85, stop: false, p: pull(0.82) }, { t: 0.88, stop: false, p: pull(0.6) }, { t: 0.94, stop: false, p: pull(0.25) },
+  ];
+  const h = db ? hold(k, { axis: 'z' }) : hold(k === 'ez' ? 'ez' : 'barbell');
+  return { keys, frames: { hL: 'w', hR: 'w' }, period: 3.8, cam: { az: 70 }, ...h, olympic: true };
+}
+
+// One-arm kettlebell (or dumbbell) snatch: the bell swings back between the legs, the hips snap it up close to
+// the body and the hand punches through to lock out overhead; the free arm balances out to the side.
+function kbSnatch(params) {
+  const k = kind(params.equipment) === 'dumbbell' ? 'dumbbell' : 'kettlebell';
+  const hinge = { root: [0, 0.7, -0.2], rot: [58, 0, 0], neck: [-25, 0, 0], fL: [0.17, 0.075, 0.02], kL: [0.2, 0, 1], eL: [0.4, 0, -1] };
+  hinge.hL = hangW(hinge, 0.08, -0.12); // the bell swings back between the legs
+  const rise = { root: [0, 0.84, 0.02], rot: [-3, 0, 0], neck: [-2, 0, 0], fL: [0.17, 0.075, 0.02], kL: [0.2, 0, 1], eL: [1, 0.5, -0.2] };
+  rise.hL = chestPt(rise, [0.2, 0.2, 0.18]);
+  const top = { root: [0, 0.835, 0], fL: [0.17, 0.075, 0.02], kL: [0.2, 0, 1], aux: [0.03], eL: [1, -0.8, 0.1] };
+  top.hL = chestPt(top, [0.24, 0.76, 0.0]);
+  const free = { hR: [-0.45, 0.1, 0.12], eR: [-1, -0.3, 0] }; // chest frame: the other arm out for balance
+  const keys = [
+    { t: 0, p: { ...top, ...free } }, { t: 0.16, p: { ...top, ...free } },
+    { t: 0.32, stop: false, p: { ...rise, ...free } }, { t: 0.46, p: { ...hinge, ...free } },
+    { t: 0.62, stop: false, p: { ...rise, ...free } }, { t: 0.76, p: { ...top, ...free } },
+  ];
+  return { keys, frames: { hL: 'w', hR: 'c' }, period: 3.2, cam: { az: 70 }, ...hold(k, { uni: true, axis: 'z' }) };
+}
+
+// The camera's starting side per movement, degrees round from the front (90 is the figure's left side):
+// side on where the story is the hip and the bar path (squats, hinges, rows), face on where the arms open
+// out to the sides (raises, flyes). It wins over a pattern's own cam.az; anything not listed keeps that.
+export const VIEW = {
+  squat: 75, deadlift: 78, romanian_deadlift: 80, good_morning: 80, bent_over_row: 80, seated_row: 82,
+  lateral_raise: 12, rear_delt_fly: 12, chest_fly: 15, upright_row: 18, front_raise: 40,
+  overhead_press: 30, biceps_curl: 40, triceps_extension: 50, triceps_kickback: 75, russian_twist: 30,
+};
+
 export const PATTERNS = {
   // Handstand against a wall: hands on the floor, heels resting on the wall behind; the press variant lowers
   // the head toward the floor and pushes back up, the hold breathes.
@@ -414,6 +486,42 @@ export const PATTERNS = {
     };
     const h = db ? hold(k, { axis: 'z' }) : k === 'cable' || k === 'band' ? hold(k, { anchor: [0, 0.05, 0.6] }) : hold(k === 'ez' ? 'ez' : 'barbell');
     return { keys: arc(f, { ecc: 'BA' }), frames: { hL: 'w', hR: 'w' }, cam: { az: 55 }, ...h };
+  },
+
+  // Olympic lifts. The pull is the deadlift's (bar over the feet, legs then hips), then the jump: up on the toes
+  // with a shrug, the elbows whip round and the lifter drops under the bar to catch it, in a front rack on the
+  // shoulders (clean) or locked out overhead with a wide grip (snatch), and stands up. The bar goes back down
+  // to the floor between reps. Hands in the world frame for the pull, placed off the chest for the catch.
+  clean(params) { return olympic(params, 'clean'); },
+  snatch(params) {
+    if (SIDES(kind(params.equipment)) || params.unilateral) return kbSnatch(params);
+    return olympic(params, 'snatch');
+  },
+
+  // Front squat into a press: the bar rides the front rack down and up, and the drive out of the bottom carries
+  // straight on into pressing it overhead; it comes back to the shoulders before the next squat.
+  thruster(params) {
+    const k = kind(params.equipment), db = SIDES(k);
+    const rack = (P) => ({ ...P, hL: chestPt(P, db ? [0.24, 0.27, 0.12] : [0.22, 0.26, 0.19]), eL: db ? [0.6, -0.6, 0.6] : [0.25, -0.45, 1] });
+    const sq = (s) => { const p = lerp(4, 28, s); return { root: [0, lerp(0.835, 0.42, s), 0.02 - 0.5 * sin(p) + 0.04 * s], rot: [p, 0, 0], neck: [-p * 0.6, 0, 0], aux: [0, 16], fL: [0.16, 0.075, -0.02], kL: [sin(16), 0, cos(16)] }; };
+    const top = { ...sq(0), aux: [0.04, 16], hL: chestPt(sq(0), [db ? 0.27 : 0.24, 0.76, 0.03]), eL: db ? [1, -0.8, 0.1] : [0.4, -1, 0.6] };
+    const keys = [
+      { t: 0, p: rack(sq(0)) }, { t: 0.12, p: rack(sq(0)) }, { t: 0.32, p: rack(sq(1)) }, { t: 0.4, p: rack(sq(1)) },
+      { t: 0.52, stop: false, p: rack(sq(0.25)) }, { t: 0.62, p: top }, { t: 0.76, p: top }, { t: 0.9, stop: false, p: { ...rack(sq(0)), hL: chestPt(sq(0), [0.23, 0.5, 0.17]) } },
+    ];
+    return { keys, frames: { hL: 'w', hR: 'w' }, period: 3.4, cam: { az: 70 }, ...(db ? hold(k, { axis: 'z' }) : hold(k === 'kettlebell' ? 'kettlebell' : k === 'smith' ? 'smith' : 'barbell')) };
+  },
+
+  // Rotator cuff: elbow tucked at the side and bent square, the forearm swings out (external) or across the
+  // belly (internal) about the upper arm, against a cable or band anchored at the side, or a light dumbbell.
+  shoulder_rotation(params) {
+    const k = kind(params.equipment), inward = params.variant === 'internal';
+    const f = (s) => {
+      const a = inward ? lerp(25, -62, s) : lerp(-10, 75, s);
+      return { hL: [0.23 + 0.26 * sin(a), -0.02, 0.06 + 0.26 * cos(a)], eL: [0.25, -1, -0.35] };
+    };
+    const anchor = inward ? [0.75, 1.0, 0.1] : [-0.75, 1.0, 0.1];
+    return upper({ ...params, unilateral: true }, f, { ecc: 'BA', cam: { az: 20, el: 18 }, kind: HEAVY(k) || k === 'none' || k === 'machine' ? 'dumbbell' : k, hold: { axis: 'z', anchor, attach: 'handle', uni: true } });
   },
 
   // Hip hinge with soft knees: the bar slides down the thighs to just below the knee.
@@ -817,22 +925,29 @@ export const PATTERNS = {
   },
 
   // ======================= full body / cardio =======================
+  // A continuous bounce, no stops: land narrow with soft knees and the arms down, spring up, land wide with the
+  // arms overhead, spring back. Every key is passed through, so the rhythm never halts mid-air.
   jumping_jack() {
-    const A = { ...STAND, fL: [0.1, 0.075, 0], ...arm(4, 8, 8) };
-    const Air = { root: [0, 0.93, 0], fL: [0.22, 0.17, 0], pitch: 20, ...arm(4, 85, 8) };
-    const B = { root: [0, 0.78, 0], fL: [0.34, 0.075, 0], kL: [0.4, 0, 1], ...arm(4, 158, 10) };
-    return { keys: [{ t: 0, p: A }, { t: 0.25, stop: false, p: Air }, { t: 0.5, p: B }, { t: 0.75, stop: false, p: Air }], period: 1.2 };
+    const land = (w, y, a) => ({ root: [0, y, 0], fL: [w, 0.075, 0], kL: [Math.min(0.5, w * 1.6), 0, 1], ...arm(4, a, 10) });
+    const A = land(0.1, 0.8, 8), B = { ...land(0.33, 0.79, 160), kL: [0.5, 0, 1] };
+    const up = (w, a) => ({ root: [0, 0.9, 0], fL: [w, 0.13, 0.01], pitch: 25, ...arm(4, a, 10) });
+    return { keys: loop([A, up(0.22, 80), B, up(0.22, 90)]), period: 1.1, cam: { az: 20, el: 10 } };
   },
 
+  // Countermovement jump: dip with the arms swinging back, then one continuous drive, legs extending and arms
+  // sweeping forward and up so they are overhead as the toes leave the floor; a short flight on a smooth arc,
+  // toes first onto the floor, knees soaking up the landing, and stand. The swing never stops in front.
   jump(params) {
-    const S = { ...STAND, ...DOWN };
     const IN = [-1, 0, 0.2]; // elbows out, so the arm swing through horizontal has no flip
-    const C = { root: [0, 0.6, -0.14], rot: [32, 0, 0], neck: [-15, 0, 0], fL: [0.12, 0.075, 0.01], kL: [0.2, 0, 1], ...arm(-25, 8, 12, IN) };
-    const T = { root: [0, 0.9, 0], fL: [0.11, 0.12, 0.0], pitch: 30, ...arm(100, 8, 45, IN) };
-    const P = { root: [0, 1.1, 0], fL: [0.11, 0.36, 0.02], pitch: 20, ground: 0.4, kL: [0.1, 0, 1], ...arm(150, 8, 40, IN) };
-    const L = { ...C, root: [0, 0.62, -0.12], rot: [25, 0, 0], ...arm(60, 8, 15, IN) };
-    const swing = { root: [0, 0.74, -0.07], rot: [18, 0, 0], neck: [-8, 0, 0], fL: [0.12, 0.075, 0.01], kL: [0.2, 0, 1], ...arm(35, 8, 30, IN) };
-    return { keys: [{ t: 0, p: S }, { t: 0.1, p: S }, { t: 0.3, p: C }, { t: 0.355, stop: false, p: swing }, { t: 0.42, stop: false, p: T }, { t: 0.5, stop: false, p: P }, { t: 0.6, p: L }, { t: 0.82, p: S }], period: 2.4 };
+    const S = { ...STAND, ...DOWN };
+    const dip = { root: [0, 0.6, -0.15], rot: [34, 0, 0], neck: [-16, 0, 0], fL: [0.12, 0.075, 0.01], kL: [0.2, 0, 1], ...arm(-42, 8, 14, IN) };
+    const drive = { root: [0, 0.76, -0.05], rot: [16, 0, 0], neck: [-8, 0, 0], fL: [0.12, 0.075, 0.01], kL: [0.2, 0, 1], ...arm(55, 8, 18, IN) };
+    const off = { root: [0, 0.9, 0.01], rot: [-3, 0, 0], fL: [0.11, 0.115, 0.0], pitch: 45, ground: 1, ...arm(150, 10, 18, IN) };
+    const apex = { root: [0, 1.08, 0.02], fL: [0.11, 0.4, 0.06], pitch: 35, ground: 0.5, kL: [0.12, 0, 1], ...arm(160, 12, 22, IN) };
+    const touch = { root: [0, 0.87, 0.02], rot: [4, 0, 0], fL: [0.12, 0.11, 0.02], pitch: 30, ground: 0.9, ...arm(105, 10, 20, IN) };
+    const land = { root: [0, 0.64, -0.1], rot: [26, 0, 0], neck: [-12, 0, 0], fL: [0.12, 0.075, 0.02], kL: [0.2, 0, 1], ...arm(45, 10, 25, IN) };
+    return { keys: [{ t: 0, p: S }, { t: 0.1, p: S }, { t: 0.27, p: dip }, { t: 0.3, p: dip }, { t: 0.375, stop: false, p: drive }, { t: 0.445, stop: false, p: off },
+      { t: 0.515, stop: false, p: apex }, { t: 0.585, stop: false, p: touch }, { t: 0.655, p: land }, { t: 0.7, p: land }, { t: 0.87, p: S }], period: 2.8, cam: { az: 80 } };
   },
 
   // Squat, hands down, feet jump back to a plank, jump forward again, then a vertical jump. Hands stay put on the

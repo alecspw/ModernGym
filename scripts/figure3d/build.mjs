@@ -1,10 +1,11 @@
 // Classifies every catalogue exercise into a 3D figure movement pattern and writes
 // frontend/src/lib/figure3d/exercise-patterns.json (GENERATED, never edit by hand).
 // Usage: node scripts/figure3d/build.mjs [--check]   (--check fails when the file is stale)
-// Tiers: 'name' (rule on exercise name) > 'text' (target + instruction keywords) > 'fallback' (category/target default).
+// Tiers: 'pinned' (pinned.mjs, by id) > 'name' (rule on exercise name) > 'text' (target + instruction keywords) > 'fallback' (category/target default).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PINNED } from './pinned.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -38,9 +39,20 @@ export const NAME_RULES = [
   R(/\bneck\b.*\b(stretch)\b/, 'stretch_static'),
   R(/\bstretch(es)?\b|\bbreathing|\bmeditation|\brelaxation/, 'stretch_static'),
   R(/\bneck\b/, 'neck', null, (n) => !/behind (the )?neck|pulldown|press|row|snatch|curl/.test(n)),
-  R(/\b(circles?|circumduction|windmill|cars|rotations?)\b|\barm swings?\b|\bleg swings?\b|\bshoulder dislocate|\bfigure 8|\baround the world|\bhalo\b|\bswirls?\b|\bwring/, 'mobility_circle', null, (n) => !/kettlebell|dumbbell|russian|twist|woodchop|deadlift|anti rotation|dead bug|chop|pallof|press|row\b|curl|raise|crunch|kickback/.test(n)),
+  // rotator cuff work: the forearm swings about the upper arm, not an arm circle
+  R(/\b(internal|medial) (shoulder )?rotation|\bshoulder (internal|medial) rotation/, 'shoulder_rotation', { variant: 'internal' }, (n) => !/stretch|hip|foot|leg/.test(n)),
+  R(/\b(external|lateral) (shoulder )?rotation|\bshoulder (external|lateral) rotation|\bcuban rotation/, 'shoulder_rotation', { variant: 'external' }, (n) => !/stretch|hip|foot|leg|bridge|face pull/.test(n)),
+  R(/\b(circles?|circumduction|windmill|cars|rotations?)\b|\barm swings?\b|\bleg swings?\b|\bshoulder dislocate|\bfigure 8|\baround the world|\bhalo\b|\bswirls?\b|\bwring/, 'mobility_circle', null, (n) => !/kettlebell|dumbbell|russian|twist|woodchop|deadlift|anti rotation|dead bug|chop|pallof|press|row\b|curl|raise|crunch|kickback|plank|bridge|chest lift|trunk|torso|(upper|lower) body/.test(n)),
+  // whole-trunk rotations the circle rule above lets through: a twist, not an arm circle
+  R(/\b(trunk|torso|upper body|lower body|spine lumbar) rotations?\b/, 'russian_twist', null, (n) => !/stretch|prone/.test(n)),
+  // 'air bike' in the catalogue is the bicycle crunch, not the cardio machine: patterns.js draws it lying (bicycle())
+  R(/\bair (bike|cycling)\b|\bbicycle\b/, 'cardio_machine', { position: 'lying' }, (n, e) => (e.target === 'abs' || e.target === 'obliques') && !/standing|recline/.test(n)),
   // whole-body lifts and holds the generic words below would send to the wrong movement (checked against the catalogue clips)
   R(/\bhandstand|\bwall walks?\b/, 'handstand'),
+  // the Olympic lifts and their kettlebell cousins, each with its own movement (patterns.js)
+  R(/\bthrusters?\b/, 'thruster'),
+  R(/\bsnatch\b/, 'snatch', null, (n) => !/balance|pull|grip|deadlift|high pull/.test(n)),
+  R(/\bclean\b/, 'clean', null, (n) => !/jerk|press|pull|grip|deadlift|swing/.test(n)),
   R(/\btire flip|\batlas stones?|\bstrongman loading|\bsandbag shouldering/, 'deadlift'),
   R(/\bkettlebell (one arm |single arm |two arm |double )?swing/, 'romanian_deadlift'),
   R(/\bplate pinch|\bhercules hold|\bfarmer.?s? hold/, 'carry', { variant: 'static' }),
@@ -51,13 +63,13 @@ export const NAME_RULES = [
   // machines / cardio equipment
   R(/\b(treadmill|elliptical|stationary bike|bike|cycle|cycling|stepmill|stepper|stair (climber|master|machine)|skierg|ergometer|rowing machine|rower|air walker)\b|\browing\b(?! (row|machine))/, 'cardio_machine', null, (n) => !/lying|resistance band|jack knife|bicycle|crunch|rowing row|yoga|pose|boat/.test(n)),
   R(/\b(run|running|jog|jogging|sprint|sprints|high knees?|butt kicks?|a skip|shuffle|carioca|fast feet|drill|speed step|ladder)\b/, 'run', null, (n) => !/lunge|squat|press|row\b|curl|jump|release/.test(n)),
-  R(/\bjumping jacks?|\bstar jump|\bseal jack|\b(cross|split|low|squat|push up|plank|power|burpee|jumping) jacks?\b|\bplank jack|\bjacks?\b/, 'jumping_jack', null, (n) => !/knife|step/.test(n)),
+  R(/\bjumping jacks?|\bstar jump|\bseal jack|\b(cross|split|low|squat|push up|plank|power|burpee|jumping) jacks?\b|\bplank jack|\bjacks?\b/, 'jumping_jack', null, (n) => !/knife|step|plank/.test(n)),
   R(/\bmountain climbers?\b|\bspider climb|\bcrawl(ing)?\b|\bbear crawl/, 'mountain_climber'),
   R(/\bburpee|\bsquat thrust|\bsprawl/, 'burpee'),
   R(/\bkicks?\b/, 'leg_raise', null, (n, e) => e.category === 'combat'),
   R(/\bleg hip\b|\bhanging (straight |bent )?(legs?|knees?)|\bleg pull in|\bknee (up|in)\b/, 'leg_raise'),
   R(/\bside plank|\bplank\b.*\bside\b|\bside bridge|\bvasisthasana|\bcopenhagen/, 'side_plank'),
-  R(/\bplanks?\b|\bhollow|\bab (wheel|roller|rollout)|\broller ?outs?\b|\brollouts?\b|\bbird dog|\bbear hold|\bhover|\bboat\b|\bnavasana|\bdolphin|\bchaturanga|\bdownward|\bupward dog|\bcobra|\b(back|front) lever|\bplanche|\bhuman flag/, 'plank'),
+  R(/\bplanks?\b|\bhollow|\bab (wheel|roller|rollout)|\broller ?outs?\b|\brollouts?\b|\bbird dog|\bbear hold|\bhover|\bboat\b|\bnavasana|\bdolphin|\bchaturanga|\bdownward|\bupward dog|\bcobra|\b(back|front) lever|\bplanche|\bhuman flag/, 'plank', null, (n) => !/(push ?ups?|pushups?)\b(?! position)/.test(n)),
   R(/\bpunch|\bjab\b|\buppercut|\b(left|right) hook|\bboxing|\bshadow box/, 'woodchop'),
   R(/\bwarrior|\bcrescent|\blow lunge|\bside (walk|step)|\blateral walk|\bmonster walk|\bcrab walk/, 'lunge'),
   R(/\bhip (abduction|adduction)|\bleg abduction|\bleg adduction|\bhip raise lateral/, 'leg_raise'),
@@ -66,16 +78,18 @@ export const NAME_RULES = [
   R(/\b(romanian|rdl|stiff leg|stiff legged|straight leg deadlift)\b/, 'romanian_deadlift'),
   R(/\bgood morning/, 'good_morning'),
   R(/\bhip thrusts?\b|\bglute (bridge|raise) .*(barbell|machine)|\bbarbell .*(bridge|glute)|\bglute drive|\bfrog pump/, 'hip_thrust'),
+  // an abs 'hip raise' lifts the hips off the floor with the legs up: a reverse crunch, not a bridge
+  R(/\bhip (raise|lift)/, 'leg_raise', null, (n, e) => e.target === 'abs' && !/bridge|bent knee|crunch|smith/.test(n)),
   R(/\bbridge\b|\bpelvic tilt|\bhip raise|\bglute raise|\bhip lift/, 'glute_bridge', null, (n) => !/hanging|incline leg|press|mountain|leg raise|side (lying|raise)/.test(n)),
   R(/\bcalf|\bheel raise|\btoe raise|\bdonkey calf|\btoe press/, 'calf_raise'),
   R(/\bleg (\w+ )?press|\bhorizontal leg|\bvertical leg press/, 'leg_press'),
   R(/\bleg extension|\bknee extension/, 'leg_extension'),
-  R(/\b(leg|hamstring|nordic|heel) curls?\b|\bnordic\b/, 'leg_curl'),
+  R(/\b(legs?|hamstring|nordic|heel) curls?\b|\bnordic\b/, 'leg_curl'),
   R(/\bstep ups?\b|\bstep over|\bbox step/, 'step_up'),
   R(/\bbulgarian|\bsplit squat|\bsplit lunge|\brear foot elevated/, 'split_squat'),
   R(/\blunges?\b|\bcurtsy|\bsingle leg split/, 'lunge'),
-  R(/\b(jump|jumps|jumping|hop|hops|hopping|bound|bounds|skip|skips|skipping|leap|tuck jump|box jump|broad jump|plyo|plyometric|depth jump|rope jump)\b|\bjump rope|\bskip rope/, 'jump'),
-  R(/\bwall sit|\bsquats?\b|\bhack squat|\bthruster|\bpistol|\bsissy|\bchair (pose|sit)|\bwide stance|\bsit squat|\bgoblet|\bfrog (squat|pose)|\bgarland|\bmalasana/, 'squat'),
+  R(/\b(jump|jumps|jumping|hop|hops|hopping|bound|bounds|skip|skips|skipping|leap|tuck jump|box jump|broad jump|plyo|plyometric|depth jump|rope jump)\b|\bjump rope|\bskip rope/, 'jump', null, (n) => !/push ?ups?\b|pushups?\b|pull ?ups?\b/.test(n)),
+  R(/\bwall sit|\bsquats?\b|\bhack squat|\bthruster|\bpistol|\bsissy|\bchair (pose|sit)|\bwide stance|\bsit squat|\bgoblet|\bfrog (squat|pose)|\bgarland|\bmalasana/, 'squat', null, (n) => !/\bsquat (cage|rack)\b/.test(n)),
   R(/\bchest (pass|push|throw)/, 'bench_press'),
   R(/\b(throws?|toss)\b/, 'overhead_press'),
   R(/\bjerk\b|\bclean and press|\bpush press/, 'overhead_press'),
@@ -87,7 +101,9 @@ export const NAME_RULES = [
   R(/\breverse (fly|flye|flies)|\brear (delt|lateral|fly|flye|raise)|\bface pull|\bbent over (lateral|fly|flye|raise)|\breverse pec|\bw raise|\bposterior delt|\bband pull apart|\bpull apart/, 'rear_delt_fly'),
   R(/\bpec (deck|dec)|\bflys?\b|\bflyes\b|\bflies\b|\bcrossover|\bpec fly|\bbutterfly\b(?! pose)|\bsvend|\bchest squeeze|\bhex press/, 'chest_fly', null, (n) => !/yoga|pose/.test(n)),
   R(/\bpullovers?\b/, 'pullover'),
-  R(/\b(bench|chest|floor|incline|decline|hammer strength) press\b|\bchest press|\bpress\b.*\bchest|\bguillotine|\bspoto/, 'bench_press', null, (n) => !/overhead|shoulder|leg press|triceps|tricep|skull/.test(n)),
+  R(/\b(bench|chest|floor|incline|decline|hammer strength) press\b|\bchest press|\bpress\b.*\bchest|\bguillotine|\bspoto/, 'bench_press', null, (n) => !/overhead|shoulder|leg press|triceps|tricep|skull|shrug/.test(n)),
+  // a dumbbell 'hammer press' is a neutral-grip bench press, not a hammer curl
+  R(/\bhammer press\b/, 'bench_press', { grip: 'neutral' }, (n, e) => e.target === 'pectorals' || e.target === 'triceps'),
   // shoulders
   R(/\blateral raise|\bside raise|\bside lateral|\bwall slide|\bscaption|\blateral (delt|deltoid)/, 'lateral_raise', null, (n) => !/leg|hip/.test(n)),
   R(/\bfront raise|\bfront lateral|\bplate raise|\bfront delt raise|\bplate front/, 'front_raise'),
@@ -95,7 +111,7 @@ export const NAME_RULES = [
   R(/\bshrugs?\b/, 'shrug'),
   R(/\b(overhead|shoulder|military|arnold|push|seated|standing|behind (the )?(neck|head)|landmine|z|viking|bradford|javelin|jerk|split jerk|cuban) press\b|\bjerk\b|\boverhead (press|extension)|\bshoulder press|\bhandstand|\bpike press|\bpress behind|\bpress overhead/, 'overhead_press', null, (n) => !/triceps|tricep|skull|french|leg press|bench|chest/.test(n)),
   // back
-  R(/\bpull ?downs?\b|\bpull down|\blat pull|\blat\b.*(pull|raise)|\bstraight arm (pull|push)/, 'pulldown'),
+  R(/\bpull ?downs?\b|\bpull down|\blat pull|\blat\b.*(pull|raise)|\bstraight arm (pull|push)|\blat push ?downs?\b|\bpush ?downs? straight arm/, 'pulldown'),
   R(/\bpush ?downs?\b|\bpress ?downs?\b|\bpress down|\btriceps (push|press) ?down|\btricep pushdown/, 'triceps_pushdown'),
   R(/\bpull ups?\b|\bpullups?\b|\bchin ups?\b|\bchinups?\b|\bmuscle ups?\b|\bchin\b|\bpull up|\bclimb(ing)? rope|\brope climb|\bnegative pull/, 'pull_up'),
   R(/\binverted row|\bbody row|\bsuspended row|\bring row|\bsuspension row/, 'bent_over_row'),
@@ -104,7 +120,7 @@ export const NAME_RULES = [
   // arms
   R(/\b(wrist|finger|forearm) (curl|extension|roll|flexion)|\bwrist\b.*\b(curl|roll|flexion|extension)|\bwrist roller|\bgrip (strength|crush)|\bplate pinch|\bfarmer.?s? (hold|walk)|\breverse wrist|\bwrist/, 'wrist_curl'),
   R(/\bskull ?crusher|\bfrench press|\btate press|\btriceps?\b.*\bextension|\bextension\b.*\btriceps?|\btricep.*\bextension|\bnose ?breaker|\bjm press|\btriceps? press|\blying (triceps?|tricep) /, 'triceps_extension'),
-  R(/\bkick ?backs?\b|\brear drive/, 'triceps_kickback', null, (n) => /triceps?|tricep|dumbbell|cable|band/.test(n) && !/glute|donkey|leg|hip|butt|fire/.test(n)),
+  R(/\bkick ?backs?\b|\brear drive/, 'triceps_kickback', null, (n, e) => (e.target === 'triceps' || /triceps?|tricep/.test(n)) && !/glute|donkey|leg|hip|butt|fire/.test(n)),
   R(/\b(glute|donkey|hip|leg|butt|rear|reverse leg|fire hydrant|hydrant|bent knee) (kick|kickback|extension|raise)|\bdonkey|\bhydrant|\bkick ?backs?\b/, 'leg_raise'),
   R(/\bcurls?\b/, 'biceps_curl', null, (n) => !/curl up|curl ups|leg curl|hamstring curl|wrist curl|crunch|situp|sit up|nordic|ab curl|roll up/.test(n)),
   R(/\bbiceps?\b|\bhammer\b|\bpreacher|\bconcentration|\bzottman|\bspider\b/, 'biceps_curl'),
@@ -260,6 +276,7 @@ export function classify(e) {
   const n = e.name.toLowerCase().replace(/[-–_/]/g, ' ').replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
   const text = [e.description || '', ...(e.instructions || [])].join(' ').toLowerCase().replace(/[-–]/g, ' ');
   const out = (pattern, confidence) => ({ pattern, confidence, params: inferParams(n, e, text, pattern) });
+  if (PINNED[e.id]) { const o = out(PINNED[e.id][0], 'pinned'); const r = rulesPlain.find((x) => x.pattern === o.pattern && x.params && x.re.test(n)); if (r) Object.assign(o.params, r.params); return o; }
   for (const r of rulesPlain) if (r.re.test(n) && (!r.guard || r.guard(n, e))) { const o = out(r.pattern, 'name'); Object.assign(o.params, r.params); return o; }
   if (!FLAT.has(e.category) && !['cardio', 'isometric'].includes(e.category)) {
     const head = `${n} ${(e.description || '').toLowerCase().split(/(?<=\.)\s/)[0]}`; // name + first description sentence; instructions are too noisy

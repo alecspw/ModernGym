@@ -2283,6 +2283,10 @@ export const PT_BR_OVERRIDES = {
   'Enter both the Client ID and the Client Secret': 'Informe o Client ID e o Client Secret',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': 'Só se o seu servidor estiver atrás do Cloudflare Access: o token de serviço que este celular envia a cada requisição. Fica guardado no armazenamento seguro do celular.',
   'Where an exercise is drawn on both figures. Your workouts stay exactly as they are.': 'Qual figura mostra o exercício quando ele está desenhado nas duas. Seus treinos ficam exatamente como estão.',
+  'Muscle glow on the 3D figure': 'Brilho dos músculos na figura 3D',
+  'Slow motion': 'Câmera lenta',
+  'Paused. Drag sideways to step through the rep.': 'Pausado. Arraste para os lados para percorrer a repetição.',
+  'The muscles an exercise works, or a stretch reaches, light up and pulse.': 'Os músculos que o exercício trabalha, ou que o alongamento alcança, acendem e pulsam.',
   'Enter the address of the server this token is for': 'Informe o endereço do servidor a que este token pertence',
   'No exact match. These come close:': 'Nada exato. Estes chegam perto:',
   // --- cardio: treadmill incline ---

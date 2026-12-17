@@ -125,7 +125,7 @@ describe('ExerciseViews', () => {
     await mount(bench())
     const call = fig.setPlates.mock.calls.at(-1)[0]
     expect(call.reduce((a, b) => a + b, 0)).toBe(40) // (100 - 20 kg bar) / 2
-    expect(container.querySelector('.fig3d').getAttribute('aria-label')).toContain('Bar loaded with')
+    expect(container.querySelector('.fig3d [role="img"]').getAttribute('aria-label')).toContain('Bar loaded with')
     expect(createFigure).toHaveBeenCalledTimes(1)
     useStore.setState(s => ({ S: { ...s.S, modules: { plates: false } } }))
     await act(async () => { await new Promise(r => setTimeout(r, 10)) })

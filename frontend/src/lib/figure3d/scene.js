@@ -3,14 +3,20 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { Mannequin, outlineMat, toon, COL } from './rig.js'
 import { Track, N } from './anim.js'
 import { buildStatic, held, lineMesh, setLine, stackMesh, plateRig, PLATED } from './equipment.js'
-import { PATTERNS } from './patterns.js'
+import { PATTERNS, VIEW } from './patterns.js'
+import { addGlow } from './glow.js'
+import { acquireGL } from './shared-gl.js'
 import { parseTempo } from '../tempo.js'
 
 // The 3D exercise figure: a toon mannequin doing one movement pattern on its equipment, with real
 // cast shadows, light spring physics (head bob, swinging rings and kettlebells, weight stacks that
-// settle) and an orbit camera. Movement only, no muscle shading (the body map does
-// that). Loaded with dynamic import() from components/ExerciseFigure3D.jsx so three.js stays out
-// of the main bundle.
+// settle) and an orbit camera. The worked muscles glow and pulse on the body (glow.js, `muscles`), off with
+// Settings → Muscle glow on the 3D figure. Loaded with dynamic import() from components/ExerciseFigure3D.jsx so three.js stays out
+// of the main bundle. Every figure draws through one shared WebGL renderer (shared-gl.js) into its own 2D canvas.
+//
+// On top of the keyframes: heavy lifts leave the floor slowly and brace first, the hips ride a spring so fast
+// moves overshoot a touch and settle, and one-arm or one-leg exercises switch sides every rep. A tap pauses,
+// a drag while paused steps through the rep, and the auto-rotation waits a few seconds after a hand turns it.
 
 // Damped spring: x chases `target` at natural frequency w (rad/s) with damping ratio z. Sub-stepped so a
 // slow frame cannot blow it up.
@@ -21,6 +27,23 @@ function chase(x, v, target, w, z, dt) {
   }
 }
 const X1 = new THREE.Vector3(1, 0, 0), Y1 = new THREE.Vector3(0, 1, 0), Z1 = new THREE.Vector3(0, 0, 1)
+const ease = x => x * x * (3 - 2 * x)
+const clamp01 = x => Math.min(1, Math.max(0, x))
+
+// The same pose on the other side of the body (anim.js channel layout): the root and every x flip, each
+// left target and pole trades places with its right one, and the turns mirror (w, x, -y, -z).
+const QUATS = [3, 7, 11], PAIRS = [[15, 18], [21, 24], [27, 30], [33, 36]]
+export function mirrorPose(src, out) {
+  out.set(src)
+  out[0] = -src[0]
+  for (const i of QUATS) { out[i + 2] = -src[i + 2]; out[i + 3] = -src[i + 3] }
+  for (const [a, b] of PAIRS) for (let k = 0; k < 3; k++) { const f = k ? 1 : -1; out[a + k] = f * src[b + k]; out[b + k] = f * src[a + k] }
+  for (const i of [39, 41, 43]) { out[i] = src[i + 1]; out[i + 1] = src[i] }
+  return out
+}
+const SWAP = { handL: 'handR', handR: 'handL', footL: 'footR', footR: 'footL' }
+const swapNode = n => (typeof n === 'string' && SWAP[n]) || n
+const flipX = a => (Array.isArray(a) ? [-a[0], ...a.slice(1)] : a)
 
 function groundTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 512
@@ -55,26 +78,25 @@ function handsFor(pattern, params, spec) {
   return { shape, grip }
 }
 
-export function createFigure(host, { pattern, params, reduced = false, freeze = null, az, tempo = null }) {
+export function createFigure(host, { pattern, params, reduced = false, freeze = null, az, tempo = null, muscles = null, glowTone = 'work', onState = null }) {
   if (reduced && freeze == null) freeze = 0.5
-  // Plates, dumbbells, rings, bands and stacks wear the app's accent (the user's choice, lime by default).
-  // One shared material, so every figure follows; read where the figure mounts, so the theme applies.
-  const acc = typeof getComputedStyle === 'function' ? getComputedStyle(host).getPropertyValue('--acc').trim() : ''
-  try { toon(COL.blue).color.set(acc || '#84cc16') } catch { toon(COL.blue).color.set('#84cc16') }
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
+  // Plates, dumbbells, rings, bands and stacks are always the accent green (COL.blue), whatever theme
+  // accent the user picked: the figure looks the same everywhere. Set again in case anything tinted it.
+  toon(COL.blue).color.set(COL.blue)
+  const gl = acquireGL() // throws without WebGL: the component shows its fallback
   const PR = Math.min(window.devicePixelRatio || 1, 2)
-  renderer.setPixelRatio(PR)
-  renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y'
-  host.appendChild(renderer.domElement)
+  let pr = PR, cw = 0, ch = 0
+  const canvas = document.createElement('canvas'), ctx2d = canvas.getContext('2d')
+  canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y'
+  host.appendChild(canvas)
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 50)
   scene.add(new THREE.AmbientLight(0xffffff, 1.9))
   const sun = new THREE.DirectionalLight(0xffffff, 2.3); scene.add(sun, sun.target)
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap
   sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.025 // normalBias keeps rounded limbs from shadowing themselves in stripes
   const fill = new THREE.DirectionalLight(0xdfe8ff, 0.5); fill.position.set(-3, 1, -2); scene.add(fill)
 
-  const controls = new OrbitControls(camera, renderer.domElement)
+  const controls = new OrbitControls(camera, canvas)
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false; controls.enableZoom = false
   controls.autoRotate = freeze == null; controls.autoRotateSpeed = 0.7
 
@@ -93,6 +115,7 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
 
   const rig = new Mannequin()
   scene.add(rig.root)
+  let glow = addGlow(rig, muscles, glowTone)
 
   const cur = new Float32Array(N)
   const helds = [], lines = [], stacks = []
@@ -100,6 +123,9 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   const tmpM = new THREE.Matrix4()
   const head = { p: new THREE.Vector3(), v: new THREE.Vector3() } // a point trailing the neck: the head bobs toward it
   let track, spec, staticGroup, period = 3.2, warm = false
+  let heavy = false, alternate = false, side = 0, mirror = 0, flipped = false
+  const rootP = new THREE.Vector3(), rootV = new THREE.Vector3(), rootT = new THREE.Vector3(), mirBuf = new Float32Array(N)
+  const braceQ = new THREE.Quaternion(), qa = new THREE.Quaternion(), braceE = new THREE.Euler()
 
   const nodePos = (name, out) => {
     if (name === 'hands') return out.copy(rig.hand.L).add(rig.hand.R).multiplyScalar(0.5)
@@ -138,12 +164,44 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     if (h.off) { tmpV.fromArray(h.off).applyQuaternion(o.quaternion); o.position.add(tmpV) }
   }
 
+  // What the keyframes leave out, applied to the sampled pose `cur` at rep position u:
+  // - a heavy lift braces before it leaves the floor: chest up, hips settle;
+  // - one-arm and one-leg work changes sides in the pause at the start of each rep (side flips per rep);
+  // - the hips ride a spring, so a fast move overshoots a touch and settles (only while animating).
+  function shape(u, dt) {
+    const m = spec.keys.tempo
+    if (heavy && m) {
+      const x = u - (m.ecc === 'AB' ? m.c : m.a) // the lift starts here
+      const b = x < -0.07 || x > 0.05 ? 0 : x < 0 ? ease((x + 0.07) / 0.07) : 1 - ease(x / 0.05)
+      if (b > 0) {
+        qa.set(cur[8], cur[9], cur[10], cur[7]).multiply(braceQ.setFromEuler(braceE.set(-6 * b * Math.PI / 180, 0, 0)))
+        cur[7] = qa.w; cur[8] = qa.x; cur[9] = qa.y; cur[10] = qa.z
+        cur[1] -= 0.008 * b
+      }
+    }
+    mirror = 0
+    if (alternate && m) { const e = ease(clamp01(u / Math.max(0.02, m.a * 0.9))); mirror = side ? e : 1 - e }
+    flipped = mirror >= 0.5
+    if (mirror > 0) {
+      mirrorPose(cur, mirBuf)
+      for (let i = 0; i < N; i++) cur[i] += (mirBuf[i] - cur[i]) * mirror
+      for (const i of QUATS) { const l = Math.hypot(cur[i], cur[i + 1], cur[i + 2], cur[i + 3]) || 1; for (let k = 0; k < 4; k++) cur[i + k] /= l }
+    }
+    if (dt > 0) {
+      rootT.set(cur[0], cur[1], cur[2])
+      if (!warm) { rootP.copy(rootT); rootV.set(0, 0, 0) }
+      chase(rootP, rootV, rootT, 20, 0.6, dt)
+      cur[0] = rootP.x; cur[1] = rootP.y; cur[2] = rootP.z
+    }
+  }
+
   // dt > 0 runs the springs; dt = 0 is the plain pose (camera fit, reduced motion, snapshots)
   let dtNow = 0
   function poseAt(u, time, idle, dt = 0) {
     dtNow = dt
     track.sample(u, cur)
-    for (const s of ['L', 'R']) rig.handShape[s] = hands.shape[s] // a free hand drops flat once it reaches the floor (previous frame's height)
+    shape(u, dt)
+    for (const s of ['L', 'R']) rig.handShape[s] = hands.shape[flipped ? (s === 'L' ? 'R' : 'L') : s] // a free hand drops flat once it reaches the floor (previous frame's height)
       || (rig.hand[s].y > 0 && rig.hand[s].y < 0.14 ? 'flat' : 'open')
     rig.apply(cur, spec.frames, time, idle)
     if (dt > 0) {
@@ -152,27 +210,37 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
       chase(head.p, head.v, tmpP, 11, 0.38, dt)
       rig.lag.subVectors(head.p, tmpP) // used by the next rig.apply
     } else rig.lag.set(0, 0, 0)
-    for (const h of helds) { placeHeld(h); h.rig?.step(dt) }
+    // switching sides: whatever one hand or foot holds shrinks away and grows back in the other one
+    const swap = Math.abs(1 - 2 * mirror)
+    for (const h of helds) {
+      h.node = flipped ? swapNode(h.node0) : h.node0
+      placeHeld(h); h.rig?.step(dt)
+      if (h.node0 !== swapNode(h.node0)) h.obj.scale.setScalar(Math.max(0.001, swap))
+    }
+    const F = flipped ? flipX : a => a, Fn = flipped ? swapNode : n => n
     for (const l of lines) {
-      const a = Array.isArray(l.from) ? tmpW.fromArray(l.from) : nodePos(l.from, tmpW)
-      if (l.fromOff) a.add(tmpV.fromArray(l.fromOff)) // world offsets: a band leaves from under the sole, not the ankle
+      const from = F(Fn(l.from)), to = Fn(l.to)
+      const a = Array.isArray(from) ? tmpW.fromArray(from) : nodePos(from, tmpW)
+      if (l.fromOff) a.add(tmpV.fromArray(F(l.fromOff))) // world offsets: a band leaves from under the sole, not the ankle
       let c
       if (l.along) { // a rigid lever arm that turns with a limb (machine arm on the shin or forearm): len metres down it
-        rig.nodeFrame(l.along, tmpX, tmpQ)
+        rig.nodeFrame(Fn(l.along), tmpX, tmpQ)
         c = tmpX.set(0, -1, 0).applyQuaternion(tmpQ).multiplyScalar(l.len).add(a)
-      } else { c = nodePos(l.to, tmpX); if (l.toOff) c.add(tmpV.fromArray(l.toOff)) }
+      } else { c = Array.isArray(to) ? tmpX.fromArray(F(to)) : nodePos(to, tmpX); if (l.toOff) c.add(tmpV.fromArray(F(l.toOff))) }
       setLine(l.mesh, a, c)
     }
+    staticGroup.scale.x = flipped ? -1 : 1
     // a weight stack rises by exactly the cable its handle has drawn out
     for (const s of stacks) {
-      s.len = tmpW.fromArray(s.pulley).distanceTo(nodePos(s.to, tmpX))
+      s.len = tmpW.fromArray(F(s.pulley)).distanceTo(nodePos(Fn(s.to), tmpX))
       const goal = 0.09 + Math.min(Math.max(0, s.len - s.min), s.top - 0.55)
       if (dt > 0 && warm) { // the stack has weight: it overshoots a touch and settles
         for (let n = Math.ceil(dt * 90), h = dt / n; n > 0; n--) { s.vy = (s.vy + (goal - s.y) * 324 * h) * Math.max(0, 1 - 12 * h); s.y += s.vy * h }
       } else { s.y = goal; s.vy = 0 }
       const y = Math.max(0.09, s.y)
-      s.mesh.position.set(s.at[0], y + 0.15, s.at[1])
-      setLine(s.wire, tmpW.set(s.at[0], y + 0.3, s.at[1]), tmpX.set(s.at[0], s.top - 0.04, s.at[1]))
+      const sx = flipped ? -s.at[0] : s.at[0]
+      s.mesh.position.set(sx, y + 0.15, s.at[1])
+      setLine(s.wire, tmpW.set(sx, y + 0.3, s.at[1]), tmpX.set(sx, s.top - 0.04, s.at[1]))
     }
     if (dt > 0) warm = true
   }
@@ -191,7 +259,7 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3())
     const r = Math.max(s.y, Math.hypot(s.x, s.z) * 0.92) / 2 / Math.min(1, camera.aspect)
     const dist = r / Math.tan((camera.fov * Math.PI / 180) / 2) + 0.35
-    const azr = (az ?? spec.cam?.az ?? 35) * Math.PI / 180
+    const azr = (az ?? VIEW[pattern] ?? spec.cam?.az ?? 35) * Math.PI / 180
     const el = (spec.cam?.el ?? 12) * Math.PI / 180
     // sun over the shoulder; its shadow box covers the whole rep and the equipment
     const ext = Math.max(s.x, s.y, s.z) / 2 + 1.1, sc = sun.shadow.camera
@@ -209,6 +277,8 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   const hands = handsFor(pattern, params || {}, spec)
   rig.handGrip.L = rig.handGrip.R = hands.grip
   period = spec.period || 3.2
+  heavy = !!spec.keys.tempo && /barbell|trap|smith/.test(params?.equipment || '') && ['squat', 'deadlift', 'romanian_deadlift', 'good_morning', 'bench_press', 'overhead_press', 'bent_over_row', 'hip_thrust', 'split_squat', 'lunge'].includes(pattern)
+  alternate = freeze == null && !!spec.keys.tempo && !!params?.unilateral && spec.frames.hL === spec.frames.hR && spec.frames.fL === spec.frames.fR
   // Tempo (lib/tempo.js, e.g. 3-1-1-0): each part of the rep takes its own seconds. Holds and moves keep a
   // floor so a 0 still reads as a stop; a pattern that is not a two-ended rep (runs, circles) keeps its timing.
   let warp = null
@@ -223,17 +293,24 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     warp = { at, u: [0, meta.a, meta.b, meta.c, 1] }
     return true
   }
-  const uOf = p => {
+  const tempoU = p => {
     if (!warp) return p
     let i = 0; while (i < 3 && p >= warp.at[i + 1]) i++
     return warp.u[i] + (warp.u[i + 1] - warp.u[i]) * (p - warp.at[i]) / Math.max(1e-6, warp.at[i + 1] - warp.at[i])
+  }
+  // A heavy bar leaves the floor slowly and speeds up through the lift (the stop keys keep both ends still).
+  const uOf = p => {
+    const u = tempoU(p), m = spec.keys.tempo
+    if (!heavy || !m) return u
+    const [a, b] = m.ecc === 'AB' ? [m.c, 1] : [m.a, m.b]
+    return u <= a || u >= b ? u : a + (b - a) * ((u - a) / (b - a)) ** 1.35
   }
   setTempo(tempo)
   staticGroup = buildStatic([...(spec.props || []), ...(spec.hprops || [])])
   scene.add(staticGroup)
   for (const h of spec.held || []) {
     const obj = held(h.name, h.o); scene.add(obj)
-    helds.push({ ...h, obj, bob: new THREE.Vector3(), vel: new THREE.Vector3(), fixed: h.rot ? new THREE.Quaternion().setFromEuler(new THREE.Euler(...h.rot.map(d => d * Math.PI / 180))) : null })
+    helds.push({ ...h, node0: h.node, obj, bob: new THREE.Vector3(), vel: new THREE.Vector3(), fixed: h.rot ? new THREE.Quaternion().setFromEuler(new THREE.Euler(...h.rot.map(d => d * Math.PI / 180))) : null })
   }
   for (const l of spec.lines || []) { const mesh = lineMesh(l.kind || 'cable'); scene.add(mesh); lines.push({ ...l, mesh }) }
   for (const s of spec.stacks || []) { const mesh = stackMesh(), wire = lineMesh('cable'); scene.add(mesh, wire); stacks.push({ ...s, mesh, wire, min: 0, len: 0, y: 0, vy: 0 }) }
@@ -244,44 +321,88 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   }
   const bb = new THREE.Box3().setFromObject(staticGroup)
 
-  // Matches the 3D box: re-fits only the renderer, the camera keeps the user's orbit.
+  // Matches the 3D box: re-sizes only this figure's canvas, the camera keeps the user's orbit.
   const resize = () => {
     const w = host.clientWidth, h = host.clientHeight
     if (!w || !h) return
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix()
-    renderer.getDrawingBufferSize(outlineMat.uniforms.uRes.value)
-    outlineMat.uniforms.uWidth.value = 2.1 * PR
+    cw = Math.round(w * pr); ch = Math.round(h * pr)
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch }
+    camera.aspect = w / h; camera.updateProjectionMatrix()
   }
   resize()
   fitCamera(bb)
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null
   ro?.observe(host)
 
-  let raf = 0, active = true, last = 0, time = 0, phase = 0.5, step = 0
+  let raf = 0, active = true, last = 0, time = 0, phase = 0.5, step = 0, paused = false, speed = 1
+  // How hard the muscles work at this point of the rep, for the glow: it builds as the movement goes into its
+  // loaded end (B: the bottom of a squat, the top of a curl), peaks in the hold there and eases off on the
+  // way back. A pattern that is not a rep (holds, stretches, runs) breathes instead, in a little quicker
+  // than out. Low-passed, so the light swells and fades rather than following every keyframe.
+  let glowK = 0.6
+  function effort(dt) {
+    const m = spec.keys.tempo
+    let target
+    if (m) {
+      const u = uOf(phase)
+      target = u < m.a ? 0 : u < m.b ? ease((u - m.a) / (m.b - m.a)) : u < m.c ? 1 : 1 - ease((u - m.c) / (1 - m.c))
+    } else {
+      const b = (time / 4.6) % 1, x = b < 0.4 ? b / 0.4 : 1 - (b - 0.4) / 0.6
+      target = 0.25 + 0.75 * ease(x)
+    }
+    glowK += (target - glowK) * (1 - Math.exp(-(dt || 0) * 5))
+    return glowK
+  }
   const draw = () => {
     if (freeze != null) poseAt(freeze, 0, 0)
     else poseAt(uOf(phase), time, 1, step)
+    glow.pulse(freeze != null ? null : effort(step))
     step = 0
     if (blob.visible) { rig.pelvis.getWorldPosition(tmpP); blob.position.set(tmpP.x, 0.003, tmpP.z) }
     controls.update()
-    renderer.render(scene, camera)
+    outlineMat.uniforms.uWidth.value = 2.1 * pr
+    gl.draw(scene, camera, cw, ch, ctx2d)
+  }
+  const advance = d => { // d: a share of one rep, either way; crossing a rep boundary switches sides
+    const p = phase + d, n = Math.floor(p)
+    if (alternate && n % 2) side ^= 1
+    phase = p - n
   }
   const frame = now => {
     raf = requestAnimationFrame(frame)
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now
-    time += dt; step = dt; phase = (phase + dt / period) % 1
+    step = dt // paused: the springs still settle on the held pose
+    if (!paused) { time += dt * speed; advance(dt * speed / period) }
     draw()
     watch(dt)
   }
+
+  // Touch: a tap pauses and plays; while paused, a sideways drag steps through the rep (one width is one rep)
+  // instead of turning the camera. After the camera is turned by hand it holds still for a few seconds.
+  const AUTO = freeze == null
+  let idle = 0, press = null
+  const tell = () => onState?.({ paused, speed })
+  const setPaused = v => { paused = !!v && AUTO; controls.enabled = !paused; controls.autoRotate = AUTO && !paused; clearTimeout(idle); tell(); if (!raf) draw() }
+  controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(idle) })
+  controls.addEventListener('end', () => { clearTimeout(idle); idle = setTimeout(() => { controls.autoRotate = AUTO && !paused }, 4000) })
+  const onDown = e => { press = { x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, moved: false }; if (paused) canvas.setPointerCapture?.(e.pointerId) }
+  const onMove = e => {
+    if (!press) return
+    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) press.moved = true
+    if (paused && press.moved) { advance((e.clientX - press.lx) / Math.max(120, canvas.clientWidth)); press.lx = e.clientX; if (!raf) draw() }
+    else press.lx = e.clientX
+  }
+  const onUp = () => { if (press && !press.moved && performance.now() - press.t < 350 && AUTO) setPaused(!paused); press = null }
+  canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove)
+  canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', () => { press = null })
   // Phones: a small device starts lighter; frames that keep running long step the quality down (shadow map,
   // then pixel ratio, then soft blob shadow instead of cast shadows); nothing is drawn while off-screen.
   let tier = -1, slow = [], skip = 30
   function setTier(t) {
     if (t === tier) return
     tier = t
-    renderer.setPixelRatio(t >= 2 ? 1 : t === 1 ? Math.min(PR, 1.5) : PR); resize()
-    const shadows = t < 2
-    if (renderer.shadowMap.enabled !== shadows) { renderer.shadowMap.enabled = shadows; scene.traverse(o => { if (o.material) o.material.needsUpdate = true }) }
+    pr = t >= 2 ? 1 : t === 1 ? Math.min(PR, 1.5) : PR; resize()
+    const shadows = t < 2 // the shared renderer keeps its shadow map on; this figure's sun just stops casting
     sun.castShadow = shadows; floor.visible = shadows; blob.visible = !shadows
     const size = t === 0 ? 1024 : 512
     if (shadows && sun.shadow.mapSize.x !== size) { sun.shadow.mapSize.set(size, size); sun.shadow.map?.dispose(); sun.shadow.map = null }
@@ -337,15 +458,22 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     },
     setActive(on) { active = !!on; if (active && onScreen) { resize(); start() } else stop() },
     setTempo(t) { const on = setTempo(t); phase = 0; return on },
+    setPaused,
+    // moves the rep on by d reps (1.5: the middle of the next rep, on the other side); the debug harness
+    seek(d) { advance(d); draw() },
+    // 1 normal, below 1 slow motion
+    setSpeed(v) { speed = Math.min(2, Math.max(0.1, +v || 1)); tell() },
+    // { slug: weight } or null: swaps the glow without rebuilding the scene (the settings switch, another exercise's muscles)
+    setMuscles(m, tone = 'work') { glow.dispose(); glow = addGlow(rig, m, tone); if (freeze != null || !raf) draw(); return glow.count },
     quality: () => tier,
     dispose() {
-      stop(); ro?.disconnect(); io?.disconnect(); controls.dispose()
+      stop(); clearTimeout(idle); ro?.disconnect(); io?.disconnect(); controls.dispose(); glow.dispose()
       blob.geometry.dispose(); blob.material.map.dispose(); blob.material.dispose()
       for (const h of helds) h.rig?.dispose()
       scene.traverse(o => { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose() })
       floor.material.dispose(); ground.material.dispose(); groundTex.dispose()
-      renderer.dispose(); renderer.forceContextLoss()
-      renderer.domElement.remove()
+      gl.release()
+      canvas.remove()
     },
   }
 }

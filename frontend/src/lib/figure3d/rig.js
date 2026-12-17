@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 export const COL = {
   upper: 0x8e9197, head: 0x8e9197, lower: 0x3a3c41, light: 0xadb0b7, hand: 0x3a3c41,
-  // 'blue' is the accent slot: scene.js sets it to the app's --acc
+  // 'blue' is the accent slot: the fixed accent green of plates, dumbbells, bands and stacks
   frame: 0x979ba3, pad: 0xd3d6dc, blue: 0x84cc16, dark: 0x4b4f58,
   line: 0x1b1d22,
 };
@@ -260,10 +260,14 @@ export class Mannequin {
 
   // Two-bone IK. side -1: segment front faces away from pole (arm), +1: toward pole (leg).
   // Writes reached end point into _v[4]; returns miss distance.
+  // Soft IK: over the last `soft` metres of reach the limb eases toward straight instead of hitting it,
+  // since the elbow or knee offset (sqrt) has an infinite slope at full extension and snapped there.
   solve(A, T, pole, l1, l2, side, upper, lower) {
     const dir = _v[3].subVectors(T, A);
     const dist = dir.length();
-    const d = Math.min(Math.max(dist, Math.abs(l1 - l2) + 1e-3), l1 + l2 - 1e-4);
+    const L = l1 + l2, soft = side < 0 ? 0.03 : 0.012, da = L - soft;
+    const ds = dist > da ? da + soft * (1 - Math.exp(-(dist - da) / soft)) : dist;
+    const d = Math.min(Math.max(ds, Math.abs(l1 - l2) + 1e-3), L - 1e-4);
     dir.multiplyScalar(1 / Math.max(dist, 1e-6));
     const perp = _v[8].copy(pole).addScaledVector(dir, -pole.dot(dir));
     if (perp.lengthSq() < 1e-8) perp.set(0, 0, 1).addScaledVector(dir, -dir.z);

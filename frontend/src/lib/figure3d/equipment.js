@@ -126,7 +126,7 @@ export function held(name, o) { const b = bag(); HELD[name](b, o); return toGrou
 // plates) and moved by transform only: a disc added or removed slides along the sleeve (~300 ms).
 // `step(0)` snaps every disc to its place (reduced motion, camera fits).
 export const PLATED = new Set(['barbell', 'ezbar']);
-const lightBlue = 0x62a6ff;
+const lightBlue = 0xbef264; // the small change plates: a lighter green, so they read apart from the big ones
 export function plateRig(name, o = {}) {
   const start = name === 'ezbar' ? 0.4 : o.px || 0.5, room = name === 'ezbar' ? 0.18 : 0.24;
   const group = new THREE.Group(), live = new Map(), geos = new Map();

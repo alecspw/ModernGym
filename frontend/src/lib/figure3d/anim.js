@@ -104,9 +104,13 @@ export class Track {
 }
 
 // Standard rep: A (start) -> B (end) -> A, holds at both ends, eccentric slower than concentric.
-export function rep(A, B, { ecc = 'AB', holdA = 0.1, holdB = 0.08 } = {}) {
+// The rhythm of a coach demonstrating: a clear pause at each end (about half the rep together) and short,
+// decisive moves between them, so the positions read and the movement never floats. At the 3.2 s default
+// that is about 1 s at the top, 0.8 s at the bottom, 0.75 s down and 0.65 s up.
+export const HOLD_A = 0.3, HOLD_B = 0.26, ECC = 0.54;
+export function rep(A, B, { ecc = 'AB', holdA = HOLD_A, holdB = HOLD_B } = {}) {
   const move = 1 - holdA - holdB;
-  const m1 = ecc === 'AB' ? move * 0.57 : move * 0.43;
+  const m1 = ecc === 'AB' ? move * ECC : move * (1 - ECC);
   const keys = [
     { t: 0, p: A }, { t: holdA, p: A },
     { t: holdA + m1, p: B }, { t: holdA + m1 + holdB, p: B },
@@ -121,8 +125,8 @@ function withTempo(keys, holdA, m1, holdB, ecc) {
 }
 // Rep along a path: f(s) gives the pose at s in [0,1] (0 = start, 1 = end). Samples n pass-through keys each
 // way so joints driven by angles travel in arcs, with holds at both ends and a slower eccentric.
-export function arc(f, { ecc = 'AB', holdA = 0.1, holdB = 0.08, n = 4 } = {}) {
-  const move = 1 - holdA - holdB, m1 = ecc === 'AB' ? move * 0.57 : move * 0.43, m2 = move - m1;
+export function arc(f, { ecc = 'AB', holdA = HOLD_A, holdB = HOLD_B, n = 4 } = {}) {
+  const move = 1 - holdA - holdB, m1 = ecc === 'AB' ? move * ECC : move * (1 - ECC), m2 = move - m1;
   const ease = (x) => x * x * (3 - 2 * x);
   const keys = [{ t: 0, p: f(0) }, { t: holdA, p: f(0) }];
   for (let i = 1; i < n; i++) keys.push({ t: holdA + m1 * i / n, stop: false, p: f(ease(i / n)) });
