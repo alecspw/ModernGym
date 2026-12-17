@@ -89,7 +89,7 @@ describe('volume with the switch', () => {
 
   it('an assistance machine counts body weight less its help, never below 0', () => {
     const w = session('2026-10-01', [{ id: ASSISTED_PULLUP, target: { sets: 2, reps: 8 }, sets: [done(30, 8), done(100, 5)] }])
-    expect(sessionVolume(w, profile(false, [w]))).toBe(740)
+    expect(sessionVolume(w, profile(false, [w]))).toBe(0) // help is not lifted: nothing without body weight
     expect(sessionVolume(w, profile(true, [w]))).toBe(8 * 50)
   })
 

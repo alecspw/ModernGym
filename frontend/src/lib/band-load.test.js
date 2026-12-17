@@ -116,8 +116,8 @@ describe('volume with bands', () => {
     const band = session([{ id: BAND_PULLUP, target: { mode: 'reps' }, sets: [set(0, 8, ['b-red'])] }])
     expect(sessionVolume(band, profile([band]))).toBe(0)
     const machine = session([{ id: ASSISTED_PULLUP, target: { mode: 'reps' }, sets: [set(20, 8, ['b-yellow'])] }], { bw: 80 })
-    // Without body weight: the machine's number as always (20 × 8), the band adds nothing.
-    expect(sessionVolume(machine, profile([machine]))).toBe(160)
+    // Without body weight: help is not lifted, so nothing (the band adds nothing either).
+    expect(sessionVolume(machine, profile([machine]))).toBe(0)
     // With body weight: (80 - 20 - 5) × 8
     expect(sessionVolume(machine, profile([machine], { volumeBodyweight: true }))).toBe(440)
   })
