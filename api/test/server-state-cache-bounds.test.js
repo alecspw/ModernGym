@@ -8,7 +8,7 @@
    identical size is invisible to the cache key, so a cached read answers with the old revision
    and a read that had to go to disk answers with the new one. Nothing in this tree writes a state
    file that way — which is what makes it a probe rather than a bug. */
-import { test } from 'node:test';
+import { test as nodeTest } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -17,6 +17,9 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { serverCmd, boundPort } from './helpers.mjs';
+
+// API_SERVER_CMD runs the port, whose state cache is not the one these probe (Node's TTL and LRU order).
+const test = (name, fn) => nodeTest(name, { skip: process.env.API_SERVER_CMD && 'Node-only: probes Node\'s stat cache bounds' }, fn);
 
 const API = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SECRET = crypto.randomBytes(32).toString('hex');
