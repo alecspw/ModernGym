@@ -32,6 +32,7 @@ import { plateSizesFor, isPlateSize, isStandardPlate, withoutPlateSize, DEFAULT_
 import { toScale, rirOf, EFFORT_PRESETS, effortColor } from './lib/effort.ts'
 import { beep } from './lib/sound.js'
 import { haptic } from './lib/haptics.js'
+import { previewExercise, setPreviewKit } from './lib/context-preview.js'
 import { groupRoutines } from './lib/routine-folders.js'
 import { t, tn, dateLocale, instrFor, instrTranslated, descFor, exerciseNameFor, exerciseNameClass, getLang, useLang } from './lib/i18n.js'
 import { nameIn, said } from './lib/a11y-name.js'
@@ -100,7 +101,7 @@ import { mergeExercise, undoMerge, mergePreview, mergeBlocked } from './lib/exer
 import { setNoteOf, withSetNote, SET_NOTE_MAX } from './lib/set-notes.js'
 import { setTagOf, setTagName } from './lib/set-tags.js'
 import { StrengthLevelBlock } from './components/StrengthLevel.jsx'
-import { exerciseHistory } from './lib/exercise-history.js'
+import { exerciseHistory, bestSetFor } from './lib/exercise-history.js'
 import { relativeSeries } from './lib/relative-strength.js'
 import { isBellEx, dbLoadOf, dbLoadFor, withDbLoad, entryDbLoad, currentDbLoad, isOneArm, isGoblet, dumbbellsOf, ownsDumbbells, withDumbbells, ownsNoDumbbells, withNoDumbbells, presetWeights, cleanWeights, canHaveStack, stackOf, withStack, stackFromStep, stackCountTo, parseWeightList, ownedWeightsFor, stepOwned } from './lib/dumbbells.ts'
 import { machineOf, withMachine } from './lib/machine-settings.ts'
@@ -1704,27 +1705,12 @@ function ExerciseDetail({ ex, close }) {
 }
 export const exerciseDetailSheet = ex => ui().openSheet(close => <ExerciseDetail ex={ex} close={close} />)
 
-// Long press (or right-click) on an exercise row: a quick look, the figure moving with the name and its
-// equipment and muscle chips, and the main actions, without leaving the list.
-function ExercisePeek({ ex, close, onAdd }) {
-  const tags = detailTags(ex).filter(tg => !tg.other).slice(0, 4)
-  return <div className="peek">
-    <div className="peek-card">
-      <ExerciseViews ex={ex} peek />
-      <div className="row between" style={{ gap: 8, alignItems: 'flex-start', marginTop: 10 }}>
-        <h3 className={'exdetail-name ' + exerciseNameClass(ex)}>{exerciseNameFor(ex)}</h3>
-        <FavButton id={ex.id} />
-      </div>
-      <div className="peek-chips">{tags.map(tg => <span key={tg.key} className={'tag' + (tg.acc ? ' acc' : '')}>{tg.icon && <Icon name={tg.icon} />}{tg.label}</span>)}</div>
-    </div>
-    <div className="peek-menu">
-      {onAdd && <Button variant="primary" icon="plus" onClick={() => { close(); onAdd() }}>{t('Add')}</Button>}
-      <Button icon="info" onClick={() => { close(); exerciseDetailSheet(ex) }}>{t('Details')}</Button>
-      <Button icon="plusCircle" onClick={() => { close(); addToRoutineSheet(ex) }}>{t('Add to my plan')}</Button>
-    </div>
-  </div>
-}
-export const exercisePeekSheet = (ex, onAdd) => ui().openSheet(close => <ExercisePeek ex={ex} close={close} onAdd={onAdd} />)
+// Long press (or right-click) on an exercise row: the lifted preview with its actions
+// (components/ContextPreview.jsx, loaded on the first hold). `onAdd` is a picker's own Add.
+export const exercisePeekSheet = (ex, onAdd) => previewExercise(ex, onAdd)
+// What the preview reads, handed over from here so its lazy chunk pulls none of these modules
+// out of the startup chunks they already live in (scripts/check-startup-budget.mjs).
+setPreviewKit(() => ({ isFav, toggleFav, bestSetFor, MUSCLE_NAME, glyphOf, speedUnitOf, nav, Thumb, isCustomEx, exOr, setLabel, exLine, viewTarget, exUnitOf, haptic, Icon, useStore, useUI, t, exerciseNameFor, exerciseNameClass, exerciseNameText, fmtDaysAgo, useEffect, useRef, useState, addToRoutineSheet, exerciseDetailSheet, duplicateExercise, startFlow, shareRoutineSheet }))
 
 // Hold ~0.45 s (or right-click) to open the quick look. Moving the finger (a scroll) cancels it, and the tap
 // that ends a hold does not also open the row: consumed() says so once.
@@ -1735,7 +1721,7 @@ export function useHoldToPeek(open) {
     onPointerDown: ev => {
       if (ev.button > 0) return
       Object.assign(s.current, { x: ev.clientX, y: ev.clientY, fired: false }); cancel()
-      s.current.t = setTimeout(() => { s.current.fired = true; try { haptic('medium') } catch { /* no buzzer */ } open(e) }, 450)
+      s.current.t = setTimeout(() => { s.current.fired = true; open(e) }, 450)
     },
     onPointerMove: ev => { if (Math.hypot(ev.clientX - s.current.x, ev.clientY - s.current.y) > 10) cancel() },
     onPointerUp: cancel, onPointerCancel: cancel, onPointerLeave: cancel,
