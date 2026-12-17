@@ -356,6 +356,9 @@ export function oidcRoutes(d) {
 
   // "Sign out everywhere": a code or a ticket still on its way must not outlive it.
   const forget = uid => { handoffs.dropFor(uid); tickets.dropFor(uid); };
+  // A plain sign-out does not bump sv, and the callback no longer needs the session cookie: a
+  // link or reauth left half done must not sign the next person at that browser back in.
+  const signedOut = uid => flows.dropFor(uid);
 
-  return { routes, providerProof, logoutUrl, status, forget };
+  return { routes, providerProof, logoutUrl, status, forget, signedOut };
 }

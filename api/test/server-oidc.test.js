@@ -440,6 +440,19 @@ test('SESSION_SAMESITE=strict: link and reauth work without the session cookie o
   const wrongSession = await roundTrip(h, { query: '?mode=reauth', cookie: reauth.session, cbCookie: cy });
   assert.equal(landed(wrongSession).get('oidc-error'), 'link-expired');
 
+  // A plain sign-out between start and callback ends the flow too: without it the next person at
+  // that browser could finish it and be signed in (or, for a link, link their own account).
+  {
+    const start = await h.get('/api/oidc/start?mode=reauth', { cookie: reauth.session });
+    const flow = cookieNamed(start, 'gymoidc');
+    const auth = await fetch(start.headers.get('location'), { redirect: 'manual' });
+    const back = new URL(auth.headers.get('location'));
+    await h.post('/api/logout', {}, { cookie: reauth.session });
+    const after = await h.get('/api/oidc/callback?' + back.searchParams, { cookie: flow });
+    assert.equal(new URL(after.headers.get('location'), 'http://x').searchParams.get('oidc-error'), 'state');
+    assert.equal(sessionOf(after), null);
+  }
+
   // Signing out everywhere between start and callback invalidates the pending flow.
   const start = await h.get('/api/oidc/start?mode=reauth', { cookie: reauth.session });
   const flow = cookieNamed(start, 'gymoidc');

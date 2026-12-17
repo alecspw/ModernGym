@@ -79,8 +79,14 @@ for (const [first, second] of [['node', 'rust'], ['rust', 'node']]) {
     const pushed = await put(a, '/api/data', { state: STATE }, stale);
     assert.equal(pushed.status, 200, pushed.body);
     assert.equal((await put(a, '/api/data', { state: { ...STATE, _ts: 6 } }, stale)).status, 200);
+    // a session the server has already looked up and cached (past the mirror's racy window, so a
+    // cached copy is trusted) must still end the moment logout-all bumps `sv`
+    assert.equal((await seen(a, '/api/data/rev', { headers: { Cookie: stale } })).status, 200);
+    await new Promise(r => setTimeout(r, 2100));
+    assert.equal((await seen(a, '/api/data/rev', { headers: { Cookie: stale } })).status, 200);
     // logout-all bumps `sv` in db.json: the old cookie must stop working in the other server too
     assert.equal((await post(a, '/api/logout/all', {}, stale)).status, 200);
+    assert.equal((await seen(a, '/api/data/rev', { headers: { Cookie: stale } })).status, 401);
     const signIn = await post(a, '/api/login/password', { name: 'Swap', password: 'correct horse battery staple' });
     assert.equal(signIn.status, 200, signIn.body);
     const cookies = { anon: '', fresh: sessionOf(signIn), stale, forged: 'gymsid=' + sessionOf(signIn).split('=')[1].replace(/.$/, c => (c === 'A' ? 'B' : 'A')) };

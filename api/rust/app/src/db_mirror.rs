@@ -14,14 +14,25 @@ use crate::jsjson;
 /// Node's own caps for JSON files (plan 9a): depth 8192.
 pub const FILE_DEPTH: usize = 8192;
 /// A file modified less than this ago may still be written to within the same mtime tick, so
-/// it is never trusted from the cache (the "racy" window).
-const RACY: Duration = Duration::from_secs(1);
+/// what was read of it is never trusted from the cache (the "racy" window). 2 s: FAT's tick.
+const RACY: Duration = Duration::from_secs(2);
 
-#[derive(Clone, Copy, PartialEq, Debug)]
+#[derive(Clone, Copy, Debug)]
 pub struct Stamp {
     ino: u64,
     mtime: SystemTime,
     size: u64,
+    /// Whether the mtime was already older than RACY when this stamp was taken. Judged then, not
+    /// at lookup: content read inside the window can share its stamp with a later write (same
+    /// tick, same size, e.g. `"sv": 1` -> `"sv": 2`), and must never become trusted with age.
+    settled: bool,
+}
+
+/// Same file identity; `settled` is not part of it.
+impl PartialEq for Stamp {
+    fn eq(&self, o: &Stamp) -> bool {
+        (self.ino, self.mtime, self.size) == (o.ino, o.mtime, o.size)
+    }
 }
 
 pub fn stamp(m: &Metadata) -> std::io::Result<Stamp> {
@@ -29,13 +40,17 @@ pub fn stamp(m: &Metadata) -> std::io::Result<Stamp> {
     let ino = std::os::unix::fs::MetadataExt::ino(m);
     #[cfg(not(unix))]
     let ino = 0; // shortcut: no file index on stable Windows Rust; mtime+size+racy window carry it
-    Ok(Stamp { ino, mtime: m.modified()?, size: m.len() })
+    Ok(Stamp::new(ino, m.modified()?, m.len()))
 }
 
 impl Stamp {
-    /// Old enough that an equal stamp means equal content.
+    fn new(ino: u64, mtime: SystemTime, size: u64) -> Stamp {
+        let settled = SystemTime::now().duration_since(mtime).is_ok_and(|age| age > RACY);
+        Stamp { ino, mtime, size, settled }
+    }
+    /// Was old enough when taken that an equal stamp later means equal content.
     pub fn settled(&self) -> bool {
-        SystemTime::now().duration_since(self.mtime).is_ok_and(|age| age > RACY)
+        self.settled
     }
 }
 
@@ -122,6 +137,18 @@ impl Mirror {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_stamp_taken_inside_the_racy_window_is_never_trusted() {
+        let now = SystemTime::now();
+        let fresh = Stamp::new(1, now, 10);
+        assert!(!fresh.settled());
+        // the same file seen again later still compares equal, and the cached one stays untrusted
+        let later = Stamp { settled: true, ..fresh };
+        assert!(fresh == later && !fresh.settled());
+        assert!(Stamp::new(1, now - Duration::from_secs(5), 10).settled());
+        assert!(!Stamp::new(1, now + Duration::from_secs(5), 10).settled()); // mtime in the future
+    }
 
     #[test]
     fn users_as_the_session_check_reads_them() {

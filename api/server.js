@@ -2836,7 +2836,7 @@ const routes = {
   // A logout with no valid cookie is a no-op and isn't worth an entry.
   'POST /api/logout': async (req, res) => {
     const user = readSession(req);
-    if (user) audit(req, 'auth.logout', { user });
+    if (user) { audit(req, 'auth.logout', { user }); oidcApi?.signedOut(user.id); }
     // OIDC_LOGOUT: where the browser goes next to end the provider's session too.
     const out = user && oidcApi ? oidcApi.logoutUrl(user) : null;
     json(res, 200, { ok: true, ...(out ? { provider_logout: out } : {}) }, { 'Set-Cookie': clearCookie });
