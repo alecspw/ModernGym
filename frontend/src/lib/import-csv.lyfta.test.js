@@ -88,3 +88,24 @@ describe('Lyfta names without equipment', () => {
     expect(w.entries[0].id).toBe(id)
   })
 })
+
+describe('a Lyfta export recorded in lb', () => {
+  const rows = [H, 'Leg day,2026-03-04 07:00:00,00:30:00,Barbell Squat,,225.000,5,,,NORMAL_SET'].join('\n')
+  it('is taken as the profile unit when nothing says otherwise', () => {
+    const p = parseWorkoutCSV(rows, { unit: 'kg' })
+    expect(p.workouts[0].entries[0].sets[0].w).toBe(225)
+    expect(p.fileUnit).toBe('')
+  })
+  it('converts to the profile unit once the file is said to be in lb', () => {
+    const kg = parseWorkoutCSV(rows, { unit: 'kg', srcUnit: 'lb' })
+    expect(kg.fileUnit).toBe('lb')
+    expect(kg.converted).toBe(true)
+    expect(kg.workouts[0].entries[0].sets[0].w).toBeCloseTo(102.06, 2)
+    expect(parseWorkoutCSV(rows, { unit: 'lb', srcUnit: 'lb' }).workouts[0].entries[0].sets[0].w).toBe(225)
+  })
+  it('converts a kg file to lb the same way, and leaves other apps alone', () => {
+    expect(parseWorkoutCSV(rows, { unit: 'lb', srcUnit: 'kg' }).workouts[0].entries[0].sets[0].w).toBeCloseTo(496.04, 2)
+    const strong = 'Date,Workout Name,Exercise Name,Set Order,Weight,Reps\n2026-03-04 07:00:00,Leg,Squat (Barbell),1,225,5'
+    expect(parseWorkoutCSV(strong, { unit: 'kg', srcUnit: 'lb' }).workouts[0].entries[0].sets[0].w).toBe(225)
+  })
+})

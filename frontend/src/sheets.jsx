@@ -706,6 +706,10 @@ function ImportSummary({ parsed: initial, text, close }) {
     </div> : parsed.converted ? <div className="small" style={{ color: 'var(--gold-ink)', marginBottom: 10 }}>
       {t('The file is in {0} and your profile is in {1}, so weights get converted.', parsed.fileUnit, st.unit)}
     </div> : null}
+    {parsed.source === 'Lyfta' && <Row title={t('Weight unit')}>
+      <Segmented className="seg-inline" value={choices.srcUnit || st.unit} onChange={v => setChoices(c => ({ ...c, srcUnit: v }))}
+        options={[{ value: 'kg', label: 'kg' }, { value: 'lb', label: 'lb' }]} />
+    </Row>}
     {hasWorkouts && !isBW && !parsed.fileUnit && !parsed.mixedUnits && <div className="small dim" style={{ marginBottom: 10 }}>
       {t('The file doesn’t say which unit it uses, so numbers are imported as they are.')}
     </div>}

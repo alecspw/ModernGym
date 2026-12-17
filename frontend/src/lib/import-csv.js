@@ -377,7 +377,7 @@ export function parseWorkoutCSV(text, opts = {}) {
  * catalogue when the app's own display name leaves out what it means (Liftosaur's "Front Raise"
  * is a dumbbell one). `skipped` counts rows the caller already threw away.
  */
-export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = [], skipped: preSkipped = 0, matches, skip, from, to, notes: keepNotes = true, effort: keepEffort = true, bands: ownBands = [] } = {}) {
+export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = [], skipped: preSkipped = 0, matches, skip, from, to, notes: keepNotes = true, effort: keepEffort = true, bands: ownBands = [], srcUnit = '' } = {}) {
   // Bands by name (lib/bands.js): matched to the profile's, a name it lacks becomes a new band.
   const bandList = cleanBands(ownBands)
   const addedBands = []
@@ -465,6 +465,8 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
       w = num(cell(r, 'weight'))
       const u = cell(r, 'weightUnit').toLowerCase()
       rowUnit = u.startsWith('lb') ? 'lb' : u.startsWith('kg') ? 'kg' : ''
+      // Lyfta's file never says its unit (kg or lb follows the exporter's app): the import sheet asks.
+      if (!rowUnit && source === 'Lyfta' && w) rowUnit = srcUnit
     }
     if (rowUnit === 'lb') sawLb = true
     if (rowUnit === 'kg') sawKg = true

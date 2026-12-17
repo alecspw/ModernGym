@@ -12,8 +12,8 @@ import Icon from './Icon.jsx'
 import { capFirst } from '../lib/format.ts'
 
 /** The state the choices start from: everything in, nothing picked. */
-export const freshChoices = () => ({ picks: new Map(), skip: new Set(), from: '', to: '', notes: true, effort: true })
-export const choicesChanged = c => !!(c.picks.size || c.skip.size || c.from || c.to || c.notes === false || c.effort === false)
+export const freshChoices = () => ({ picks: new Map(), skip: new Set(), from: '', to: '', notes: true, effort: true, srcUnit: '' })
+export const choicesChanged = c => !!(c.picks.size || c.skip.size || c.from || c.to || c.notes === false || c.effort === false || !!c.srcUnit)
 
 // What a name becomes, in words: the library exercise, one of yours, or a new one of your own.
 function matchLabel(id) {

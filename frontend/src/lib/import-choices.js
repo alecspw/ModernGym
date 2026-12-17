@@ -56,7 +56,7 @@ export function aliasMatches(S) {
  * The parse options for what was chosen. `picks`: Map nameKey → { name, id } where id is an
  * exercise id, null (keep as your own) or 'auto' (the automatic match, even over a remembered pick).
  */
-export function choiceOpts(S, { picks, skip, from, to, notes = true, effort = true } = {}) {
+export function choiceOpts(S, { picks, skip, from, to, notes = true, effort = true, srcUnit = '' } = {}) {
   const matches = aliasMatches(S)
   for (const [k, p] of picks || []) {
     if (p?.id === 'auto') matches.delete(k)
@@ -65,7 +65,7 @@ export function choiceOpts(S, { picks, skip, from, to, notes = true, effort = tr
   return {
     unit: S?.unit || 'kg', customEx: S?.customEx || [], matches, bands: S?.bands || [],
     ...(skip?.size ? { skip } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}),
-    ...(notes === false ? { notes: false } : {}), ...(effort === false ? { effort: false } : {}),
+    ...(srcUnit ? { srcUnit } : {}), ...(notes === false ? { notes: false } : {}), ...(effort === false ? { effort: false } : {}),
   }
 }
 
