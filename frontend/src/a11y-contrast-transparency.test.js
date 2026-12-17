@@ -297,3 +297,15 @@ describe('the lime fill, its label, and the edge where lime stands alone', () =>
     for (const sel of ['.wprog i', '#timer .bar i']) expect(rule(css, sel), sel).toContain('inset 0 0 0 1px var(--acc-edge)')
   })
 })
+
+// Monochrome row icons: the glyph is --label-2 (4.5:1 on card and raised fill, covered above),
+// destructive rows keep --red-ink; no tile fill is left to carry a tint.
+describe('Row icon tone', () => {
+  const css = read('index.css')
+  it('glyph is neutral, destructive is red-ink, tile has no fill', () => {
+    const r = rule(css, '.lrow-i')
+    expect(r).toContain('color:var(--label-2)')
+    expect(r).toContain('background:transparent')
+    expect(css).toContain('.lrow-i:where([style*="var(--red)"]){color:var(--red-ink)}')
+  })
+})

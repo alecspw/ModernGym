@@ -184,6 +184,8 @@ words and the layout together.
 **The Tabular Rule.** Every figure is tabular (`font-variant-numeric: tabular-nums` on the body), so
 a ticking clock or a column of weights never jitters.
 
+**The Prose Rule.** Help and explanation text (section footers, empty states) sets at `--lh-prose` (1.45) and no wider than `--measure` (62ch); row titles keep `--lh-body`.
+
 **The Sentence Case Rule.** No uppercase, no tracked-out labels. Column heads, eyebrows and section
 labels are footnote size, weight 600, `--label-2`, written the way the sentence is written.
 
@@ -289,6 +291,7 @@ of the text beside them. The tab bar draws its icons at 25px.
 - **Shape:** 12px radius; at least 44px tall for anything used mid-set.
 - **Primary:** brand lime with the on-lime label. One per screen region: Finish, Skip, Add to my plan.
 - **Secondary:** the pressed surface (`--surface-2`) with the label colour.
+- **Motion tokens:** `--fast` 140ms, `--med` 220ms, `--slow` 320ms, `--sheet` 420ms, `--draw` 700ms, all on `--ease`; sheets alone use `--spring` (a critically damped `linear()` curve, ~2% overshoot).
 - **Press:** scale to .97 (round ones .92, cards .985) on pointer-down within 140ms; rows fill instead of moving.
 - **Focus:** a 2.5px ring in `--acc-ink`, 2px off the edge, on every focusable control.
 
@@ -300,7 +303,7 @@ of the text beside them. The tab bar draws its icons at 25px.
 ### Cards and lists
 - **Corner style:** 14 to 16px. **Background:** `--surface`. **Border:** none; rows are split by
   hairlines inset past the icon rail. **Padding:** 16px.
-- Icon tiles (29px, 7px radius) carry a system colour by category; a neutral tile carries the label colour.
+- Icon tiles (29px box) are monochrome: no tile fill, the glyph in `--label-2`. Red (`--red-ink`) only for a destructive row; lime only on the primary menu action. Category is carried by the glyph and the label, not by colour.
 
 ### Navigation
 - **Tab bar:** a floating glass capsule; labels 11px weight 600 in `--glass-label-2`; the selected
@@ -332,4 +335,4 @@ Press: glass controls scale to .97 and their highlight brightens (transform and 
 - **Don't** use gradients or coloured glows outside the glass rim and the scroll-edge scrims.
 - **Don't** write uppercase or tracked-out labels.
 - **Don't** animate layout properties or use `transition: all`; transition colour, background, border, opacity and transform.
-- **Don't** use bounce or elastic easing on controls; `--ease` (`cubic-bezier(.32,.72,0,1)`) is the curve.
+- **Don't** use bounce or elastic easing on controls (spring only for sheets); `--ease` (`cubic-bezier(.32,.72,0,1)`) is the curve.

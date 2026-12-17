@@ -74,3 +74,5 @@
 .wk-reorder-row[data-held]{box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .wk-grip{display:grid;place-items:center;flex:none;width:40px;height:44px;color:var(--label-2);background:none;border:0;touch-action:none;cursor:grab}
 .wk-reorder-n{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.setrow,.wk-sets{transition:opacity var(--med) var(--ease),transform var(--med) var(--ease)}
+@starting-style{.setrow,.wk-sets{opacity:0;transform:translateY(8px)}}
