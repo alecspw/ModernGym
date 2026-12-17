@@ -1,0 +1,143 @@
+{
+ "secretHex": "46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56",
+ "secretFiles": [
+  {
+   "raw": "46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56",
+   "trimmed": "46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56"
+  },
+  {
+   "raw": "46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56\n",
+   "trimmed": "46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56"
+  },
+  {
+   "raw": "﻿46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56\r\n",
+   "trimmed": "46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56"
+  },
+  {
+   "raw": "  46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56 　",
+   "trimmed": "46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56"
+  }
+ ],
+ "cookies": [
+  {
+   "payload": "u1:1805256524514",
+   "token": "u1:1805256524514.AmWx6U__sIathohLyC5VUcrNS5Ieu04SXUnLkrbfjPQ"
+  },
+  {
+   "payload": "u1:1805256524514:0",
+   "token": "u1:1805256524514:0.r5JF68mq2khYSvDYquSgx8Oassi1UPMcu2zGR7xk4-o"
+  },
+  {
+   "payload": "u1:1805256524514:3:c",
+   "token": "u1:1805256524514:3:c.0JLr8PYKMQegkl4vJ7YARqO1TI5ys5PS0YZMvF7qDos"
+  },
+  {
+   "payload": "u1:1805256524514:3:b:mxr1ht5u",
+   "token": "u1:1805256524514:3:b:mxr1ht5u.Fmb0lyKb2FD4LvAddME01AX3aZgXvsQ-k_LpQ9q-qlY"
+  }
+ ],
+ "hashes": [
+  {
+   "pw": "correct horse battery",
+   "h": "$scrypt$v=1$ln=15,r=8,p=1$wOnoqpkgMdWnSNqJ+2A2yA==$mhe+ddkX0pD8d98uh/uSvtvFNstsD6KF7fJFZoxffAo="
+  },
+  {
+   "pw": "ﬁnancial ﬁtness",
+   "h": "$scrypt$v=1$ln=15,r=8,p=1$rwNzIBL/yFdjHALsA6fc3Q==$pbZmucVJEr/m7hEWY4boDOQjb0JJS0KIt19fk4DbaZs="
+  },
+  {
+   "pw": "Ångstrom pass",
+   "h": "$scrypt$v=1$ln=15,r=8,p=1$s1ijZaNiKYioekehM64ZOQ==$fuuufYp7Jn9Hrds6gtTkcrh3pXvS6D2bhO1Wi1X34Xw="
+  },
+  {
+   "pw": "Ångstrom pass",
+   "h": "$scrypt$v=1$ln=15,r=8,p=1$h4DVJ4MXh7SqpqiD8LgC8w==$j320VcW7WBJ4A4TlGe3n4s5Mmwvkim+MBxuvRjkR4q4="
+  },
+  {
+   "pw": "😀😀😀😀😀😀😀😀😀😀",
+   "h": "$scrypt$v=1$ln=15,r=8,p=1$Dd4wHedW0RFog0EaA1NtFQ==$moK2xpeF+wlwMJGYjxwbCqGw/gN5l+PhJN//jB4pYGg="
+  },
+  {
+   "pw": "Ｆｕｌｌｗｉｄｔｈ１２３",
+   "h": "$scrypt$v=1$ln=15,r=8,p=1$d4PWdBzkynNtoTwCuAOfjA==$c2rkcdAnMepno3eGDriAP65WeiN/HKNBdlm1XwU7J9U="
+  },
+  {
+   "pw": "other params",
+   "h": "$scrypt$v=1$ln=12,r=8,p=2$CLTv3CIKp5uycF8I/Ik3rA==$C+KwB/z25KujRcYXgUbIGZ1LhAmDronftKL6J+GRHj2KUYpW0TkOq9z0lZVkUWaD"
+  }
+ ],
+ "hkdfKeyHex": "372b5812dc39e99cb78fa36a76cf540cb6d3ba134d9d68db76c943078147ad35",
+ "sealed": [
+  {
+   "aad": "calendar:t_abc123",
+   "plain": "ogt_k3bD92hm9zIDP2AE3dyFtI1MVjXclH3djRIa0jdCtCo",
+   "sealed": "v1.fVENd9wQ6oON_t76.ZbxOtNs4cmDVN-OHsVeM4g.MCq6ijWdeDZCRqhcVJQfzqjgnnXsmDlZjESLoeH6r1qg3Km5gBvbTreZBRUOZqU"
+  },
+  {
+   "aad": "",
+   "plain": "",
+   "sealed": "v1.u6WLg-dSUFt4NxZx.4tq2_9AZXxrVrwfLJ0zKYg."
+  },
+  {
+   "aad": "u1:webhook.url",
+   "plain": "https://ha.local/api/webhook/ünïcødé 😀",
+   "sealed": "v1.PO9oKGZCJC1Yctch.aoOMicrBYOR3daExtkhdeQ.sxozxbMhve4dYD74ZsUvJceljH0VZdmXkw7ptYaIZWNCti1eg3Aru7cb-8XF"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "opengym-token:",
+   "v": "ogt_abc",
+   "hex": "544e7fa7b96953bfd906fdeb4aa9874da0eadbb9a3bcde7bed55c091477d4855"
+  },
+  {
+   "tag": "opengym-reset:",
+   "v": "ogt_abc",
+   "hex": "2ec880742a2d2b09bebbf6834572e2b85e80a102c9e2e310ba758c9c0d3b544e"
+  },
+  {
+   "tag": "opengym-link:",
+   "v": "ogt_abc",
+   "hex": "ec34f9d176557c90621f513789b069165a117ce0d647283597606a4715b7f03e"
+  },
+  {
+   "tag": "opengym-watch:",
+   "v": "ogt_abc",
+   "hex": "6023a8a7af61775912d7368234847968cbd02e7bc38f07b117e512e47093d697"
+  },
+  {
+   "tag": "opengym-refresh:",
+   "v": "ogt_abc",
+   "hex": "ed655abe3370a6ae88431e966d1afa6c6f31f54ecd4527b33175fc19a03f940f"
+  }
+ ],
+ "webhook": {
+  "secret": "ogwh_x",
+  "body": "{\"a\":1}",
+  "ts": 1700000000,
+  "header": "t=1700000000,v1=8697b687395e828ac5e91be8e0f92b20042469d134b75057a45dd71d1ba35717"
+ },
+ "vapid": {
+  "publicKey": "BOxZZsT6BgYStAshA-D19zEqOpR5KN-Bo-VqHNmJYH-u9w4Uvl1avimfj8W1S7ZRRAuyq7N9CMNQooB-3g0_CGo",
+  "privateKey": "fRITNnf0P4vDuprIvuFZE-B5J_hOUWaEQLr-AwwfWJs"
+ },
+ "sub": {
+  "endpoint": "https://fcm.googleapis.com/fcm/send/abc:def",
+  "keys": {
+   "p256dh": "BJslooIT4zcXqPc3WGZsEN7V_etwWdLQ2-dByMYGWM6DE7Jh_jZ5_-m8hG2-PoqCl9fFTO4InnE2viENcbcpZPA",
+   "auth": "VclJjaLp391jAazg4FK4sw"
+  },
+  "priv": "BrhsUjilAjvzsxyIyy-PeYEgkuPHiAzgjweLJSqRDRM"
+ },
+ "nodePush": {
+  "headers": {
+   "TTL": 2419200,
+   "Content-Length": 147,
+   "Content-Type": "application/octet-stream",
+   "Content-Encoding": "aes128gcm",
+   "Authorization": "vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL2ZjbS5nb29nbGVhcGlzLmNvbSIsImV4cCI6MTc5NzUyMzcyNCwic3ViIjoibWFpbHRvOmFkbWluQGxvY2FsaG9zdCJ9.5nPljIi7hfp_bEV_Yr_CaOYq7NV2qMrepL8cOj6TC1KJmz1kdQ3qPBwJ--xiCqGZz08JRouSOy56pCJarN8psQ, k=BOxZZsT6BgYStAshA-D19zEqOpR5KN-Bo-VqHNmJYH-u9w4Uvl1avimfj8W1S7ZRRAuyq7N9CMNQooB-3g0_CGo",
+   "Urgency": "high"
+  },
+  "body": "v6aM7VN7koZPh+YekBBJIwAAEABBBCGEnAV8+r3UVxKTMN6kee5Z5NLSoWOmHuWne9HImeK5cFaI32G8aGUg4NAakZLg6n2mlRkzNGrfTBoOlS5wshxpHoKDdJYq8Ck04gkYLDQrsx9UZAJQ3Fxg6fOk5sOoH3VUMTy3bmnCawHv0Oltumv8nx7WDiiwl1oZ9yfF"
+ }
+}

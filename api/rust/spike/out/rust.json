@@ -1,0 +1,53 @@
+{
+  "secretHex": "46d9746d590598026feca6f007fb18a1db0982d6ab24bc3537099e3f6796bf56",
+  "cookies": [
+    {
+      "payload": "u1:4102444800000:3:c",
+      "token": "u1:4102444800000:3:c.yjA0twWhDHC_CKekHfueo6voA-FEHoprUlbXtkseyOI"
+    },
+    {
+      "payload": "u1:4102444800000:3:b:1700000000000",
+      "token": "u1:4102444800000:3:b:1700000000000.3QH86-BzFv4XC6r4ki5pixQNeAvVuFQdZ9u92NmSc5I"
+    }
+  ],
+  "hashes": [
+    {
+      "pw": "correct horse battery",
+      "h": "$scrypt$v=1$ln=15,r=8,p=1$nvd/sthJybN5v9siytzdlw==$Dq31x5+WQTBvqv+cImorOVyLAREEcK8SpUrATQ0vP0g="
+    },
+    {
+      "pw": "ﬁnancial ﬁtness",
+      "h": "$scrypt$v=1$ln=15,r=8,p=1$8O5wk7jYiL1sZnbI90S4fw==$ZDLkZpRltQws3SKmhE+bsKfWtYMpOUo8628/0Fh/8fc="
+    },
+    {
+      "pw": "😀😀😀😀😀😀😀😀😀😀",
+      "h": "$scrypt$v=1$ln=15,r=8,p=1$bK5znR95WYJlfOl5timYOA==$e1kzp9ryC//M05k33xTk0Bo7xjEdi0PIoXBebXQPjHk="
+    }
+  ],
+  "sealed": [
+    {
+      "aad": "calendar:t_1",
+      "plain": "ogt_abc",
+      "sealed": "v1.t3B-COBeyb8Y6FBG.N6M7CYrckasTOYS2BL6w2Q.MHy3JRV0SA"
+    },
+    {
+      "aad": "",
+      "plain": "",
+      "sealed": "v1.lqVPGyIGMGFtEoS0.eVeaC37AH1HwyNb5Dj9VOg."
+    },
+    {
+      "aad": "u1:webhook.url",
+      "plain": "https://ha.local/ü 😀",
+      "sealed": "v1.NlE5L6_HjNPiIq3O.itth0VAgASvfpBN5EEo6kQ.uad1jGjHbYTpeoGf4X4qZrkGU04EQD0D"
+    }
+  ],
+  "push": {
+    "body": "ASV9HwNGBSXnch/iBhkgXgAAEABBBATL93awjhbFPwDmk+c5lbtRkng/K6SobwKOhXCMWe1+nvkG4H95Y5QXA1QRIxpZrI/RE/HuJIJRYS660qNDXJloeRPtsrACrpfEj1pjCEZPaeDhFiE2MpmMxJas6Cf4vWknD+wpnYjcx1Cbe7ApJaLbuLQ36M3/9TSlHZpI2u1pag2mcBE=",
+    "authorization": "vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL2ZjbS5nb29nbGVhcGlzLmNvbSIsImV4cCI6MTkwMDAwMDAwMCwic3ViIjoibWFpbHRvOmFkbWluQGxvY2FsaG9zdCJ9.W5Fd727tgIjsRi1lpkKQX97Pkvf6KvXHCr5UqMd2h64X4FMUae-1lA3T4t9xPkGSRW8Cm0FYNkkGDKZlN-Z0NQ, k=BOxZZsT6BgYStAshA-D19zEqOpR5KN-Bo-VqHNmJYH-u9w4Uvl1avimfj8W1S7ZRRAuyq7N9CMNQooB-3g0_CGo",
+    "plain": "{\"title\":\"Rest over\",\"body\":\"Next set \\ud83d\\udcaa\"}"
+  },
+  "vapid": {
+    "publicKey": "BPJKJ9cBlRE0pXaIaJP9_qSemrWJzFOudlZd_8t-69jTkBzmqxac2LFL0fmW4-uqMqdkg3RBtoiP2LL8iZK8YgM",
+    "privateKey": "KBh1NGhTWIgXxxW_7P3yyNtSDbFDWs-mKiF7RFYpYaI"
+  }
+}
