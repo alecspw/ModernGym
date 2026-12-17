@@ -119,6 +119,9 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
     if (!playing && hasClip && el) { delete el.dataset.paused; autoplayMuted(el) }
     setPlaying(p => !p)
   }
+  // The still sits behind the animation as a background, so a clip or GIF still loading shows the
+  // picture instead of a grey box (not a video poster: Android's WebView stalls on that, see below).
+  const behind = showGif && !hidden ? { backgroundImage: `url("${imgSrc(ex, body)}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center' } : undefined
   return (
     <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} onClick={onTap}>
       {failed === 'all'
@@ -127,11 +130,11 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
           // No poster: Android's WebView went back to it at every loop and stalled there (the
           // still below stands in while the clip loads, so nothing is lost without it).
           ? <video ref={videoRef} className="catvid" src={clipSrc} autoPlay={playing} muted loop playsInline disablePictureInPicture
-              aria-label={exerciseNameFor(ex)} onError={onError} />
+              aria-label={exerciseNameFor(ex)} onError={onError} style={behind} />
           : showGif && clip
             // the phone app is still reading the clip into memory: the still holds its place
             ? <img decoding="async" draggable={false} src={imgSrc(ex, body)} alt={exerciseNameFor(ex)} />
-          : <img decoding="async" draggable={false} src={showGif ? gif : imgSrc(ex, body)} alt={exerciseNameFor(ex)} onError={onError} />}
+          : <img decoding="async" draggable={false} src={showGif ? gif : imgSrc(ex, body)} alt={exerciseNameFor(ex)} onError={onError} style={showGif ? behind : undefined} />}
       {minimizable && (
         // "Barbell Curl: Minimize" for a screen reader: the workout's header has a Minimize of its
         // own, and a superset or a list view has one of these per exercise (P4).
