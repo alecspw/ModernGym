@@ -38,8 +38,11 @@ export function offerStartUndo(id) {
   })
   // A sheet opening over it (its Save button sits where the toast floats) sends the toast away.
   const mine = useUI.getState().toastAction
+  // So does the first checked set: from then on Undo would only refuse.
+  const gone = () => { off(); offS(); useUI.getState().dismissToast() }
   const off = useUI.subscribe((s, prev) => {
-    if (s.toastAction !== mine) return off()
-    if (s.sheets.length > prev.sheets.length) { off(); useUI.getState().dismissToast() }
+    if (s.toastAction !== mine) { off(); offS(); return }
+    if (s.sheets.length > prev.sheets.length) gone()
   })
+  const offS = useStore.subscribe(st => { if (useUI.getState().toastAction === mine && !canCancelEmpty(st.S.active)) gone() })
 }

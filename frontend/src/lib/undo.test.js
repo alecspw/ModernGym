@@ -131,4 +131,9 @@ describe('cancelling an accidentally started workout (#2070)', () => {
     expect(useUI.getState().toastMsg).toBe('')
     useUI.getState().closeAll()
   })
+  it('the start toast goes away once a set is checked', () => {
+    start(); offerStartUndo('act1')
+    update(s => { s.active.entries[0].sets[0].done = true })
+    expect(useUI.getState().toastMsg).toBe('')
+  })
 })
