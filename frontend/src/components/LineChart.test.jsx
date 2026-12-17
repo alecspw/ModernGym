@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import LineChart from './LineChart.jsx'
@@ -309,5 +309,76 @@ describe('LineChart text selection', () => {
       expect(decls, `.${sel} -webkit-user-select`).toMatch(/(?:^|;)\s*-webkit-user-select\s*:\s*none\b/)
       expect(decls, `.${sel} -webkit-touch-callout`).toMatch(/(?:^|;)\s*-webkit-touch-callout\s*:\s*none\b/)
     }
+  })
+})
+
+describe('LineChart forecast and band', () => {
+  const D = 86400000
+  const base = Date.UTC(2026, 0, 1, 12)
+  const actual = [0, 14, 28, 42].map((n, i) => ({ t: base + n * D, d: isoOf(new Date(base + n * D)), y: 100 + i * 2 }))
+  const fc = [56, 70].map((n, i) => ({ t: base + (42 + n - 28) * D, y: 108 + i * 2 }))
+  const bd = fc.map((p, i) => ({ t: p.t, lo: p.y - 3 - i, hi: p.y + 3 + i }))
+  const show = (extra = {}) => act(() => root.render(<LineChart points={actual} forecast={fc} band={bd} unit="kg" ariaLabel="e1RM" {...extra} />))
+  const key = k => act(() => { container.querySelector('.chart-i').dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })) })
+
+  it('draws a dashed 2 px forecast, a 16 % band, a today rule and no area gradient', () => {
+    show()
+    const f = container.querySelector('.cfc')
+    expect(f.getAttribute('stroke-dasharray')).toBeTruthy()
+    expect(f.getAttribute('stroke-width')).toBe('2')
+    expect(container.querySelector('.cband').getAttribute('fill-opacity')).toBe('.16')
+    expect(container.querySelector('.ctoday')).toBeTruthy()
+    expect(container.querySelectorAll('linearGradient').length).toBe(1)
+    expect(container.querySelectorAll('polygon').length).toBe(1)   // the band only
+  })
+
+  it('says where the forecast ends, in the name', () => {
+    show()
+    const label = container.querySelector('svg').getAttribute('aria-label')
+    expect(label).toContain('Likely 106 to 114 kg by')
+  })
+
+  it('walks every point, forecast included, with the arrow keys, and speaks it', () => {
+    show()
+    const wrap = container.querySelector('.chart-i')
+    expect(wrap.tabIndex).toBe(0)
+    key('End')
+    const tip = container.querySelector('.ctip').textContent
+    expect(tip).toContain('110 kg (106 – 114)')
+    expect(tip).toContain('Forecast')
+    expect(container.querySelector('.chart-live').textContent).toBe(tip)
+    key('ArrowLeft'); expect(container.querySelector('.ctip').textContent).toContain('108 kg (105 – 111)')
+    key('Home'); expect(container.querySelector('.ctip').textContent).not.toContain('Forecast')
+    key('Escape'); expect(container.querySelector('.ctip')).toBeNull()
+  })
+
+  it('draws nothing extra without them', () => {
+    act(() => root.render(<LineChart points={actual} unit="kg" ariaLabel="e1RM" />))
+    expect(container.querySelector('.cfc')).toBeNull()
+    expect(container.querySelector('.cband')).toBeNull()
+    expect(container.querySelector('.chart-i button, button')).toBeNull()
+  })
+
+  it('draws every series 2 px and names each at its end', () => {
+    const s = [1, 2, 3].map(n => ({ label: 'Set ' + n, color: 'var(--series-' + n + ')', points: actual.map(p => ({ ...p, y: p.y + n })) }))
+    act(() => root.render(<LineChart points={actual} series={s} unit="kg" ariaLabel="Sets" />))
+    expect([...container.querySelectorAll('svg polyline')].map(l => l.getAttribute('stroke-width'))).toEqual(['2', '2', '2'])
+    expect([...container.querySelectorAll('.cend')].map(e => e.textContent)).toEqual(['Set 3', 'Set 2', 'Set 1'])   // top to bottom, as the lines end
+  })
+})
+
+describe('LineChart table view', () => {
+  it('swaps the chart for a lazy table and back', async () => {
+    const pts = [{ t: Date.UTC(2026, 0, 1, 12), d: '2026-01-01', y: 80 }, { t: Date.UTC(2026, 0, 8, 12), d: '2026-01-08', y: 81.5 }]
+    act(() => root.render(<LineChart points={pts} unit="kg" ariaLabel="Body weight" table />))
+    const btn = () => container.querySelector('.chart-tbl-btn')
+    expect(btn().textContent).toBe('Show as table')
+    act(() => btn().click())
+    await vi.waitFor(() => expect(container.querySelectorAll('tbody tr').length).toBe(2))
+    expect(container.querySelectorAll('tbody tr').length).toBe(2)
+    expect(container.querySelector('svg')).toBeNull()
+    expect(btn().textContent).toBe('Show as chart')
+    act(() => btn().click())
+    expect(container.querySelector('svg')).toBeTruthy()
   })
 })

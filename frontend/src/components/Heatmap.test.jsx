@@ -142,3 +142,20 @@ it('draws given counts per day, with the caller legend and no metric switch', ()
   expect(cell(day(5)).classList.contains('l0')).toBe(true)     // a workout is not a photo
   act(() => cell(day(1)).click()); expect(onDay).toHaveBeenCalledWith(day(1))
 })
+
+it('gives every day a grid cell with a spoken date and summary, and the legend its thresholds', () => {
+  const d = new Date(); d.setDate(d.getDate() - 2)
+  const day = isoOf(d)
+  const S = { workouts: [{ d: day, start: +d, end: +d + 30 * 60000, vol: 500 }], unit: 'kg' }
+  host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
+  act(() => root.render(<Heatmap S={S} onDay={() => {}} />))
+  expect(host.querySelector('.hm-grid').getAttribute('role')).toBe('grid')
+  const cells = [...host.querySelectorAll('.hm-c[role="gridcell"]')]
+  expect(cells.length).toBe(53 * 7)
+  expect(cells.every(c => c.getAttribute('aria-label'))).toBe(true)
+  const hit = cells.find(c => c.title.startsWith(day))
+  expect(hit.getAttribute('aria-label')).toContain('1 workout')
+  expect(hit.tabIndex).toBe(0)
+  expect(cells.find(c => c.getAttribute('aria-label').endsWith('No workout'))).toBeTruthy()
+  expect(host.querySelector('.hm-legend').title).toMatch(/^Shades step up at /)
+})

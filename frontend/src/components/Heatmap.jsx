@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { fmtVol, isoOf, todayISO, MONTHS, weekStartOf, weekDayOffset } from '../lib/format.ts'
+import { fmtDate, fmtVol, isoOf, todayISO, MONTHS, weekStartOf, weekDayOffset } from '../lib/format.ts'
 import { workoutDay, workoutDuration, sessionVolume } from '../lib/history.ts'
 import { t, tn } from '../lib/i18n.js'
 import { tappable } from '../lib/use-sheet-keyboard.js'
@@ -82,13 +82,22 @@ export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChan
       // trained day so the note can be read (and changed) on a phone too.
       const note = !counts && !a && dayNoteOf(S, key)
       const cls = 'hm-c l' + level(a) + (note ? ' noted' : '') + (key === todayISO() ? ' today' : '') + (day > today ? ' future' : '')
-      cells.push(<div key={d} className={cls}
-        title={key + (a && counts ? ` · ${countLabel ? countLabel(a.n) : a.n}` : a ? ` · ${[a.n && `${tn('{0} workout', '{0} workouts', a.n)} · ${t('{0} min', a.min)} · ${fmtVol(a.vol, S.unit)}`, ...(actOn[key] || []).map(x => activityLine(x, t))].filter(Boolean).join(' · ')}` : note ? ` · ${dayNoteLine(note, t)}` : '')}
-        {...tappable(a || note ? () => onDay?.(key) : undefined)} />)
+      // One sentence per day for the tooltip and for a screen reader: the date and what happened.
+      const sum = a && counts ? (countLabel ? countLabel(a.n) : String(a.n))
+        : a ? [a.n && `${tn('{0} workout', '{0} workouts', a.n)} · ${t('{0} min', a.min)} · ${fmtVol(a.vol, S.unit)}`, ...(actOn[key] || []).map(x => activityLine(x, t))].filter(Boolean).join(' · ')
+          : note ? dayNoteLine(note, t) : ''
+      // tappable() makes a day with something on it a button; a grid cell it stays, so the grid
+      // keeps its shape and Enter or Space still opens the day.
+      cells.push(<div key={d} className={cls} title={key + (sum ? ' · ' + sum : '')}
+        aria-label={fmtDate(key, true, true) + ' · ' + (sum || t('No workout'))}
+        {...tappable(a || note ? () => onDay?.(key) : undefined)} role="gridcell" />)
     }
-    cols.push(<div key={wk} className="hm-col">{cells}</div>)
+    cols.push(<div key={wk} className="hm-col" role="row">{cells}</div>)
   }
 
+  // The four shades are quartiles of this person's own days; the numbers sit in the legend's title.
+  const fmtLvl = v => (counts ? String(v) : metric === 'vol' ? fmtVol(v, S.unit) : t('{0} min', v))
+  const scale = values.length ? t('Shades step up at {0}, {1} and {2}', fmtLvl(t1), fmtLvl(t2), fmtLvl(t3)) : undefined
   const [less, more] = counts ? (legend || ['', '']) : [t(metric === 'vol' ? 'Less volume' : 'Less time'), t(metric === 'vol' ? 'More volume' : 'More time')]
   return <>
     {!counts && <Segmented value={metric} onChange={changeMetric}
@@ -97,9 +106,9 @@ export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChan
       <div className="hm-months" style={{ marginInlineStart: 30 }}>{months}</div>
       <div className="hm-body">
         <div className="hm-days">{dayLabels.map((lbl, i) => <span key={i}>{lbl ? t(lbl) : ''}</span>)}</div>
-        <div className="hm-grid">{cols}</div>
+        <div className="hm-grid" role="grid" aria-label={counts ? t('Days with photos') : t('Activity, last 52 weeks')}>{cols}</div>
       </div>
     </div>
-    <div className="hm-legend">{less} <div className="hm-c l0" /><div className="hm-c l1" /><div className="hm-c l2" /><div className="hm-c l3" /><div className="hm-c l4" /> {more}</div>
+    <div className="hm-legend" title={scale}>{less} <div className="hm-c l0" /><div className="hm-c l1" /><div className="hm-c l2" /><div className="hm-c l3" /><div className="hm-c l4" /> {more}</div>
   </>
 }

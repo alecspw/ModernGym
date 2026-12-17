@@ -1,6 +1,9 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { fmtNum, fmtDate, MONTHS, isoOf } from '../lib/format.ts'
 import { t } from '../lib/i18n.js'
+
+// Not in the startup chunk: only a chart whose table is opened pays for it (and for the CSV export).
+const ChartTable = lazy(() => import('./ChartTable.jsx'))
 
 const W = 340   // viewBox width; the svg stretches to its container, height comes from `h`
 
@@ -18,15 +21,22 @@ const W = 340   // viewBox width; the svg stretches to its container, height com
 //   series draws several lines instead of one: [{ points, color, label? }] (issue #145, one per set
 //   number). `points` then only anchors the hover — one per date, its `note` the tooltip — and
 //   the y axis spans every series. A `label` names that line to a screen reader.
+//   band [{ t, lo, hi }] shades a range (the forecast's 80 % band) and forecast [{ t, y }] draws the
+//   projection after the last point: same hue, dashed, behind a thin rule at `today` (ms, default the
+//   last point). Both feed the hover, the keyboard and the spoken summary. The gradient under the line
+//   is dropped while either is drawn.
+//   table adds a "Show as table" switch under the chart (the rows, and the same rows as CSV).
+//   Every line is 2 px whatever their number; with up to four series each is named at its end.
 //   ariaLabel names the whole chart out loud (role="img"), the way StackBar names its bar. Without
 //   it the chart is shapes and axis ticks: the numbers only come out of a hover, which needs a
 //   pointer. Same prop name and same reading as StackBar, so the two chart kinds say themselves
 //   the same way.
-export default function LineChart({ points, h = 150, unit = '', color = 'var(--acc)', axes = true, goal = null, invert = false, series = null, yHint = null, tickPrefix = '', ariaLabel = null }) {
+export default function LineChart({ points, h = 150, unit = '', color = 'var(--acc)', axes = true, goal = null, invert = false, series = null, yHint = null, tickPrefix = '', ariaLabel = null, band = null, forecast = null, today = null, table = false }) {
   const svgRef = useRef(null)
   const wrapRef = useRef(null)
   const tipRef = useRef(null)
-  const [hover, setHover] = useState(null)   // { x, y, iso, v }
+  const [hover, setHover] = useState(null)   // { x, y, iso, v, f?, lo?, hi? }
+  const [asTable, setAsTable] = useState(false)
 
   // A new dataset has different coordinates and meaning, so never carry the previous
   // point selection into it. Layout timing removes the marker before the new chart paints.
@@ -55,16 +65,22 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
 
   if (!points || points.length === 0) return <div className="empty small">{t('No data yet')}</div>
   const H = h
-  const P = { l: axes ? (tickPrefix ? 44 : 34) : 8, r: 12, t: yHint?.hi ? 24 : 10, b: axes ? 22 : 8 }
+  const multi = Array.isArray(series) && series.length > 0
+  const drawnSeries = multi ? series.filter(s => s.points && s.points.length) : []
+  const endLabels = multi && drawnSeries.length <= 4 && drawnSeries.some(s => s.label)
+  const P = { l: axes ? (tickPrefix ? 44 : 34) : 8, r: endLabels ? 46 : 12, t: yHint?.hi ? 24 : 10, b: axes ? 22 : 8 }
   const single = points.length === 1
   const pts = single ? [points[0], points[0]] : points
-  const multi = Array.isArray(series) && series.length > 0
-  const ys = multi ? series.flatMap(s => s.points.map(p => p.y)) : pts.map(p => p.y)
+  const fc = !multi && forecast?.length ? forecast : null
+  const bd = !multi && band?.length ? band : null
+  const ys = [...(multi ? series.flatMap(s => s.points.map(p => p.y)) : pts.map(p => p.y)),
+    ...(fc ? fc.map(p => p.y) : []), ...(bd ? bd.flatMap(p => [p.lo, p.hi]) : [])]
   let ymin = Math.min(...ys), ymax = Math.max(...ys)
   if (goal != null && isFinite(goal)) { ymin = Math.min(ymin, goal); ymax = Math.max(ymax, goal) }
   if (ymin === ymax) { ymin -= 1; ymax += 1 }
   const pad = (ymax - ymin) * 0.12; ymin -= pad; ymax += pad
-  const t0 = pts[0].t, t1 = pts[pts.length - 1].t || t0 + 1
+  const t0 = pts[0].t
+  const t1 = Math.max(pts[pts.length - 1].t, ...(fc ? fc.map(p => p.t) : []), ...(bd ? bd.map(p => p.t) : [])) || t0 + 1
   const X = t => (t1 === t0 ? (P.l + W - P.r) / 2 : P.l + (t - t0) / (t1 - t0) * (W - P.l - P.r))
   const Y = y => {
     const f = (y - ymin) / (ymax - ymin)
@@ -126,6 +142,12 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
   const hoverDates = hoverSource.map(p => p.d || isoOf(new Date(p.t)))
   const showYear = new Set(hoverDates.map(iso => new Date(iso + 'T12:00:00').getFullYear())).size > 1
   const hoverPts = hoverSource.map((p, i) => ({ x: X(p.t), y: Y(p.y), t: p.t, iso: hoverDates[i], v: p.y, note: p.note }))
+  // The forecast points join the hover, flagged, each with the band's range at its day.
+  const bandAt = tm => bd?.find(b => b.t === tm)
+  if (fc) for (const p of fc) {
+    const b = bandAt(p.t)
+    hoverPts.push({ x: X(p.t), y: Y(p.y), t: p.t, iso: isoOf(new Date(p.t)), v: p.y, f: true, lo: b?.lo, hi: b?.hi })
+  }
   const marked = points.some(p => p.m != null)
 
   // Spoken for a screen reader: the two ends of the line, not every point. A year of weigh-ins
@@ -152,7 +174,7 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
   // without the bottom one (the pair is checked in the form, not in the stored entry), and
   // measurementSeries drops the missing key, so a series can arrive empty: nothing drawn, nothing
   // to say, and no value to reach for.
-  const drawn = multi ? series.filter(s => s.points && s.points.length) : []
+  const drawn = drawnSeries
   const valueRun = (ps, name) => {
     const a = ps[0], b = ps[ps.length - 1]
     return (name ? name + ' ' : '') + ends(a, b, p => withUnit(p.y))
@@ -170,7 +192,16 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
   }
   const spoken = multi ? drawn.map(s => valueRun(s.points, s.label)).join(', ') : lineRun(pts)
   const span = multi && drawn.length ? ' (' + spanOf(drawn.flatMap(s => s.points)) + ')' : ''
-  const said = [spoken, goal != null && isFinite(goal) ? t('Goal') + ' ' + withUnit(goal) : '']
+  // The projection is part of what the chart says, so it is spoken too, as the range it ends in.
+  let willSay = ''
+  if (fc) {
+    const fl = fc[fc.length - 1], b = bandAt(fl.t) || bd?.[bd.length - 1]
+    const fd = isoOf(new Date(fl.t))
+    const when = fmtDate(fd, true, showYear || new Date(fd + 'T12:00:00').getFullYear() !== yearOf(last))
+    // A forecast with no band is never drawn, so the range is always there to say.
+    willSay = t('Likely {0} to {1} by {2}', fmtNum(b ? b.lo : fl.y), withUnit(b ? b.hi : fl.y), when)
+  }
+  const said = [spoken, goal != null && isFinite(goal) ? t('Goal') + ' ' + withUnit(goal) : '', willSay]
     .filter(Boolean).join(', ')
   // A name with nothing to report stays the bare label: "Blood pressure:" and then silence reads
   // as a broken chart.
@@ -187,8 +218,42 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
     setHover(best)
   }
 
-  return (
+  // Left and Right walk the points (Home and End jump to the ends), Escape lets go: the numbers
+  // behind a hover are reachable without a pointer. The svg stays left to right in any language.
+  const onKey = e => {
+    const n = hoverPts.length
+    const cur = hover ? hoverPts.findIndex(p => p.t === hover.t && !!p.f === !!hover.f) : -1
+    const to = { ArrowRight: cur + 1, ArrowLeft: cur < 0 ? n - 1 : cur - 1, Home: 0, End: n - 1 }[e.key]
+    if (e.key === 'Escape') { if (hover) { e.preventDefault(); setHover(null) } return }
+    if (to == null) return
+    e.preventDefault()
+    setHover(hoverPts[Math.max(0, Math.min(n - 1, to))])
+  }
+  const range = h => (h.lo != null ? ' (' + fmtNum(h.lo) + ' – ' + fmtNum(h.hi) + ')' : '')
+  const tipText = h => multi
+    ? fmtDate(h.iso, true, showYear) + (h.note ? ' · ' + h.note : '')
+    : fmtDate(h.iso, true, showYear) + ' · ' + fmtNum(h.v) + (unit ? ' ' + unit : '') + range(h) + (h.f ? ' · ' + t('Forecast') : '') + (h.note ? ' · ' + h.note : '')
+
+  // End labels, nudged apart so lines that finish close together stay readable.
+  const ends4 = endLabels ? (() => {
+    const L = drawnSeries.map(s => ({ s, y: Y(s.points[s.points.length - 1].y) })).sort((a, b) => a.y - b.y)
+    for (let i = 1; i < L.length; i++) L[i].y = Math.max(L[i].y, L[i - 1].y + 11)
+    return L
+  })() : []
+
+  const tblBtn = table && <button type="button" className="btn sm ghost dim chart-tbl-btn" aria-pressed={asTable}
+    onClick={() => setAsTable(v => !v)}>{asTable ? t('Show as chart') : t('Show as table')}</button>
+  if (asTable && table) return <>
+    <Suspense fallback={<div className="empty small">{t('Loading…')}</div>}>
+      <ChartTable pts={hoverPts} series={multi ? drawnSeries : null} unit={unit} name={ariaLabel || ''} />
+    </Suspense>
+    {tblBtn}
+  </>
+
+  const chart = (
     <div className="chart-i" ref={wrapRef}
+      {...(aria && hoverPts.length > 1 ? { tabIndex: 0, role: 'group', 'aria-label': ariaLabel } : {})}
+      onKeyDown={onKey} onBlur={() => setHover(null)}
       onMouseMove={onMove} onMouseDown={onMove}
       onMouseLeave={() => setHover(null)}
       onTouchStart={onMove} onTouchMove={onMove}>
@@ -206,22 +271,30 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
           <line x1={P.l} y1={Y(goal)} x2={W - P.r} y2={Y(goal)} stroke="var(--gold-ink)" strokeWidth="1.6" strokeDasharray="7 4" />
           <text x={W - P.r - 2} y={Y(goal) - 5} textAnchor="end" fontSize="9.5" fontWeight="700" fill="var(--gold-ink)">{fmtNum(goal)}</text>
         </>}
-        {/* The first series is drawn widest and underneath, each next one thinner on top, so
-            lines that share their values show as nested stripes instead of hiding each other. */}
+        {(fc || bd) && <line className="ctoday" x1={X(today ?? last.t)} y1={P.t} x2={X(today ?? last.t)} y2={H - P.b} stroke="var(--label-3)" strokeWidth="1" />}
+        {bd && <polygon className="cband" fill={color} fillOpacity=".16"
+          points={bd.map(p => X(p.t).toFixed(1) + ',' + Y(p.hi).toFixed(1)).concat([...bd].reverse().map(p => X(p.t).toFixed(1) + ',' + Y(p.lo).toFixed(1))).join(' ')} />}
+        {/* Every line is 2 px: one weight, so lines that share a value overlap instead of nesting into
+            stripes, and the end label (not the thickness) says which is which. */}
         {multi ? series.map((s, k) => {
-          const sw = 2 + (series.length - 1 - k) * 2.4
+          const end = s.points[s.points.length - 1]
           return <g key={'s' + k}>
             {s.points.length > 1 && <polyline points={s.points.map(p => X(p.t).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ')}
-              fill="none" stroke={s.color} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round" />}
-            {s.points.map((p, i) => <circle key={i} cx={X(p.t)} cy={Y(p.y)} r={sw / 2 + 1.2} fill={s.color} />)}
+              fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />}
+            {s.points.slice(0, -1).map((p, i) => <circle key={i} cx={X(p.t)} cy={Y(p.y)} r="2.5" fill={s.color} />)}
+            {end && <circle cx={X(end.t)} cy={Y(end.y)} r="4" fill={s.color} stroke="var(--bg)" strokeWidth="2" />}
           </g>
         }) : <>
-          <polygon points={`${P.l},${H - P.b} ${poly} ${X(last.t).toFixed(1)},${H - P.b}`} fill={`url(#${gid})`} />
-          <polyline points={poly} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+          {!fc && !bd && <polygon points={`${P.l},${H - P.b} ${poly} ${X(last.t).toFixed(1)},${H - P.b}`} fill={`url(#${gid})`} />}
+          <polyline points={poly} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          {fc && <polyline className="cfc" points={[last, ...fc].map(p => X(p.t).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ')}
+            fill="none" stroke={color} strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />}
           {marked && pts.map((p, i) => (p.m == null ? null :
             <circle key={'m' + i} cx={X(p.t)} cy={Y(p.y)} r={2.4 + p.m * 3} fill={color} opacity={0.3 + p.m * 0.7} />))}
-          <circle cx={X(last.t)} cy={Y(last.y)} r="4" fill={color} />
+          <circle cx={X(last.t)} cy={Y(last.y)} r="4" fill={color} stroke="var(--bg)" strokeWidth="2" />
         </>}
+        {ends4.map((l, i) => <text key={'e' + i} className="cend" x={W - P.r + 7} y={l.y + 3.5} fontSize="9.5" fill="var(--label-2)">
+          {l.s.label}</text>)}
         {hover && <g>
           <line className="cvl" x1={hover.x} y1={P.t} x2={hover.x} y2={H - P.b} stroke="var(--label-3)" strokeWidth="1" strokeDasharray="3 3" />
           {multi
@@ -233,11 +306,10 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
             </>}
         </g>}
       </svg>
-      {hover && <div className="ctip" ref={tipRef}>
-        {multi
-          ? <>{fmtDate(hover.iso, true, showYear)}{hover.note ? ' · ' + hover.note : ''}</>
-          : <>{fmtDate(hover.iso, true, showYear)} · {fmtNum(hover.v)}{unit ? ' ' + unit : ''}{hover.note ? ' · ' + hover.note : ''}</>}
-      </div>}
+      {hover && <div className="ctip" ref={tipRef}>{tipText(hover)}</div>}
+      {/* The same words the tooltip shows, for a screen reader: a pointer is not needed to hear a point. */}
+      <div className="chart-live" role="status" aria-live="polite">{hover ? tipText(hover) : ''}</div>
     </div>
   )
+  return tblBtn ? <>{chart}{tblBtn}</> : chart
 }

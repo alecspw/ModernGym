@@ -2716,6 +2716,11 @@ body.no-tabbar #timer{bottom:calc(8px + var(--sab));padding:14px 16px 12px}
   box-shadow:inset 0 0 0 var(--hair) var(--raised-line),0 6px 18px -4px rgba(0,0,0,.4);
 }
 
+.chart-i:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:6px}
+/* The tooltip's words for a screen reader: present, never seen. */
+.chart-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.chart-tbl-btn{margin-top:4px}
+
 /* --- activity heatmap --- */
 .hm-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
 .hm-wrap::-webkit-scrollbar{display:none}
@@ -2991,6 +2996,9 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
   --teal-ink:var(--teal);
   /* Blue as words (an activity row's glyph, gm-hooks): #0a84ff is 3.6:1 on white in the light theme. */
   --blue-ink:var(--blue);
+  /* Chart series, in this order and never cycled (dataviz palette, validated on the dark card #1c1c1e:
+     all five >= 3:1, adjacent CVD dE >= 11). The light set is below. A single-series chart keeps --acc. */
+  --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05; --series-5:#e24d8b;
 }
 :root[data-theme="light"]{
   --streak-ink:#e06a00; --win-ink:#1a7f37; --frost:#0a7fc4; --frost-soft:rgba(10,127,196,.12);
@@ -3000,6 +3008,9 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
   --red-ink:#d70015;
   --teal-ink:#0e7490;
   --blue-ink:#0058c4;
+  /* On the white card: four of the five are under 3:1, so every chart that uses them names its lines
+     at their ends and has a "Show as table" view. */
+  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600; --series-5:#ee7fac;
 }
 /* The flame: a warm gradient with a light core; three gentle flickers when it appears, then still. */
 .flame{display:inline-block;flex:none;overflow:visible;vertical-align:-.12em}
