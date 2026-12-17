@@ -323,7 +323,10 @@ jobs:
         run: node --test --test-timeout=120000 --test-reporter=spec test/*.test.js
       - name: Replay recording against mg-api
         working-directory: api
-        run: sh rust/tools/replay.sh --build "$PWD/rust/app/target/release/mg-api"
+        # app-cases/ is generated (not committed): record the Node api first, then replay.
+        run: |
+          sh rust/tools/record.sh
+          sh rust/tools/replay.sh --build "$PWD/rust/app/target/release/mg-api"
       - name: Build the image (not pushed)
         run: |
           start=$(date +%s)
