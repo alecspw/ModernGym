@@ -35,7 +35,10 @@ async function start(t, env) {
   };
 }
 
-test('LISTEN_HOST=127.0.0.1 binds loopback only', async t => {
+// API_SERVER_CMD runs the port: it sets LISTEN_HOST and MG_FRONT for its own child.
+const nodeOnly = { skip: process.env.API_SERVER_CMD && 'Node-only: the front door owns LISTEN_HOST and MG_FRONT' };
+
+test('LISTEN_HOST=127.0.0.1 binds loopback only', nodeOnly, async t => {
   const ext = Object.values(os.networkInterfaces()).flat().find(a => a && a.family === 'IPv4' && !a.internal);
   if (!ext) return t.skip('no non-loopback IPv4 interface on this host');
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gym-front-'));
@@ -61,7 +64,7 @@ test('with MG_FRONT, a wrong or missing secret is ignored', async t => {
   assert.equal(await burst(i => ({ 'X-MG-Peer': `10.0.1.${i}` })), 429);
 });
 
-test('with the right secret the throttle keys off X-MG-Peer', async t => {
+test('with the right secret the throttle keys off X-MG-Peer', nodeOnly, async t => {
   const burst = await start(t, { MG_FRONT: 'right' });
   const as = addr => () => ({ 'X-MG-Front': 'right', 'X-MG-Peer': addr });
   assert.equal(await burst(as('10.0.2.1')), 429);
