@@ -53,8 +53,12 @@ fn start(name: &str, extra: &[(&str, &str)]) -> (Run, String) {
 }
 
 fn get(port: u16, extra_headers: &str) -> String {
+    get_path(port, "/x", extra_headers)
+}
+
+fn get_path(port: u16, path: &str, extra_headers: &str) -> String {
     let mut s = TcpStream::connect(("127.0.0.1", port)).unwrap();
-    write!(s, "GET /x HTTP/1.0\r\nHost: example.test\r\n{extra_headers}\r\n").unwrap();
+    write!(s, "GET {path} HTTP/1.0\r\nHost: example.test\r\n{extra_headers}\r\n").unwrap();
     let mut r = String::new();
     s.read_to_string(&mut r).unwrap();
     r
@@ -174,4 +178,39 @@ fn a_socket_node_destroys_is_a_502_and_is_not_reused() {
     let (st, b) = ask("/x");
     assert!(st.contains("200"), "{st} {b}");
     assert_ne!(rport(&b), first);
+}
+
+#[test]
+fn data_rev_answers_only_a_valid_session_and_proxies_every_refusal() {
+    use base64::Engine;
+    use hmac::{Hmac, Mac};
+    let data = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("rev-data");
+    std::fs::create_dir_all(&data).unwrap();
+    let secret = "s".repeat(64);
+    std::fs::write(data.join("secret"), format!("\u{feff}{secret}\n")).unwrap();
+    std::fs::write(data.join("db.json"), r#"{"users":[{"id":"u1"},{"id":"u2","disabled":true},{"id":"u3","sv":1}]}"#).unwrap();
+    let _ = std::fs::remove_file(data.join("state-u1.json"));
+    let tok = |p: &str| {
+        let mut m = <Hmac<sha2::Sha256> as Mac>::new_from_slice(secret.as_bytes()).unwrap();
+        m.update(p.as_bytes());
+        format!("{p}.{}", base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(m.finalize().into_bytes()))
+    };
+    let (run, _) = start("rev", &[("DATA_DIR", data.to_str().unwrap())]);
+    let far = "99999999999999";
+    let rev = |h: &str| get_path(run.port, "/api/data/rev", h);
+    // valid: Rust answers ({rev:0}, no state file yet), the stub never sees it
+    let ok = rev(&format!("Cookie: gymsid={}\r\n", tok(&format!("u1:{far}:0"))));
+    assert!(ok.contains(r#"{"rev":0}"#) && !ok.contains(r#""front""#), "{ok}");
+    // anonymous, forged, expired, revoked, disabled, unknown: all reach Node
+    for h in [
+        String::new(),
+        format!("Cookie: gymsid={}x\r\n", tok(&format!("u1:{far}:0"))),
+        format!("Cookie: gymsid={}\r\n", tok("u1:1:0")),
+        format!("Cookie: gymsid={}\r\n", tok(&format!("u3:{far}:0"))),
+        format!("Authorization: Bearer {}\r\n", tok(&format!("u2:{far}:0"))),
+        format!("Cookie: gymsid={}\r\n", tok(&format!("nobody:{far}:0"))),
+    ] {
+        let r = rev(&h);
+        assert!(r.contains(r#""front""#), "{h}: {r}");
+    }
 }
