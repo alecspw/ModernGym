@@ -31,8 +31,8 @@ concurrency:
 jobs:
   # Whether a pull request is one for the Mac at all (macOS minutes are the slow queue).
   gate:
-    # Upstream only: this fork (ModernGym) has none of its secrets, registries, CLA issue or Pages site.
-    if: github.repository == 'DuarteSantos8/openGym'
+    # Upstream always; on this fork (ModernGym) only when started by hand, for the release IPAs.
+    if: github.repository == 'DuarteSantos8/openGym' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
