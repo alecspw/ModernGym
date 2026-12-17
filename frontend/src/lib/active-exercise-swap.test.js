@@ -122,3 +122,12 @@ describe('safe active exercise swap', () => {
     expect(active.entries[1].swapFrom).toBeUndefined()
   })
 })
+
+describe('swap and pinned note (#2093)', () => {
+  it('keeps the note text but drops the pin', () => {
+    const active = { entries: [{ ...entry('bench'), note: 'narrow', notePin: true }] }
+    swapActiveExercise(active, 0, replacement())
+    expect(active.entries[0].note).toBe('narrow')
+    expect(active.entries[0].notePin).toBeUndefined()
+  })
+})
