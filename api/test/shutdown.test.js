@@ -11,7 +11,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { installShutdown } from '../shutdown.js';
-import { boundPort } from './helpers.mjs';
+import { serverCmd, boundPort } from './helpers.mjs';
 
 const API = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const quiet = { log() {}, error() {} };
@@ -74,7 +74,7 @@ test('a request that never ends is cut after the grace period', async () => {
 test('server.js exits 0 on SIGTERM, with db.json still whole', async () => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gym-shutdown-'));
   fs.writeFileSync(path.join(dataDir, 'secret'), crypto.randomBytes(32).toString('hex'), { mode: 0o600 });
-  const child = spawn(process.execPath, ['server.js'], {
+  const child = spawn(...serverCmd(), {
     cwd: API, stdio: ['ignore', 'pipe', 'pipe'],
     env: { ...process.env, PORT: '0', DATA_DIR: dataDir, ORIGIN: 'http://localhost:8080', RP_ID: 'localhost' },
   });

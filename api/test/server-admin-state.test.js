@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { boundPort } from './helpers.mjs';
+import { serverCmd, boundPort } from './helpers.mjs';
 
 const API = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SECRET = crypto.randomBytes(32).toString('hex');
@@ -34,7 +34,7 @@ async function startServer(t) {
       { id: VICTIM, name: 'Mallory', created: new Date().toISOString() }
     ], creds: [], subs: [], invites: []
   }));
-  const child = spawn(process.execPath, ['server.js'], {
+  const child = spawn(...serverCmd(), {
     cwd: API, stdio: ['ignore', 'pipe', 'pipe'],
     // The drill-down and the live row with their contents: ADMIN_DATA_VIEW on (off is server-trainers.test.js).
     env: { ...process.env, PORT: '0', DATA_DIR: dataDir, ORIGIN: 'http://localhost:8080', RP_ID: 'localhost', ADMIN_DATA_VIEW: 'on' }

@@ -3,7 +3,9 @@
    reminder tick shortened to 100 ms, so "Dec 1, 18:05" is a message away. The subscriptions point
    at localhost, which the push agent refuses: the send fails locally and quietly, and the log line
    before it ("wrapped push firing <user> <year>") is what is counted. */
-import { test } from 'node:test';
+import { test as nodeTest } from 'node:test';
+// API_SERVER_CMD runs the port, which has no fake clock: these tests are Node-only.
+const test = (name, fn) => nodeTest(name, { skip: process.env.API_SERVER_CMD && 'fake clock is Node-only' }, fn);
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -11,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { boundPort } from './helpers.mjs';
+import { serverCmd, boundPort } from './helpers.mjs';
 
 const API = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SECRET = crypto.randomBytes(32).toString('hex');
@@ -44,7 +46,7 @@ function seed() {
   return dataDir;
 }
 async function start(t, dataDir) {
-  const child = spawn(process.execPath, ['--import', './test/fake-clock.mjs', 'server.js'], {
+  const child = spawn(...serverCmd('--import', './test/fake-clock.mjs'), {
     cwd: API, stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
     env: { ...process.env, TZ: 'UTC', PORT: '0', DATA_DIR: dataDir, ORIGIN: 'http://localhost:8080', RP_ID: 'localhost', REMINDER_TICK_MS: '100' },
   });

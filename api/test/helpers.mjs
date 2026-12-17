@@ -11,6 +11,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+/* The server under test: node server.js, or API_SERVER_CMD (a JSON array, e.g. the Rust port). */
+export const serverCmd = (...pre) => {
+  const c = process.env.API_SERVER_CMD ? JSON.parse(process.env.API_SERVER_CMD) : null;
+  return c ? [c[0], c.slice(1)] : [process.execPath, [...pre, 'server.js']];
+};
+
 /* The port a spawned server.js actually bound.
  *
  * Never pick one for it. Opening a listener on 0, reading the port, closing it and handing the
