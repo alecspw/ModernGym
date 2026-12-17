@@ -34,7 +34,7 @@ function render() {
   act(() => root.render(<Library />))
   return host
 }
-const names = host => [...host.querySelectorAll('.item .tt')].map(el => el.textContent).slice(1)   // drop "Create your own"
+const names = host => [...host.querySelectorAll('.item .tt')].map(el => el.textContent.toLowerCase()).slice(1)   // drop "Create your own"
 const cssSource = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8')
 
 beforeEach(() => {
@@ -54,6 +54,16 @@ describe('the sync button in the Exercises header', () => {
     expect(ic.getAttribute('aria-label')).toBe('All synced')
     expect(kids.indexOf(cap)).toBeGreaterThan(kids.indexOf(hdr.querySelector('h1').parentElement))
     expect(kids.indexOf(cap)).toBeLessThan(kids.indexOf(hdr.querySelector('.lib-hdr-btns')))
+  })
+})
+
+describe('Library rows', () => {
+  it('say Add beside the plus, and the filter chips wrap instead of running off the screen', () => {
+    const host = render()
+    const add = host.querySelector('.item .lib-add')
+    expect(add.textContent).toBe('Add')
+    expect(add.getAttribute('aria-label')).toMatch(/^Add “/)
+    expect(host.querySelector('.lib-filters').classList.contains('wrap')).toBe(true)
   })
 })
 

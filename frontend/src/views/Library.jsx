@@ -29,6 +29,8 @@ import { isOn } from '../lib/modules.js'
 // Rows far from the screen skip layout and paint (the list pages in as it is scrolled, so it can grow
 // long); the size is remembered once a row has been seen, so the scrollbar and scroll restoration hold.
 const OFFSCREEN_ROW = { contentVisibility: 'auto', containIntrinsicSize: 'auto 64px' }
+// The catalogue's "(male)" / "(female)" tags are about the demo figure, not the move (as in the warm-up).
+const MALE_TAG = /\s*\((fe)?male\)/i
 const OFFSCREEN_CARD = { contentVisibility: 'auto', containIntrinsicSize: 'auto 210px' }
 
 export default function Library() {
@@ -97,13 +99,13 @@ export default function Library() {
     // a sibling above it (card dismiss pass), so neither tap can land on the other.
     return <div key={e.id} className="item tap-host" style={S.exerciseView === 'cards' ? OFFSCREEN_CARD : OFFSCREEN_ROW}>
       <Thumb ex={e} />
-      <button type="button" className="grow item-open tap-main" data-peek aria-haspopup="dialog" {...holdBind(e)} onClick={() => { if (!holdUsed()) exerciseDetailSheet(e) }}><span className={`tt ${exerciseNameClass(e)}`}>{isFav(S, e.id) && <Icon name="starFill" className="fav-star" />}<bdi>{exerciseNameFor(e)}</bdi></span><span className="ss capitalize">{t(MUSCLE_NAME[e.tg] || e.tg || e.bp)} · {t(e.eq)}</span></button>
+      <button type="button" className="grow item-open tap-main" data-peek aria-haspopup="dialog" {...holdBind(e)} onClick={() => { if (!holdUsed()) exerciseDetailSheet(e) }}><span className={`tt ${exerciseNameClass(e)}`}>{isFav(S, e.id) && <Icon name="starFill" className="fav-star" />}<bdi>{exerciseNameText(e).replace(MALE_TAG, '')}</bdi></span><span className="ss capitalize">{t(MUSCLE_NAME[e.tg] || e.tg || e.bp)} · {t(e.eq)}</span></button>
       {best > 0 && <span className="tag acc">{fmtNum(best)}</span>}
       {/* "Not at my gym" (#923): this machine off the active gym's list, with Undo. */}
       {profile && !showAll && <NotHereButton profile={profile} ex={e} />}
       {/* a quiet trailing button (P7): the accent stays on the one action of the screen */}
       <button type="button" className="iconbtn lib-add" aria-label={t('Add “{0}” to my plan', said(exerciseNameText(e)))} title={t('Add to my plan')}
-        onClick={() => addToRoutineSheet(e)}><Icon name="plus" /></button>
+        onClick={() => addToRoutineSheet(e)}><Icon name="plus" /><span className="lib-add-t">{t('Add')}</span></button>
     </div>
   }
 
@@ -139,7 +141,7 @@ export default function Library() {
         old "All" chip). Changing body part keeps the equipment filter (issue #71): the eqOn
         fallback above drops it only for the current view if the new body part has nothing under
         it, without forgetting the choice. */}
-    <div className="chips lib-filters" data-tour="lib-filters" ref={bpStrip}>
+    <div className="chips wrap lib-filters" data-tour="lib-filters" ref={bpStrip}>
       <button type="button" className={'chip nocap ichip lib-fbtn' + (sheetOn ? ' on' : '')} aria-haspopup="dialog" onClick={openFilters}>
         <Icon name="slider" />{t('Filters')}{sheetOn ? <span className="lib-fn">{sheetOn}</span> : null}
       </button>
