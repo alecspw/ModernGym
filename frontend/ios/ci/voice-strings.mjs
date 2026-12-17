@@ -83,7 +83,7 @@ export const PHRASES = {
   },
   "How's my streak in {app}": {
     de: 'Wie steht meine Serie in {app}', fr: 'Où en est ma série dans {app}', es: 'Cómo va mi racha en {app}',
-    it: 'Come va la mia serie in {app}', 'pt-PT': 'Como está a minha sequência no {app}', 'pt-BR': 'Como está minha sequência no {app}',
+    it: 'Come va la mia striscia in {app}', 'pt-PT': 'Como está a minha sequência no {app}', 'pt-BR': 'Como está minha sequência no {app}',
     pl: 'Jak idzie moja seria w {app}', hu: 'Hogy áll a sorozatom az {app} appban', tr: '{app} serim nasıl gidiyor',
     ru: 'Как моя серия в {app}', uk: 'Як моя серія в {app}', ar: 'كيف سلسلتي في {app}',
     hi: '{app} में मेरी स्ट्रीक कैसी है', bn: '{app}-এ আমার স্ট্রিক কেমন চলছে', th: 'สถิติต่อเนื่องของฉันใน {app} เป็นอย่างไร',
@@ -92,7 +92,7 @@ export const PHRASES = {
   },
   "What's my {app} streak": {
     de: 'Wie lang ist meine {app} Serie', fr: 'Quelle est ma série {app}', es: 'Cuál es mi racha de {app}',
-    it: 'Qual è la mia serie su {app}', 'pt-PT': 'Qual é a minha sequência do {app}', 'pt-BR': 'Qual é minha sequência do {app}',
+    it: 'Qual è la mia striscia su {app}', 'pt-PT': 'Qual é a minha sequência do {app}', 'pt-BR': 'Qual é minha sequência do {app}',
     pl: 'Jaka jest moja seria w {app}', hu: 'Mekkora az {app} sorozatom', tr: '{app} serim kaç hafta',
     ru: 'Какая у меня серия в {app}', uk: 'Яка в мене серія в {app}', ar: 'ما طول سلسلتي في {app}',
     hi: 'मेरी {app} स्ट्रीक कितनी है', bn: 'আমার {app} স্ট্রিক কত', th: 'สถิติ {app} ของฉันเท่าไร',
@@ -282,7 +282,7 @@ export const STRINGS = {
   },
   'No streak yet. One workout this week starts one.': {
     de: 'Noch keine Serie. Ein Training diese Woche startet eine.', fr: 'Pas encore de série. Une séance cette semaine en lance une.',
-    es: 'Aún no tienes racha. Un entreno esta semana la empieza.', it: 'Ancora nessuna serie. Un allenamento questa settimana la fa partire.',
+    es: 'Aún no tienes racha. Un entreno esta semana la empieza.', it: 'Ancora nessuna striscia. Un allenamento questa settimana la fa partire.',
     'pt-PT': 'Ainda sem sequência. Um treino esta semana começa uma.', 'pt-BR': 'Ainda sem sequência. Um treino nesta semana começa uma.',
     pl: 'Jeszcze bez serii. Jeden trening w tym tygodniu ją zaczyna.', hu: 'Még nincs sorozatod. Egy edzés ezen a héten elindítja.',
     tr: 'Henüz serin yok. Bu hafta bir antrenman yeni bir seri başlatır.', ru: 'Серии пока нет. Одна тренировка на этой неделе её начнёт.',
