@@ -1,0 +1,5 @@
+{"name":"preflight-plain","method":"OPTIONS","path":"/api/data","headers":{}}
+{"name":"preflight-origin","method":"OPTIONS","path":"/api/data","headers":{"Origin":"http://localhost:8080"}}
+{"name":"preflight-app-pna","method":"OPTIONS","path":"/api/data","headers":{"Origin":"capacitor://localhost","Access-Control-Request-Private-Network":"true"}}
+{"name":"preflight-web-pna-refused","method":"OPTIONS","path":"/api/pair/redeem","headers":{"Origin":"https://evil.example","Access-Control-Request-Private-Network":"true"}}
+{"name":"preflight-unknown-path","method":"OPTIONS","path":"/api/nope","headers":{"Origin":"http://localhost"}}

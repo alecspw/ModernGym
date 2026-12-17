@@ -65,7 +65,7 @@ test('core boots by itself: the boot line, no node child, nothing in DATA_DIR to
   assert.equal((await seen(srv, '/api/data', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status, 501);
   assert.equal((await seen(srv, '/api/me')).status, 501);
   assert.equal((await seen(srv, '/api/data/rev', { method: 'HEAD' })).status, 404);
-  assert.equal((await seen(srv, '/api/data', { method: 'OPTIONS' })).status, 501);
+  assert.equal((await seen(srv, '/api/data', { method: 'OPTIONS' })).status, 204, 'A1: preflights are answered');
   assert.equal((await seen(srv, '/api/media/' + 'a'.repeat(64))).status, 501);
   const origin = await seen(srv, '/api/data', { headers: { Origin: 'https://app.example' } });
   assert.deepEqual([origin.acao, origin.vary], ['https://app.example', 'Origin']);

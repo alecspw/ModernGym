@@ -289,11 +289,11 @@ async fn route(sh: Arc<Shared>, peer: SocketAddr, req: Request) -> Result<Respon
         // 7. a route Node has is 501, never proxied; anything else is a 404
         return Ok(if node_routes().contains(&key_string) { unported() } else { body::error_response(404, "not found") });
     };
-    // 8. and 9. (stubs until A1)
-    if let Some(refused) = crate::csrf::check(&req, key) {
+    // 8. and 9.
+    if let Some(refused) = crate::csrf::check(&sh, &req, key) {
         return Ok(refused);
     }
-    if let Some(refused) = crate::rate_limit::throttle(&req, key, peer) {
+    if let Some(refused) = crate::rate_limit::throttle(&sh, &req, key, peer) {
         return Ok(refused);
     }
     // 10. the handler; an HttpError or a panic becomes Node's catch-all answer and log line
