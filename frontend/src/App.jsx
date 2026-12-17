@@ -77,7 +77,6 @@ import PermissionSteps from './views/PermissionSteps.jsx'
 import Home from './views/Home.jsx'
 import { tintCss } from './lib/streak-icons.js'
 import Plan from './views/Plan.jsx'
-import Workout from './views/Workout.jsx'
 import { lazyView as lazyViewOf } from './components/LazyView.jsx'
 
 // Screens most sessions never open (the Coach, the admin dashboard, photos, measurements, the
@@ -90,6 +89,11 @@ const views = []
 // `gate(S, user)` (optional) decides at idle time whether the chunk is worth prefetching.
 const lazyView = (load, gate) => lazyViewOf(load, { push: f => views.push({ f, gate }) })
 const forCoach = S => isOn(S, 'coach')
+// The workout screen (with FocusView and its CSS) is the biggest one: fetched at once when a workout
+// is already running, so a resume renders as before, else right behind Home like the others.
+const loadWorkout = () => import('./views/Workout.jsx')
+const Workout = lazyView(loadWorkout)
+if (useStore.getState().S?.active) loadWorkout().catch(() => {})
 const Admin = lazyView(() => import('./views/Admin.jsx'), (S, u) => !!u?.admin)
 const CoachChat = lazyView(() => import('./views/CoachChat.jsx'), forCoach)
 const Connect = lazyView(() => import('./views/Connect.jsx'))
