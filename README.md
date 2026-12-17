@@ -70,6 +70,9 @@ Screenshots follow your light or dark setting on GitHub. The demo data is made u
 - **Records and stats:** running and hold records cards, a weekly cardio-goal streak, heart-rate zones on the workout summary.
 - **Readiness score** on Home: push, normal or go easy, from sleep, resting heart rate, HRV, muscle fatigue and your check-in, each against your own baseline.
 - **Plateau detector:** flags lifts with no progress for 3 weeks and suggests a deload, a rep-range change or a variation.
+- **Predictions:** each lift's estimated 1RM trend with a likely range, goal dates shown as ranges ("likely in 3 to 5 weeks"), body-weight, run and hold forecasts, and a "PR chance today" hint. Forecasts stay hidden when there is too little recent data, and the methods were backtested on synthetic histories.
+- **Deeper Stats:** training load (this week against your usual month, weekly volume or hard sets, deload weeks marked), period and training-block comparison, and consistency (calendar, weekday and time of day). Charts have a table view, keyboard navigation and CSV export.
+- **Tap haptics** in the phone apps: light taps on set ticks and switches, stronger ones on finishing and records.
 - **Lyfta routine import:** rebuilds your Lyfta workouts as routines (exercise order, sets and typical rep range), also available from Settings for any imported history.
 - **Automatic backups:** daily, weekly or monthly, with a backup list to restore from. On the web, a reminder with a one-tap download.
 - **Faster:** the startup download went from about 906 kB to 833 kB (gzip). With 1,000 workouts at 4x CPU slowdown, ticking a set takes about 100 ms (was 256 ms), opening Stats about 180 ms (was about 1.85 s) and a Library search keystroke about 90 ms. A size budget and an interaction speed test run in CI.
