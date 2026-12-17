@@ -1,0 +1,4 @@
+# Wide lines keep the port close to the JS it is copied from, line for line (sync-stamps.js is written the same way).
+max_width = 200
+use_small_heuristics = "Max"
+short_array_element_width_threshold = 32

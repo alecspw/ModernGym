@@ -900,6 +900,7 @@ checksum = "175dc66334db3b9ab9985bf8b61cfed50dc16d20964bb47f9e479adcae984a7f"
 dependencies = [
  "jiff-core",
  "jiff-static",
+ "jiff-tzdb",
  "jiff-tzdb-platform",
  "log",
  "portable-atomic",
@@ -1164,7 +1165,16 @@ checksum = "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
 
 [[package]]
 name = "nudge-rs"
-version = "0.0.0"
+version = "0.1.0"
+dependencies = [
+ "jsjson",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "queue-rs",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "num-bigint-dig"
@@ -1378,7 +1388,16 @@ dependencies = [
 
 [[package]]
 name = "queue-rs"
-version = "0.0.0"
+version = "0.1.0"
+dependencies = [
+ "jiff",
+ "jsjson",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "quinn"

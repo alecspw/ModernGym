@@ -1,8 +1,42 @@
 [package]
 name = "nudge-rs"
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
+rust-version = "1.97"
 publish = false
-description = "Stub: the Rust twin of nudge.js and nudge-copy.js (U2), filled in by its own work package"
+description = "Rust port of `nudge.js` (U2): byte-identical to the Node module, proven by seeded fixtures; generated scaffold by rust-anything"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jsjson = { path = "../jsjson" }
+queue-rs = { path = "../queue-rs", default-features = false }
+napi = "3"
+napi-derive = "3"
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+mimalloc = { version = "0.1", features = ["local_dynamic_tls"], optional = true }
+
+[build-dependencies]
+napi-build = "2"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+mimalloc = { version = "0.1.49", features = ["v2"], optional = true }
+
+[features]
+# Off by default: mg-api links this crate as a library and keeps its own allocator.
+global-allocator = ["dep:mimalloc"]
+default = []
 
 [workspace]

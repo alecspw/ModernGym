@@ -1,0 +1,81 @@
+{
+  "unit": "nudge.js",
+  "files": 2,
+  "fingerprint": "5e9b353667c1daed",
+  "file_sha256": {
+    "nudge.js": "092887b141c3dbb62e95f4ae631e9588913a21d2fcaf8295f2c5d49efce318eb",
+    "queue.js": "635215fd3c54e26fa80d8364f2a76096a1d191698d8cc2a46183ec2a7afd3be2"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": "UTC",
+    "pinned": true
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 1984,
+  "cases_hash": "fbeeaa3f7271e7c5",
+  "coverage": {
+    "lines": 304,
+    "reached": 304,
+    "files": [
+      {
+        "file": "nudge.js",
+        "lines": 65,
+        "reached": 65,
+        "missed": ""
+      },
+      {
+        "file": "queue.js",
+        "lines": 239,
+        "reached": 239,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 1984,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "nudge.js",
+    "queue.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "it-IT"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/nudge-rs",
+      "--pin-clock",
+      "--from-tests",
+      "--inputs",
+      "rust/nudge-rs/gen/record-inputs.jsonl",
+      "--",
+      "node",
+      "--test",
+      "--test-skip-pattern=crafted state",
+      "test/nudge.test.js"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -138,7 +138,7 @@ function oddities(d) {
   return d;
 }
 
-const SPECIAL = 4 + 40 + 40 + 30 + 30 + 4 + 4;
+const SPECIAL = 4 + 40 + 40 + 30 + 30 + 4 + 6;
 const cases = [];
 const record = (cur, next, opts) => {
   const c = { cur: cur === undefined ? null : clone(cur), next: clone(next), opts: clone(opts) };
@@ -258,6 +258,9 @@ for (let i = 0; i < 30; i++) { // a routine order moved on another device: the s
   const cur2 = { _ts: NOW - 9, routines: [{ id: 'r2', name: 'b', _ts: 5, _f: { name: 0 } }] };
   record(cur2, { _ts: NOW - 9, routines: [{ id: 'r2', name: 'c', _ts: 5, _f: { name: 0 }, _u: { name: [1, 2, 0], x: [1, 2, 3] } }] }, optsOf(true, false, NOW));
   record(cur2, { _ts: NOW - 9, routines: [{ id: 'r2', name: 'c', _ts: 5, _u: { name: [1, 2, 0] } }] }, optsOf(true, true, NOW));
+  // a three-part mark whose stamp is 0 on a field that did not change (settleMarks: `at > 0`): the mark is dropped
+  record(cur2, { _ts: NOW - 9, routines: [{ id: 'r2', name: 'b', other: 1, _ts: 5, _f: { name: 0 }, _u: { name: [1, 2, 0] } }] }, optsOf(true, false, NOW));
+  record({ _ts: NOW - 9, routines: [{ id: 'r2', name: 'b', _ts: 5 }] }, { _ts: NOW - 9, routines: [{ id: 'r2', name: 'b', other: 1, _ts: 5, _u: { name: [1, 2, 0] } }] }, optsOf(true, false, NOW));
 }
 
 fs.mkdirSync(path.dirname(out), { recursive: true });

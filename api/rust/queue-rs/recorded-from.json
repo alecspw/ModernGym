@@ -1,0 +1,73 @@
+{
+  "unit": "queue.js",
+  "files": 1,
+  "fingerprint": "8de6e1013dd21144",
+  "file_sha256": {
+    "queue.js": "635215fd3c54e26fa80d8364f2a76096a1d191698d8cc2a46183ec2a7afd3be2"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": "UTC",
+    "pinned": true
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 2473,
+  "cases_hash": "33bcd85237670fbd",
+  "coverage": {
+    "lines": 239,
+    "reached": 239,
+    "files": [
+      {
+        "file": "queue.js",
+        "lines": 239,
+        "reached": 239,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 2473,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "queue.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "it-IT"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/queue-rs",
+      "--pin-clock",
+      "--from-tests",
+      "--inputs",
+      "rust/queue-rs/gen/record-inputs.jsonl",
+      "--",
+      "node",
+      "--test",
+      "--test-skip-pattern=crafted state",
+      "test/queue.test.js"
+    ],
+    "cwd": "../.."
+  }
+}

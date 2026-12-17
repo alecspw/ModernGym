@@ -120,6 +120,9 @@ imported. When you change one side, change the other in the same pull request:
 | `lib/glyphs.js` | `api/coach/core/glyphs.js` | `lib/coach-parity.test.js` |
 | `lib/nudge.js` | `api/nudge.js` | mirrored cases in `lib/nudge.test.js` and `api/test/nudge.test.js` |
 | `lib/queue.js` | `api/queue.js` | mirrored cases in `lib/queue.test.js` and `api/test/queue.test.js` |
+| `api/sync-stamps.js` | `api/rust/sync-stamps-rs` | `cargo test` runs 1,000 seeded fixtures through both, byte for byte; CI `rust-anything map --check` fails when the JS changed after it was recorded |
+| `api/queue.js` | `api/rust/queue-rs` | the same, on about 88,000 seeded calls |
+| `api/nudge.js` | `api/rust/nudge-rs` | the same, on about 26,000 seeded calls (it also reads `queue.js`) |
 
 The last two have no test that compares the code itself, so a change on one side only is not
 caught automatically.

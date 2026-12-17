@@ -149,7 +149,7 @@ and per field, so the newest edit of each wins and deletions stay deleted.
 The API image cannot import the frontend, so some rules are hand-copied. Change both sides
 together: `lib/sync-merge.js`, `api/sync-stamps.js` and its Rust twin `api/rust/sync-stamps-rs` (parity test; the Rust copy is checked on 1,000 seeded fixtures, `api/rust/sync-stamps-rs/gen/gen.mjs`, and CI fails when `sync-stamps.js` changed without re-recording it), `lib/glyphs.js` and
 `api/coach/core/glyphs.js` (parity test), `lib/nudge.js` and `api/nudge.js`, `lib/queue.js` and
-`api/queue.js` (mirrored test cases only, nothing compares the code), and the workout card's
+`api/queue.js` (mirrored test cases only, nothing compares the code between the frontend and the api; each api file has a Rust twin, `api/rust/nudge-rs` and `api/rust/queue-rs`, checked on about 26,000 and 88,000 seeded calls by `cargo test`, and CI fails when `nudge.js` or `queue.js` changed without re-recording it), and the workout card's
 button moves in `android/.../WorkoutCard.java` and `LiveActivityTick` in
 `ios/App/App/WorkoutActivity.swift` (each has its own tests). The other way round,
 `lib/coach-local.js` imports `api/coach/core/` directly so the phones run the same coach pipeline.
