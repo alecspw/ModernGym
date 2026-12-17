@@ -15,7 +15,7 @@ name: Tests
 on:
   pull_request:
   push:
-    branches: [main, stores, watch, 'ci-*']
+    branches: [main, moderngym, stores, watch, 'ci-*']
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,8 @@ concurrency:
 
 env:
   # The images are node:26-alpine (web/Dockerfile, api/Dockerfile): CI matches production.
-  NODE_VERSION: 26
+  # ModernGym (the fork) tests on Node 22, the oldest LTS it supports; upstream stays on 26.
+  NODE_VERSION: ${{ github.repository == 'DuarteSantos8/openGym' && '26' || '22' }}
   FORCE_COLOR: '1'
 
 jobs:
