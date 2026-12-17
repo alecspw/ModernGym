@@ -29,8 +29,7 @@ pub struct Booted {
 /// Anything it prints before that goes straight to our stdout. Err: it exited first.
 pub async fn spawn(cfg: &Config, secret: &str) -> Result<Booted, String> {
     let mut child = Command::new(&cfg.node)
-        .arg("server.js")
-        .current_dir(&cfg.dir)
+        .arg(cfg.dir.join("server.js"))
         .env("PORT", "0")
         .env("LISTEN_HOST", "127.0.0.1")
         .env("MG_FRONT", secret)
