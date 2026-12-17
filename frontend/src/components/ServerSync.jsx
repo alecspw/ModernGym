@@ -344,7 +344,7 @@ export function KeptChangesRows() {
       confirmText: t('Add to your profile'),
       onConfirm: async () => {
         const ok = await useStore.getState().addKept(k.server, k.uid)
-        useUI.getState().toast(ok ? t('Added to your profile') : t('Something went wrong. Try again.'))
+        useUI.getState().toast(ok === true ? t('Added to your profile') : ok === 'owed' ? t('Saved on this device. It goes to your profile when you’re back online.') : t('Something went wrong. Try again.'))
       },
     })
   }

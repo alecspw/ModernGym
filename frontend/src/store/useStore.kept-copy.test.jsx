@@ -126,7 +126,7 @@ describe('adding the "Keep profile as is" copy: merge rules', () => {
     const ok = api.getMockImplementation()
     // the server cannot be reached: the profile owes the workout, the copy stays
     api.mockImplementation(async (p, o) => { if (o?.method === 'PUT') throw new Error('offline'); return ok(p, o) })
-    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(false)
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe('owed')   // saved here, not pushed: not a failure
     expect(await useStore.getState().keptChanges()).toHaveLength(1)
     expect(ids(useStore.getState().S.workouts)).toEqual(['d1', 's1'])
     // back online: merging again is idempotent and now the copy goes
@@ -208,7 +208,7 @@ describe('adding the "Keep profile as is" copy: merge rules', () => {
     const { k } = await keepAsideThen({ workouts: [w('d1', '2026-12-01'), w('d2', '2026-12-02')] }, { workouts: [w('s1', '2026-11-20')] })
     const ok = api.getMockImplementation()
     api.mockImplementation(async (p, o) => { if (o?.method === 'PUT') throw new Error('offline'); return ok(p, o) })
-    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(false)
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe('owed')
     useStore.getState().update(S => { S.workouts = S.workouts.filter(x => x.id !== 'd1') })
     api.mockImplementation(ok)
     expect(await useStore.getState().addKept(k.server, k.uid)).toBe(true)

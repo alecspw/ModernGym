@@ -2089,8 +2089,10 @@ export const useStore = create((set, get) => {
     // sets what the device held aside, and nothing brings it back on its own, so the way back is
     // here. Merged like a conflict between two devices (the union of workouts, the later edit of
     // each setting, deletions stay deleted), marked owed and pushed through the normal 409 path;
-    // the kept copy goes only once that is saved. False when nobody is signed in, there is no such
-    // copy, or the save did not land (the copy stays, to try again).
+    // the kept copy goes only once that is saved. True when it did. 'owed' when the merge is saved
+    // on this device but the push has not landed (offline, sign-in pending): the profile owes it and
+    // sends it by itself, and the copy stays until a retry finds it held. False when nobody is
+    // signed in, there is no such copy, or the device could not save it.
     async addKept(server, uid) {
       const user = get().user
       if (!user) return false
@@ -2107,7 +2109,8 @@ export const useStore = create((set, get) => {
       if (!isCurrent(tok)) return false
       // persist and pushState both swallow their errors: the copy goes only once the server holds
       // the merge (not owed) and the device does too (no storeLag), so a retry finds it again.
-      if (storeLag || metaOf().owed) return false
+      if (storeLag) return false
+      if (metaOf().owed) return 'owed'
       const now = await readStashes()
       if (!isCurrent(tok)) return false
       delete now[key]
