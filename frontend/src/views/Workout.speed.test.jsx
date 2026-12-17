@@ -28,6 +28,7 @@ function mount(settings = {}) {
   document.body.appendChild(container)
   root = createRoot(container)
   act(() => root.render(<MemoryRouter><Workout /></MemoryRouter>))
+  act(() => { container.querySelectorAll('.exsum[aria-expanded="false"]').forEach(b => b.click()) })
 }
 function unmount() {
   act(() => root.unmount())

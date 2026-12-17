@@ -247,6 +247,9 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   const entry = S.active.entries[entryIdx]
   // The set whose form video plays under its row (SetVideo.jsx), by index; one at a time.
   const [videoAt, setVideoAt] = useState(null)
+  // The plan chips, last time, progression why and ladder fold into one line (the summary) that
+  // opens them; the sets table sits right under the name.
+  const [infoOpen, setInfoOpen] = useState(false)
   // Rows are keyed by index: one added or removed above would put the player under another set.
   const rowCount = entry?.sets?.length
   useEffect(() => { setVideoAt(null) }, [rowCount])
@@ -456,6 +459,10 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   const refAgo = ref ? fmtDaysAgo(ref.d, S.active.d || todayISO()) : ''
   const refSets = ref ? (refBest ? [ref.set] : ref.sets).map(s => setLabel(entry.id, s, ref.target, speedUnitOf(S))) : []
   const refText = ref ? `${refLabel} (${refAgo}, ${fmtDate(ref.d, true, true)}): ` + refSets.join(', ') : refBest && last ? t('Best set: nothing logged this way yet') : null
+  // The folded line: last time's heaviest-to-last set and what progression asks today.
+  const foldable = !!(refSets.length || guidance)
+  const open = !foldable || infoOpen
+  const summary = [refSets.length ? refLabel + ' ' + refSets[refSets.length - 1] : null, guidance ? progressionReasonText(guidance.why) : null].filter(Boolean).join(' · ')
   const refAction = refBest ? t('Show last time instead') : t('Show your best set instead')
   // The button's text is the reference, which says nothing about what a tap does; its name
   // carries both, the reference first as it reads on screen, then the switch.
@@ -1083,6 +1090,10 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     {/* compact view drops everything from here to the sets card — it is all still on the ⋯ menu
         (note, details, history, bar weight, progression) or is display-only (tags, "last time"). */}
     {!dense && <>
+    {foldable && <button type="button" className="exsum" aria-expanded={infoOpen} aria-controls={optsId + 'i'} onClick={() => setInfoOpen(o => !o)}>
+      <span className="exsum-t">{summary}</span><Icon name="chevronDown" className="exsum-c" />
+    </button>}
+    {open && <div id={optsId + 'i'}>
     <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginBottom: 8, alignItems: 'center' }}>
       {/* The plan is the quiet first item of the tag row, so plan and pills share one wrapping line. */}
       {planLine}
@@ -1104,6 +1115,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
         own line and its own icon: the plan's instruction (cfg.note, from the routine), the
         standing fact about the movement (exNotes), and the message you pinned to yourself last
         session. Today's own note is edited through the button in the header and shown last. */}
+    </div>}
     {cfg.note && <div className="exnote">{cfg.note}</div>}
     {standingNote && <div className="exnote"><Icon name="info" style={{ fontSize: 'var(--fs-footnote)', marginInlineEnd: 5, verticalAlign: '-2px' }} />{standingNote}</div>}
     {gymNote && <div className="exnote gym-pin" title={t('Pinned at {0}', gymNote.gym.name || t('My gym'))}><Icon name="mapPin" style={{ fontSize: 'var(--fs-footnote)', marginInlineEnd: 5, verticalAlign: '-2px' }} />{gymNote.text}</div>}
@@ -1115,6 +1127,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     {/* Rows set for this one workout by a coach or planner (#972, lib/session-targets.js). */}
     {entry.sessionTarget && <div className="exnote" style={{ display: 'flex', gap: 6, alignItems: 'baseline' }}><Icon name="calendar" style={{ fontSize: 'var(--fs-footnote)', flex: 'none', transform: 'translateY(1px)' }} />
       <span>{entry.sessionTarget.by ? t('Today’s rows come from {0}. Your routine stays as it is.', entry.sessionTarget.by) : t('Today’s rows were planned for this day. Your routine stays as it is.')}</span></div>}
+    {open && <>
     {refLine}
     {guidance && onProgressionSettings && <button type="button" className={'progline' + (plan.kind === 'deload' ? ' warn' : '')}
       aria-label={inEx(t('Why this weight?'))} onClick={() => { const explained = explainPlan(plan, cfg, last, S.unit); if (explained) progressionWhySheet({ explained, unit: S.unit, onSettings: onProgressionSettings }); else onProgressionSettings() }}>
@@ -1123,6 +1136,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     </button>}
     {/* The skill ladder (lib/ladders.js): the next rung, and one tap to put it in the routine. */}
     {plan?.kind === 'ladder' && plan.next && EXIDX[plan.next] && <LadderNext entry={entry} next={plan.next} />}
+    </>}
     </>}
     <div className="card wk-sets" style={{ marginTop: 12, marginBottom: 0 }}>
       {/* the header carries the same eff3/timed sizing as the rows, or the labels drift off their

@@ -202,6 +202,14 @@ async function mount(entries, cur = 0, overrides = {}) {
   mocks.S = workout(entries, cur, overrides)
   installDom()
   await act(async () => { root.render(React.createElement(Workout)) })
+  await expandInfo()
+}
+
+// The plan, last time and progression lines are folded behind the exercise's summary line; these
+// tests read them, so they open it first.
+async function expandInfo() {
+  const folded = [...container.querySelectorAll('.exsum[aria-expanded="false"]')]
+  if (folded.length) await act(async () => { folded.forEach(b => b.dispatchEvent(new dom.Event('click', { bubbles: true }))) })
 }
 
 async function unmount() {
@@ -253,6 +261,7 @@ async function requestDiscard() {
 
 async function rerender() {
   await act(async () => { root.render(React.createElement(Workout)) })
+  await expandInfo()
 }
 
 async function addExerciseThroughSheets(ex = { id: 'added-exercise' }, cfg = { mode: 'reps', sets: 1, reps: 5, weight: 0 }) {
@@ -281,6 +290,7 @@ async function flushFrame() {
 async function rerenderAt(cur) {
   mocks.S.active.cur = cur
   await act(async () => { root.render(React.createElement(Workout)) })
+  await expandInfo()
 }
 
 beforeEach(() => {
@@ -1297,6 +1307,7 @@ describe('progression guidance', () => {
     mocks.S = persisted
     installDom()
     await act(async () => { root.render(React.createElement(Workout)) })
+    await expandInfo()
     expect(container.querySelector('.progline')?.textContent)
       .toContain('Double progression · Top of the rep range in every set. 2.5 kg more, back to 3 reps.')
   })
@@ -2413,7 +2424,7 @@ it('shows the progression line on the card a swipe slides in, as the card itself
   await pointer('pointermove', 150)
   const preview = container.querySelector('.workout-swipe-preview')
   expect(preview).toBeTruthy()
-  expect(preview.querySelector('.progline')).toBeTruthy()
+  expect(preview.querySelector('.exsum')).toBeTruthy()   // the progression line, folded into the summary
   await pointer('pointercancel', 150)
 })
 
