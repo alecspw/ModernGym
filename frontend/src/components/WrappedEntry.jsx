@@ -9,7 +9,6 @@ import { useWrappedUI, openWrapped, openMonthStory } from '../lib/wrapped-ui.js'
 import { homeCardYear, wrappedYears, wrappedNow, withYear, notifyOn } from '../lib/wrapped.js'
 import { syncWrappedNotification, onWrappedNotificationOpen } from '../lib/wrapped-notify.js'
 import { t } from '../lib/i18n.js'
-import { Button } from './ui.jsx'
 import Icon from './Icon.jsx'
 import CardHead from './CardHead.jsx'
 import { EmojiText } from './Glyph.jsx'
@@ -21,11 +20,11 @@ export function WrappedHomeCard({ S }) {
   const update = useStore(s => s.update)
   const year = homeCardYear(S, wrappedNow())
   if (!year) return null
-  return <div className="card wr-home" data-wrapped-home>
+  // One quiet row: today's workout stays the first thing on Home. The whole row opens the stories; × puts it away.
+  return <div className="card wr-home wr-slim tap-host" data-wrapped-home>
     <CardHead icon="sparkles" eyebrow={t('Your year in openGym')} title={<EmojiText text={t('Your {0} in openGym is ready 🎉', String(year))} />}
-      sub={t('Workouts, records and one very honest personality test. Tap to see your year.')}
+      open={{ onClick: () => openWrapped(year), haspopup: 'dialog' }}
       action={<button type="button" className="iconbtn wr-x" aria-label={t('Not now')} onClick={() => update(s => { s.wrapped = withYear(s, 'dismissed', year) })}><Icon name="xmark" /></button>} />
-    <Button variant="primary" icon="sparkles" onClick={() => openWrapped(year)}>{t('Show me my year')}</Button>
   </div>
 }
 

@@ -4061,8 +4061,6 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .wr-home>.btn{margin-top:12px}
 /* The slim Home row: quiet surface, the title may take two lines, the small button and × stay on one. */
 .wr-slim{background:var(--surface)}
-.wr-slim .card-head-title{font-size:var(--fs-subhead)}
-.wr-slim .card-head-action,.wr-slim .row{flex:none}
 .stp .val .stp-word{font-weight:600;min-width:2.5em;text-align:center;display:inline-block}
 
 /* ------------------------------------------------- 1.4.5 insight cards -- */

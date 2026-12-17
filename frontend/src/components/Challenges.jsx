@@ -47,7 +47,7 @@ function ChallengeParty({ party, onClose }) {
 }
 
 /** Home: this month's challenges. Folds to one line, × hides it until next month, off in Settings. */
-export function ChallengesCard({ S, now = new Date() }) {
+export function ChallengesCard({ S, now = new Date(), defaultFolded = false }) {
   const sandbox = useStore(s => s.tourSandbox)
   const [party, setParty] = useState(null)
   const closeParty = useCallback(() => setParty(null), [])
@@ -82,7 +82,8 @@ export function ChallengesCard({ S, now = new Date() }) {
   }, [key, month?.stored, freshKey, sandbox])
 
   if (!month) return null
-  const folded = S.challengesFold === true
+  // Until the person folds or unfolds it, `defaultFolded` (Home) decides.
+  const folded = S.challengesFold === undefined ? defaultFolded : S.challengesFold === true
   const done = progress.filter(p => p.done).length
   const gold = progress.length > 0 && done === progress.length
   const prevMonth = storedMonth(S, shiftMonth(key, -1))

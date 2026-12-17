@@ -297,7 +297,7 @@ export default function Home() {
       // A deload week now or next, or a lighter week suggested (lib/deload-cycle.js).
       { id: 'deload', node: <DeloadCard S={S} /> },
       // This month's three challenges and how far you are (lib/challenges.js).
-      { id: 'challenges', node: <ChallengesCard S={S} /> },
+      { id: 'challenges', node: <ChallengesCard S={S} defaultFolded /> },
       // Jump to the gym check-in cards (QR membership codes). Shown here as a quick tap on
       // arrival at the gym; folds away per user via the "Gym check-in" switch in Settings.
       { id: 'checkin', node: on('checkin') && (
