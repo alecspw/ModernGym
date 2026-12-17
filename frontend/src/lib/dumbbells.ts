@@ -82,10 +82,12 @@ const GOBLET = /\bgoblet\b/i
 const LEG_BP: Set<string | null | undefined> = new Set(['upper legs', 'lower legs'])
 
 /** Whether this exercise uses a single bell: an arm logged per side, named one-arm, or goblet. */
+// Instructions say one dumbbell, the other hand on a support (#2097).
+const ONE_BELL_IDS: Set<string | null | undefined> = new Set(['4443'])
 export const isOneArm = (cfg: ExerciseCfg | null | undefined): boolean => {
   const ex = exOf(cfg?.id)
   const n = ex?.n || ''
-  return (!!cfg?.side && !LEG_BP.has(ex?.bp)) || ONE_ARM.test(n) || GOBLET.test(n)
+  return ONE_BELL_IDS.has(cfg?.id) || (!!cfg?.side && !LEG_BP.has(ex?.bp)) || ONE_ARM.test(n) || GOBLET.test(n)
 }
 /** Whether this is a goblet lift: one bell held at the chest in both hands. */
 export const isGoblet = (cfg: ExerciseCfg | null | undefined): boolean => GOBLET.test(exOf(cfg?.id)?.n || '')

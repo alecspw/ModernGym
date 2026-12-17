@@ -270,3 +270,10 @@ describe('the no-dumbbells switch', () => {
     expect(mergeStates(on, off).dumbbells.kg.weights).toEqual([10])
   })
 })
+
+describe('one-bell exercises by id (#2097)', () => {
+  it('counts the supported split squat once, a two-bell one twice', () => {
+    expect(volumeFactor({ id: '4443', target: { dbLoad: 'each', side: true }, sets: [] })).toBe(1)
+    expect(volumeFactor({ id: '2290', target: { dbLoad: 'each', side: true }, sets: [] })).toBe(2)
+  })
+})
