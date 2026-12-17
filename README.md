@@ -27,6 +27,10 @@ Your data stays in a folder you control: no account elsewhere, no subscription, 
 <td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/settings-dark.png"><img src="assets/screenshots/settings-light.png" alt="Settings" width="180"></picture></td>
 <td><img src="assets/screenshots/welcome.png" alt="Sign in" width="180"></td>
 </tr>
+<tr>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/medals-dark.png"><img src="assets/screenshots/medals-light.png" alt="Medals" width="180"></picture></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/library-dark.png"><img src="assets/screenshots/library-light.png" alt="Exercises by body part" width="180"></picture></td>
+</tr>
 </table>
 
 <sub>Screenshots follow your light or dark setting on GitHub. The demo data is made up.</sub>
@@ -147,14 +151,21 @@ cd frontend && npm run build
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers the guidelines and the checks CI runs; [CLAUDE.md](CLAUDE.md) has the same map for Claude Code sessions.
 
+## New in 1.2.0
+
+- Personal records: a timeline of every record, medals for records and milestones, and a banner the moment a set beats your best.
+- A guided plan builder: answer a few questions, review the week, create it in one tap.
+- Lift goals with progress, gain since you set them and whether you are on pace.
+- Plateau alerts with a fix to try, a question for the Coach, and a way to hide one until the lift moves again.
+- The exercise list grouped by body part, quick rest times on the rest timer, folding warm-up rows.
+- Hold an exercise or a routine for a preview with its actions.
+- Default dumbbell and plate sets, and a review step before an import is saved.
+- A new icon, a faster start and an accessibility pass.
+
 ## Coming next
 
-- Drop sets with their own weight and reps for each drop.
-- Rest presets (strength, hypertrophy, conditioning), a longer default rest for compound lifts, and an optional warning before rest ends.
-- A fixed-weight warm-up row, profile-wide defaults for dumbbell weights and plate loading, and a review screen after a Lyfta import.
 - A Rust version of the server. The first step, the front door above, is built and tested; the AI coach stays in Node.
-- Personal records: a timeline of every PR, medals for records and milestones, and a banner the moment a set beats your best.
-- A long-press preview for exercises and routines, an accessibility pass, sharper exercise images on the web and a faster start.
+- Sharper exercise images on the web.
 
 > [!IMPORTANT]
 > The native iOS and watch parts are compiled by CI but have not been tested on devices yet. The web app is the better-exercised path.
