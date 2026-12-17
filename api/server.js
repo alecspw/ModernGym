@@ -1142,6 +1142,17 @@ let auditCount = 0;
 // All three are only as trustworthy as the proxy in front: it has to overwrite them rather than
 // pass a client-supplied one through. In 'net' mode only the network survives — enough to tell
 // one source from another, not enough to point at a person.
+// The address of whoever opened the socket. Behind the Rust front door (MG_FRONT, a per-boot secret)
+// that is X-MG-Peer, believed only with the matching X-MG-Front; otherwise every X-MG-* header is ignored.
+const MG_FRONT = process.env.MG_FRONT ? crypto.createHash('sha256').update(process.env.MG_FRONT).digest() : null;
+function peerOf(req) {
+  const h = req.headers['x-mg-front'];
+  if (MG_FRONT && typeof h === 'string' && crypto.timingSafeEqual(crypto.createHash('sha256').update(h).digest(), MG_FRONT)) {
+    const p = req.headers['x-mg-peer'];
+    if (typeof p === 'string' && p) return p;
+  }
+  return String(req.socket?.remoteAddress || '');
+}
 function clientIp(req) {
   if (AUDIT_IP === 'off') return null;
   const raw = String(req.headers['cf-connecting-ip'] || '').trim()
@@ -1149,7 +1160,7 @@ function clientIp(req) {
     || String(req.headers['x-real-ip'] || '').trim()
     // Nothing in front at all: the socket peer is the client, and it cannot be forged. Behind
     // the bundled web container a header always wins before this is reached.
-    || String(req.socket?.remoteAddress || '').replace(/^::ffff:/, '').trim();
+    || peerOf(req).replace(/^::ffff:/, '').trim();
   const ip = raw.replace(/^\[|\]$/g, '').slice(0, 45);
   if (!/^[0-9a-fA-F:.]{3,45}$/.test(ip)) return null;    // never store a header verbatim
   if (AUDIT_IP === 'full') return ip;
@@ -1286,7 +1297,7 @@ const THROTTLED = {
 // client is counted by its /64, which is what one household or one VPS is handed — counting the
 // full address would give an attacker 2^64 fresh starts.
 function limitAddress(req) {
-  const sock = String(req.socket?.remoteAddress || '');
+  const sock = peerOf(req);
   let raw = sock;
   if (TRUST_PROXY) {
     const xff = String(req.headers['x-forwarded-for'] || '').split(',').map(v => v.trim()).filter(Boolean);
@@ -3854,7 +3865,7 @@ server.headersTimeout = 60000;
 // port that was actually bound: with PORT=0 the OS picks one, and a caller that did not choose it
 // (the tests spawn the server that way, and so does anyone running two instances on one box) has
 // no other way to learn it.
-server.listen(PORT, () => console.log(`gym-api on :${server.address().port} (rpID=${RP_ID}, origin=${ORIGIN})`));
+server.listen(PORT, process.env.LISTEN_HOST || undefined, () => console.log(`gym-api on :${server.address().port} (rpID=${RP_ID}, origin=${ORIGIN})`));
 
 // The server's own command for a locked-out owner or admin (#584, recover.js): asked over a local
 // socket only this process's user can open (admin-socket.js explains why not by editing db.json).
