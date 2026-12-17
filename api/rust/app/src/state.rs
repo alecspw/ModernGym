@@ -89,7 +89,8 @@ fn with_state_blocking<T>(
             crate::state_read::states(&sh.cfg.data).evict(uid);
             // Depth: bodies are parsed to at most 4096 levels and files to 8192, so `to_compact` never sees
             // more; Node's RangeError "too deep" answer has no threshold to port.
-            // media_marks::note(sh, &key, &doc) goes here when S1 lands it (12.7.5): inside this lock, best effort.
+            // the `.gc.json` marks follow the write (12.7.5): inside this lock, best effort
+            crate::media_marks::note(sh, &key, &doc);
             Ok(out)
         }
     }

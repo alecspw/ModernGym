@@ -56,13 +56,14 @@ test('core boots by itself: the boot line, no node child, nothing in DATA_DIR to
   assert.match(srv.log(), /^gym-api on :\d+ \(rpID=localhost, origin=http:\/\/localhost:8080\)\r?\n$/, 'the same boot line as Node, and nothing else');
   assert.deepEqual(children(srv.child.pid), [], 'no child process under mg-api');
 
-  const data = await seen(srv, '/api/data');
+  // S1 ported /api/data; GET /api/nudge-check (T1) stands in as a route core does not answer yet
+  const data = await seen(srv, '/api/nudge-check');
   assert.equal(data.status, 501);
   assert.equal(data.body, '{"error":"not in the core image yet","code":"core-unported"}');
   assert.equal(data.type, 'application/json');
   assert.equal(data.cache, 'no-store');
   // every verb a route has is 501, and a verb it has not is the same 404 as on Node
-  assert.equal((await seen(srv, '/api/data', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status, 501);
+  assert.equal((await seen(srv, '/api/push/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status, 501);
   assert.equal((await seen(srv, '/api/me')).status, 501);
   assert.equal((await seen(srv, '/api/data/rev', { method: 'HEAD' })).status, 404);
   assert.equal((await seen(srv, '/api/data', { method: 'OPTIONS' })).status, 204, 'A1: preflights are answered');
@@ -131,7 +132,7 @@ test('MG_CORE=1 does the same as --core', { skip: NO_BUILD }, async t => {
   child.stdout.on('data', d => log += d);
   await new Promise((resolve, reject) => { child.stdout.on('data', () => /gym-api on/.test(log) && resolve()); child.once('exit', reject); });
   const port = +/:(\d+) /.exec(log)[1];
-  const r = await seen({ base: `http://127.0.0.1:${port}` }, '/api/data');
+  const r = await seen({ base: `http://127.0.0.1:${port}` }, '/api/nudge-check');
   assert.equal(r.status, 501);
   assert.deepEqual(fs.readdirSync(dataDir).sort(), ['secret', 'vapid.json'], 'the boot files, and no db.json: a boot with nothing to migrate saves nothing');
 });
@@ -162,9 +163,9 @@ test('the settings that are off do not refuse the boot', { skip: NO_BUILD }, asy
   const dataDir = tmp(t, 'gym-core-off-');
   // the same values server.js reads as off
   const srv = await boot(t, 'core', dataDir, { TRAINERS: '0', LIBRARY: 'off', INTEGRATIONS: ' , ', ADMIN_DATA_VIEW: 'no', OIDC_ISSUER: '', SHARING: 'off' });
-  assert.equal((await seen(srv, '/api/data')).status, 501);
+  assert.equal((await seen(srv, '/api/nudge-check')).status, 501);
   const sharingOff = await boot(t, 'core', dataDir, { LIBRARY: 'on', SHARING: 'off' });
-  assert.equal((await seen(sharingOff, '/api/data')).status, 501);
+  assert.equal((await seen(sharingOff, '/api/nudge-check')).status, 501);
 });
 
 test('P1 mode is untouched: the same binary without --core still fronts Node', { skip: NO_BUILD }, async t => {
