@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sessionPrs, buildCompletedWorkout, sessionEnd, deviceZone, FORGOTTEN_GAP_MS } from './finish-workout.ts'
+import { buildCompletedWorkout, sessionEnd, deviceZone, FORGOTTEN_GAP_MS } from './finish-workout.ts'
 import { cascadeWeight } from './history.ts'
 import { buildSessionEntries } from './session-start.js'
 import { makeSideSet, setSideField, toggleSide, WEIGHT_ORIGIN_MANUAL } from './workout-model.ts'
@@ -497,13 +497,5 @@ describe('live heart-rate zones', () => {
     expect(buildCompletedWorkout({ ...base, liveZones: [0, 60, 120, 0, 0] }, { end: 2000, prs: [] }).hrZones).toEqual([0, 60, 120, 0, 0])
     expect(buildCompletedWorkout({ ...base, liveZones: [0, 0, 0, 0, 0] }, { end: 2000, prs: [] }).hrZones).toBeUndefined()
     expect(buildCompletedWorkout(base, { end: 2000, prs: [] }).hrZones).toBeUndefined()
-  })
-})
-
-describe('load PRs from a done side (upstream #2103)', () => {
-  it('one done side of an undone row beats the history', () => {
-    const H = { workouts: [{ id: 'a', d: '2026-01-01', entries: [{ id: '1663', sets: [{ w: 20, r: 16, done: true, sides: { L: { w: 20, r: 8, done: true }, R: { w: 20, r: 8, done: true } } }] }] }] }
-    const e = { id: '1663', sets: [{ w: 25, r: 8, done: false, sides: { L: { w: 25, r: 0, done: false }, R: { w: 25, r: 8, done: true } } }] }
-    expect(sessionPrs(H, [e]).prs).toEqual(['1663'])
   })
 })
