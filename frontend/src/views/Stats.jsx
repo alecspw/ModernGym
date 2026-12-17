@@ -34,6 +34,7 @@ import Heatmap from '../components/Heatmap.jsx'
 import Icon from '../components/Icon.jsx'
 import SyncIcon from '../components/SyncIcon.jsx'
 import { StreakCard } from '../components/Streak.jsx'
+import { openPrTimeline, openMedals } from '../lib/pr-medals-open.js'
 import { ChallengesStatsCard } from '../components/Challenges.jsx'
 import { wrappedYears } from '../lib/wrapped.js'
 import { openWrapped, openMonthStory } from '../lib/wrapped-ui.js'
@@ -1088,6 +1089,11 @@ export default function Stats() {
   const liftsItems = [
       { id: 'progress', node: <div className="card" data-tour="stats-records">
       <h2>{t('Exercise progress')}</h2>
+      {/* every record ever set, and the medals they and the milestones earn (lazy sheets) */}
+      <div className="row stats-pr-links" style={{ gap: 8, flexWrap: 'wrap', margin: '0 0 8px' }}>
+        <Button size="sm" variant="ghost" icon="trophy" onClick={openPrTimeline}>{t('All records')}</Button>
+        <Button size="sm" variant="ghost" icon="medal" onClick={openMedals}>{t('Medals')}</Button>
+      </div>
       {exHist.length ? <>
         {/* What to chart, as one grouped list: the exercise, then the chart of it. */}
         <div className="sect-b ex-pick">

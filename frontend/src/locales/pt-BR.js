@@ -4690,9 +4690,32 @@ export const PT_BR_OVERRIDES = {
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Um toque leve quando você marca uma série, liga uma chave ou gira uma roda. Os alertas continuam seguindo “Vibração”.",
   "Add another routine to this workout": "Adicionar outra rotina a este treino",
   "This exercise, this workout only": "Este exercício, só neste treino",
-}
-
-export default { ...pt, ...PT_BR_OVERRIDES }
   "Improve with Coach": "Melhorar com o Coach",
   "What to change in your plan, and why": "O que mudar no seu plano e por quê",
   "What to change in this routine, and why": "O que mudar nesta rotina e por quê",
+  // --- PR timeline, medals and the new-record banner ---
+  "A lift earns bronze at 3 records, silver at 10 and gold at 25.": "Um exercício ganha bronze com 3 recordes, prata com 10 e ouro com 25.",
+  "All records": "Todos os recordes",
+  "Best week streak": "Melhor sequência de semanas",
+  "Locked": "Bloqueada",
+  "Medals": "Medalhas",
+  "Milestones": "Marcos",
+  "New record: {0}": "Novo recorde: {0}",
+  "No records yet. Beat a set you have done before and it shows up here.": "Ainda sem recordes. Supere uma série que você já fez e ela aparece aqui.",
+  "Personal records": "Recordes pessoais",
+  "Set a record on a lift to start its medal.": "Bata um recorde em um exercício para começar a medalha dele.",
+  "Set volume +{0}": "Volume da série +{0}",
+  "Total volume": "Volume total",
+  "Workouts logged": "Treinos salvos",
+  "{0} gold, {1} silver, {2} bronze": "{0} ouro, {1} prata, {2} bronze",
+  "{0} less help": "{0} a menos de ajuda",
+  "{0} of {1} records": "{0} de {1} recordes",
+  "{0} of {1} weeks": "{0} de {1} semanas",
+  "{0} of {1} workouts": "{0} de {1} treinos",
+  "{0} record": "{0} recorde",
+  "{0} records": "{0} recordes",
+  "+{0} rep": "+{0} repetição",
+  "+{0} reps": "+{0} repetições",
+}
+
+export default { ...pt, ...PT_BR_OVERRIDES }
