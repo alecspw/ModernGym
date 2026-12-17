@@ -6477,7 +6477,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Els entrenaments anteriors es conserven i són a les còpies de seguretat. Deixen de comptar per als rècords i surten de l'Historial.",
   "All history": "Tot l'historial",
   "Count all history": "Compta tot l'historial",
-}
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
   "Improve with Coach": "Improve with Coach",
   "What to change in your plan, and why": "What to change in your plan, and why",
   "What to change in this routine, and why": "What to change in this routine, and why",
+}

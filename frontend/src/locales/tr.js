@@ -6448,7 +6448,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Daha eski antrenmanlar kayıtlı ve yedeklerde kalır. Rekorlara sayılmaz ve Geçmiş'ten kalkar.",
   "All history": "Tüm geçmiş",
   "Count all history": "Tüm geçmişi say",
-}
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
   "Improve with Coach": "Koç ile geliştir",
   "What to change in your plan, and why": "Planında neyi değiştirmeli, neden",
   "What to change in this routine, and why": "Bu rutinde neyi değiştirmeli, neden",
+}

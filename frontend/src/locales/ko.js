@@ -6448,7 +6448,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "이전 운동은 저장과 백업에 그대로 남습니다. 기록 집계에서 제외되고 기록 목록에서 사라집니다.",
   "All history": "전체 기록",
   "Count all history": "전체 기록 포함",
-}
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
   "Improve with Coach": "코치와 개선하기",
   "What to change in your plan, and why": "플랜에서 바꿀 점과 그 이유",
   "What to change in this routine, and why": "이 루틴에서 바꿀 점과 그 이유",
+}

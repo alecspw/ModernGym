@@ -6441,7 +6441,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "較早的訓練仍會保存並留在備份中，但不再計入紀錄，也不會顯示在歷史中。",
   "All history": "全部歷史",
   "Count all history": "計入全部歷史",
-}
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
   "Improve with Coach": "讓教練改進",
   "What to change in your plan, and why": "計畫中該改什麼，以及原因",
   "What to change in this routine, and why": "這個訓練中該改什麼，以及原因",
+}

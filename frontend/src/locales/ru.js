@@ -6450,7 +6450,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Старые тренировки остаются сохранёнными и в резервных копиях. Они не учитываются в рекордах и пропадают из Истории.",
   "All history": "Вся история",
   "Count all history": "Учитывать всю историю",
-}
+  "{0} per side ({1} with plates)": "{0} на сторону ({1} на блинах)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} на сторону ({1} на блинах) на грифе {2}",
   "Improve with Coach": "Улучшить с тренером",
   "What to change in your plan, and why": "Что изменить в плане и почему",
   "What to change in this routine, and why": "Что изменить в этой тренировке и почему",
+}

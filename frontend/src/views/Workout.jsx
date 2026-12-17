@@ -654,7 +654,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     const moves = d ? [...d.strip.map(w => '−' + fmtPlate(w)), ...d.add.map(w => '+' + fmtPlate(w))] : []
     return <div className="plateline">
       {L.kind === 'pairs' && L.plates.length > 0 ? <PlateBars plates={L.plates} unit={S.unit} /> : <Icon name="plate" />}
-      <span>{text}{L.missing > 0 && <> · <span className="short">{t('{0} short', fmtPlate(L.missing) + ' ' + S.unit)}</span></>}</span>
+      <span>{text}{L.missing > 0 && L.kind !== 'pairs' && <> · <span className="short">{t('{0} short', fmtPlate(L.missing) + ' ' + S.unit)}</span></>}</span>
       {moves.length > 0 && <span className="moves">{moves.join(' ')}</span>}
     </div>
   }

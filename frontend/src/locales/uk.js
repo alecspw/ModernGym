@@ -6445,7 +6445,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Старіші тренування лишаються збереженими й у резервних копіях. Вони не враховуються в рекордах і зникають з Історії.",
   "All history": "Уся історія",
   "Count all history": "Враховувати всю історію",
-}
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
   "Improve with Coach": "Покращити з тренером",
   "What to change in your plan, and why": "Що змінити в плані та чому",
   "What to change in this routine, and why": "Що змінити в цьому тренуванні та чому",
+}

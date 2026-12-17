@@ -6355,7 +6355,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "אימונים ישנים יותר נשארים שמורים ובגיבויים. הם לא נספרים בשיאים ויוצאים מההיסטוריה.",
   "All history": "כל ההיסטוריה",
   "Count all history": "ספור את כל ההיסטוריה",
-}
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
   "Improve with Coach": "Improve with Coach",
   "What to change in your plan, and why": "What to change in your plan, and why",
   "What to change in this routine, and why": "What to change in this routine, and why",
+}

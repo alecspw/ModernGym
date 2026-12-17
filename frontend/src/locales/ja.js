@@ -6380,7 +6380,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "それ以前のワークアウトは保存とバックアップに残ります。記録の対象から外れ、履歴にも表示されなくなります。",
   "All history": "すべての履歴",
   "Count all history": "すべての履歴を対象にする",
-}
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
   "Improve with Coach": "コーチと改善",
   "What to change in your plan, and why": "プランで変えるべき点とその理由",
   "What to change in this routine, and why": "このルーティンで変えるべき点とその理由",
+}

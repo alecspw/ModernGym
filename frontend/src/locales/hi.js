@@ -6448,7 +6448,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "पुराने वर्कआउट सेव और बैकअप में रहते हैं। वे रिकॉर्ड में नहीं गिने जाते और इतिहास से हट जाते हैं।",
   "All history": "पूरा इतिहास",
   "Count all history": "पूरा इतिहास गिनें",
-}
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
   "Improve with Coach": "Improve with Coach",
   "What to change in your plan, and why": "What to change in your plan, and why",
   "What to change in this routine, and why": "What to change in this routine, and why",
+}

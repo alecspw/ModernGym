@@ -6458,7 +6458,9 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Gli allenamenti precedenti restano salvati e nei backup. Non contano più per i record e escono dalla Cronologia.",
   "All history": "Tutta la cronologia",
   "Count all history": "Conta tutta la cronologia",
-}
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
   "Improve with Coach": "Migliora con il Coach",
   "What to change in your plan, and why": "Cosa cambiare nel tuo piano, e perché",
   "What to change in this routine, and why": "Cosa cambiare in questa routine, e perché",
+}
