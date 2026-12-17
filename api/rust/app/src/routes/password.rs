@@ -36,15 +36,15 @@ pub const GATED: [&str; 9] = [
 
 // ------------------------------------------------------------------------------------ small helpers
 
-fn obj<const N: usize>(pairs: [(&str, Value); N]) -> Value {
+pub(super) fn obj<const N: usize>(pairs: [(&str, Value); N]) -> Value {
     Value::Object(Map::from_iter(pairs.into_iter().map(|(k, v)| (k.to_owned(), v))))
 }
 
-fn reply(status: u16, v: Value) -> Response {
+pub(super) fn reply(status: u16, v: Value) -> Response {
     body::json(status, &v)
 }
 
-fn reply_with(status: u16, v: Value, cookies: Vec<String>) -> Response {
+pub(super) fn reply_with(status: u16, v: Value, cookies: Vec<String>) -> Response {
     let mut r = reply(status, v);
     for c in cookies {
         r.headers_mut().append("set-cookie", c.parse().expect("a cookie is ASCII"));
@@ -52,12 +52,12 @@ fn reply_with(status: u16, v: Value, cookies: Vec<String>) -> Response {
     r
 }
 
-fn not_signed_in() -> Response {
+pub(super) fn not_signed_in() -> Response {
     body::error_response(401, "not signed in")
 }
 
 /// server.js `text()`: a string or a number as text, anything else empty.
-fn text(v: Option<&Value>) -> String {
+pub(super) fn text(v: Option<&Value>) -> String {
     match v {
         Some(Value::String(s)) => s.clone(),
         Some(n @ Value::Number(_)) => String::from_utf8(jsjson::to_compact(n)).expect("json is utf-8"),
@@ -66,7 +66,7 @@ fn text(v: Option<&Value>) -> String {
 }
 
 /// `String(v || '')` for a stored name.
-fn js_str(v: Option<&Value>) -> String {
+pub(super) fn js_str(v: Option<&Value>) -> String {
     match v {
         Some(Value::String(s)) => s.clone(),
         Some(v @ Value::Number(_)) if truthy(v) => text(Some(v)),
@@ -76,15 +76,15 @@ fn js_str(v: Option<&Value>) -> String {
     }
 }
 
-fn user_str<'a>(u: &'a Value, k: &str) -> Option<&'a str> {
+pub(super) fn user_str<'a>(u: &'a Value, k: &str) -> Option<&'a str> {
     u.get(k).and_then(Value::as_str)
 }
 
-fn uid_of(u: &Value) -> String {
+pub(super) fn uid_of(u: &Value) -> String {
     user_str(u, "id").unwrap_or("").to_owned()
 }
 
-fn find_user_mut<'a>(db: &'a mut Value, uid: &str) -> Option<&'a mut Value> {
+pub(super) fn find_user_mut<'a>(db: &'a mut Value, uid: &str) -> Option<&'a mut Value> {
     db.get_mut("users")?.as_array_mut()?.iter_mut().find(|u| user_str(u, "id") == Some(uid))
 }
 
@@ -105,11 +105,11 @@ fn same_record(current: Option<&Value>, rec: &Value) -> bool {
 }
 
 /// `new Date().toISOString()`
-fn iso(ms: f64) -> String {
+pub(super) fn iso(ms: f64) -> String {
     jiff::Timestamp::from_millisecond(ms as i64).expect("a date in range").strftime("%Y-%m-%dT%H:%M:%S.%3fZ").to_string()
 }
 
-fn mint(sh: &Shared) -> Mint {
+pub(super) fn mint(sh: &Shared) -> Mint {
     Mint::from_env(&sh.files.secret, sh.cfg.secure)
 }
 
@@ -119,7 +119,7 @@ fn save_failed(key: &str, e: &crate::core::SaveError) -> HttpError {
 }
 
 /// Node's `saveDb()` after a change already made in memory under the `core` lock.
-async fn save(sh: &Arc<Shared>, key: &str) -> Result<(), HttpError> {
+pub(super) async fn save(sh: &Arc<Shared>, key: &str) -> Result<(), HttpError> {
     sh.mutate(|_| ()).await.1.map_err(|e| save_failed(key, &e))
 }
 
@@ -132,44 +132,49 @@ fn busy() -> Response {
 
 // ------------------------------------------------------------------------------------ audit
 
-struct Rec {
+pub(super) struct Rec {
     ev: &'static str,
     fail: bool,
     user: Option<(String, String)>,
+    uid: Option<String>,
     name: Option<String>,
     msg: Option<String>,
     act: Option<String>,
 }
 
 impl Rec {
-    fn new(ev: &'static str) -> Rec {
-        Rec { ev, fail: false, user: None, name: None, msg: None, act: None }
+    pub(super) fn new(ev: &'static str) -> Rec {
+        Rec { ev, fail: false, user: None, uid: None, name: None, msg: None, act: None }
     }
-    fn failed(mut self) -> Rec {
+    pub(super) fn failed(mut self) -> Rec {
         self.fail = true;
         self
     }
-    fn user(mut self, u: &Value) -> Rec {
+    pub(super) fn user(mut self, u: &Value) -> Rec {
         self.user = Some((uid_of(u), js_str(u.get("name"))));
         self
     }
-    fn name(mut self, n: &str) -> Rec {
+    pub(super) fn name(mut self, n: &str) -> Rec {
         self.name = Some(n.to_owned());
         self
     }
-    fn msg(mut self, m: &str) -> Rec {
+    pub(super) fn msg(mut self, m: &str) -> Rec {
         self.msg = Some(m.to_owned());
         self
     }
-    fn act(mut self, a: &str) -> Rec {
+    pub(super) fn act(mut self, a: &str) -> Rec {
         self.act = Some(a.to_owned());
+        self
+    }
+    pub(super) fn uid(mut self, u: &str) -> Rec {
+        self.uid = Some(u.to_owned());
         self
     }
 }
 
 /// server.js `audit(req, ev, fields)` for each, in order, from a blocking task: the append is file
 /// I/O under the audit lock, which never nests inside `core`.
-async fn log(sh: &Arc<Shared>, h: &HeaderMap, peer: SocketAddr, recs: Vec<Rec>) {
+pub(super) async fn log(sh: &Arc<Shared>, h: &HeaderMap, peer: SocketAddr, recs: Vec<Rec>) {
     if recs.is_empty() || !sh.audit.cfg.on {
         return;
     }
@@ -181,6 +186,7 @@ async fn log(sh: &Arc<Shared>, h: &HeaderMap, peer: SocketAddr, recs: Vec<Rec>) 
                 ev: r.ev,
                 fail: r.fail,
                 user: r.user.as_ref().map(|(i, n)| (i.as_str(), n.as_str())),
+                uid: r.uid.as_deref(),
                 name: r.name.as_deref(),
                 msg: r.msg.as_deref(),
                 act: r.act.as_deref(),
@@ -300,7 +306,7 @@ impl Check {
 
 // ------------------------------------------------------------------------------------ db views
 
-fn passkey_count(db: &Value, uid: &str) -> usize {
+pub(super) fn passkey_count(db: &Value, uid: &str) -> usize {
     db.get("creds").and_then(Value::as_array).map_or(0, |cs| cs.iter().filter(|c| user_str(c, "userId") == Some(uid)).count())
 }
 
@@ -359,7 +365,7 @@ impl Target {
 }
 
 /// `publicUser(u)`
-fn public_user(sh: &Shared, db: &Value, u: &Value) -> Value {
+pub(super) fn public_user(sh: &Shared, db: &Value, u: &Value) -> Value {
     let mut o = Map::new();
     for k in ["id", "name"] {
         if let Some(v) = u.get(k) {
@@ -435,30 +441,55 @@ fn wrong() -> Response {
 
 /// `proveOwner`: proof that whoever holds this session is the account's owner right now, for the
 /// changes that add or take away a lasting way in. A passkey assertion, or the current password.
-enum Proof {
+#[derive(Clone, Copy, PartialEq)]
+pub(super) enum Proof {
     Password,
-    // Passkey is A3's: `passkey_step_up` cannot succeed until challenges can be made.
+    Passkey,
 }
 
 impl Proof {
-    fn name(&self) -> &'static str {
-        "password"
+    pub(super) fn name(&self) -> &'static str {
+        match self {
+            Proof::Password => "password",
+            Proof::Passkey => "passkey",
+        }
     }
 }
 
-/// `passkeyStepUp`. TODO(A3): challenges and WebAuthn do not exist yet. Until a `login` challenge can
-/// be made (A3's routes), `takeChallenge(body.cid)` finds nothing in Node either, so the answer is
-/// the same: no.
-async fn passkey_step_up(_sh: &Shared, _user: &Value, _body: &Value) -> bool {
-    false
+/// `passkeyStepUp`: a passkey assertion made just now by the signed-in account itself, on a `login`
+/// challenge, by one of this account's passkeys. The challenge is spent whatever its kind (as
+/// `takeChallenge` does). On success the passkey's counter and last use change in memory, and the
+/// caller saves them where Node does (`if (proof === 'passkey') saveDb()`).
+async fn passkey_step_up(sh: &Shared, user: &Value, body: &Value) -> bool {
+    let uid = uid_of(user);
+    let Some(cred_id) = body.get("credential").and_then(|c| c.get("id")).and_then(Value::as_str) else {
+        // `c?.kind === 'login' && db.creds.find(x => x.id === undefined ...)`: no row has no id
+        sh.with_core(|c| c.challenges.take(body.get("cid").and_then(Value::as_str), now_ms()));
+        return false;
+    };
+    let found = sh.with_core(|c| {
+        let ch = c.challenges.take(body.get("cid").and_then(Value::as_str), now_ms()).filter(|ch| ch.kind == "login")?;
+        let row = super::passkeys::creds(&c.db).find(|r| user_str(r, "id") == Some(cred_id) && user_str(r, "userId") == Some(&uid))?;
+        Some((ch.challenge, row.get("publicKey").cloned(), row.get("counter").cloned()))
+    });
+    let Some((challenge, Some(Value::String(pk)), counter)) = found else { return false };
+    let e = crate::webauthn::Expect { challenge: &challenge, origin: &sh.cfg.origin, rp_id: &crate::webauthn::rp_id() };
+    match crate::webauthn::verify_authentication(&body["credential"], &e, &crate::webauthn::b64u_dec(&pk), counter.as_ref()) {
+        Ok(a) if a.verified => {
+            // Node writes into the row it found before the await, even if it was removed meanwhile
+            sh.with_core(|c| super::passkeys::note_use(&mut c.db, cred_id, Some(&uid), a.new_counter, now_ms()));
+            true
+        }
+        _ => false,
+    }
 }
 
-async fn prove_owner(cx: &Cx, user: &Value, body: &Value, act: &str, recs: &mut Vec<Rec>) -> Result<Proof, Response> {
+pub(super) async fn prove_owner(cx: &Cx, user: &Value, body: &Value, act: &str, recs: &mut Vec<Rec>) -> Result<Proof, Response> {
     let sh = &cx.sh;
     // `body.provider === true && oidcApi`: OIDC is not in the core image
     if body.get("credential").is_some_and(truthy) {
         if passkey_step_up(sh, user, body).await {
-            unreachable!("no passkey step-up before A3");
+            return Ok(Proof::Passkey);
         }
         recs.push(Rec::new("auth.proof.fail").failed().user(user).msg("step-up-failed").act(act));
         return Err(reply(403, obj([("error", "the passkey could not be verified".into()), ("code", "passkey".into())])));
@@ -494,26 +525,26 @@ async fn prove_owner(cx: &Cx, user: &Value, body: &Value, act: &str, recs: &mut 
 
 // ------------------------------------------------------------------------------------ the routes
 
-async fn read(ctx: &mut Ctx) -> Result<Value, HttpError> {
+pub(super) async fn read(ctx: &mut Ctx) -> Result<Value, HttpError> {
     Ok(body::read_json(&mut ctx.req, ReadOpts::default()).await?)
 }
 
 /// What a handler needs after the body is read, without the request (which is not `Sync`).
-struct Cx {
-    sh: Arc<Shared>,
-    peer: SocketAddr,
-    key: &'static str,
-    headers: HeaderMap,
+pub(super) struct Cx {
+    pub(super) sh: Arc<Shared>,
+    pub(super) peer: SocketAddr,
+    pub(super) key: &'static str,
+    pub(super) headers: HeaderMap,
 }
 
 impl Cx {
-    fn of(ctx: &Ctx) -> Cx {
+    pub(super) fn of(ctx: &Ctx) -> Cx {
         Cx { sh: ctx.sh.clone(), peer: ctx.peer, key: ctx.key, headers: ctx.req.headers().clone() }
     }
 }
 
 /// Ends a handler: writes what it collected, then answers.
-async fn done(cx: &Cx, recs: Vec<Rec>, r: Response) -> Result<Response, HttpError> {
+pub(super) async fn done(cx: &Cx, recs: Vec<Rec>, r: Response) -> Result<Response, HttpError> {
     log(&cx.sh, &cx.headers, cx.peer, recs).await;
     Ok(r)
 }
@@ -829,9 +860,10 @@ async fn account_remove(mut ctx: Ctx) -> Result<Response, HttpError> {
         return Ok(last_way_in());
     }
     let mut recs = vec![];
-    if let Err(r) = prove_owner(&cx, &user, &b, "password-remove", &mut recs).await {
-        bail!(cx, recs, r);
-    }
+    let proof = match prove_owner(&cx, &user, &b, "password-remove", &mut recs).await {
+        Ok(p) => p,
+        Err(r) => bail!(cx, recs, r),
+    };
     // Everything above awaited: the session may have ended, and the last passkey may have been
     // removed by a request that ran alongside this one.
     enum Out {
@@ -860,6 +892,11 @@ async fn account_remove(mut ctx: Ctx) -> Result<Response, HttpError> {
     });
     match out {
         Out::Gone => bail!(cx, recs, not_signed_in()),
+        Out::NoPassword | Out::Last if proof == Proof::Passkey => {
+            // the confirming passkey's counter and last use
+            save(&sh, ctx.key).await?;
+            bail!(cx, recs, if matches!(out, Out::Last) { last_way_in() } else { ok() })
+        }
         Out::NoPassword => bail!(cx, recs, ok()),
         Out::Last => bail!(cx, recs, last_way_in()),
         Out::Removed(user) => {
@@ -966,6 +1003,9 @@ async fn email_set(mut ctx: Ctx) -> Result<Response, HttpError> {
     match out {
         Out::Gone => bail!(cx, recs, not_signed_in()),
         Out::InUse => {
+            if proof == Proof::Passkey {
+                save(&sh, ctx.key).await?; // the confirming passkey's counter and last use
+            }
             recs.extend(strike(&sh, &headers, ctx.peer, "email"));
             let now = now_ms();
             sh.with_core(|c| c.limits.addr_fails.fail(&acct, now, &|_| false));

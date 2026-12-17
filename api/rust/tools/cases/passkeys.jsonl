@@ -1,0 +1,16 @@
+{"name":"pk-register-options-noname","method":"POST","path":"/api/register/options","headers":{"Content-Type":"application/json"},"body":"{}"}
+{"name":"pk-register-options-blank","method":"POST","path":"/api/register/options","headers":{"Content-Type":"application/json"},"body":"{\"name\":\"  \"}"}
+{"name":"pk-register-verify-nocid","method":"POST","path":"/api/register/verify","headers":{"Content-Type":"application/json"},"body":"{\"credential\":{\"id\":\"x\"}}"}
+{"name":"pk-login-verify-nocid","method":"POST","path":"/api/login/verify","headers":{"Content-Type":"application/json"},"body":"{}"}
+{"name":"pk-login-verify-unknown-cid","method":"POST","path":"/api/login/verify","headers":{"Content-Type":"application/json"},"body":"{\"cid\":\"AAAAAAAAAAAAAAAAAAAAAA\",\"credential\":{\"id\":\"Hq9jPneZy3SH3_uUKyG7nQ\"}}"}
+{"name":"pk-account-anon","method":"GET","path":"/api/account/passkeys","headers":{}}
+{"name":"pk-account-bob","method":"GET","path":"/api/account/passkeys","headers":{"Cookie":"gymsid=seedbob0000000000:4102444800000:0:c.YK-mE6ddmXzQ38-5zZzW2kCboXYNAOftu7D0HzXrlnM"}}
+{"name":"pk-account-alice","method":"GET","path":"/api/account/passkeys","headers":{"Cookie":"gymsid=seedalice00000000:4102444800000:0:c.-2Bdb9qeNgqXnhcQph4k9GKO8B6uahtX91esEFCK67A"}}
+{"name":"pk-add-options-anon","method":"POST","path":"/api/account/passkeys/options","headers":{"Content-Type":"application/json"},"body":"{}"}
+{"name":"pk-add-options-bob-no-proof","method":"POST","path":"/api/account/passkeys/options","headers":{"Content-Type":"application/json","Cookie":"gymsid=seedbob0000000000:4102444800000:0:c.YK-mE6ddmXzQ38-5zZzW2kCboXYNAOftu7D0HzXrlnM"},"body":"{}"}
+{"name":"pk-add-options-bob-bad-proof","method":"POST","path":"/api/account/passkeys/options","headers":{"Content-Type":"application/json","Cookie":"gymsid=seedbob0000000000:4102444800000:0:c.YK-mE6ddmXzQ38-5zZzW2kCboXYNAOftu7D0HzXrlnM"},"body":"{\"cid\":\"x\",\"credential\":{\"id\":\"Hq9jPneZy3SH3_uUKyG7nQ\"}}"}
+{"name":"pk-add-options-alice-no-proof","method":"POST","path":"/api/account/passkeys/options","headers":{"Content-Type":"application/json","Cookie":"gymsid=seedalice00000000:4102444800000:0:c.-2Bdb9qeNgqXnhcQph4k9GKO8B6uahtX91esEFCK67A"},"body":"{}"}
+{"name":"pk-add-verify-bob-no-cid","method":"POST","path":"/api/account/passkeys/verify","headers":{"Content-Type":"application/json","Cookie":"gymsid=seedbob0000000000:4102444800000:0:c.YK-mE6ddmXzQ38-5zZzW2kCboXYNAOftu7D0HzXrlnM"},"body":"{}"}
+{"name":"pk-rename-bob-unknown","method":"POST","path":"/api/account/passkeys/rename","headers":{"Content-Type":"application/json","Cookie":"gymsid=seedbob0000000000:4102444800000:0:c.YK-mE6ddmXzQ38-5zZzW2kCboXYNAOftu7D0HzXrlnM"},"body":"{\"id\":\"nope\",\"name\":\"x\"}"}
+{"name":"pk-delete-bob-last","method":"DELETE","path":"/api/account/passkeys?id=Hq9jPneZy3SH3_uUKyG7nQ","headers":{"Content-Type":"application/json","Cookie":"gymsid=seedbob0000000000:4102444800000:0:c.YK-mE6ddmXzQ38-5zZzW2kCboXYNAOftu7D0HzXrlnM"},"body":"{}"}
+{"name":"pk-delete-alice-unknown","method":"DELETE","path":"/api/account/passkeys?id=nope","headers":{"Content-Type":"application/json","Cookie":"gymsid=seedalice00000000:4102444800000:0:c.-2Bdb9qeNgqXnhcQph4k9GKO8B6uahtX91esEFCK67A"},"body":"{}"}
