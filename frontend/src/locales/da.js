@@ -6477,4 +6477,11 @@ export default {
   "Hide until it improves": "Hide until it improves",
   "Plateau": "Plateau",
   "My {0} has not improved for {1} weeks. What should I change?": "My {0} has not improved for {1} weeks. What should I change?",
+  "Exact match": "Exact match",
+  "Best guess": "Best guess",
+  "Weight unit in the file": "Weight unit in the file",
+  "Already logged, skipped: {0}": "Already logged, skipped: {0}",
+  "Import {0} workout": "Import {0} workout",
+  "Import {0} workouts": "Import {0} workouts",
+  "New exercise": "New exercise",
 }

@@ -6534,4 +6534,11 @@ export default {
   "Hide until it improves": "Hide until it improves",
   "Plateau": "Plateau",
   "My {0} has not improved for {1} weeks. What should I change?": "My {0} has not improved for {1} weeks. What should I change?",
+  "Exact match": "Точний збіг",
+  "Best guess": "Найкраще припущення",
+  "Weight unit in the file": "Одиниця ваги у файлі",
+  "Already logged, skipped: {0}": "Уже записані, пропущені: {0}",
+  "Import {0} workout": "Імпортувати {0} тренування",
+  "Import {0} workouts": {"one": "Імпортувати {0} тренування", "few": "Імпортувати {0} тренування", "many": "Імпортувати {0} тренувань", "other": "Імпортувати {0} тренування"},
+  "New exercise": "Нова вправа",
 }

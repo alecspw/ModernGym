@@ -3,7 +3,9 @@ import RoutinesFromHistory from './components/RoutinesFromHistory.jsx'
 import { addRoutinesFromHistory } from './lib/routines-from-history.js'
 import { useMemo, useState } from 'react'
 import { useStore } from './store/useStore.js'
-import { fmtDateRange } from './lib/format.ts'
+import { fmtDateRange, fmtDate } from './lib/format.ts'
+import { duplicateDays, newWorkoutCount, importSnapshot, restoreImport } from './lib/import-review.js'
+import { useUI } from './store/useUI.js'
 import { effortOf } from './lib/history.ts'
 import { t, tn } from './lib/i18n.js'
 import { Button, Segmented, Row, Check } from './components/ui.jsx'
@@ -47,8 +49,16 @@ export default function ImportSummary({ parsed: initial, text, close }) {
   const hasWorkouts = isBW || parsed.workouts.length > 0
   const unmatched = [...new Set([...(isBW ? [] : parsed.unmatchedNames), ...(plans?.unmatchedNames || [])])].sort()
 
+  // Workouts on a day already logged here are duplicates: mergeImport leaves those days alone.
+  const dupDays = isBW ? [] : duplicateDays(parsed.workouts, st.workouts)
+  const newWorkouts = isBW ? 0 : newWorkoutCount(parsed.workouts, st.workouts)
+  // The unit the file is read in: what it says, or what you picked. Only a CSV can be read again.
+  const canPickUnit = !isBW && hasWorkouts && text != null && !initial.mixedUnits
+  const shownUnit = choices.srcUnit || initial.fileUnit || st.unit
+
   const doImport = () => {
     let res, planRes
+    const before = importSnapshot(S())
     update(s => {
       res = APPS.mergeImport(s, parsed)
       if (plans) planRes = APPS.mergeImportedRoutines(s, plans)
@@ -60,9 +70,10 @@ export default function ImportSummary({ parsed: initial, text, close }) {
     const routinesLine = planRes?.added ? tn('{0} routine imported', '{0} routines imported', planRes.added) : ''
     // Runs and matches (lib/activities.js): the export's workouts, or sessions that were only sport.
     const sportLine = res.activities ? tn('{0} activity imported', '{0} activities imported', res.activities) : ''
-    toast(isBW
+    const msg = (isBW
       ? [res.added || (!measured && !sportLine) ? tn('{0} weigh-in imported', '{0} weigh-ins imported', res.added) : '', measured, sportLine].filter(Boolean).join(' · ')
       : [res.added || (!routinesLine && !sportLine) ? tn('{0} workout imported', '{0} workouts imported', res.added) : '', routinesLine, sportLine].filter(Boolean).join(' · '))
+    useUI.getState().toast(msg, { action: t('Undo'), onAction: () => update(s => restoreImport(s, before)) })
   }
 
   return <>
@@ -93,8 +104,8 @@ export default function ImportSummary({ parsed: initial, text, close }) {
     </div> : parsed.converted ? <div className="small" style={{ color: 'var(--gold-ink)', marginBottom: 10 }}>
       {t('The file is in {0} and your profile is in {1}, so weights get converted.', parsed.fileUnit, st.unit)}
     </div> : null}
-    {parsed.source === 'Lyfta' && <Row title={t('Weight unit')}>
-      <Segmented className="seg-inline" value={choices.srcUnit || st.unit} onChange={v => setChoices(c => ({ ...c, srcUnit: v }))}
+    {canPickUnit && <Row title={t('Weight unit in the file')}>
+      <Segmented className="seg-inline" value={shownUnit} onChange={v => setChoices(c => ({ ...c, srcUnit: v }))}
         options={[{ value: 'kg', label: 'kg' }, { value: 'lb', label: 'lb' }]} />
     </Row>}
     {hasWorkouts && !isBW && !parsed.fileUnit && !parsed.mixedUnits && <div className="small dim" style={{ marginBottom: 10 }}>
@@ -102,6 +113,9 @@ export default function ImportSummary({ parsed: initial, text, close }) {
     </div>}
     {have > 0 && <div className="small dim" style={{ marginBottom: 10 }}>
       {t('{0} days already have data here and will be left alone.', have)}
+      {dupDays.length > 0 && <div>
+        {t('Already logged, skipped: {0}', dupDays.slice(0, 6).map(d => fmtDate(d, false, true)).join(', ') + (dupDays.length > 6 ? ', …' : ''))}
+      </div>}
     </div>}
     {/* The file rated its sets. Say so: the column is off by default, so the ratings would
         otherwise arrive invisibly and look like they had been dropped. */}
@@ -124,7 +138,7 @@ export default function ImportSummary({ parsed: initial, text, close }) {
     {!isBW && <ImportChoicesFor parsed={parsed} plans={plans} bounds={initial} choices={choices} setChoices={setChoices} st={st} />}
 
     <Button variant="primary" onClick={doImport} disabled={!fresh}>
-      {fresh ? t('Import') : t('Nothing new to import')}
+      {!fresh ? t('Nothing new to import') : newWorkouts && fresh === newWorkouts ? tn('Import {0} workout', 'Import {0} workouts', newWorkouts) : t('Import')}
     </Button>
     <div style={{ height: 8 }} />
     <Button variant="ghost" className="dim" onClick={close}>{t('Cancel')}</Button>

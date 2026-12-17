@@ -10,6 +10,14 @@ import { Check, Switch } from './ui.jsx'
 import DateField from './DateField.jsx'
 import Icon from './Icon.jsx'
 import { capFirst } from '../lib/format.ts'
+import { matchKind } from '../lib/import-review.js'
+
+// How the automatic match found it (lib/import-review.js matchKind).
+const KIND = {
+  exact: () => t('Exact match'),
+  guessed: () => t('Best guess'),
+  new: () => t('New exercise'),
+}
 
 /** The state the choices start from: everything in, nothing picked. */
 export const freshChoices = () => ({ picks: new Map(), skip: new Set(), from: '', to: '', notes: true, effort: true, srcUnit: '' })
@@ -110,7 +118,8 @@ export default function ImportChoices({ names, choices, setChoices, remembered, 
               <span className="tt capitalize">{n.name}</span>
               <span className="ss">
                 {t('Becomes {0}', m.text)}
-                {mine && <span className="tag imp-pick">{capFirst(t('your pick'))}</span>}
+                {mine ? <span className="tag imp-pick">{capFirst(t('your pick'))}</span>
+                  : <span className="tag imp-pick">{KIND[matchKind(n)]()}</span>}
               </span>
             </button>
             {n.sets > 0 && <span className="small dim imp-sets">{tn('{0} set', '{0} sets', n.sets)}</span>}

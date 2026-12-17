@@ -6533,4 +6533,11 @@ export default {
   "Hide until it improves": "Hide until it improves",
   "Plateau": "Plateau",
   "My {0} has not improved for {1} weeks. What should I change?": "My {0} has not improved for {1} weeks. What should I change?",
+  "Exact match": "Tikslus atitikimas",
+  "Best guess": "Geriausias spėjimas",
+  "Weight unit in the file": "Svorio vienetas faile",
+  "Already logged, skipped: {0}": "Jau įrašyta, praleista: {0}",
+  "Import {0} workout": "Importuoti {0} treniruotę",
+  "Import {0} workouts": {"one": "Importuoti {0} treniruotę", "few": "Importuoti {0} treniruotes", "many": "Importuoti {0} treniruotės", "other": "Importuoti {0} treniruočių"},
+  "New exercise": "Naujas pratimas",
 }

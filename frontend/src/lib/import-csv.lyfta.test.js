@@ -103,9 +103,10 @@ describe('a Lyfta export recorded in lb', () => {
     expect(kg.workouts[0].entries[0].sets[0].w).toBeCloseTo(102.06, 2)
     expect(parseWorkoutCSV(rows, { unit: 'lb', srcUnit: 'lb' }).workouts[0].entries[0].sets[0].w).toBe(225)
   })
-  it('converts a kg file to lb the same way, and leaves other apps alone', () => {
+  it('converts a kg file to lb the same way, and any file reads in the unit picked on the review', () => {
     expect(parseWorkoutCSV(rows, { unit: 'lb', srcUnit: 'kg' }).workouts[0].entries[0].sets[0].w).toBeCloseTo(496.04, 2)
     const strong = 'Date,Workout Name,Exercise Name,Set Order,Weight,Reps\n2026-03-04 07:00:00,Leg,Squat (Barbell),1,225,5'
-    expect(parseWorkoutCSV(strong, { unit: 'kg', srcUnit: 'lb' }).workouts[0].entries[0].sets[0].w).toBe(225)
+    expect(parseWorkoutCSV(strong, { unit: 'kg', srcUnit: 'lb' }).workouts[0].entries[0].sets[0].w).toBeCloseTo(102.06, 2)
+    expect(parseWorkoutCSV(strong, { unit: 'kg' }).workouts[0].entries[0].sets[0].w).toBe(225)
   })
 })
