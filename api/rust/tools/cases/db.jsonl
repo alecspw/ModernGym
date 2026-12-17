@@ -1,0 +1,2 @@
+{"name":"health-origin","method":"GET","path":"/api/health","headers":{"Origin":"http://localhost:8080"}}
+{"name":"health-query","method":"GET","path":"/api/health?probe=1","headers":{}}

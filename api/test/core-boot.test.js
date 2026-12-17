@@ -45,6 +45,8 @@ test('core boots by itself: the boot line, no node child, nothing in DATA_DIR to
   const dataDir = tmp(t, 'gym-core-');
   fs.writeFileSync(path.join(dataDir, 'db.json'), '{"users":[]}');
   fs.writeFileSync(path.join(dataDir, 'secret'), 'a'.repeat(64));
+  // since C2 a boot makes this one when it is missing, so the "nothing touched" check starts with it there
+  fs.writeFileSync(path.join(dataDir, 'vapid.json'), JSON.stringify({ publicKey: 'B' + 'A'.repeat(86), privateKey: 'A'.repeat(43) }));
   // a server.js that leaves a mark if anything ever starts it
   const fake = tmp(t, 'gym-core-api-');
   fs.writeFileSync(path.join(fake, 'server.js'), `require('node:fs').writeFileSync(${JSON.stringify(path.join(fake, 'RAN'))}, 'ran');`);
@@ -61,7 +63,7 @@ test('core boots by itself: the boot line, no node child, nothing in DATA_DIR to
   assert.equal(data.cache, 'no-store');
   // every verb a route has is 501, and a verb it has not is the same 404 as on Node
   assert.equal((await seen(srv, '/api/data', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status, 501);
-  assert.equal((await seen(srv, '/api/health')).status, 501);
+  assert.equal((await seen(srv, '/api/me')).status, 501);
   assert.equal((await seen(srv, '/api/data/rev', { method: 'HEAD' })).status, 404);
   assert.equal((await seen(srv, '/api/data', { method: 'OPTIONS' })).status, 501);
   assert.equal((await seen(srv, '/api/media/' + 'a'.repeat(64))).status, 501);
@@ -131,7 +133,7 @@ test('MG_CORE=1 does the same as --core', { skip: NO_BUILD }, async t => {
   const port = +/:(\d+) /.exec(log)[1];
   const r = await seen({ base: `http://127.0.0.1:${port}` }, '/api/data');
   assert.equal(r.status, 501);
-  assert.deepEqual(fs.readdirSync(dataDir), []);
+  assert.deepEqual(fs.readdirSync(dataDir).sort(), ['secret', 'vapid.json'], 'the boot files, and no db.json: a boot with nothing to migrate saves nothing');
 });
 
 /* the features the core image does not have: each makes the boot fail, naming the Node image */
