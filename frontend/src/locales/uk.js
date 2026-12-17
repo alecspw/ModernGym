@@ -6369,4 +6369,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Збережено на цьому пристрої. Піде до профілю, коли ви знову будете онлайн.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Дроп {0} видалено.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Перевірте назви, які не збіглися",
+  "Create as my own": "Створити як мою вправу",
+  "Merge into one of my exercises": "Об’єднати з однією з моїх вправ",
 }

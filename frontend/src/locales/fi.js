@@ -6279,4 +6279,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Tallennettu tälle laitteelle. Se siirtyy profiiliisi, kun olet taas verkossa.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Pudotus {0} poistettu.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Tarkista nimet, joita ei tunnistettu",
+  "Create as my own": "Luo omaksi liikkeeksi",
+  "Merge into one of my exercises": "Yhdistä yhteen omista liikkeistäni",
 }

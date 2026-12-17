@@ -6375,4 +6375,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Elmentve ezen az eszközön. Átkerül a profilodba, amint újra online vagy.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Drop {0} eltávolítva.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Nézd át a nem egyező neveket",
+  "Create as my own": "Létrehozás saját gyakorlatként",
+  "Merge into one of my exercises": "Összevonás az egyik saját gyakorlatommal",
 }

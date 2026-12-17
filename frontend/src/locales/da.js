@@ -6312,4 +6312,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Gemt på denne enhed. Det går til din profil, når du er online igen.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Drop {0} fjernet.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Tjek de navne, der ikke passede",
+  "Create as my own": "Opret som min egen øvelse",
+  "Merge into one of my exercises": "Slå sammen med en af mine øvelser",
 }

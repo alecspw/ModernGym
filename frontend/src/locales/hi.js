@@ -6372,4 +6372,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "इस डिवाइस पर सहेजा गया। ऑनलाइन लौटने पर यह आपकी प्रोफ़ाइल में चला जाएगा।",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "ड्रॉप {0} हटाया गया।",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "जो नाम मेल नहीं खाए, उन्हें जाँचें",
+  "Create as my own": "अपनी खुद की कसरत के रूप में बनाएँ",
+  "Merge into one of my exercises": "मेरी किसी कसरत में मिलाएँ",
 }

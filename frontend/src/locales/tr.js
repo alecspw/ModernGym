@@ -6372,4 +6372,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Bu cihaza kaydedildi. Tekrar çevrimiçi olduğunda profiline gider.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Düşüş {0} kaldırıldı.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Eşleşmeyen adları gözden geçir",
+  "Create as my own": "Kendi egzersizim olarak oluştur",
+  "Merge into one of my exercises": "Egzersizlerimden biriyle birleştir",
 }

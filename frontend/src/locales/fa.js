@@ -6338,4 +6338,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "روی این دستگاه ذخیره شد. وقتی دوباره آنلاین شدید به نمایه‌تان می‌رود.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "دراپ {0} حذف شد.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "نام‌هایی را که تطبیق نیافتند بررسی کنید",
+  "Create as my own": "به‌عنوان تمرین خودم بساز",
+  "Merge into one of my exercises": "ادغام با یکی از تمرین‌هایم",
 }

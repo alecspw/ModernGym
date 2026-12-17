@@ -4619,6 +4619,10 @@ export const PT_BR_OVERRIDES = {
   "Saved on this device. It goes to your profile when you’re back online.": "Salvo neste dispositivo. Vai para o seu perfil quando você voltar a ficar online.",
   "Squats, presses, rows and the like rest this long. They are recognised by name. An exercise’s own rest still wins.": "Agachamentos, supinos, remadas e afins descansam esse tempo. São reconhecidos pelo nome. O descanso próprio de um exercício continua valendo.",
   "A short tone, and the time said aloud when spoken cues are on.": "Um sinal curto, e o tempo dito em voz alta se as dicas faladas estiverem ativadas.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Confira os nomes que não foram encontrados",
+  "Create as my own": "Criar como exercício meu",
+  "Merge into one of my exercises": "Juntar a um dos meus exercícios",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

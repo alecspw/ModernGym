@@ -5118,3 +5118,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .exsum-c{flex:none;transition:transform .2s}
 .exsum[aria-expanded="true"] .exsum-c{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.exsum-c{transition:none}}
+/* The import review (components/ImportReview.jsx): one block per unmatched name, its choices as chips. */
+.imp-review{margin:4px 0 14px}
+.imp-review-row{padding:10px 0;border-bottom:.5px solid var(--sep)}
+.imp-review-row:last-child{border-bottom:0}
+.imp-review-row .chips{margin-top:8px}

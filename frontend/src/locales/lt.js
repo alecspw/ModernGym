@@ -6368,4 +6368,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Išsaugota šiame įrenginyje. Į profilį pateks, kai vėl būsite prisijungę.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Mažinamo svorio serija {0} pašalinta.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Peržiūrėkite pavadinimus, kurie nesutapo",
+  "Create as my own": "Sukurti kaip savo pratimą",
+  "Merge into one of my exercises": "Sujungti su vienu iš mano pratimų",
 }

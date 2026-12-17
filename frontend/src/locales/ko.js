@@ -6372,4 +6372,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "이 기기에 저장했습니다. 다시 온라인이 되면 프로필로 전송됩니다.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "드롭 {0} 삭제됨.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "일치하지 않은 이름 확인",
+  "Create as my own": "내 운동으로 만들기",
+  "Merge into one of my exercises": "내 운동 중 하나로 합치기",
 }

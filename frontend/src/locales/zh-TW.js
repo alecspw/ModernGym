@@ -6365,4 +6365,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "已儲存在此裝置上。恢復連線後會同步到你的個人檔案。",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "已移除遞減 {0}。",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "檢查未能配對的名稱",
+  "Create as my own": "建立為我自己的動作",
+  "Merge into one of my exercises": "合併到我的其中一個動作",
 }

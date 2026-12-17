@@ -6427,4 +6427,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "حُفظ على هذا الجهاز. سيُرسل إلى ملفك الشخصي عند عودتك للاتصال.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "تمت إزالة دروب {0}.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "راجع الأسماء التي لم تتطابق",
+  "Create as my own": "أنشئه كتمرين خاص بي",
+  "Merge into one of my exercises": "ادمجه في أحد تماريني",
 }

@@ -6338,4 +6338,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Uloženo v tomto zařízení. Do profilu se odešle, až budeš zase online.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Drop {0} odstraněn.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Zkontrolujte názvy, které se nespárovaly",
+  "Create as my own": "Vytvořit jako moje cvičení",
+  "Merge into one of my exercises": "Sloučit s jedním z mých cviků",
 }

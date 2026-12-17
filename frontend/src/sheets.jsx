@@ -6,7 +6,7 @@ import { normalizeTempo, repSec } from './lib/tempo.js'
 import { cleanRepHold, REP_HOLD_MAX } from './lib/rep-hold.ts'
 import RoutinesFromHistory from './components/RoutinesFromHistory.jsx'
 import { addRoutinesFromHistory } from './lib/routines-from-history.js'
-import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, Suspense, lazy, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from './store/useStore.js'
 import { workoutHr } from './lib/share-card.js'
 import RepZones from './components/RepZones.jsx'
@@ -89,6 +89,8 @@ const loadApps = async () => { APPS = await import('./lib/import-apps.js') }
 const loadHevy = async () => { [HEVY, APPS] = await Promise.all([import('./lib/import-hevy.js'), import('./lib/import-apps.js')]) }
 import { aliasMatches, choiceOpts, combineNames, rememberPicks } from './lib/import-choices.js'
 import ImportChoices, { freshChoices, choicesChanged } from './components/ImportChoices.jsx'
+import { reviewItems } from './lib/import-review.js'
+const ImportReview = lazy(() => import('./components/ImportReview.jsx'))
 import { buildPlanBundle, buildProgrammeBundle, parsePlan, mergePlan } from './lib/plan-share.js'
 import PrintPlanSheet from './components/PrintPlanSheet.jsx'
 import { estimate1RM, best1RM, is1RMRecord, REP_CAP, formulaOf, FORMULA_NAMES } from './lib/onerm.ts'
@@ -755,13 +757,22 @@ function ImportSummary({ parsed: initial, text, close }) {
 function ImportChoicesFor({ parsed, plans, bounds, choices, setChoices, st, extraNames }) {
   const names = combineNames(parsed.names, plans?.names, extraNames)
   const remembered = useMemo(() => new Set(aliasMatches(st).keys()), [st.exAliases, st.customEx]) // eslint-disable-line react-hooks/exhaustive-deps
+  // A pick re-reads the file and the name stops being unmatched; its row stays so the pick can change.
+  const seen = useRef(new Map())
   if (!names.length) return null
-  return <ImportChoices names={names} choices={choices} setChoices={setChoices}
-    remembered={new Set(names.filter(n => remembered.has(n.key)).map(n => n.key))}
+  const rem = new Set(names.filter(n => remembered.has(n.key)).map(n => n.key))
+  for (const i of reviewItems(names, [...(parsed.unmatchedNames || []), ...(plans?.unmatchedNames || [])], rem, st.customEx)) if (!seen.current.has(i.key)) seen.current.set(i.key, i)
+  const review = [...seen.current.values()]
+  const onMenu = menuSheet
+  const onLibrary = cb => { const picker = exercisePicker(ex => { picker.close(); cb(ex) }, { title: t('Pick from the library'), actionIcon: 'check' }) }
+  return <>
+    {review.length > 0 && <Suspense fallback={null}><ImportReview items={review} choices={choices} setChoices={setChoices} onMenu={onMenu} onLibrary={onLibrary} /></Suspense>}
+  <ImportChoices names={names} choices={choices} setChoices={setChoices}
+    remembered={rem}
     bounds={{ from: bounds?.from || '', to: bounds?.to || '' }}
     notesSeen={parsed.notesSeen || 0} effortSeen={parsed.effortSeen || 0}
-    onMenu={menuSheet}
-    onLibrary={cb => { const picker = exercisePicker(ex => { picker.close(); cb(ex) }, { title: t('Pick from the library'), actionIcon: 'check' }) }} />
+    onMenu={onMenu} onLibrary={onLibrary} />
+  </>
 }
 
 /** Read a CSV/XML/JSON export, then show what it would do. */

@@ -6337,4 +6337,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Tersimpan di perangkat ini. Akan masuk ke profilmu saat kamu kembali online.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Drop {0} dihapus.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Periksa nama yang tidak cocok",
+  "Create as my own": "Buat sebagai latihan saya sendiri",
+  "Merge into one of my exercises": "Gabungkan ke salah satu latihan saya",
 };

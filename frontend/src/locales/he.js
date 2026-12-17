@@ -6279,4 +6279,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "נשמר במכשיר הזה. יישלח לפרופיל שלך כשתחזור לאינטרנט.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "הורדה {0} הוסרה.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "בדקו את השמות שלא הותאמו",
+  "Create as my own": "צור כתרגיל משלי",
+  "Merge into one of my exercises": "מזג לאחד התרגילים שלי",
 }

@@ -6451,4 +6451,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "এই ডিভাইসে সংরক্ষিত হয়েছে। অনলাইনে ফিরলে এটি আপনার প্রোফাইলে যাবে।",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "ড্রপ {0} সরানো হয়েছে।",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "যে নামগুলো মেলেনি সেগুলো দেখুন",
+  "Create as my own": "আমার নিজের ব্যায়াম হিসেবে তৈরি করুন",
+  "Merge into one of my exercises": "আমার একটি ব্যায়ামে মেলান",
 }

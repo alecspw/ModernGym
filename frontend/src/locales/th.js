@@ -6383,4 +6383,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "บันทึกบนอุปกรณ์นี้แล้ว จะส่งไปยังโปรไฟล์ของคุณเมื่อคุณกลับมาออนไลน์",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "ลบดรอป {0} แล้ว",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "ตรวจสอบชื่อที่ไม่ตรงกัน",
+  "Create as my own": "สร้างเป็นท่าออกกำลังกายของฉันเอง",
+  "Merge into one of my exercises": "รวมเข้ากับท่าของฉันท่าใดท่าหนึ่ง",
 }

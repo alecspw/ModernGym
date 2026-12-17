@@ -6401,4 +6401,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Desat en aquest dispositiu. Passa al teu perfil quan tornis a tenir connexió.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Descendent {0} eliminat.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Revisa els noms que no han coincidit",
+  "Create as my own": "Crea’l com a exercici meu",
+  "Merge into one of my exercises": "Fusiona’l amb un dels meus exercicis",
 }

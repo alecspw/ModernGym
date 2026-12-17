@@ -6338,4 +6338,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Đã lưu trên thiết bị này. Sẽ được gửi vào hồ sơ của bạn khi bạn có mạng lại.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Đã xóa lượt giảm tạ {0}.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Xem lại các tên chưa khớp",
+  "Create as my own": "Tạo thành bài tập của riêng tôi",
+  "Merge into one of my exercises": "Gộp vào một bài tập của tôi",
 };

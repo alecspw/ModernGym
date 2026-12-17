@@ -6304,4 +6304,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "この端末に保存しました。オンラインに戻るとプロフィールに送られます。",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "ドロップ{0}を削除しました。",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "一致しなかった名前を確認",
+  "Create as my own": "自分のエクササイズとして作成",
+  "Merge into one of my exercises": "自分のエクササイズに統合",
 }

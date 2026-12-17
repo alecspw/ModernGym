@@ -6372,4 +6372,8 @@ export default {
   "Saved on this device. It goes to your profile when you’re back online.": "Guardado en este dispositivo. Pasa a tu perfil cuando vuelvas a tener conexión.",
   // --- Drop sets in the set table ---
   "Drop {0} gone.": "Bajada {0} eliminada.",
+  // --- Import review: names that did not match the library ---
+  "Check the names that didn’t match": "Revisa los nombres que no coincidieron",
+  "Create as my own": "Crear como ejercicio propio",
+  "Merge into one of my exercises": "Combinar con uno de mis ejercicios",
 }
