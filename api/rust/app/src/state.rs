@@ -7,7 +7,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use crate::body::HttpError;
-use crate::core::{Shared, lock, safe_key};
+use crate::core::{Shared, lock, safe_key, user_guard};
 use crate::db_mirror::FILE_DEPTH;
 use crate::durable;
 
@@ -70,7 +70,7 @@ fn with_state_blocking<T>(
 ) -> Result<T, HttpError> {
     let key = safe_key(uid).ok_or_else(|| HttpError::new(401, "not signed in"))?;
     let lk = sh.user_lock(&key);
-    let _g = lock(&lk);
+    let _g = user_guard(&lk);
     if !sh.cfg.test_commit_delay.is_zero() {
         std::thread::sleep(sh.cfg.test_commit_delay);
     }
@@ -132,6 +132,20 @@ mod tests {
         }
         let doc = jsjson::parse(&std::fs::read(d.join("state-u1.json")).unwrap(), 100).unwrap();
         assert_eq!(doc["n"].as_array().unwrap().len(), 32);
+        std::fs::remove_dir_all(d).unwrap();
+    }
+
+    /// The route's path: the handler runs in its own task (core_dispatch), so the panic is that task's
+    /// 500 and the process carries on; the poisoned profile lock does not refuse the next request.
+    #[tokio::test]
+    async fn a_panic_in_f_does_not_lock_the_profile_out() {
+        let (sh, d) = shared("ws-poison");
+        let sh2 = sh.clone();
+        let r = tokio::spawn(async move { with_state(&sh2, "u1", Some(2), |_| -> Result<Step<()>, HttpError> { panic!("a bad document") }).await }).await;
+        assert!(r.is_err_and(|e| e.is_panic()), "the panic stayed in its task");
+        assert!(sh.user_lock("u1").is_poisoned());
+        with_state(&sh, "u1", Some(2), |_| Ok(Step::Write(json!({"ok": 1}), ()))).await.unwrap();
+        assert_eq!(std::fs::read(d.join("state-u1.json")).unwrap(), br#"{"ok":1}"#);
         std::fs::remove_dir_all(d).unwrap();
     }
 

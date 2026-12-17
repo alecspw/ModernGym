@@ -6,7 +6,7 @@
 //! `db_save` runs inside `spawn_blocking`. A poisoned mutex is a bug that must not leave a server that
 //! answers 500 forever: `lock` aborts the process, and the supervisor restarts it.
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use serde_json::Value;
 
@@ -53,6 +53,14 @@ pub fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
         eprintln!("mg-api: core lock poisoned");
         std::process::abort()
     })
+}
+
+/// A profile's lock (`Shared::user_lock`), taken with poison recovery. It guards `()`: the files it
+/// serialises are replaced by an atomic rename, so a panic while it was held (in `with_state`'s `f`)
+/// left no half-changed shared state, only a failed request. Aborting there would let one bad document
+/// restart the server again and again. `core` and `db_save` guard data and keep the abort of `lock`.
+pub fn user_guard(m: &Mutex<()>) -> MutexGuard<'_, ()> {
+    m.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 impl std::fmt::Display for SaveError {

@@ -69,8 +69,8 @@ fn num0(v: Option<&Value>) -> f64 {
         Some(Value::Bool(b)) => f64::from(u8::from(*b)),
         Some(Value::Number(n)) => n.as_f64().unwrap_or(f64::NAN),
         Some(Value::String(s)) => crate::session_mint::js_number(s),
-        Some(Value::Array(a)) if a.is_empty() => 0.0,
-        Some(Value::Array(a)) if a.len() == 1 && !a[0].is_array() && !a[0].is_object() => num0(Some(&a[0])),
+        // `Number(arr)` is `Number(String(arr))`: [] and [null] are 0, [[5]] is 5, [true] and [1,2] are NaN
+        Some(a @ Value::Array(_)) => crate::session_mint::js_number(&js_string(a)),
         Some(_) => f64::NAN,
     };
     if n.is_nan() { 0.0 } else { n }
@@ -126,7 +126,16 @@ pub fn commit_state(cur: Option<Value>, mut state: Map<String, Value>, over_read
     // "Reset everything" stamps the profile; the stamp only moves forward
     let stored_reset = num0(field(cur.as_ref(), "resetAt"));
     if stored_reset > num0(state.get("resetAt")) {
-        state.insert("resetAt".into(), field(cur.as_ref(), "resetAt").cloned().expect("a stored reset above 0 exists"));
+        // `state.resetAt = cur.resetAt`: a stored doc without one (a negative resetAt sent) leaves it
+        // undefined, which JSON.stringify drops
+        match field(cur.as_ref(), "resetAt") {
+            Some(r) => {
+                state.insert("resetAt".into(), r.clone());
+            }
+            None => {
+                state.shift_remove("resetAt");
+            }
+        }
         match field(cur.as_ref(), "resetIds") {
             Some(ids @ (Value::Object(_) | Value::Array(_))) => {
                 state.insert("resetIds".into(), ids.clone());
@@ -223,6 +232,25 @@ mod tests {
         assert_eq!(js_plus(&json!(true), 2), json!(3));
         assert_eq!(js_plus(&json!(1.5), 1), json!(2.5));
         assert_eq!(cur_rev(Some(&json!([1]))), json!(0));
+    }
+
+    #[test]
+    fn a_negative_reset_with_none_stored_is_dropped_not_a_panic() {
+        let (doc, s, _) = commit(Value::Null, json!({"resetAt": -1, "unit": "kg"}), false, true);
+        assert_eq!(s, 200);
+        assert!(doc.unwrap().get("resetAt").is_none());
+        let (doc, ..) = commit(json!({"_rev": 2}), json!({"resetAt": "-5", "resetIds": {"a": 1}, "unit": "kg"}), false, true);
+        let doc = doc.unwrap();
+        assert!(doc.get("resetAt").is_none() && doc.get("resetIds").is_none());
+    }
+
+    #[test]
+    fn num0_reads_arrays_like_js_number() {
+        for (v, want) in [(json!([]), 0.0), (json!([null]), 0.0), (json!([[5]]), 5.0), (json!(["7"]), 7.0), (json!([3]), 3.0), (json!([true]), 0.0), (json!([1, 2]), 0.0), (json!([{}]), 0.0), (json!([[]]), 0.0)] {
+            assert_eq!(num0(Some(&v)), want, "{v}");
+        }
+        assert_eq!(num0(None), 0.0);
+        assert_eq!(num0(Some(&json!(" 12 "))), 12.0);
     }
 
     #[test]

@@ -38,11 +38,12 @@ pub fn rev_body(doc: &Value) -> Vec<u8> {
     jsjson::to_compact(&Value::Object(out))
 }
 
-/// The one process-wide cache, so `state::with_state` can evict what it wrote. Built on first use
-/// from the data dir (one per process).
+/// The process-wide cache of a data dir, so `state::with_state` can evict what it wrote. One per
+/// dir (the server has one; tests make several), each built on first use and kept for the process.
 pub fn states(data: &Path) -> &'static States {
-    static S: std::sync::OnceLock<States> = std::sync::OnceLock::new();
-    S.get_or_init(|| States::new(data))
+    static S: std::sync::OnceLock<Mutex<HashMap<PathBuf, &'static States>>> = std::sync::OnceLock::new();
+    let mut m = S.get_or_init(Default::default).lock().unwrap();
+    m.entry(data.to_path_buf()).or_insert_with(|| Box::leak(Box::new(States::new(data))))
 }
 
 impl States {
@@ -121,6 +122,18 @@ mod tests {
         st.evict("u1");
         assert_eq!(&*st.rev("u1").unwrap(), br#"{"rev":2}"#);
         std::fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn each_data_dir_has_its_own_cache() {
+        let (a, b) = (crate::durable::test_util::scratch("sta"), crate::durable::test_util::scratch("stb"));
+        assert!(std::ptr::eq(states(&a), states(&a)));
+        assert!(!std::ptr::eq(states(&a), states(&b)));
+        crate::durable::write(&b.join("state-u1.json"), br#"{"_rev":4}"#, None).unwrap();
+        assert_eq!(&*states(&b).rev("u1").unwrap(), br#"{"rev":4}"#);
+        assert_eq!(&*states(&a).rev("u1").unwrap(), br#"{"rev":0}"#);
+        std::fs::remove_dir_all(a).unwrap();
+        std::fs::remove_dir_all(b).unwrap();
     }
 
     #[test]
