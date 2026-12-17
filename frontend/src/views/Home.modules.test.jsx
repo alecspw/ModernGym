@@ -66,4 +66,11 @@ describe('Home follows the modules', () => {
     mountWith({ checkin: true }, { checkIn: false })
     expect(heads()).toContain('Check in')
   })
+
+  it('the streak-strictness question waits for a first workout; an empty Home only welcomes', () => {
+    mountWith(undefined, { streakRuleAsk: true, streakRule: undefined, workouts: [] })
+    expect(host.querySelector('[data-rule-welcome]')).toBeNull()
+    mountWith(undefined, { streakRuleAsk: true, streakRule: undefined })
+    expect(host.querySelector('[data-rule-welcome]')).toBeTruthy()
+  })
 })

@@ -280,7 +280,7 @@ export default function Home() {
 
     {/* A new profile picks how forgiving its streak is, once, right under the plan it starts with
         (components/StreakRule.jsx). */}
-    {on('motivation') && S.streakRuleAsk === true && !S.streakRule && <StreakRuleWelcome />}
+    {on('motivation') && S.streakRuleAsk === true && !S.streakRule && (S.workouts?.length || 0) > 0 && <StreakRuleWelcome />}
 
     {/* Push / normal / go easy from sleep, heart rate and recovery (lib/readiness.ts); hidden without data. */}
     {on('health') && <ReadinessCard S={S} />}
