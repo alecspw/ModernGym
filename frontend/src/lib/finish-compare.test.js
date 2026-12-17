@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { finishCompare, trendOf, holdTrendOf } from './finish-compare.js'
+import { addDeload } from './deload-cycle.js'
+import { todayISO } from './format.ts'
 
 const set = (w, r, extra = {}) => ({ w, r, done: true, ...extra })
 const routine = { id: 'r1', name: 'A', prog: 'linear', ex: [{ id: 'bench', sets: 3, reps: 5, weight: 60, mode: 'reps' }] }
@@ -269,5 +271,55 @@ describe('next time for a per-side lift', () => {
     const r = { id: 'r1', name: 'A', prog: 'off', ex: [{ ...cfg, side: false }] }
     const now = { id: 'w1', d: '2026-10-03', start: 1, end: 2, entries: [{ id: 'curl', rid: 'r1', target: { ...cfg, side: false }, sets: [set(12, 20)] }] }
     expect(finishCompare({ unit: 'kg', routines: [r], workouts: [now], exWeights: {} }, now)[0].next.sides).toBeUndefined()
+  })
+})
+
+describe('finish summary fixes (upstream #2099 #2098 #2095)', () => {
+  const mk = (id, d, rid, w, r, cfg) => ({ id, d, start: Date.parse(d + 'T10:00:00'), end: Date.parse(d + 'T11:00:00'), entries: [{ id: cfg.id, rid, target: { ...cfg }, sets: [set(w, r)] }] })
+  const monday = iso => { const x = new Date(iso + 'T12:00:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.toISOString().slice(0, 10) }
+  it('#2099 a set added by Linear is a step up, with its set count', () => {
+    const cfg = { id: '0652', sets: 2, reps: 8, repsMax: 9, weight: 0, mode: 'reps' }
+    const r = { id: 'r1', name: 'A', prog: 'linear', ex: [cfg] }
+    const prev = workout('w1', '2026-10-01', [set(0, 8), set(0, 8)])
+    const now = workout('w2', '2026-10-03', [set(0, 9), set(0, 9)])
+    prev.entries[0].id = now.entries[0].id = '0652'; now.entries[0].target = { ...cfg, reps: 9 }
+    const [row] = finishCompare({ unit: 'kg', routines: [r], workouts: [prev, now], exWeights: {} }, now)
+    expect(row.next.kind).toBe('up')
+    expect(row.next.sets).toBe(3)
+  })
+  it('#2095 Last follows the routine unless Last time means any', () => {
+    const cfg = { id: '0025', sets: 1, reps: 8, weight: 80, mode: 'reps' }
+    const A = { id: 'A', name: 'A', prog: 'linear', ex: [cfg] }, B = { id: 'B', name: 'B', prog: 'linear', ex: [cfg] }
+    const ws = [mk('w1', '2026-10-01', 'A', 80, 8, cfg), mk('w2', '2026-10-02', 'B', 60, 8, cfg)]
+    const now = mk('w3', '2026-10-03', 'A', 75, 8, cfg)
+    const run = more => finishCompare({ unit: 'kg', routines: [A, B], workouts: [...ws, now], exWeights: {}, ...more }, now)[0]
+    expect(run().last[0].w).toBe(80)
+    expect(run().trend).toBe(-1)
+    expect(run({ lastFrom: 'any' }).last[0].w).toBe(60)
+  })
+  it('#2095 the same for holds', () => {
+    const cfg = { id: '0715', sets: 1, sec: 40, weight: 0, mode: 'time' }
+    const A = { id: 'A', name: 'A', ex: [cfg] }, B = { id: 'B', name: 'B', ex: [cfg] }
+    const hold = (id, d, rid, sec) => ({ id, d, start: Date.parse(d + 'T10:00:00'), end: Date.parse(d + 'T11:00:00'), entries: [{ id: '0715', rid, target: { ...cfg }, sets: [{ sec, w: 0, done: true }] }] })
+    const ws = [hold('w1', '2026-10-01', 'A', 40), hold('w2', '2026-10-02', 'B', 25)]
+    const now = hold('w3', '2026-10-03', 'A', 35)
+    const st = more => ({ unit: 'kg', routines: [A, B], workouts: [...ws, now], exWeights: {}, ...more })
+    expect(finishCompare(st(), now)[0].lastHolds[0].sec).toBe(40)
+    expect(finishCompare(st({ lastFrom: 'any' }), now)[0].lastHolds[0].sec).toBe(25)
+  })
+  it('#2098 a deload week reads as deload, today or on the next scheduled day', () => {
+    const cfg = { id: 'bench', sets: 3, reps: 5, weight: 60, mode: 'reps' }
+    const r = { id: 'r1', name: 'A', prog: 'linear', ex: [cfg] }
+    const d = todayISO()
+    const now = workout('w2', d, [set(60, 5), set(60, 5), set(60, 5)])
+    const st = { unit: 'kg', routines: [r], workouts: [now], exWeights: {}, deloadCycle: {} }
+    addDeload(st, monday(d))
+    expect(finishCompare(st, now)[0].next.kind).toBe('deload')
+    // next week only: the routine is scheduled on today's weekday, so its next day is d + 7
+    const nd = new Date(d + 'T12:00:00'); nd.setDate(nd.getDate() + 7)
+    const st2 = { unit: 'kg', routines: [r], workouts: [now], exWeights: {}, deloadCycle: {}, week: {} }
+    st2.week[nd.getDay()] = ['r1']
+    addDeload(st2, monday(nd.toISOString().slice(0, 10)))
+    expect(finishCompare(st2, now)[0].next.kind).toBe('deload')
   })
 })

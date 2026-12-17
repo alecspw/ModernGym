@@ -4,7 +4,8 @@
 // after this workout was saved, so the summary cannot promise a number the next session won't.
 import { isWarmupRow, isFailureSet, dropsOf } from './workout-model.ts'
 import { buildPlannedEntry } from './session-start.js'
-import { workoutAt, modeOf, burstRepsOf, isPerSide, sideReps } from './history.ts'
+import { workoutAt, modeOf, burstRepsOf, isPerSide, sideReps, lastAcrossRoutines, entryRoutineId, effectiveRoutineIds } from './history.ts'
+import { todayISO } from './format.ts'
 import { setBandsOf, setBandLoad, bandLoadUnknown, bandsHelp, bandsOf } from './bands.js'
 import { isAssisted } from './exercises.ts'
 
@@ -91,26 +92,43 @@ export function finishCompare(st, w) {
     seen.add(entry.id)
     const assisted = isAssisted(entry)
     let last = null, lastHolds = null
-    for (let i = workouts.length - 1; i >= 0 && ((today.length && !last) || (holds.length && !lastHolds)); i--) {
-      const prev = (workouts[i].entries || []).find(e => e?.id === entry.id)
-      if (!prev) continue
-      if (today.length && !last) { const sets = workSets(prev); if (sets.length) last = sets }
-      if (holds.length && !lastHolds) { const sets = holdSets(prev); if (sets.length) lastHolds = sets }
+    // "Last time means: This routine" (#2095): look only at sessions of this entry's routine first,
+    // then fall back to any routine, as lastEntryFor does for a first use.
+    const scan = onlyRid => {
+      for (let i = workouts.length - 1; i >= 0 && ((today.length && !last) || (holds.length && !lastHolds)); i--) {
+        const prev = (workouts[i].entries || []).find(e => e?.id === entry.id && (!onlyRid || entryRoutineId(workouts[i], e) === onlyRid))
+        if (!prev) continue
+        if (today.length && !last) { const sets = workSets(prev); if (sets.length) last = sets }
+        if (holds.length && !lastHolds) { const sets = holdSets(prev); if (sets.length) lastHolds = sets }
+      }
     }
+    if (entry.rid && !lastAcrossRoutines(st)) scan(entry.rid)
+    if ((today.length && !last) || (holds.length && !lastHolds)) scan(null)
     let next = null, nextHold = null
+    // The next scheduled day of this routine, where a deload week would land (#2098).
+    const nextDay = (() => {
+      if (!entry.rid || !st?.week) return undefined
+      const base = new Date(todayISO() + 'T12:00:00')
+      for (let i = 1; i <= 7; i++) {
+        const d = new Date(base); d.setDate(d.getDate() + i)
+        const iso = d.toISOString().slice(0, 10)
+        if (effectiveRoutineIds(st, iso).includes(entry.rid)) return iso
+      }
+      return undefined
+    })()
     const routine = entry.rid ? (st.routines || []).find(r => r.id === entry.rid) : null
     const cfg = routine && !routine.excludeFromProgression && !entry.noProg && !w.noProg
       ? (routine.ex || []).find(c => c?.id === entry.id) : null
     if (cfg && modeOf(cfg) === 'time') {
       // What Start will put in the first hold's row, and whether the plan moved it.
       try {
-        const built = buildPlannedEntry(st, cfg, routine)
+        const built = buildPlannedEntry(st, cfg, routine, { iso: nextDay })
         const first = (Array.isArray(built.sets) ? built.sets : []).find(s => s && !isWarmupRow(s))
         const sec = Math.round(Number(first?.sec ?? built.target?.sec)) || 0
         if (sec > 0 && holds.length) {
           const was = Math.round(Number(entry.target?.sec)) || holds.reduce((m, s) => Math.max(m, s.sec), 0)
           const nw = Number(first?.w ?? built.target?.weight) || 0
-          const kind = built.plan?.kind === 'deload' ? 'deload'
+          const kind = built.plan?.kind === 'deload' || built.plan?.kind === 'deloadweek' ? 'deload'
             : nw > top(holds) + 1e-9 ? 'up' : nw < top(holds) - 1e-9 ? 'down'
               : sec > was ? 'up' : sec < was ? 'shorter' : 'hold'
           nextHold = { sec, w: nw > 0 ? nw : null, kind, ...(first?.side ? { side: true } : {}) }
@@ -118,7 +136,7 @@ export function finishCompare(st, w) {
       } catch { /* a routine the builder cannot read keeps its row without a "next" */ }
     } else if (cfg && today.length) {
       try {
-        const built = buildPlannedEntry(st, cfg, routine)
+        const built = buildPlannedEntry(st, cfg, routine, { iso: nextDay })
         let nw = built.target?.weight, nr = built.target?.reps, ref = null
         // No progression (switched off, or pyramid sets, which never progress): the target's
         // weight says nothing (a pyramid keeps it at 0, its weights are per set), so the next
@@ -169,12 +187,16 @@ export function finishCompare(st, w) {
           // "same again". A planned weight you just fell short on stays "same again".
           const offPlan = !(planned > 0) || Math.abs(planned - nw) > 1e-9
           const repsAt = today.filter(s => nw != null && Math.abs(s.w - nw) < 1e-9).reduce((m, s) => Math.max(m, s.r), 0)
+          // An extra set with at least as much total work is a step up, not "lighter" (#2099).
+          const ns = Number(built.target?.sets) || 0
+          const setsUp = built.plan?.kind === 'up' && nr != null && ns > today.length && ns * nr > reps(today)
           const tmDeload = tmTop && built.plan?.policy === 'wendler' && built.target?.wk === 3
-          const kind = built.plan?.kind === 'deload' || tmDeload ? 'deload'
+          const kind = built.plan?.kind === 'deload' || built.plan?.kind === 'deloadweek' || tmDeload ? 'deload'
             : tmTop && built.plan?.kind === 'up' ? 'up'
             : bandUp ? 'up'
               : harder ? 'up'
                 : easier ? 'down'
+                  : setsUp ? 'up'
                   : nw == null && nr != null && nr > topR ? 'up'
                     : nw == null && nr != null && nr < topR ? 'down'
                       // The same weight for more reps, where the rule itself moved up (accumulation
