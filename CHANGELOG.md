@@ -6,6 +6,38 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.2.0 (2026-12-17)
+
+**ModernGym 1.2.** Records you can see, a plan builder, goals with a pace, and a new icon.
+
+**Records and goals**
+- A timeline of every personal record, with what it beat and by how much.
+- Medals for records on each lift, workouts logged, week streaks and total volume.
+- A banner the moment a set beats your best, during the workout.
+- Lift goals on Stats: current estimate, progress to the target, the gain since you set it, and whether you are on pace for a date.
+- Plateau alerts: a lift that has stopped moving gets a fix to try, a question to ask the Coach, and a way to hide it until it improves.
+
+**Plan**
+- A guided plan builder: goal, days a week, session length, experience and equipment, then a week of routines to review and create in one tap. Undo puts your old week back.
+- Improve with Coach on the Plan screen and on each routine. A Coach review now opens with up to three things to change, each with the number behind it.
+
+**Workout**
+- Quick rest times on the rest timer, with your own list in Settings.
+- Warm-up rows fold into one line and look lighter than work sets.
+- Hold an exercise or a routine for a preview with its main actions.
+
+**Exercises and equipment**
+- The exercise list can be grouped by body part.
+- One-tap presets for plates (commercial gym, home set, bumper plates) and dumbbells (commercial rack, adjustable pair, home pair).
+
+**Importing**
+- Before an import is saved you see how each exercise was matched, which days are already logged and skipped, and the weight unit of the file. Undo takes the import back.
+
+**Look and feel**
+- A new app icon: the 3D figure in a back squat.
+- The app starts faster, and a pass for screen readers, focus rings and larger text.
+
+**Server**
 - The optional Rust front door now also answers the MCP sign-in discovery documents itself, when MCP is on.
 
 ## v1.1.0 (2026-12-17)
