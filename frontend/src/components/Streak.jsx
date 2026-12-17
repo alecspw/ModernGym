@@ -4,7 +4,7 @@ import { t, tn } from '../lib/i18n.js'
 import { fmtDate } from '../lib/format.ts'
 import { STREAK_BADGES, FREEZE_MAX, streakCelebration, streakInfo } from '../lib/streak.ts'
 import { reducedMotion } from '../lib/use-swipe-row.js'
-import { vibrate } from '../lib/sound.js'
+import { haptic } from '../lib/haptics.js'
 import Icon from './Icon.jsx'
 import { Button } from './ui.jsx'
 import { iconChoice } from '../lib/streak-icons.js'
@@ -300,7 +300,7 @@ export const PARTY_MS = 7000
  */
 export function PartyBanner ({ text, icon, className = '', onClose, children }) {
   const still = reducedMotion()
-  useEffect(() => { vibrate([14, 40, 22]) }, [text])
+  useEffect(() => { haptic('success') }, [text])
   // The live region wraps the button, so it is still announced as a button (a role on the button
   // itself would replace that).
   return <div className="party-live" role="status">

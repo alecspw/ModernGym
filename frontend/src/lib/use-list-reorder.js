@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { vibrate } from './sound.js'
+import { haptic } from './haptics.js'
 import { scrollHostFor, autoScrollStep } from './drag-scroll.js'
 
 // Moving a row in a list, the same way everywhere in the app (owner, 2026-11-23: "these little
@@ -121,7 +121,7 @@ export function useListReorder(count, onMove) {
     const mid = held.top + held.height / 2 + dy
     // The new index is how many of the other rows now sit above the held row's middle.
     const to = g.rects.reduce((n, r, k) => n + (k !== g.from && r.top + r.height / 2 < mid ? 1 : 0), 0)
-    if (to !== g.to) vibrate(6)
+    if (to !== g.to) haptic('light')
     g.to = to
     setDrag({ from: g.from, to, dy, stride: g.stride })
   }
@@ -194,7 +194,7 @@ export function useListReorder(count, onMove) {
       if (gesture.current) return
       e.preventDefault()
       e.stopPropagation()
-      if (begin(i, e.pointerId, e.clientY, e.currentTarget)) vibrate(12)
+      if (begin(i, e.pointerId, e.clientY, e.currentTarget)) haptic('medium')
     },
     onPointerMove: follow,
     onPointerUp: e => { if (gesture.current && e.pointerId === gesture.current.id) end(true) },
@@ -223,7 +223,7 @@ export function useListReorder(count, onMove) {
       h.timer = setTimeout(() => {
         if (hold.current !== h) return
         hold.current = null
-        if (begin(i, h.id, h.y, el)) vibrate(12)
+        if (begin(i, h.id, h.y, el)) haptic('medium')
       }, HOLD_MS)
       hold.current = h
     },

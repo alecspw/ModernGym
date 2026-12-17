@@ -14,6 +14,7 @@ import { accentValue, applyAccent, NEW_ACCENT } from './lib/accent.js'
 import { setLang, useLang, baseLang, t } from './lib/i18n.js'
 import { effectiveLang } from './lib/default-lang.js'
 import { setPlayOnSilent, setVibrate, setAlarmBuzzer, setNativeBuzzer } from './lib/sound.js'
+import { setHaptics } from './lib/haptics.js'
 import { setKnownBands } from './lib/bands.js'
 import { buzzAsAlarm } from './lib/rest-alert.js'
 import { setNav, notePath, keyBefore, navToWorkout, nav } from './lib/nav.js'
@@ -168,6 +169,8 @@ function Shell() {
   setKnownBands(S.bands)
   // Settings → Vibrate, the same way: one page-level switch rather than a check at each buzz.
   useEffect(() => { setVibrate(S.vibrate !== false) }, [S.vibrate])
+  // Tap haptics (lib/haptics.js), default on; the Settings switch is S.haptics.
+  useEffect(() => { setHaptics(S.haptics !== false) }, [S.haptics])
   // Display and voice, kept in the profile so every device signed in
   // shares them (lib/device-prefs-sync.js): a profile from another device is applied here.
   useEffect(() => { syncPrefs(useStore.getState().S, useStore.getState().update) }, [S.prefs])

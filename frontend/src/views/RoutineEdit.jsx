@@ -34,7 +34,7 @@ import { loadOfRoutine, rankOf, MUSCLE_NAME } from '../lib/muscles.ts'
 import { viewTarget, exUnitOf } from '../lib/ex-unit.js'
 import { planLineTarget } from '../lib/session-start.js'
 import { HOLD_MS, SLOP, FLIP_MS, SLIDE_MS, EASE } from '../lib/use-list-reorder.js'
-import { vibrate } from '../lib/sound.js'
+import { haptic } from '../lib/haptics.js'
 import { scrollHostFor, autoScrollStep } from '../lib/drag-scroll.js'
 
 // The same hold and slop as every other list (lib/use-list-reorder.js): one feel app-wide.
@@ -188,7 +188,7 @@ function useRoutineReorder(routineIdentity, exercises, onDrop) {
       // middle it has crossed (where the finger has it, so the soft edge never keeps it short).
       const held = gesture.sourceTop + height / 2 + raw
       const slot = moved ? remaining.reduce((count, unit) => count + (held > unit.center ? 1 : 0), 0) : gesture.sourcePosition
-      if (slot !== gesture.targetSlot) vibrate(6)
+      if (slot !== gesture.targetSlot) haptic('light')
       gesture.lastX = x; gesture.lastY = y; gesture.targetSlot = slot
       // The units it passes make room: they slide by its height plus the gap between rows.
       const geometry = gesture.geometry
@@ -226,7 +226,7 @@ function useRoutineReorder(routineIdentity, exercises, onDrop) {
       try { gesture.captureTarget.setPointerCapture?.(gesture.pointerId) } catch { /* unsupported */ }
       suppressClickRef.current = true
       window.clearTimeout(suppressTimerRef.current)
-      vibrate(12)
+      haptic('medium')
       updateDrag(gesture, gesture.lastX, gesture.lastY)
     }
     const onPointerDown = event => {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { vibrate } from './sound.js'
+import { haptic } from './haptics.js'
 
 // Swipe on sets (v1.3.11): the gesture core behind components/SwipeRow.jsx. A set row swiped
 // toward the start of the line (left in a left-to-right language, right in Arabic) deletes, toward
@@ -195,7 +195,7 @@ export function useSwipeRow({ canDelete = true, canCopy = true, canSwipe, onComm
     // A tiny buzz crossing the commit point, either way (Android; Safari has no vibrate).
     if (!ms && armed !== prevArmed && g.current?.lock) {
       const deleting = armed === 'delete' || prevArmed === 'delete'
-      if (!(deleting && props.current.canDelete === false)) vibrate(8)
+      if (!(deleting && props.current.canDelete === false)) haptic('light')
     }
   }, [])
 
@@ -237,7 +237,7 @@ export function useSwipeRow({ canDelete = true, canCopy = true, canSwipe, onComm
       props.current.onBlocked?.()
       return
     }
-    vibrate(15)
+    haptic('warning')
     if (reducedMotion()) { paint(0); props.current.onCommit?.('delete'); return }
     busy.current = true
     paint(-(outer.clientWidth || 300), 170)
@@ -262,7 +262,7 @@ export function useSwipeRow({ canDelete = true, canCopy = true, canSwipe, onComm
     if (props.current.canCopy === false) { close(); return }
     if (shared.open?.el === outerRef.current) shared.open = null
     setOpenSide(null)
-    vibrate(15)
+    haptic('warning')
     if (reducedMotion()) { paint(0); props.current.onCommit?.('copy'); return }
     busy.current = true
     paint(0, 220)

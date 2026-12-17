@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
 import { DEF, useStore } from '../store/useStore.js'
 import { StreakFlame, Freezes, StreakCard, StreakParty, Medal } from './Streak.jsx'
-import { setNativeBuzzer } from '../lib/sound.js'
+import { _setNative } from '../lib/haptics.js'
 import { streakInfo } from '../lib/streak.ts'
 
 const clone = v => JSON.parse(JSON.stringify(v))
@@ -21,7 +21,7 @@ beforeEach(() => {
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
   useStore.setState({ S: clone(DEF), user: null, tourSandbox: false })
 })
-afterEach(() => { act(() => root.unmount()); host.remove(); delete globalThis.matchMedia; setNativeBuzzer(null) })
+afterEach(() => { act(() => root.unmount()); host.remove(); delete globalThis.matchMedia; _setNative(null) })
 
 describe('flame', () => {
   it('is drawn with its own gradients, unique per flame, and grey when out', () => {
@@ -113,7 +113,7 @@ describe('Home party', () => {
 
   it('celebrates the top badge once, with its tier, a burst and one buzz', () => {
     const buzz = vi.fn()
-    setNativeBuzzer(buzz)
+    _setNative(buzz)
     const el = render(<Party inf={info()} />)
     const party = el.querySelector('.streak-party')
     expect(party.textContent).toContain('12 weeks in a row. New badge!')
@@ -122,7 +122,7 @@ describe('Home party', () => {
     expect(party.getAttribute('role')).toBeNull()
     expect(party.querySelector('.medal-silver')).toBeTruthy()
     expect(party.querySelectorAll('.burst i')).toHaveLength(12)
-    expect(buzz).toHaveBeenCalledTimes(1)
+    expect(buzz).toHaveBeenCalledTimes(1); expect(buzz).toHaveBeenCalledWith('success'); _setNative(null)
     expect(useStore.getState().S.streakSeen).toEqual({ badge: 12, wk: '2026-10-26' })
     act(() => party.click())
     expect(el.querySelector('.streak-party')).toBeNull()

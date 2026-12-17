@@ -8,8 +8,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Workout from './Workout.jsx'
 import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
-import { beep, vibrate } from '../lib/sound.js'
+import { beep } from '../lib/sound.js'
+import { haptic as vibrate } from '../lib/haptics.js'
 
+vi.mock('../lib/haptics.js', () => ({ haptic: vi.fn() }))
 vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn(), restOver: vi.fn() }))
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -55,7 +57,7 @@ describe('records on the set in the workout', () => {
     expect(rec.textContent).toContain('Heaviest yet')
     expect(rec.textContent).toContain('Best e1RM')
     expect(rec.textContent).toContain('Biggest set')
-    expect(vibrate).toHaveBeenCalledWith([40, 60, 40, 60, 120])
+    expect(vibrate).toHaveBeenCalledWith('success')
     expect(vi.mocked(beep).mock.calls.some(c => c[1] === 1760)).toBe(true)
     // The hint moved to the next open set: 70 × 6, under the 8 reps done at 80.
     expect(container.querySelector('.setrec-hint').textContent).toMatch(/% of your best e1RM/)
@@ -65,6 +67,6 @@ describe('records on the set in the workout', () => {
     const tick = container.querySelectorAll('.setrow')[1].querySelector('[role="checkbox"], input[type="checkbox"], button.ck, .ck')
     act(() => { tick.click() })
     expect(container.querySelectorAll('.setrec, .setrec-hint')).toHaveLength(0)
-    expect(vibrate).not.toHaveBeenCalledWith([40, 60, 40, 60, 120])
+    expect(vibrate).not.toHaveBeenCalledWith('success')
   })
 })

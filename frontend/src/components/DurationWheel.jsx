@@ -18,7 +18,7 @@
 //   durationSheet({ title, value, max, off, onDone: sec => … })   // the sheet with a Done button
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { t } from '../lib/i18n.js'
-import { vibrate } from '../lib/sound.js'
+import { haptic } from '../lib/haptics.js'
 import { useUI } from '../store/useUI.js'
 import { REST_MAX, clampDuration, splitDuration, joinDuration, fmtDuration, durationText } from '../lib/duration.js'
 import { Button } from './ui.jsx'
@@ -114,7 +114,7 @@ export function WheelColumn({ count, index, onPick, label, unit, format = String
         live.current = i
         setShown(i)
         // the click of a detent, where the phone can give one (Android); iOS has no buzz for a page
-        if (!programmatic.current) vibrate(4)
+        if (!programmatic.current) haptic('light')
       }
       if (!frame.current) frame.current = requestAnimationFrame(paint)
       clearTimeout(settleTimer.current)

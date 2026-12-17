@@ -20,6 +20,7 @@ import { NATIVE_KEYBOARD_EVENT } from '../lib/native-keyboard.js'
 import { t, useLang } from '../lib/i18n.js'
 import { nameIn } from '../lib/a11y-name.js'
 import { cleanNum } from '../lib/format.ts'
+import { haptic } from '../lib/haptics.js'
 import { canonicalNumber, localiseNumber } from '../lib/number-input.js'
 
 /* ============================ text ============================ */
@@ -169,7 +170,7 @@ export function Switch({ checked, onChange, disabled, ...accessibility }) {
       aria-checked={!!checked}
       disabled={disabled}
       className={'sw' + (checked ? ' on' : '')}
-      onClick={() => onChange(!checked)}
+      onClick={() => { haptic('light'); onChange(!checked) }}
     >
       <span className="knob" />
     </button>
