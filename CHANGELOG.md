@@ -6,6 +6,51 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.1.0 (2026-12-17)
+
+**ModernGym 1.1.** Forecasts, a deeper Stats tab, a calmer look and a handful of long-asked-for settings.
+
+**Predictions**
+- Your estimated 1RM now comes with a forecast and a range, so you see where a lift is heading and how sure the trend is.
+- Goals show a date range instead of one date. Body weight, run and hold goals get forecasts too.
+- A chance of a personal record on the exercise you are about to do.
+
+**Stats**
+- Training load shows how this week compares with your recent weeks, so a jump is easy to spot.
+- Compare two periods side by side.
+- A consistency view of how often you actually trained.
+- Every chart has a table view and a CSV export, and works with the keyboard.
+
+**Look and feel**
+- Monochrome icons throughout, smoother motion, and text that is easier to read.
+- Tap haptics, with their own Settings switch. Taps follow "Haptic feedback"; alerts such as the rest timer still follow "Vibrate".
+
+**Workout**
+- Drop sets keep their own weights.
+- Rest presets for quick timer choices.
+- Warm-up rows can use a fixed weight, not only a percentage.
+- Set up your exercise defaults once in your profile: weight units, plate loading and more (#1982).
+- Start your history from a date, and ignore anything older (#1385).
+- Search your routines.
+
+**Import and sync**
+- Import shows a review step. Names that do not match get their three closest exercises to pick from.
+- A device copy that was kept aside can be merged back in.
+
+**Languages**
+- Italian now says "striscia" for the streak in Siri and widget phrases.
+
+**Safer by default**
+- The server refuses to start with an empty login secret.
+- If a damaged database cannot be set aside, the server refuses to start instead of carrying on.
+- The audit log can only be read by its owner.
+
+**Behaviour change**
+- Assisted machines add no volume when body weight is off.
+
+**Notes**
+- Self-hosters can try an optional Rust front door in front of the server. It is a preview; the Node server is still the server.
+
 ## v1.0.0 (2026-12-17)
 
 **ModernGym 1.0, the first release.** ModernGym is a fork of openGym (AGPL), based on openGym 1.4.7. Version numbers start again at 1.0.0; the history below this entry is openGym's own.
