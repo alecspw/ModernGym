@@ -8,7 +8,6 @@ import RoutinesFromHistory from './components/RoutinesFromHistory.jsx'
 import { addRoutinesFromHistory } from './lib/routines-from-history.js'
 import { Fragment, Suspense, lazy, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from './store/useStore.js'
-import { workoutHr } from './lib/share-card.js'
 import RepZones from './components/RepZones.jsx'
 import WorkoutExtras from './components/WorkoutExtras.jsx'
 import { repZones } from './lib/rep-zones.ts'
@@ -149,10 +148,9 @@ import { editCompletedSession, editLeftEmpty, editedRecord, editChangesNothing }
 import { stampWorkout } from './lib/sync-merge.ts'
 import { withUndo, takeOut, restoreKept } from './lib/undo.js'
 import { offerStartUndo } from './lib/cancel-workout.js'
-import { hrLabel } from './lib/heart-rate.js'
+import { hrLabel, workoutHr } from './lib/heart-rate.js'
 import { weeklyWeights } from './lib/bodyweight.js'
 import { workoutText } from './lib/workout-text.js'
-import ShareWorkout from './components/ShareWorkout.jsx'
 import { streakInfo } from './lib/streak.ts'
 import { streakWeeks } from './lib/streak-explain.js'
 import { gymNoteText, withGymNote } from './lib/journal.js'
@@ -4313,7 +4311,9 @@ function WorkoutDetail({ w, close, again }) {
 // The workout as a picture (#453, redone in 1.4.5): "Share" on the finish summary and "Share as
 // image" in a past workout's options open components/ShareWorkout.jsx: four templates, your own
 // photo, a switch per element, story, 4:5 or square.
-export const shareWorkoutSheet = w => ui().openSheet(close => <ShareWorkout w={w} close={close} />)
+// Lazy: the card's layout and drawing code is only needed once someone shares.
+const ShareWorkout = lazy(() => import('./components/ShareWorkout.jsx'))
+export const shareWorkoutSheet = w => ui().openSheet(close => <Suspense fallback={null}><ShareWorkout w={w} close={close} /></Suspense>)
 // The .fit file goes out the way a backup does: the share sheet in the phone app (Files, Drive,
 // Garmin Connect itself), a download in the browser.
 async function saveFitFile(blob, name) {

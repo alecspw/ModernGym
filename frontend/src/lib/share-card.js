@@ -14,7 +14,8 @@ import { sessionSections, workoutVolume, sessionVolume, workoutDuration, doneUni
 import { EXIDX } from './exercises.ts'
 import { isWarmupRow, hasCompletedWork, isSideSet } from './workout-model.ts'
 import { bestSetOf } from './onerm.ts'
-import { sanitizeHr } from './heart-rate.js'
+import { workoutHr } from './heart-rate.js'
+export { workoutHr }
 import { viewEntry, exUnitOf } from './ex-unit.js'
 import { fmtDur, fmtNum, fmtVol, capWords } from './format.ts'
 import { t, tn, exerciseNameClass } from './i18n-core.ts'
@@ -43,21 +44,6 @@ const HEART = 'M12 20c-.4 0-.8-.1-1-.4l-6.2-6a4.6 4.6 0 0 1 0-6.6 4.4 4.4 0 0 1 
 export function shownElements(hidden = []) {
   const off = new Set(Array.isArray(hidden) ? hidden : [])
   return Object.fromEntries(SHARE_ELEMENTS.map(id => [id, !off.has(id)]))
-}
-
-/** The session's heart rate: the one the watch or the health hub saved for it, else the sets' own. */
-export function workoutHr(w) {
-  const own = sanitizeHr(w?.hr)
-  if (own) return own
-  let sum = 0, n = 0, max = 0
-  for (const e of w?.entries || []) {
-    for (const s of e?.sets || []) {
-      const hr = sanitizeHr(s?.hr)
-      if (!hr || isWarmupRow(s)) continue
-      sum += hr.avg; n++; max = Math.max(max, hr.max)
-    }
-  }
-  return n ? { avg: Math.round(sum / n), max } : null
 }
 
 // The finished sides of a per-side set as sets of their own, everything else as it is.

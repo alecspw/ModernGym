@@ -14,7 +14,7 @@
 //   hr      { avg, max, src, n }  src: 'watch' | 'hc' (Health Connect) | 'ah' (Apple Health),
 //                                 n: how many samples it was worked out from
 import { modeOf } from './history.ts'
-import { isSideSet, dropsOf } from './workout-model.ts'
+import { isSideSet, dropsOf, isWarmupRow } from './workout-model.ts'
 
 const BPM_MIN = 25
 const BPM_MAX = 250
@@ -153,4 +153,19 @@ export function hrFromSamples(w, samples) {
     if (got.hr || got.restHr) out.sets.set(x.key, got)
   })
   return out
+}
+
+/** The session's heart rate: the one the watch or the health hub saved for it, else the sets' own. */
+export function workoutHr(w) {
+  const own = sanitizeHr(w?.hr)
+  if (own) return own
+  let sum = 0, n = 0, max = 0
+  for (const e of w?.entries || []) {
+    for (const s of e?.sets || []) {
+      const hr = sanitizeHr(s?.hr)
+      if (!hr || isWarmupRow(s)) continue
+      sum += hr.avg; n++; max = Math.max(max, hr.max)
+    }
+  }
+  return n ? { avg: Math.round(sum / n), max } : null
 }
