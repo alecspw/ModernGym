@@ -151,6 +151,7 @@ export const SEARCH = [
   { page: 'workout', title: 'Automatic warm-ups', icon: 'sunrise', tint: 'var(--orange)', mod: 'plates', kw: 'warm-up warmup ramp automatic generator compounds' },
   { page: 'workout', title: 'Weight means', icon: 'dumbbell', tint: 'var(--teal)', kw: 'dumbbell kettlebell each both as entered default profile exercise defaults' },
   { page: 'workout', title: 'Plate loading', icon: 'plate', tint: 'var(--orange)', kw: 'plates per side single stack bar default profile exercise defaults' },
+  { page: 'workout', title: 'Start history from', icon: 'calendar', tint: 'var(--teal)', kw: 'history cutoff date fresh start reset records PR hide older workouts' },
   { page: 'workout', title: 'Rest timer', icon: 'timer', tint: 'var(--orange)', kw: 'rest pause break seconds minutes timer countdown' },
   { page: 'workout', title: 'Rest preset', icon: 'target', tint: 'var(--orange)', kw: 'rest preset strength hypertrophy conditioning muscle size power training focus break default', opts: ['Strength', 'Hypertrophy', 'Conditioning'] },
   { page: 'workout', title: 'Longer rest for compounds', icon: 'timer', tint: 'var(--orange)', kw: 'rest compound lifts squat deadlift press row heavy multi-joint longer break', when: c => c.rest },

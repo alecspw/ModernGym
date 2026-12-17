@@ -6444,4 +6444,8 @@ export default {
   "Exercise defaults": "Egzersiz varsayılanları",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Kendi seçimi olmayan her egzersiz bunu kullanır. Her egzersiz yine de kendi ayarlarında bunu değiştirebilir.",
   "By equipment": "Ekipmana göre",
+  "Start history from": "Geçmişi şu tarihten başlat",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Daha eski antrenmanlar kayıtlı ve yedeklerde kalır. Rekorlara sayılmaz ve Geçmiş'ten kalkar.",
+  "All history": "Tüm geçmiş",
+  "Count all history": "Tüm geçmişi say",
 }

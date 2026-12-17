@@ -6491,4 +6491,8 @@ export default {
   "Exercise defaults": "Standardvärden för övningar",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Används av varje övning som saknar eget val. Varje övning kan fortfarande åsidosätta dem i sina inställningar.",
   "By equipment": "Efter utrustning",
+  "Start history from": "Starta historiken från",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Äldre pass finns kvar sparade och i säkerhetskopior. De räknas inte längre för rekord och försvinner från Historik.",
+  "All history": "All historik",
+  "Count all history": "Räkna all historik",
 }

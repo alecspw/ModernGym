@@ -18,7 +18,9 @@ import { useUI } from '../store/useUI.js'
 import { COUNT_IN_CHOICES, countInSecFor } from '../lib/auto-holds.js'
 import { activeGym, gymLabel, switchGym } from '../lib/gym-inventory.ts'
 import { startTour, TUTORIALS, TUTORIAL_COPY, tutorialDone } from '../lib/tour.js'
-import { ACCENTS, ACCENT_NAMES, todayISO, localTZ, weekStartOf, MONDAY, SUNDAY, SATURDAY, fmtPlate } from '../lib/format.ts'
+import { datePickerSheet } from '../components/DateField.jsx'
+import { historyStartOf } from '../lib/history-start.js'
+import { fmtDate, ACCENTS, ACCENT_NAMES, todayISO, localTZ, weekStartOf, MONDAY, SUNDAY, SATURDAY, fmtPlate } from '../lib/format.ts'
 import { inventoryFor, ownsPlates } from '../lib/plates.ts'
 import { BAR_TYPES, ownBarDefault } from '../lib/bar.ts'
 import { dumbbellsOf, ownsNoDumbbells } from '../lib/dumbbells.ts'
@@ -668,6 +670,12 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         <SelectRow icon="plate" iconTint="var(--orange)" title={t('Plate loading')}
           value={S.defLoadKind || 'auto'} onChange={v => update(s => { s.defLoadKind = v })}
           options={[{ value: 'auto', label: t('By equipment') }, { value: 'pairs', label: t('Per side') }, { value: 'single', label: t('Single stack') }, { value: 'none', label: t('Off') }]} />
+      </Section>
+      {/* Start history from (#1385, lib/history-start.js): hides older workouts from History and records, never deletes. */}
+      <Section title={t('Start history from')} footer={t('Older workouts stay saved and in backups. They stop counting toward records and leave History.')}>
+        <Row icon="calendar" iconTint="var(--teal)" title={t('Start history from')} value={historyStartOf(S) ? fmtDate(historyStartOf(S), true, true) : t('All history')} accessory="chevron"
+          onClick={() => datePickerSheet({ value: historyStartOf(S), max: todayISO(), label: t('Start history from'), onPick: v => update(s => { s.historyStart = v }) })} />
+        {historyStartOf(S) && <Row icon="history" iconTint="var(--orange)" title={t('Count all history')} onClick={() => update(s => { s.historyStart = '' })} />}
       </Section>
       <Section title={t('Rest')} footer={t('Each exercise can have its own rest too. Set it in the exercise settings of a routine.')}>
         {/* Rest presets (#1895, lib/rest-preset.js): a focus sets the default rest; the time below stays editable. */}

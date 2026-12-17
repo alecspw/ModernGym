@@ -6437,4 +6437,8 @@ export default {
   "Exercise defaults": "動作預設值",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "沒有自己設定的動作都會使用。每個動作仍可在自己的設定中覆寫。",
   "By equipment": "依器材",
+  "Start history from": "歷史起始日",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "較早的訓練仍會保存並留在備份中，但不再計入紀錄，也不會顯示在歷史中。",
+  "All history": "全部歷史",
+  "Count all history": "計入全部歷史",
 }

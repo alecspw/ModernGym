@@ -6376,4 +6376,8 @@ export default {
   "Exercise defaults": "種目のデフォルト",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "個別の設定がない種目すべてに使われます。各種目の設定で上書きすることもできます。",
   "By equipment": "器具に合わせる",
+  "Start history from": "履歴の開始日",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "それ以前のワークアウトは保存とバックアップに残ります。記録の対象から外れ、履歴にも表示されなくなります。",
+  "All history": "すべての履歴",
+  "Count all history": "すべての履歴を対象にする",
 }

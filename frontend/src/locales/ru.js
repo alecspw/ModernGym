@@ -6446,4 +6446,8 @@ export default {
   "Exercise defaults": "Значения упражнений по умолчанию",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Используются каждым упражнением без собственного выбора. Любое упражнение может переопределить их в своих настройках.",
   "By equipment": "По оборудованию",
+  "Start history from": "Начать историю с",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Старые тренировки остаются сохранёнными и в резервных копиях. Они не учитываются в рекордах и пропадают из Истории.",
+  "All history": "Вся история",
+  "Count all history": "Учитывать всю историю",
 }

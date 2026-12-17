@@ -6523,4 +6523,8 @@ export default {
   "Exercise defaults": "ব্যায়ামের ডিফল্ট",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "যে ব্যায়ামের নিজস্ব কোনো পছন্দ নেই, সব সেটি ব্যবহার করে। প্রতিটি ব্যায়াম নিজের সেটিংসে এটি বদলাতে পারে।",
   "By equipment": "সরঞ্জাম অনুযায়ী",
+  "Start history from": "ইতিহাস শুরু হবে",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "পুরোনো ওয়ার্কআউট সংরক্ষিত থাকে এবং ব্যাকআপেও থাকে। সেগুলো রেকর্ডে গণ্য হয় না এবং ইতিহাস থেকে সরে যায়।",
+  "All history": "সব ইতিহাস",
+  "Count all history": "সব ইতিহাস গণনা করুন",
 }

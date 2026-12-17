@@ -6410,4 +6410,8 @@ export default {
   "Exercise defaults": "پیش‌فرض‌های حرکت‌ها",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "هر حرکتی که انتخاب خودش را ندارد از آن استفاده می‌کند. هر حرکت همچنان می‌تواند آن را در تنظیمات خودش تغییر دهد.",
   "By equipment": "بر اساس تجهیزات",
+  "Start history from": "شروع تاریخچه از",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "تمرین‌های قدیمی‌تر ذخیره می‌مانند و در پشتیبان‌ها هستند. در رکوردها حساب نمی‌شوند و از تاریخچه کنار می‌روند.",
+  "All history": "همه تاریخچه",
+  "Count all history": "احتساب همه تاریخچه",
 }

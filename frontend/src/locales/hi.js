@@ -6444,4 +6444,8 @@ export default {
   "Exercise defaults": "व्यायाम के डिफ़ॉल्ट",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "हर उस व्यायाम पर लागू, जिसकी अपनी कोई पसंद नहीं है। हर व्यायाम अपनी सेटिंग में इसे बदल सकता है।",
   "By equipment": "उपकरण के अनुसार",
+  "Start history from": "इतिहास शुरू करें",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "पुराने वर्कआउट सेव और बैकअप में रहते हैं। वे रिकॉर्ड में नहीं गिने जाते और इतिहास से हट जाते हैं।",
+  "All history": "पूरा इतिहास",
+  "Count all history": "पूरा इतिहास गिनें",
 }

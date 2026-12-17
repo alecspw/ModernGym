@@ -2,6 +2,7 @@
 // counting session of an exercise, pinned and standing notes, and the best weight ever lifted.
 import { gymSplitView } from '../gym-split.js'
 import { historyAs } from '../dumbbells.ts'
+import { historyStartOf, onOrAfterStart } from '../history-start.js'
 import { betterWeight } from '../exercises.ts'
 import { isWarmupRow } from '../workout-model.ts'
 import { bestWeightForEntry } from './metrics.ts'
@@ -190,11 +191,12 @@ const bestMaps = new WeakMap<object, { fp: unknown[]; m: Map<string, number> }>(
 const fingerprint = (ws: any[]) => ws.flatMap(w => [w, w?.entries, w?.entries?.length])
 export function bestWeightFor(S: State, exId: string, as?: string | null): number {
   if (!as && Array.isArray(S.workouts)) {
-    const fp = fingerprint(S.workouts)
+    const start = historyStartOf(S)
+    const fp = [...fingerprint(S.workouts), start]
     let c = bestMaps.get(S.workouts)
     if (!c || c.fp.length !== fp.length || c.fp.some((x, k) => x !== fp[k])) {
       const m = new Map<string, number>()
-      for (const w of S.workouts) for (const e of w?.entries || []) {
+      for (const w of S.workouts) for (const e of onOrAfterStart(start, w?.d) ? w?.entries || [] : []) {
         if (!e || typeof e.id !== 'string') continue
         const eb = bestWeightForEntry(e)
         const cur = m.get(e.id) || 0
@@ -208,7 +210,9 @@ export function bestWeightFor(S: State, exId: string, as?: string | null): numbe
   // `as`: the meaning of a dumbbell weight to compare in (lib/dumbbells.js) — the session's own
   // when a set is judged as a record — so a past "40 total" is the 20 each it was. Without one,
   // every weight counts as logged, as it always did.
-  const H = as ? historyAs(S, exId, as) : S
+  const H0 = as ? historyAs(S, exId, as) : S
+  const start = historyStartOf(S)
+  const H = start ? { ...H0, workouts: (H0.workouts || []).filter(w => onOrAfterStart(start, w?.d)) } : H0
   // 0 means "nothing logged with a load yet" and must not win a min() for an assisted machine.
   let best = 0
   // A legacy or hand-edited workout may lack its entries list, or hold an empty slot.

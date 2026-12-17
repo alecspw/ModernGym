@@ -6,6 +6,7 @@ import { exOr, normalizeStr } from '../lib/exercises.ts'
 import { exerciseAliases } from '../lib/exercise-aliases.js'
 import { fmtDate, todayISO } from '../lib/format.ts'
 import { useUI } from '../store/useUI.js'
+import { historyStartOf, onOrAfterStart } from '../lib/history-start.js'
 import DateField from '../components/DateField.jsx'
 import { WorkoutRow, DayNoteRow, workoutDetailSheet, logPastWorkoutSheet } from '../sheets.jsx'
 import { Button, openSelectSheet } from '../components/ui.jsx'
@@ -23,9 +24,12 @@ import { ActivityRow } from '../components/ActivitySheet.jsx'
 // too stays in the day sheet; the workout speaks for that day. A recovery session is always its own row,
 // and so is an activity (a run, a match: lib/activities.js).
 export function historyRows(S) {
-  const trained = new Set((S.workouts || []).map(w => w?.d))
+  const start = historyStartOf(S)
+  const ok = x => onOrAfterStart(start, x.d)
+  const ws = (S.workouts || []).filter(w => onOrAfterStart(start, w?.d))
+  const trained = new Set(ws.map(w => w?.d))
   const notes = Object.keys(S.dayNotes || {}).filter(d => !trained.has(d)).map(d => ({ d, note: dayNoteOf(S, d) })).filter(x => x.note)
-  const rows = [...(S.workouts || []).map(w => ({ d: w.d, w })), ...notes, ...recoverySessionsOf(S).map(r => ({ d: r.d, rec: r })), ...activitiesOf(S).map(a => ({ d: a.d, act: a }))]
+  const rows = [...ws.map(w => ({ d: w.d, w })), ...notes, ...recoverySessionsOf(S).map(r => ({ d: r.d, rec: r })), ...activitiesOf(S).map(a => ({ d: a.d, act: a }))].filter(ok)
   // Stable, so workouts keep the order they are stored in (by day, then start) within a day.
   return rows.map((r, i) => [r, i]).sort((a, b) => (a[0].d < b[0].d ? 1 : a[0].d > b[0].d ? -1 : b[1] - a[1])).map(([r]) => r)
 }
@@ -89,7 +93,7 @@ export default function History() {
   const { exId, from, to } = filter
   const active = !!(exId || from || to)
   const rows = useMemo(() => filterHistoryRows(all, filter), [all, filter])
-  const workoutsShown = active ? rows.filter(r => r.w).length : S.workouts.length
+  const workoutsShown = rows.filter(r => r.w).length
   const options = useMemo(() => historyExerciseOptions(all), [all, langVersion, S.exAliases, S.exShownName])
   const exerciseLabel = exId ? options.find(o => o.value === exId)?.label ?? exerciseNameFor(exOr(exId)) : t('Any exercise')
   const year = todayISO().slice(0, 4)

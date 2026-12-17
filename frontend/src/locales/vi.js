@@ -6410,4 +6410,8 @@ export default {
   "Exercise defaults": "Mặc định cho bài tập",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Áp dụng cho mọi bài tập chưa có lựa chọn riêng. Mỗi bài tập vẫn có thể ghi đè trong phần cài đặt của nó.",
   "By equipment": "Theo dụng cụ",
+  "Start history from": "Bắt đầu lịch sử từ",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Buổi tập cũ hơn vẫn được lưu và có trong bản sao lưu. Chúng không còn tính vào kỷ lục và biến khỏi Lịch sử.",
+  "All history": "Toàn bộ lịch sử",
+  "Count all history": "Tính toàn bộ lịch sử",
 };

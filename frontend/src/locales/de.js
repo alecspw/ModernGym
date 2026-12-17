@@ -6464,4 +6464,8 @@ export default {
   "Exercise defaults": "Übungs-Standards",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Gilt für jede Übung ohne eigene Wahl. Jede Übung kann es in ihren Einstellungen weiterhin überschreiben.",
   "By equipment": "Nach Gerät",
+  "Start history from": "Verlauf beginnen ab",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Ältere Workouts bleiben gespeichert und in Backups. Sie zählen nicht mehr für Rekorde und verschwinden aus dem Verlauf.",
+  "All history": "Gesamter Verlauf",
+  "Count all history": "Gesamten Verlauf zählen",
 }

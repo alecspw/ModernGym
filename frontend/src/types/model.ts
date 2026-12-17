@@ -214,5 +214,7 @@ export interface State {
   /** Profile defaults for exercises with no choice of their own: what a bell's weight means, and plate loading (lib/dumbbells.ts dbLoadFor, lib/plates.ts loadKindFor). */
   defDbLoad?: string
   defLoadKind?: string
+  /** Workouts before this ISO day stay stored but leave History and records (lib/history-start.js). */
+  historyStart?: string
   [key: string]: unknown
 }

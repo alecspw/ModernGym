@@ -6410,4 +6410,8 @@ export default {
   "Exercise defaults": "Výchozí hodnoty cviků",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Používá je každý cvik, který nemá vlastní volbu. Každý cvik je může v nastavení přepsat.",
   "By equipment": "Podle vybavení",
+  "Start history from": "Začít historii od",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Starší tréninky zůstanou uložené i v zálohách. Přestanou se počítat do rekordů a zmizí z Historie.",
+  "All history": "Celá historie",
+  "Count all history": "Počítat celou historii",
 }

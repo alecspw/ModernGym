@@ -6473,4 +6473,8 @@ export default {
   "Exercise defaults": "Valors per defecte dels exercicis",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Els fa servir cada exercici que no té cap elecció pròpia. Cada exercici pot sobreescriure'ls als seus ajustos.",
   "By equipment": "Segons l'equip",
+  "Start history from": "Inicia l'historial des de",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Els entrenaments anteriors es conserven i són a les còpies de seguretat. Deixen de comptar per als rècords i surten de l'Historial.",
+  "All history": "Tot l'historial",
+  "Count all history": "Compta tot l'historial",
 }

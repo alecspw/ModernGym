@@ -6444,4 +6444,8 @@ export default {
   "Exercise defaults": "운동 기본값",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "자체 설정이 없는 모든 운동에 적용됩니다. 각 운동은 자신의 설정에서 이를 덮어쓸 수 있습니다.",
   "By equipment": "장비에 따라",
+  "Start history from": "기록 시작일",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "이전 운동은 저장과 백업에 그대로 남습니다. 기록 집계에서 제외되고 기록 목록에서 사라집니다.",
+  "All history": "전체 기록",
+  "Count all history": "전체 기록 포함",
 }

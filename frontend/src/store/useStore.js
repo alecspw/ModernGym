@@ -266,6 +266,8 @@ export const DEF = {
   // dumbbell's weight means ('as' | 'each' | 'total') and plate loading ('auto' = by equipment).
   defDbLoad: 'as',
   defLoadKind: 'auto',
+  // Settings → Workout → Start history from (lib/history-start.js, #1385): an ISO day, or '' for all.
+  historyStart: '',
   // Where "last time" is read from (Settings → During a workout, lib/history.js lastAcrossRoutines,
   // #770): 'routine' is the routine's own last session of the exercise, as it has been since #216;
   // 'any' is its newest session in any workout. Absent reads as 'routine'.

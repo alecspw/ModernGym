@@ -6441,4 +6441,8 @@ export default {
   "Exercise defaults": "Типові значення вправ",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Використовуються кожною вправою без власного вибору. Будь-яка вправа може змінити їх у своїх налаштуваннях.",
   "By equipment": "За обладнанням",
+  "Start history from": "Почати історію з",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Старіші тренування лишаються збереженими й у резервних копіях. Вони не враховуються в рекордах і зникають з Історії.",
+  "All history": "Уся історія",
+  "Count all history": "Враховувати всю історію",
 }

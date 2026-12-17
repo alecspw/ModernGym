@@ -6499,4 +6499,8 @@ export default {
   "Exercise defaults": "إعدادات التمارين الافتراضية",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "تستخدمها كل التمارين التي ليس لها اختيار خاص. يمكن لكل تمرين تجاوزها من إعداداته.",
   "By equipment": "حسب المعدات",
+  "Start history from": "ابدأ السجل من",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "تبقى التمارين الأقدم محفوظة وفي النسخ الاحتياطية. لا تُحتسب في الأرقام القياسية وتختفي من السجل.",
+  "All history": "كل السجل",
+  "Count all history": "احتساب كل السجل",
 }

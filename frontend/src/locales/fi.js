@@ -6351,4 +6351,8 @@ export default {
   "Exercise defaults": "Liikkeiden oletukset",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Käytössä jokaisella liikkeellä, jolla ei ole omaa valintaa. Jokainen liike voi silti ohittaa sen omissa asetuksissaan.",
   "By equipment": "Välineen mukaan",
+  "Start history from": "Aloita historia päivästä",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Vanhemmat treenit pysyvät tallessa ja varmuuskopioissa. Ne eivät enää lasketa ennätyksiin ja katoavat Historiasta.",
+  "All history": "Koko historia",
+  "Count all history": "Laske koko historia",
 }

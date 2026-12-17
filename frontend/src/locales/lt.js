@@ -6440,4 +6440,8 @@ export default {
   "Exercise defaults": "Pratimų numatytosios reikšmės",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Naudojamos kiekvieno pratimo, kuris neturi savo pasirinkimo. Kiekvienas pratimas gali jas pakeisti savo nustatymuose.",
   "By equipment": "Pagal įrangą",
+  "Start history from": "Pradėti istoriją nuo",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Senesnės treniruotės lieka išsaugotos ir atsarginėse kopijose. Jos nebeskaičiuojamos į rekordus ir dingsta iš Istorijos.",
+  "All history": "Visa istorija",
+  "Count all history": "Skaičiuoti visą istoriją",
 }

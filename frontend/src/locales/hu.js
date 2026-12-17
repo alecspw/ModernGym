@@ -6447,4 +6447,8 @@ export default {
   "Exercise defaults": "Gyakorlatok alapértékei",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Minden olyan gyakorlat ezt használja, amelynek nincs saját választása. Minden gyakorlat felülbírálhatja a saját beállításaiban.",
   "By equipment": "Eszköz szerint",
+  "Start history from": "Előzmények kezdete",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "A régebbi edzések mentve maradnak és benne vannak a biztonsági mentésekben. Nem számítanak bele a rekordokba, és eltűnnek az Előzményekből.",
+  "All history": "Teljes előzmény",
+  "Count all history": "Teljes előzmény számítása",
 }

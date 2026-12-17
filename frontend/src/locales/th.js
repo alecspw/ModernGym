@@ -6455,4 +6455,8 @@ export default {
   "Exercise defaults": "ค่าเริ่มต้นของท่าออกกำลังกาย",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "ใช้กับทุกท่าที่ไม่มีตัวเลือกของตัวเอง แต่ละท่ายังเปลี่ยนค่านี้ได้ในการตั้งค่าของท่านั้น",
   "By equipment": "ตามอุปกรณ์",
+  "Start history from": "เริ่มประวัติจาก",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "เวิร์กเอาต์ที่เก่ากว่ายังบันทึกไว้และอยู่ในข้อมูลสำรอง จะไม่นับเป็นสถิติและหายไปจากประวัติ",
+  "All history": "ประวัติทั้งหมด",
+  "Count all history": "นับประวัติทั้งหมด",
 }

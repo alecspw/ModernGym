@@ -6409,4 +6409,8 @@ export default {
   "Exercise defaults": "Default latihan",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Dipakai semua latihan yang tidak punya pilihan sendiri. Setiap latihan tetap bisa menimpanya di pengaturannya.",
   "By equipment": "Sesuai alat",
+  "Start history from": "Mulai riwayat dari",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Latihan yang lebih lama tetap tersimpan dan ada di cadangan. Tidak dihitung untuk rekor dan hilang dari Riwayat.",
+  "All history": "Semua riwayat",
+  "Count all history": "Hitung semua riwayat",
 };

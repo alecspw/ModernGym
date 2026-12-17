@@ -6384,4 +6384,8 @@ export default {
   "Exercise defaults": "Standarder for øvelser",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Bruges af alle øvelser uden et eget valg. Hver øvelse kan stadig tilsidesætte det i sine indstillinger.",
   "By equipment": "Efter udstyr",
+  "Start history from": "Start historik fra",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Ældre træninger forbliver gemt og med i sikkerhedskopier. De tæller ikke længere med i rekorder og forsvinder fra Historik.",
+  "All history": "Al historik",
+  "Count all history": "Tæl al historik med",
 }

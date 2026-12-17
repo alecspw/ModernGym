@@ -6351,4 +6351,8 @@ export default {
   "Exercise defaults": "ברירות מחדל לתרגילים",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "משמש כל תרגיל שאין לו בחירה משלו. כל תרגיל יכול עדיין לעקוף זאת בהגדרות שלו.",
   "By equipment": "לפי ציוד",
+  "Start history from": "התחל היסטוריה מ",
+  "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "אימונים ישנים יותר נשארים שמורים ובגיבויים. הם לא נספרים בשיאים ויוצאים מההיסטוריה.",
+  "All history": "כל ההיסטוריה",
+  "Count all history": "ספור את כל ההיסטוריה",
 }
