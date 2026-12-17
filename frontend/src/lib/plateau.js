@@ -32,7 +32,7 @@ function scoreOf(S, exId, entry) {
   return reps.length ? { y: Math.max(...reps), r: Math.max(...reps) } : null
 }
 
-/** [{ exId, weeks, best, suggestion: { kind: 'range'|'deload'|'variation', ... } }] */
+/** [{ exId, weeks, best, score (signed, higher is better), suggestion: { kind: 'range'|'deload'|'variation', ... } }] */
 export function plateaus(S, opts = {}) {
   // S is replaced, never edited in place, so the answer holds for it (Stats asks twice per render).
   const cacheable = !opts.now && S && typeof S === 'object'
@@ -79,7 +79,29 @@ function plateausOf(S, { today, now }) {
       const alts = ex ? sameMuscleFirst(allExercises(S), ex).filter(e => exAvailable(S, e)).slice(0, 2).map(e => e.id) : []
       suggestion = { kind: 'variation', alts }
     }
-    out.push({ exId, weeks, best: Math.abs(bb), suggestion })
+    out.push({ exId, weeks, best: Math.abs(bb), score: bb, suggestion })
   }
   return out.sort((a, b) => b.weeks - a.weeks)
 }
+
+// Snooze per lift: S.plateauSnooze = { [exId]: score when hidden }. A snoozed lift stays hidden
+// while it is stuck at or below that score, and shows again only once it has improved and then
+// stalled anew. Syncs with the profile like any other top-level field.
+const improvedPast = (p, at) => p.score > at + Math.abs(at) * TOL
+
+/** The plateaus to show: plateaus(S) minus the lifts the user snoozed and that have not improved since. */
+export function activePlateaus(S, opts = {}) {
+  const all = plateaus(S, opts)
+  const snz = S?.plateauSnooze
+  if (!snz || typeof snz !== 'object') return all
+  return all.filter(p => !(Number.isFinite(snz[p.exId]) && !improvedPast(p, snz[p.exId])))
+}
+
+/** The active plateau for one lift, or null. */
+export const plateauFor = (S, exId, opts) => activePlateaus(S, opts).find(p => p.exId === exId) || null
+
+/** Hide this plateau until the lift improves (mutates the draft state s). */
+export function snoozePlateau(s, p) {
+  s.plateauSnooze = { ...(s.plateauSnooze || {}), [p.exId]: p.score }
+}
+

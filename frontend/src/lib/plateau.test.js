@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { plateaus } from './plateau.js'
+import { plateaus, activePlateaus, plateauFor, snoozePlateau } from './plateau.js'
 import { overAndTired } from './fatigue-warning.js'
 
 const today = '2026-12-16'
@@ -28,5 +28,32 @@ describe('plateaus', () => {
     const a = S([wk(2, 100, 5)])
     const memo = {}
     for (const ids of [['bench'], ['squat'], ['bench', 'squat']]) expect(overAndTired(a, ids, { today, memo })).toEqual(overAndTired(a, ids, { today }))
+  })
+  it('ignores warm-up rows when judging progress', () => {
+    const wu = (n, w) => ({ id: 'u' + n, d: day(n), entries: [{ id: 'bench', sets: [{ w: 140, r: 5, done: true, warmup: true }, { w, r: 5, done: true }] }] })
+    const r = plateaus(S([wu(40, 100), wu(30, 100), wu(15, 100), wu(8, 100), wu(2, 100)]), { today })
+    expect(r).toHaveLength(1)
+    expect(r[0].best).toBeLessThan(140)
+  })
+})
+
+describe('plateau snooze', () => {
+  const flat = () => S([wk(40, 100, 5), wk(30, 100, 5), wk(15, 100, 5), wk(8, 100, 5), wk(2, 100, 5)])
+  it('hides a snoozed lift while it stays stuck', () => {
+    const s = flat()
+    const p = plateauFor(s, 'bench', { today })
+    expect(p).toBeTruthy()
+    snoozePlateau(s, p)
+    expect(s.plateauSnooze.bench).toBe(p.score)
+    expect(activePlateaus(s, { today })).toEqual([])
+    expect(plateauFor(s, 'bench', { today })).toBeNull()
+  })
+  it('shows it again once it improved and stalled at a higher level', () => {
+    const s = { ...flat(), plateauSnooze: { bench: 90 } }
+    expect(activePlateaus(s, { today })).toHaveLength(1)
+  })
+  it('keeps other lifts and tolerates a missing or broken snooze map', () => {
+    expect(activePlateaus({ ...flat(), plateauSnooze: { squat: 200 } }, { today })).toHaveLength(1)
+    expect(activePlateaus({ ...flat(), plateauSnooze: 'x' }, { today })).toHaveLength(1)
   })
 })

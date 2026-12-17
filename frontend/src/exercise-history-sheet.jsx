@@ -19,10 +19,11 @@ import { speedUnitOf } from './lib/speed.js'
 import { savedEntryRecords, repRecordTable, liveRecordsOn } from './lib/set-records.js'
 import { RecordBadge } from './components/SetRecord.jsx'
 import { ForecastBlock, RepRecords } from './sheets.jsx'
+import { PlateauForExercise } from './components/PlateauCard.jsx'
 
 const S = () => useStore.getState().S
 
-export default function ExerciseHistory({ exId }) {
+export default function ExerciseHistory({ exId, close }) {
   // The exercise's sets, chart, best and 1RM in its own weight unit (#657); the volume line of a
   // session is this exercise's own, so it follows the same unit.
   const full = exView(useStore(s => s.S), exId)
@@ -97,6 +98,7 @@ export default function ExerciseHistory({ exId }) {
       {t('Best:')} <b className="accent">{onRel ? fmtNum(relBest) + ' % BW' : fmtNum(onE1 ? e1Best : h.best) + ' ' + (onE1 ? st.unit : unit)}</b>
     </div>
     {h.metric === 'weight' && <Suspense fallback={null}><ForecastBlock S={st} exId={exId} /></Suspense>}
+    <PlateauForExercise exId={exId} close={close} />
     {onRel && <div className="small dim">{relTop ? t('Heaviest set as a share of body weight, per workout') : t('Estimated 1RM as a share of body weight, per workout')}</div>}
     {repTable.length > 0 && <RepRecords rows={repTable} unit={st.unit} assisted={isAssisted(exId)} />}
     <FormVideosSection exId={exId} />

@@ -164,6 +164,14 @@ export default function CoachChat() {
     if (r) askImproveRef.current?.(r); else askReviewRef.current?.()
   }, [improve, ready, busy, !!job]) // eslint-disable-line react-hooks/exhaustive-deps
   const askReviewRef = useRef(null), askImproveRef = useRef(null)
+  // A question prefilled from elsewhere (state.draft, e.g. a plateau's "Ask the Coach"): put in the
+  // box for the user to read and send, never sent on their behalf.
+  const draft = loc?.state?.draft
+  useEffect(() => {
+    if (typeof draft !== 'string' || !draft) return
+    nav(loc.pathname, { replace: true, state: null })
+    setText(draft)
+  }, [draft]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!ready) return null
   const coach = S.coach || emptyCoach()
   // Decided here but the server has not caught up yet: the card must not come back for a second tap.

@@ -6529,4 +6529,12 @@ export default {
   "{0} day": "{0} dia",
   "Plan created with {0} routine.": "Plano criado com {0} rotina.",
   "Plan created with {0} routines.": "Plano criado com {0} rotinas.",
+  "Take about 10% off for a week, then build back up": "Tira cerca de 10% durante uma semana e depois volta a subir",
+  "Change the rep range": "Muda o intervalo de repetições",
+  "Swap to a variation for a few weeks": "Troca para uma variante durante algumas semanas",
+  "Or: {0}": "Ou: {0}",
+  "Hide {0} until it improves": "Ocultar {0} até melhorar",
+  "Hide until it improves": "Ocultar até melhorar",
+  "Plateau": "Estagnação",
+  "My {0} has not improved for {1} weeks. What should I change?": "O meu {0} não melhora há {1} semanas. O que devo mudar?",
 }

@@ -6540,4 +6540,12 @@ export default {
   "{0} day": "{0} day",
   "Plan created with {0} routine.": "Plan created with {0} routine.",
   "Plan created with {0} routines.": "Plan created with {0} routines.",
+  "Take about 10% off for a week, then build back up": "Take about 10% off for a week, then build back up",
+  "Change the rep range": "Change the rep range",
+  "Swap to a variation for a few weeks": "Swap to a variation for a few weeks",
+  "Or: {0}": "Or: {0}",
+  "Hide {0} until it improves": "Hide {0} until it improves",
+  "Hide until it improves": "Hide until it improves",
+  "Plateau": "Plateau",
+  "My {0} has not improved for {1} weeks. What should I change?": "My {0} has not improved for {1} weeks. What should I change?",
 }
