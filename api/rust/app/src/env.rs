@@ -11,6 +11,8 @@ pub struct Config {
     pub node: String,
     /// DATA_DIR, default `/data` like server.js: the directory Rust reads (and never writes).
     pub data: PathBuf,
+    /// ORIGIN (default http://localhost:8080), read once.
+    pub origin: String,
     /// ORIGIN is https: the session cookie is `__Host-gymsid` then (server.js SECURE).
     pub secure: bool,
     /// `--core` or MG_CORE=1: the server of its own, no Node child (HANDOFF-rust-plan.md 12.1).
@@ -85,7 +87,7 @@ impl Config {
         // capped at a second: a typo must not turn every state write into a stall
         let test_commit_delay = Duration::from_millis(non_empty("MG_TEST_COMMIT_DELAY_MS").and_then(|v| v.parse::<u64>().ok()).unwrap_or(0).min(1000));
         let body_timeout = crate::body::body_timeout();
-        Ok(Config { port, dir, node, data, secure, core, test_commit_delay, body_timeout })
+        Ok(Config { port, dir, node, data, origin, secure, core, test_commit_delay, body_timeout })
     }
 }
 
@@ -93,7 +95,7 @@ impl Config {
 impl Config {
     /// A core config over one directory, for the unit tests.
     pub fn for_data(data: &std::path::Path) -> Config {
-        Config { port: 0, dir: PathBuf::new(), node: "node".into(), data: data.to_path_buf(), secure: false, core: true, test_commit_delay: Duration::ZERO, body_timeout: Duration::from_secs(300) }
+        Config { port: 0, dir: PathBuf::new(), node: "node".into(), data: data.to_path_buf(), origin: "http://localhost:8080".into(), secure: false, core: true, test_commit_delay: Duration::ZERO, body_timeout: Duration::from_secs(300) }
     }
 }
 

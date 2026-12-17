@@ -704,6 +704,7 @@ it to the cluster DNS service address (`kubectl -n kube-system get svc kube-dns`
 were issued; lowering it never cuts an existing session short. A browser renews its session by
 signing in; a paired phone renews its token by itself whenever it starts past half of that
 time, so only a phone left unopened for longer than `SESSION_DAYS` has to be paired again.
+Values that JavaScript reads as infinite or too large (`Infinity`, `1e400`) fall back to 90 days in the Rust core image; the Node image takes them literally. Use a plain number of days.
 
 The web container sends a Content-Security-Policy that lets scripts run only from your instance
 (plus the app's one inline script, by its hash), so a script that found its way into a page does

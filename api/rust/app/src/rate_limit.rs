@@ -546,17 +546,22 @@ mod tests {
         assert_eq!(addr(&[("x-forwarded-for", "999.1.1.1")], "10.0.0.1", true), "999.1.1.1", "the same loose shape test as Node");
     }
 
-    /// The corpus and the answers come from the real Node functions (rust/tools/gen-limit-address.mjs).
+    /// The corpus and the answers come from the real server.js `limitAddress` (rust/tools/gen-limit-address.mjs):
+    /// cf-connecting-ip, x-forwarded-for and x-real-ip alone and together, repeated header lines included.
     #[test]
     fn limit_address_matches_node_on_the_fixture() {
         let fx = jsjson::parse(include_str!("../../tools/limit-address.json").as_bytes(), 64).expect("fixture");
         let rows = fx.as_array().expect("rows");
-        assert!(rows.len() > 300, "{}", rows.len());
+        assert!(rows.len() > 5000, "{}", rows.len());
         for r in rows {
-            let (raw, want) = (r["raw"].as_str().unwrap(), r["want"].as_str().unwrap());
             let mut h = HeaderMap::new();
-            h.insert("cf-connecting-ip", axum::http::HeaderValue::from_bytes(raw.chars().map(|c| c as u8).collect::<Vec<u8>>().as_slice()).unwrap());
-            assert_eq!(limit_address(&h, "10.0.0.1:1".parse().unwrap(), true), want, "{raw:?}");
+            for (name, lines) in r["headers"].as_object().unwrap() {
+                for l in lines.as_array().unwrap() {
+                    let bytes: Vec<u8> = l.as_str().unwrap().chars().map(|c| c as u8).collect();
+                    h.append(axum::http::HeaderName::from_bytes(name.as_bytes()).unwrap(), axum::http::HeaderValue::from_bytes(&bytes).unwrap());
+                }
+            }
+            assert_eq!(limit_address(&h, "10.0.0.1:1".parse().unwrap(), true), r["want"].as_str().unwrap(), "{:?}", r["headers"]);
         }
     }
 }

@@ -34,7 +34,7 @@ fn names(secure: bool) -> &'static [&'static str] {
 
 /// cookieToken: for the first name that appears, its value, or None when two copies differ.
 /// `Err` = a header Rust will not interpret (not visible ASCII).
-pub(crate) fn cookie_token(headers: &HeaderMap, secure: bool) -> Result<Option<String>, ()> {
+fn cookie_token(headers: &HeaderMap, secure: bool) -> Result<Option<String>, ()> {
     let mut all = Vec::new(); // Node joins repeated Cookie headers with "; "
     for v in headers.get_all(COOKIE) {
         all.push(v.to_str().map_err(|_| ())?);

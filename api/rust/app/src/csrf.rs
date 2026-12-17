@@ -7,7 +7,7 @@ use serde_json::{Map, Value};
 
 use crate::core::Shared;
 use crate::rate_limit::header;
-use crate::session::{self, Claim};
+use crate::session::{self, Claim, js_trim};
 
 // pair/redeem is the one exemption, and it has to be: the paired app calls it from its own
 // WebView origin, which is never ORIGIN. It is not a hole. The pairing code in the body is the
@@ -43,12 +43,6 @@ const SIGN_IN_ROUTES: [&str; 5] = [
     "POST /api/device-link/options", "POST /api/device-link/verify",
 ];
 
-/// `process.env.ORIGIN || 'http://localhost:8080'`, read once.
-pub fn origin() -> &'static str {
-    static O: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    O.get_or_init(|| std::env::var("ORIGIN").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| "http://localhost:8080".into()))
-}
-
 /// `a.replace(/\/+$/, '') === b.replace(/\/+$/, '')`
 fn origins_match(a: &str, b: &str) -> bool {
     a.trim_end_matches('/') == b.trim_end_matches('/')
@@ -58,10 +52,25 @@ fn bearer(h: &HeaderMap) -> bool {
     h.get(axum::http::header::AUTHORIZATION).is_some_and(|v| v.as_bytes().starts_with(b"Bearer "))
 }
 
-/// A cookie token that is there (truthy in JS: present and not empty). A header Rust will not read
-/// counts as there, which is the refusing side.
+/// server.js `cookieToken` on the Cookie header as Node hands it over: repeated headers joined with
+/// "; ", bytes read as latin1. For the first of the cookie names that appears, its value, or `None`
+/// when two copies differ. Not `session::cookie_token`, which refuses any non-ASCII header: a stray
+/// non-ASCII cookie of another name must not decide this.
+fn cookie_token(h: &HeaderMap, secure: bool) -> Option<String> {
+    let all = h.get_all(axum::http::header::COOKIE).iter().map(|v| v.as_bytes().iter().map(|&b| b as char).collect::<String>()).collect::<Vec<_>>().join("; ");
+    for name in if secure { &["__Host-gymsid", "gymsid"][..] } else { &["gymsid"][..] } {
+        let vals: Vec<&str> = all.split(';').filter_map(|c| c.find('=').filter(|&i| js_trim(&c[..i]) == *name).map(|i| js_trim(&c[i + 1..]))).collect();
+        if vals.is_empty() {
+            continue;
+        }
+        return if vals.iter().any(|v| *v != vals[0]) { None } else { Some(vals[0].to_owned()) };
+    }
+    None
+}
+
+/// A session cookie that is there (truthy in JS: present, agreed on and not empty).
 fn has_cookie(h: &HeaderMap, secure: bool) -> bool {
-    session::cookie_token(h, secure).map_or(true, |c| c.is_some_and(|c| !c.is_empty()))
+    cookie_token(h, secure).is_some_and(|c| !c.is_empty())
 }
 
 /// Whether a Bearer is the credential that would act on this request: it verifies, and no session
@@ -72,12 +81,15 @@ fn bearer_authenticates(sh: &Shared, h: &HeaderMap) -> bool {
     if !bearer(h) || has_cookie(h, sh.cfg.secure) {
         return false;
     }
-    match session::claim(h, &sh.files.secret, sh.cfg.secure, crate::rate_limit::now_ms()) {
+    // no cookie token acts here, so the bearer is read alone (session::claim would refuse a stray
+    // non-ASCII cookie of another name)
+    let mut alone = h.clone();
+    alone.remove(axum::http::header::COOKIE);
+    match session::claim(&alone, &sh.files.secret, sh.cfg.secure, crate::rate_limit::now_ms()) {
         Claim::Token { uid, ver } => sh.with_core(|c| crate::core_session::session_user(&c.db, &uid, ver).is_some()),
         _ => false,
     }
 }
-
 fn csrf_ok(sh: &Shared, req: &Request, key: &str) -> bool {
     let m = req.method().as_str();
     if m == "GET" || m == "HEAD" || m == "OPTIONS" {
@@ -113,7 +125,7 @@ fn csrf_ok(sh: &Shared, req: &Request, key: &str) -> bool {
     if origin_h.is_empty() {
         return true;
     }
-    origins_match(&origin_h, origin())
+    origins_match(&origin_h, &sh.cfg.origin)
 }
 
 /// server.js `csrfOk` and, when it says no, the refusal: `Some(answer)` refuses the request.
@@ -130,11 +142,11 @@ pub fn check(sh: &Shared, req: &Request, key: &str) -> Option<Response> {
     }
     // Logged, not audited: reachable without a session. The answer carries ORIGIN too: it is no
     // secret, and a hostile page cannot read a response CORS never allowed it.
-    eprintln!("{}", origin_hint(key, h.get("origin").map(|_| header(h, "origin")), origin(), &header(h, "sec-fetch-site")));
+    eprintln!("{}", origin_hint(key, h.get("origin").map(|_| header(h, "origin")), &sh.cfg.origin, &header(h, "sec-fetch-site")));
     let mut o = Map::new();
     o.insert("error".into(), "cross-origin request refused".into());
     o.insert("code".into(), "origin-mismatch".into());
-    o.insert("expected".into(), origin().into());
+    o.insert("expected".into(), sh.cfg.origin.as_str().into());
     Some(crate::body::json(403, &Value::Object(o)))
 }
 
@@ -206,7 +218,8 @@ mod parity {
     fn req(method: &str, headers: &[(String, String)]) -> Request {
         let mut b = Request::builder().method(method).uri("/api/x");
         for (k, v) in headers {
-            b = b.header(k.as_str(), v.as_str());
+            // bytes as Node reads them: latin1
+            b = b.header(k.as_str(), axum::http::HeaderValue::from_bytes(&v.chars().map(|c| c as u8).collect::<Vec<u8>>()).unwrap());
         }
         b.body(Body::empty()).unwrap()
     }
@@ -227,7 +240,6 @@ mod parity {
     /// `csrfOk` of server.js, run as it is on a grid of methods, routes and headers: the same answers.
     #[test]
     fn csrf_ok_matches_node_on_the_grid() {
-        assert_eq!(origin(), "http://localhost:8080", "the fixture is made for the default ORIGIN");
         let sh = shared();
         let tok = token(&sh);
         let rows = jsjson::parse(include_str!("../../tools/csrf.json").as_bytes(), 64).unwrap();

@@ -35,11 +35,29 @@ for (let i = 0; i < 1500; i++) {
   if (rnd(6) === 0) s = '[' + s + ']';
   rows.add(s);
 }
+// A row is the headers a request carried, each name with its values as separate header lines; Node
+// hands a repeated header over joined with ", ".
 const out = [];
-for (const raw of rows) {
-  // what a header can carry: no control characters, latin1 at most
-  if (/[^\x20-\x7e -ÿ]/.test(raw)) continue;
-  out.push({ raw, want: limitAddress({ headers: { 'cf-connecting-ip': raw } }) });
+const add = headers => {
+  const joined = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, v.join(', ')]));
+  out.push({ headers, want: limitAddress({ headers: joined }) });
+};
+const ok = raw => !/[^\x20-\x7e\u00a0-\u00ff]/.test(raw); // what a header can carry: latin1, no controls
+const list = [...rows].filter(ok);
+for (const raw of list) add({ 'cf-connecting-ip': [raw] });
+const some = list.filter((_, i) => i % 8 === 0);
+for (const [i, raw] of some.entries()) {
+  const other = some[(i * 7 + 3) % some.length];
+  add({ 'x-forwarded-for': [raw] });
+  add({ 'x-forwarded-for': [raw + ', ' + other] });
+  add({ 'x-forwarded-for': [raw, other] });                           // repeated header lines
+  add({ 'x-forwarded-for': [other, raw], 'x-real-ip': [other] });
+  add({ 'x-real-ip': [raw] });
+  add({ 'x-real-ip': [raw, other] });
+  add({ 'x-forwarded-for': [' , ' + raw + ' ,'], 'cf-connecting-ip': [''] });
+  add({ 'cf-connecting-ip': [raw, other], 'x-forwarded-for': [other] });
+  add({ 'x-forwarded-for': [''], 'x-real-ip': ['  ' + raw + '  '] });
 }
+add({});
 fs.writeFileSync(new URL('./limit-address.json', import.meta.url), JSON.stringify(out) + '\n');
 console.log(out.length, 'rows', new Set(out.map(r => r.want)).size, 'distinct answers');
