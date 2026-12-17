@@ -456,8 +456,8 @@ export const useUI = create((set, get) => ({
     pageHiddenAt = document.hidden ? Date.now() : null
     const endsAt = Date.now() + sec * 1000
     // `autoNext`: the hold that counts in once this rest is over (lib/auto-holds.js), for the bar.
-    const next = get().countIn ? null : autoPeek({ kind, forIdx, forSet })
     get().stopCountIn()
+    const next = autoPeek({ kind, forIdx, forSet })
     set({ timer: { left: sec, total: sec, endsAt, forIdx, ...(forSet != null ? { forSet } : {}), ...(kind === 'switch' ? { kind } : {}), ...(kind !== 'switch' && REST_KINDS.includes(rest) ? { rk: rest } : {}), ...(next ? { autoNext: next.label } : {}) } })
     bookRestEnd(endsAt, sec, kind)
     runRest(set, get)

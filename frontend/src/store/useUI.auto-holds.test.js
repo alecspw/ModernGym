@@ -423,4 +423,19 @@ describe('timed holds that run themselves', () => {
     vi.advanceTimersByTime(REST * 1000)
     expect(useUI.getState().countIn).toBeNull()
   })
+
+  // The guard that 4d6727458 added (`countIn ? null : autoPeek`) is gone: a set ticked by hand during
+  // the count-in stops it, and the rest it starts still names the hold that counts in after it (#2104).
+  it('names the hold on the rest started by a tick during the count-in, and the chain still runs', () => {
+    start([hold(30, { done: true }), hold(30), hold(30)])
+    useUI.getState().startRest(REST, 0)
+    vi.advanceTimersByTime((REST + 1) * 1000)
+    expect(useUI.getState().countIn).toMatchObject({ owner: { i: 1 } })
+    useStore.getState().update(s => { s.active.entries[0].sets[2].done = true }, true)
+    useUI.getState().startRest(REST, 0, { forSet: 2 })
+    expect(useUI.getState().countIn).toBeNull()
+    expect(useUI.getState().timer.autoNext).toBe('Plank')
+    vi.advanceTimersByTime(REST * 1000)
+    expect(useUI.getState().countIn).toMatchObject({ owner: { i: 1 } })
+  })
 })
