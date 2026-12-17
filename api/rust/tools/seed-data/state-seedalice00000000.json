@@ -1,0 +1,45 @@
+{
+  "_rev": 3,
+  "_wid": "0123456789abcdef",
+  "_ts": "2026-01-01T00:00:00.000Z",
+  "unit": "kg",
+  "lang": "en",
+  "targetW": 80,
+  "routines": [
+    {
+      "id": "r1",
+      "name": "Full body A",
+      "ex": [
+        {
+          "id": "0001",
+          "sets": 3,
+          "reps": 10,
+          "mode": "reps",
+          "weight": 20
+        }
+      ]
+    }
+  ],
+  "workouts": [
+    {
+      "id": "w1",
+      "d": "2026-07-20",
+      "name": "Full body A",
+      "start": 1000,
+      "end": 2701000,
+      "vol": 600,
+      "prs": [],
+      "entries": []
+    }
+  ],
+  "week": {
+    "1": "r1"
+  },
+  "customEx": [],
+  "bodyweight": [
+    {
+      "d": "2026-07-01",
+      "w": 78
+    }
+  ]
+}

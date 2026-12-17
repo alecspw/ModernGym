@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "id": "seedalice00000000",
+      "name": "seed-alice",
+      "created": "2026-01-01T00:00:00.000Z",
+      "pw": {
+        "h": "$scrypt$v=1$ln=15,r=8,p=1$LnOfpu6vmZ/bKYUOsdby0w==$DmrEtcUnQBPhn2OaPCR5fYQi9uyWU3aqluohME4wk00=",
+        "set": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "seedbob0000000000",
+      "name": "seed-bob",
+      "created": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "creds": [
+    {
+      "id": "Hq9jPneZy3SH3_uUKyG7nQ",
+      "userId": "seedbob0000000000",
+      "publicKey": "pQECAyYgASFYILeIkJjKsI-PMo-8Vd8rh-UTRaqbgZAQVyfao7pL6CHRIlggj0BgNkboByMD1E-qKxlzKdnphCxRUquIY4bGEjAyEn4",
+      "counter": 0,
+      "transports": [
+        "internal"
+      ]
+    }
+  ],
+  "subs": [],
+  "invites": []
+}
