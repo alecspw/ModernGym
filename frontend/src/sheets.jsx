@@ -735,13 +735,6 @@ function ImportSummary({ parsed: initial, text, close }) {
     {plans && newPlans < plans.routines.length && <div className="small dim" style={{ marginBottom: 10 }}>
       {tn('{0} routine is already here and will be left alone.', '{0} routines are already here and will be left alone.', plans.routines.length - newPlans)}
     </div>}
-    {!isBW && unmatched.length > 0 && <>
-      <h4 className="sec">{t('Not in the library, so they’re added as your own exercises')}</h4>
-      <div className="mchips" style={{ marginBottom: 12 }}>
-        {unmatched.slice(0, 12).map(n => <span key={n} className="mchip capitalize">{n}</span>)}
-        {unmatched.length > 12 && <span className="mchip">+{unmatched.length - 12}</span>}
-      </div>
-    </>}
     {!isBW && parsed.source === 'Lyfta' && <RoutinesFromHistory workouts={parsed.workouts} existing={st.routines} onPick={setHistRoutines} />}
     {!isBW && <ImportChoicesFor parsed={parsed} plans={plans} bounds={initial} choices={choices} setChoices={setChoices} st={st} />}
 
@@ -941,10 +934,6 @@ function HevyImportSheet({ close }) {
   // Routines are always added as new copies (same as plan import).
   const freshR = r.routines.length
   const canImport = (wantWorkouts && freshW > 0) || (wantRoutines && freshR > 0) || (wantBody && freshB > 0)
-  const unmatched = [...new Set([
-    ...(wantWorkouts ? w.unmatchedNames : []),
-    ...(wantRoutines ? r.unmatchedNames : []),
-  ])].sort()
   const counts = HEVY.hevySummaryCounts(w, r, { workouts: wantWorkouts, routines: wantRoutines })
 
   return <>
@@ -990,13 +979,6 @@ function HevyImportSheet({ close }) {
     {wantWorkouts && (w.rirSets + w.rpeSets) > 0 && <div className="small dim" style={{ marginBottom: 10 }}>
       {effortLine(effortOf(st), w.rirSets || w.rpeSets, w.rirSets ? 'RIR' : 'RPE')}
     </div>}
-    {unmatched.length > 0 && <>
-      <h4 className="sec">{t('Not in the library, so they’re added as your own exercises')}</h4>
-      <div className="mchips" style={{ marginBottom: 12 }}>
-        {unmatched.slice(0, 12).map(n => <span key={n} className="mchip capitalize">{n}</span>)}
-        {unmatched.length > 12 && <span className="mchip">+{unmatched.length - 12}</span>}
-      </div>
-    </>}
     {(wantWorkouts || wantRoutines) && <ImportChoicesFor parsed={wantWorkouts ? w : { names: [] }} plans={wantRoutines ? r : null}
       bounds={payload.workouts} choices={choices} setChoices={setChoices} st={st} />}
 
