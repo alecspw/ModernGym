@@ -6544,4 +6544,9 @@ export default {
   "Import {0} workout": "Importuj {0} trening",
   "Import {0} workouts": {"one": "Importuj {0} trening", "few": "Importuj {0} treningi", "many": "Importuj {0} treningów", "other": "Importuj {0} treningu"},
   "New exercise": "Nowe ćwiczenie",
+  "Start from a preset": "Start from a preset",
+  "Home set": "Home set",
+  "Bumper plates": "Bumper plates",
+  "Adjustable pair": "Adjustable pair",
+  "Home pair": "Home pair",
 }

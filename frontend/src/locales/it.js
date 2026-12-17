@@ -6554,4 +6554,9 @@ export default {
   "Import {0} workout": "Importa {0} allenamento",
   "Import {0} workouts": "Importa {0} allenamenti",
   "New exercise": "Nuovo esercizio",
+  "Start from a preset": "Parti da un set predefinito",
+  "Home set": "Set da casa",
+  "Bumper plates": "Dischi bumper",
+  "Adjustable pair": "Coppia regolabile",
+  "Home pair": "Coppia da casa",
 }

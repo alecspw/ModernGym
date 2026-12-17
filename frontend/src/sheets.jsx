@@ -82,7 +82,8 @@ import PrintPlanSheet from './components/PrintPlanSheet.jsx'
 import { estimate1RM, best1RM, REP_CAP, formulaOf, FORMULA_NAMES } from './lib/onerm.ts'
 import { mergeExercise, undoMerge, mergePreview, mergeBlocked } from './lib/exercise-merge.js'
 import { setNoteOf, withSetNote, SET_NOTE_MAX } from './lib/set-notes.js'
-import { isOneArm, isGoblet, dumbbellsOf, withDumbbells, ownsNoDumbbells, withNoDumbbells, presetWeights, cleanWeights, canHaveStack, stackOf, withStack, stackFromStep, stackCountTo, parseWeightList } from './lib/dumbbells.ts'
+import { platePresetsFor, withPlatePreset, activePlatePreset, dumbbellPresetsFor, dumbbellPresetWeights, activeDumbbellPreset } from './lib/equipment-presets.ts'
+import { isOneArm, isGoblet, dumbbellsOf, withDumbbells, ownsNoDumbbells, withNoDumbbells, cleanWeights, canHaveStack, stackOf, withStack, stackFromStep, stackCountTo, parseWeightList } from './lib/dumbbells.ts'
 import { machineOf, withMachine } from './lib/machine-settings.ts'
 import { MOBILE, shareExport, shareExportBlob, nativePlatform } from './lib/mobile.js'
 import { loadHealth, healthCaps } from './lib/health-sync.js'
@@ -1037,6 +1038,11 @@ function PlateInventorySheet({ close }) {
     <div className="muted small" style={{ marginBottom: 14 }}>
       {t('Pairs of each size you own. Every set row loads from this list, so a home gym with one pair of 45s is never told to use two.')}
     </div>
+    <div className="small muted" style={{ marginBottom: 6 }}>{t('Start from a preset')}</div>
+    <div className="chips" role="group" aria-label={t('Start from a preset')} style={{ flexWrap: 'wrap', overflow: 'visible', touchAction: 'auto', marginBottom: 14 }}>
+      {platePresetsFor(st).map(p => <button key={p.id} type="button" className={'chip nocap' + (activePlatePreset(st) === p.id ? ' on' : '')}
+        aria-pressed={activePlatePreset(st) === p.id} onClick={() => update(s => { s.plates = withPlatePreset({ unit, plates: s.plates }, p.id) })}>{t(p.name)}</button>)}
+    </div>
     {sizes.map(w => (
       <div className="row cfgrow" key={w} style={{ marginBottom: 6, alignItems: 'center', gap: 4 }}>
         <Stepper label={fmtPlate(w) + ' ' + unit} value={pairsOf(st, w)} step={1} decimal={false} unit={t('pairs')} onChange={n => setPairs(w, n)} />
@@ -1070,7 +1076,6 @@ function DumbbellInventorySheet({ close }) {
   const save = ws => update(s => { s.dumbbells = withDumbbells({ unit, dumbbells: s.dumbbells }, ws) })
   const none = ownsNoDumbbells(st)
   const setNone = on => update(s => { s.dumbbells = withNoDumbbells(s, on) })
-  const preset = presetWeights(unit)
   const add = () => {
     const w = cleanWeights([draft])[0]
     if (!w) { toast(t('Enter a valid weight')); return }
@@ -1104,9 +1109,11 @@ function DumbbellInventorySheet({ close }) {
         <Button icon="plus" onClick={add} style={{ flex: '0 0 auto', width: 'auto' }}>{t('Add')}</Button>
       </div>
       <WeightListPaste unit={unit} onAdd={ws => save([...list, ...ws])} />
-      <Button onClick={() => save(preset)} style={{ marginBottom: 8 }}>
-        {t('Fill in {0} to {1} {2}, every {3}', fmtPlate(preset[0]), fmtPlate(preset.at(-1)), unit, fmtPlate(preset[1] - preset[0]))}
-      </Button>
+      <div className="small muted" style={{ marginBottom: 6 }}>{t('Start from a preset')}</div>
+      <div className="chips" role="group" aria-label={t('Start from a preset')} style={{ flexWrap: 'wrap', overflow: 'visible', touchAction: 'auto', marginBottom: 14 }}>
+        {dumbbellPresetsFor(st).map(p => <button key={p.id} type="button" className={'chip nocap' + (activeDumbbellPreset(st) === p.id ? ' on' : '')}
+          aria-pressed={activeDumbbellPreset(st) === p.id} onClick={() => save(dumbbellPresetWeights(st, p.id))}>{t(p.name)}</button>)}
+      </div>
       {list.length > 0 && <Button variant="danger" onClick={() => save([])} style={{ marginBottom: 8 }}>{t('Clear the list')}</Button>}
     </>}
     <Button variant="primary" onClick={close}>{t('Done')}</Button>

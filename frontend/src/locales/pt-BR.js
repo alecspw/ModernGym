@@ -4787,6 +4787,11 @@ export const PT_BR_OVERRIDES = {
   "Import {0} workout": "Importar {0} treino",
   "Import {0} workouts": "Importar {0} treinos",
   "New exercise": "Novo exercício",
+  "Start from a preset": "Começar por um conjunto",
+  "Home set": "Conjunto para casa",
+  "Bumper plates": "Anilhas bumper",
+  "Adjustable pair": "Par ajustável",
+  "Home pair": "Par para casa",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

@@ -6540,4 +6540,9 @@ export default {
   "Import {0} workout": "Importuoti {0} treniruotę",
   "Import {0} workouts": {"one": "Importuoti {0} treniruotę", "few": "Importuoti {0} treniruotes", "many": "Importuoti {0} treniruotės", "other": "Importuoti {0} treniruočių"},
   "New exercise": "Naujas pratimas",
+  "Start from a preset": "Start from a preset",
+  "Home set": "Home set",
+  "Bumper plates": "Bumper plates",
+  "Adjustable pair": "Adjustable pair",
+  "Home pair": "Home pair",
 }

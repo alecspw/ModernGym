@@ -110,7 +110,7 @@ describe('the exercise’s weight unit', () => {
     act(() => dumbbellInventorySheet())
     host = mountTopSheet()
     act(() => button(host, 'lb').click())
-    act(() => button(host, 'Fill in 5 to 100 lb, every 5').click())
+    act(() => button(host, 'Commercial gym').click())
     expect(S().dumbbells.lb.weights[0]).toBe(5)
     expect(S().dumbbells.kg).toBeUndefined()
   })
