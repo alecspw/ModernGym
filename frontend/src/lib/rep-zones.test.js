@@ -37,3 +37,9 @@ describe('repZones', () => {
     expect(repZones(null).totalVol).toBe(0)
   })
 })
+
+test('rest-pause row is zoned by its activation set, not its first burst', () => {
+  // 60 x (8+4+2): r is the total 14, the activation set is 8 -> hypertrophy
+  const z = repZones(wk([row(60, 14, { type: 'restpause', clusters: [{ r: 4 }, { r: 2 }] })]))
+  expect(z.sets).toMatchObject({ strength: 0, hypertrophy: 1 })
+})
