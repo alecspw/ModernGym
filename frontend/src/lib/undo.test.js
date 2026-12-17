@@ -124,4 +124,11 @@ describe('cancelling an accidentally started workout (#2070)', () => {
     update(s => { s.active.entries[0].sets[0].done = true })
     undo(); expect(S().active).not.toBeNull()
   })
+  it('the start toast goes away when a sheet opens over it', () => {
+    start(); offerStartUndo('act1')
+    expect(useUI.getState().toastMsg).toBe('Workout started')
+    useUI.getState().openSheet(() => null)
+    expect(useUI.getState().toastMsg).toBe('')
+    useUI.getState().closeAll()
+  })
 })

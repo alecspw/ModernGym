@@ -36,4 +36,10 @@ export function offerStartUndo(id) {
       nav('/home')
     },
   })
+  // A sheet opening over it (its Save button sits where the toast floats) sends the toast away.
+  const mine = useUI.getState().toastAction
+  const off = useUI.subscribe((s, prev) => {
+    if (s.toastAction !== mine) return off()
+    if (s.sheets.length > prev.sheets.length) { off(); useUI.getState().dismissToast() }
+  })
 }
