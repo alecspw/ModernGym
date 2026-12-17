@@ -1317,6 +1317,7 @@ body.chips-dragging *{cursor:inherit}
 }
 .seg button .icn{font-size:var(--fs-callout)}
 .seg button:not(.on){color:var(--label-2);font-weight:400}
+:root[data-theme="light"] .seg button:not(.on){color:rgba(60,60,67,.86)} /* label-2 was 4.45:1 on the track */
 .seg button:active{transform:scale(var(--press-scale))}
 /* sitting in a list row: shrink to content instead of filling the row. The control never
    shrinks below its labels, so a row whose title and control do not both fit — most translated

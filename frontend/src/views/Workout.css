@@ -64,5 +64,5 @@
 .wk-reorder{margin:12px 0 20px}
 .wk-reorder-row{display:flex;align-items:center;gap:6px;min-height:var(--row-min);padding:0 12px 0 4px;margin-bottom:8px;background:var(--surface-2);border-radius:12px}
 .wk-reorder-row[data-held]{box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.wk-grip{display:grid;place-items:center;flex:none;width:40px;height:44px;color:var(--label-3);background:none;border:0;touch-action:none;cursor:grab}
+.wk-grip{display:grid;place-items:center;flex:none;width:40px;height:44px;color:var(--label-2);background:none;border:0;touch-action:none;cursor:grab}
 .wk-reorder-n{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
