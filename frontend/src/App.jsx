@@ -79,6 +79,7 @@ import Home from './views/Home.jsx'
 import { tintCss } from './lib/streak-icons.js'
 import Plan from './views/Plan.jsx'
 import { lazyView as lazyViewOf } from './components/LazyView.jsx'
+import { loadSheets } from './lib/lazy-sheets.js'
 
 // Screens most sessions never open (the Coach, the admin dashboard, photos, measurements, the
 // balance check) are their own chunks rather than part of the code every start parses: ~200 KB
@@ -133,6 +134,7 @@ export const prefetchViews = () => {
   const run = () => {
     const { S, user } = useStore.getState()
     for (const v of views) if (!v.gate || v.gate(S, user)) v.f().catch(() => {})
+    loadSheets().catch(() => {})   // the sheet bodies in their own chunks (lib/lazy-sheets.js)
   }
   if (typeof globalThis.requestIdleCallback === 'function') globalThis.requestIdleCallback(run, { timeout: 4000 })
   else setTimeout(run, 1500)

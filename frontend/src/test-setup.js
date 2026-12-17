@@ -10,6 +10,7 @@
 // and quota tests patch Storage.prototype.setItem, and Node's Storage class would leave that
 // patch on a prototype nobody uses.
 import { Storage } from 'happy-dom'
+import { beforeAll } from 'vitest'
 
 // `in`, not reading s.getItem: happy-dom binds a method onto the instance the first time it is
 // read, and then a test that patches Storage.prototype.setItem (the multi-tab and quota tests)
@@ -29,3 +30,11 @@ export function ensureWebStorage(g = globalThis) {
 }
 
 ensureWebStorage()
+
+// Sheet bodies in their own chunks (lib/lazy-sheets.js) are fetched at idle in the app. A test that
+// imported sheets.jsx gets them here, before it runs, so a sheet still renders in the same act().
+// The module is this test file's own instance: nothing is registered unless sheets.jsx was loaded.
+beforeAll(async () => {
+  const { loadSheets } = await import('./lib/lazy-sheets.js')
+  await loadSheets()
+})
