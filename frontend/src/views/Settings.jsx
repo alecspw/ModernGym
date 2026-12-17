@@ -80,6 +80,7 @@ import { bugReportUrl, environmentOf } from '../lib/bug-report.js'
 import { forgetCoach } from '../lib/coach-api.js'
 import { coachAvailable } from '../lib/coach.js'
 import { REST_MAX, REST_PAUSE_MIN, REST_PAUSE_MAX, fmtRest, fmtDuration } from '../lib/duration.js'
+import { quickRestsOf, quickLabel } from '../lib/rest-quick.js'
 import { routinesFromHistorySheet } from '../components/RoutinesFromHistory.jsx'
 import { starterPlanSheet, confirmSheet, importFromApp, importFromHevy, equipmentProfileSheet, plateInventorySheet, dumbbellInventorySheet, barDefaultsSheet, menuSheet } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
@@ -688,6 +689,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             { value: 'custom', label: t('Custom'), subtitle: t('Your own time, set below.') },
           ]} />
         {restRow}
+        <Row icon="timer" iconTint="var(--orange)" title={t('Quick rest times')} value={quickRestsOf(S.restQuick).map(quickLabel).join(' ') || t('None')} accessory="chevron"
+          onClick={async () => { const { RestQuickSheet } = await import('../components/RestQuickSheet.jsx'); useUI.getState().openSheet(close => <RestQuickSheet close={close} />) }} />
         {S.restSec > 0 && <Row icon="timer" iconTint="var(--orange)" title={t('Longer rest for compounds')} value={S.restCompoundSec > 0 ? fmtRest(S.restCompoundSec) : t('Same as default')} accessory="chevron"
           onClick={() => durationSheet({
             title: t('Longer rest for compounds'), value: S.restCompoundSec > 0 ? S.restCompoundSec : compoundSuggestion(S.restSec), max: REST_MAX, off: t('Same as default'),

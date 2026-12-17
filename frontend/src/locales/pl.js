@@ -6484,4 +6484,9 @@ export default {
   "{0} records": { one: "{0} rekord", few: "{0} rekordy", many: "{0} rekordów", other: "{0} rekordu" },
   "+{0} rep": "+{0} powtórzenie",
   "+{0} reps": { one: "+{0} powtórzenie", few: "+{0} powtórzenia", many: "+{0} powtórzeń", other: "+{0} powtórzenia" },
+  "Quick rest times": "Quick rest times",
+  "Add a quick rest time": "Add a quick rest time",
+  "Add a time": "Add a time",
+  "Tap the rest timer’s clock during a workout, then a time, to set the rest at once. An exercise’s own rest still decides how each rest starts.": "Tap the rest timer’s clock during a workout, then a time, to set the rest at once. An exercise’s own rest still decides how each rest starts.",
+  "No quick times. The rest timer shows only the wheel.": "No quick times. The rest timer shows only the wheel.",
 }

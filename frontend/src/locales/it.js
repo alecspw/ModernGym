@@ -6494,4 +6494,9 @@ export default {
   "{0} records": "{0} record",
   "+{0} rep": "+{0} ripetizione",
   "+{0} reps": "+{0} ripetizioni",
+  "Quick rest times": "Tempi di recupero rapidi",
+  "Add a quick rest time": "Aggiungi un tempo di recupero rapido",
+  "Add a time": "Aggiungi un tempo",
+  "Tap the rest timer’s clock during a workout, then a time, to set the rest at once. An exercise’s own rest still decides how each rest starts.": "Durante l’allenamento tocca l’orologio del recupero, poi un tempo, per impostarlo subito. Il recupero proprio di un esercizio decide ancora come inizia ogni recupero.",
+  "No quick times. The rest timer shows only the wheel.": "Nessun tempo rapido. Il timer mostra solo la rotella.",
 }

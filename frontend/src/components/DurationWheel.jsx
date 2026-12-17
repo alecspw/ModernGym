@@ -22,6 +22,7 @@ import { haptic } from '../lib/haptics.js'
 import { useUI } from '../store/useUI.js'
 import { REST_MAX, clampDuration, splitDuration, joinDuration, fmtDuration, durationText } from '../lib/duration.js'
 import { Button } from './ui.jsx'
+import { quickLabel } from '../lib/rest-quick.js'
 
 // One row of a wheel, in CSS px. Kept in step with --dw-item in index.css.
 export const WHEEL_ITEM = 40
@@ -263,13 +264,18 @@ export function HourMinuteWheel({ value, onChange, min = 10, max = 235, step = 5
 
 /* A sheet with the wheel, a read-out of what is set and Done. Nothing is saved until Done:
    closing the sheet any other way leaves the setting as it was. */
-function DurationSheet({ title, value, min, max, off, footer, onDone, close }) {
+function DurationSheet({ title, value, min, max, off, footer, presets, onDone, close }) {
   const [v, setV] = useState(clampDuration(value, min, max))
   const read = useRef(null)
   return <>
     <h3>{title}</h3>
     <div className="dw-read" aria-hidden="true">{fmtDuration(v, { off })}</div>
     <DurationWheel value={v} onChange={setV} min={min} max={max} off={off} readRef={read} />
+    {presets?.length > 0 && <div className="dw-quick" role="group" aria-label={t('Quick rest times')}
+      style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', margin: '4px 0 10px' }}>
+      {presets.map(p => <button key={p} type="button" className={'chip nocap' + (p === v ? ' on' : '')}
+        aria-label={durationText(p)} onClick={() => { close(); onDone(p) }}>{quickLabel(p)}</button>)}
+    </div>}
     {footer && <p className="dim small dw-foot">{footer}</p>}
     <Button variant="primary" onClick={() => { const now = read.current ? read.current() : v; close(); onDone(now) }}>{t('Done')}</Button>
     <div style={{ height: 8 }} />
@@ -277,7 +283,7 @@ function DurationSheet({ title, value, min, max, off, footer, onDone, close }) {
 }
 
 /** Opens the wheel in a bottom sheet; `onDone(sec)` runs on Done with the clamped value. */
-export function durationSheet({ title, value, min = 0, max = REST_MAX, off = null, footer = null, onDone }) {
+export function durationSheet({ title, value, min = 0, max = REST_MAX, off = null, footer = null, presets = null, onDone }) {
   return useUI.getState().openSheet(close =>
-    <DurationSheet title={title} value={value} min={min} max={max} off={off} footer={footer} onDone={onDone} close={close} />)
+    <DurationSheet title={title} value={value} min={min} max={max} off={off} footer={footer} presets={presets} onDone={onDone} close={close} />)
 }
