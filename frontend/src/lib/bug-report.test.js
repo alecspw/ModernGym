@@ -18,6 +18,9 @@ describe('Report a problem (#1482)', () => {
     expect(environmentOf(PIXEL, { app: true })).toBe('openGym app on Android 16')
     expect(environmentOf(WIN_FF)).toBe('Firefox 133 on Windows')
   })
+  it('defaults to the ModernGym repo', () => {
+    expect(bugReportUrl({ version: '1', environment: 'x' })).toContain('https://github.com/alecspw/ModernGym/issues/new')
+  })
   it('opens the bug form with the two fields filled in and nothing else', () => {
     const u = new URL(bugReportUrl({ version: '1.4.6 (Google Play)', environment: 'openGym app on Android 16', repo: 'DuarteSantos8/openGym' }))
     expect(u.origin + u.pathname).toBe('https://github.com/DuarteSantos8/openGym/issues/new')

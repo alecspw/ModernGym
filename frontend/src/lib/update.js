@@ -13,9 +13,9 @@ import { logRequest } from './net-log.js'
 import { MOBILE } from './mobile.js'
 import { APK_VARIANTS, APK_VARIANT } from './apk-variant.js'
 
-// Which repository's releases update this build: openGym's own, unless the build names another —
-// a fork passes VITE_UPDATE_REPO=someone/openGym so its phones update from its own releases.
-export const updateRepo = (env = import.meta.env || {}) => env.VITE_UPDATE_REPO || 'DuarteSantos8/openGym'
+// Which repository's releases update this build: ModernGym's own, unless the build names another —
+// another fork passes VITE_UPDATE_REPO=someone/Repo so its phones update from its own releases.
+export const updateRepo = (env = import.meta.env || {}) => env.VITE_UPDATE_REPO || 'alecspw/ModernGym'
 const REPO = updateRepo()
 const LATEST_URL = `https://api.github.com/repos/${REPO}/releases/latest`
 export const RELEASES_PAGE = `https://github.com/${REPO}/releases/latest`
@@ -69,7 +69,7 @@ async function fetchLatest() {
   if (res.status === 404) return { hasUpdate: false, latestVersion: __APP_VERSION__, apkUrl: null, hashUrl: null }
   if (!res.ok) throw new Error(`GitHub API ${res.status}`)
   const latest = await res.json()
-  const latestVersion = String(latest.tag_name || '').replace(/^v/, '')
+  const latestVersion = String(latest.tag_name || '').replace(/^(moderngym-)?v/, '')
   if (!latestVersion) return { hasUpdate: false, latestVersion: __APP_VERSION__, apkUrl: null, hashUrl: null }
   const hasUpdate = compareSemver(latestVersion, __APP_VERSION__) > 0
   const { apk, hash, sums } = pickApk(latest.assets || [])
