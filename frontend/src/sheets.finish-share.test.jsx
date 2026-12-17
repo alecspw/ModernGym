@@ -2,7 +2,7 @@
 // The finish summary's Share (v1.4.5): right next to the way out, which stays right under the
 // numbers, and it opens the same picture sheet as History's "Share as image".
 import React, { act } from 'react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
 import { DEF, useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
@@ -60,8 +60,7 @@ describe('finish summary: Share', () => {
     act(() => host.querySelector('[data-fin-share]').click())
     expect(useUI.getState().sheets.length).toBe(before + 1)
     renderTopSheet()
-    await settle()
-    expect(host.querySelector('h3').textContent).toBe('Share workout')
+    await vi.waitFor(async () => { await settle(); expect(host.querySelector('h3')?.textContent).toBe('Share workout') })
     expect([...host.querySelectorAll('.sharew-tpl button')].map(b => b.textContent)).toEqual(['Classic', 'Photo', 'Lifts', 'Sticker', 'All sets'])
     const labels = [...host.querySelectorAll('.share-opts button')].map(b => b.textContent)
     expect(labels).toEqual(['Story 9:16', 'Portrait 4:5', 'Square 1:1', 'Dark', 'Light', 'Accent'])

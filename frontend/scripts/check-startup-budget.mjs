@@ -10,8 +10,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 
-// Ratchet: 836 kB (834.1 kB after the UX round added the summary line, bottom-message queue, rest card and Home/Settings/Library polish; 832.8 kB after Workout went lazy; 886.6 kB after exercise matching left import-csv; 906.3 kB before).
-export const BUDGET_GZIP = 836 * 1000
+// Ratchet: 831 kB (824.6 kB after the share-as-image card went lazy, ~6 kB kept as room for analytics and typography; 836 kB before, 834.1 kB after the UX round added the summary line, bottom-message queue, rest card and Home/Settings/Library polish; 834.1 kB after the UX round added the summary line, bottom-message queue, rest card and Home/Settings/Library polish; 832.8 kB after Workout went lazy; 886.6 kB after exercise matching left import-csv; 906.3 kB before).
+export const BUDGET_GZIP = 831 * 1000
 
 /** The startup files named in index.html, relative to dist (no leading slash). */
 export function startupFiles(html) {
