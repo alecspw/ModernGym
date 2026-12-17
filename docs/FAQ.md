@@ -63,7 +63,7 @@ what. Push notifications go through your browser's push service, as all web push
 It's developed with [Claude Code](https://claude.com/claude-code), Anthropic's coding agent, and a
 large share of the code, tests and docs is drafted that way. The maintainer decides what goes in,
 reviews it, and tests every release on a staging instance and on real phones. The longer answer is in
-the [README](../README.md#how-opengym-is-built).
+[openGym's README](https://github.com/DuarteSantos8/openGym#how-opengym-is-built).
 
 ### Does the app itself use AI?
 

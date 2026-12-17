@@ -3,6 +3,19 @@
 Pick the part that matches what you're doing. If you just have a question, try the
 [FAQ](FAQ.md) first.
 
+- [ModernGym](#moderngym)
+- [Using the app](#using-the-app)
+- [Hosting it](#hosting-it)
+- [Working on the code](#working-on-the-code)
+
+## ModernGym
+
+| Guide | Read it when |
+|---|---|
+| [What's different from openGym](MODERNGYM.md) | You want the full list of what this fork adds, changes and removes |
+| [Install on iPhone](INSTALL-IPHONE.md) | You want the iPhone app from Windows, without a Mac, with Sideloadly or AltStore |
+| [Changelog](../CHANGELOG.md) | You want to know what changed in a release |
+
 ## Using the app
 
 | Guide | Read it when |
@@ -20,8 +33,8 @@ Pick the part that matches what you're doing. If you just have a question, try t
 | [Backup to WebDAV](WEBDAV_BACKUP.md) | You want a daily copy in your own Nextcloud or WebDAV folder, and to restore it on a new phone |
 | [Calendar feed](CALENDAR.md) | Your planned sessions (and finished workouts) should show up in Apple, Google or Outlook calendar |
 
-The [live demo](https://opengym.ch/demo/) is the real app with example data, nothing
-to install.
+Upstream openGym's [live demo](https://opengym.ch/demo/) is the app this fork builds on, with
+example data and nothing to install. It does not include the ModernGym changes.
 
 ## Hosting it
 
@@ -43,7 +56,7 @@ to install.
 | [Security](../SECURITY.md) | You host it for other people, or want to report a vulnerability |
 
 All settings live in `.env`; [`.env.example`](../.env.example) explains each one, and the
-[README](../README.md#quick-start) has the full table.
+[self-hosting guide](SELF_HOSTING.md) walks through the ones a real deployment needs.
 
 ## Working on the code
 
@@ -67,9 +80,15 @@ Design notes for specific features, kept next to the code they describe:
 | [Combine routines](dev/COMBINE_ROUTINES.md) | Spec for running more than one routine in a session |
 | [Fatigue and sets](dev/FATIGUE_SETS_MODEL.md) | How hard sets feed the fatigue map and its recovery time per muscle |
 | [Sister apps](dev/SISTER_APPS.md) | openNutrition and openRunning: the read-only link, activities (runs, matches) and the pairing contract |
+| [Deload weeks](dev/DELOAD_WEEKS.md) | Deload weeks for plain routines, without a programme |
+| [Device link status](dev/DEVICE_LINK_STATUS.md) | The sign that shows whether the watch, heart-rate source and sync server are connected |
+| [Session targets](dev/SESSION_TARGETS.md) | Exact rows for one scheduled workout, written by a coach or an outside planner |
+| [Shared library API](dev/SHARED-LIBRARY-API.md) | The routes, payloads and attribution fields of the shared library |
+| [TypeScript](dev/TYPESCRIPT.md) | How the code moves from JavaScript to TypeScript one file at a time |
 
 ## Still stuck?
 
-Ask on the [Discord](https://discord.gg/e62jY6fwVb) or in
+For ModernGym, open an [issue](https://github.com/alecspw/ModernGym/issues). For questions about
+openGym itself, ask on its [Discord](https://discord.gg/e62jY6fwVb) or in its
 [Discussions](https://github.com/DuarteSantos8/openGym/discussions). If something in these docs was
 wrong or missing, that's worth an issue too.
