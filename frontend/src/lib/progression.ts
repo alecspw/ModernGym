@@ -24,7 +24,7 @@ import { nextRung } from './ladders.js'
 import { gymSplitView } from './gym-split.js'
 import { isPyramid } from './pyramid.js'
 import { backoffAt, backoffPctOf } from './backoff.js'
-import { ownedWeightsFor, ownedKindFor, ownedUp, ownedDown, ownedDeload, ownedAround } from './dumbbells.ts'
+import { dbLoadFor, bellsIn, ownedWeightsFor, ownedKindFor, ownedUp, ownedDown, ownedDeload, ownedAround } from './dumbbells.ts'
 import { best1RM } from './onerm.ts'
 import { isTmPolicy, wendlerPrescription, accumulationPrescription, wendlerWeekNext } from './training-max.ts'
 import type { Entry, Routine, SetRow, State } from '../types/model.ts'
@@ -636,6 +636,8 @@ export function nextPrescription(S: State, cfg: ExerciseCfg, routine?: Routine |
     ? ['That’s the least help the machine gives: {0} {1} is its lowest pin, so the weight stays.', weight, unit]
     : onStack
     ? ['That’s the whole stack: {0} {1} is the heaviest it goes, so the weight stays.', weight, unit]
+    : ownedKindFor(S, cfg) === 'dumbbells' && dbLoadFor(S, cfg) === 'total' && bellsIn(cfg) === 2
+    ? ['You’ve outgrown the rack: {0} {1} is your heaviest pair ({2} {1} each), so the weight stays.', weight, unit, Math.round(weight * 500) / 1000]
     : ['You’ve outgrown the rack: {0} {1} is your heaviest dumbbell, so the weight stays.', weight, unit] })
 
 

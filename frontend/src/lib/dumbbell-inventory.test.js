@@ -134,6 +134,13 @@ describe('progression over owned dumbbells', () => {
     expect(p.why[0]).toMatch(/heaviest dumbbell/)
   })
 
+  it('names the pair, not one dumbbell, when the weight is logged as Total (#2107)', () => {
+    const S = state([session('2026-10-01', BENCH, 80, [8, 8], { dbLoad: 'total' })], { dumbbells: { kg: { weights: [35, 37.5, 40], _ts: 1 } } })
+    const p = nextPrescription(S, cfg(BENCH, { dbLoad: 'total' }), null)
+    expect(p.kind).toBe('hold')
+    expect(p.why).toEqual(['You’ve outgrown the rack: {0} {1} is your heaviest pair ({2} {1} each), so the weight stays.', 80, 'kg', 40])
+  })
+
   it('double progression raises to the next bell at the top of the range, holds at the last', () => {
     const at = w => state([session('2026-10-01', CURL, w, [12, 12], { reps: 12, repsMin: 8 })])
     const up = nextPrescription(at(18), cfg(CURL, { prog: 'double', reps: 12, repsMin: 8 }), null)
