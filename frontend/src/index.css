@@ -4107,14 +4107,14 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 }
 /* One legend style: the swatch is the mark it explains, scaled down. */
 .slegend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none;font-size:var(--fs-footnote);line-height:var(--lh-small);color:var(--label-2)}
-.slegend li{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.slegend li{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
 .slegend li.muted{color:var(--label-dim)}
 .slegend-m{flex:none;width:10px;height:10px;border-radius:3px;background:var(--m,var(--label-2))}
 .slegend-m.band{width:14px;height:8px;border-radius:2px;background:rgba(48,209,88,.22);background:color-mix(in srgb,var(--green-ink) 22%,transparent)}
 :root[data-theme="light"] .slegend-m.band{background:rgba(26,127,55,.18);background:color-mix(in srgb,var(--green-ink) 18%,transparent)}
 .slegend-m.tick{width:2px;height:12px;border-radius:1px;background:var(--label)}
 .slegend-m.dot{width:8px;height:8px;border-radius:50%}
-.slegend-v{color:var(--label);font-variant-numeric:tabular-nums;white-space:nowrap}
+.slegend-v{color:var(--label);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 /* a share of a whole: one bar, 2px seams, its legend as a two-column key with the figures */
 .sstack-bar{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden;background:var(--surface-2)}
 .sstack-bar>span{min-width:2px}
