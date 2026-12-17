@@ -237,3 +237,11 @@ describe('bestSetFor', () => {
     expect(bestSetFor({}, 'bench')).toBeNull()
   })
 })
+
+describe('bestSetFor with an unchecked side (#2096)', () => {
+  it('ranks reps by the checked sides only', () => {
+    const side = (l, ld, r, rd) => ({ w: 12.5, r: l + r, done: true, sides: { L: { w: 12.5, r: l, done: ld }, R: { w: 12.5, r: r, done: rd } } })
+    const S = { workouts: [{ id: 'a', d: '2026-01-01', start: 1, entries: [{ id: '1663', sets: [side(10, true, 9, true), side(8, true, 12, false)] }] }] }
+    expect(bestSetFor(S, '1663', 'reps').set.sides.L.r).toBe(10)
+  })
+})

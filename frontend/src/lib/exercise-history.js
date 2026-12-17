@@ -112,7 +112,7 @@ export function bestSetFor(S, exId, mode = modeOf({ id: exId }), as) {
   const keys = s => mode === 'cardio' ? [Number(s.min) || 0, Number(s.speed) || 0]
     : mode === 'time' ? [Number(s.sec) || 0, Number(s.w) || 0]
       : mode === 'distance' ? [Number(s.w) || 0, Number(s.m) || 0]
-      : [Number(s.w) || 0, Number(s.r) || 0]
+      : [Number(s.w) || 0, completedRepsOf(s)]
   const better = (a, b) => {
     const [a1, a2] = keys(a), [b1, b2] = keys(b)
     if (a1 !== b1) return mode === 'reps' ? beatsWeight(exId, a1, b1) : a1 > b1
