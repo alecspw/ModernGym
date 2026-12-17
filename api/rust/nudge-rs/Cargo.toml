@@ -1,0 +1,8 @@
+[package]
+name = "nudge-rs"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Stub: the Rust twin of nudge.js and nudge-copy.js (U2), filled in by its own work package"
+
+[workspace]

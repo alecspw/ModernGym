@@ -1,0 +1,8 @@
+[package]
+name = "queue-rs"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Stub: the Rust twin of queue.js (U2), filled in by its own work package"
+
+[workspace]

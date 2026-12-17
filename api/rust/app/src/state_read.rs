@@ -9,14 +9,16 @@ use std::sync::{Arc, Mutex};
 use serde_json::{Map, Value};
 
 use crate::db_mirror::{FILE_DEPTH, Stamp, read_stamped, stamp, truthy};
-use crate::jsjson;
 
 /// As many profiles as Node's own stat cache holds.
 const MAX: usize = 64;
 
+/// uid -> the stamp the file had when its `{rev, wid}` body was made, and that body.
+type Cache = Mutex<HashMap<String, (Stamp, Arc<[u8]>)>>;
+
 pub struct States {
     dir: PathBuf,
-    cache: Mutex<HashMap<String, (Stamp, Arc<[u8]>)>>,
+    cache: Cache,
 }
 
 /// server.js `stateFile`: the uid with everything outside [a-zA-Z0-9_-] dropped.

@@ -1,0 +1,20 @@
+# HANDOFF-rust-plan.md 12.3 and 12.7.6: JSON goes through `jsjson` only (it is Node's JSON.parse and
+# JSON.stringify, byte for byte; serde_json's own differ on lone surrogates, number formatting and
+# key order), and files are written only through durable.rs.
+disallowed-methods = [
+    { path = "serde_json::from_str", reason = "use jsjson::parse" },
+    { path = "serde_json::from_slice", reason = "use jsjson::parse" },
+    { path = "serde_json::from_reader", reason = "use jsjson::parse" },
+    { path = "serde_json::from_value", reason = "use jsjson" },
+    { path = "serde_json::to_string", reason = "use jsjson::to_compact" },
+    { path = "serde_json::to_string_pretty", reason = "use jsjson::to_pretty" },
+    { path = "serde_json::to_vec", reason = "use jsjson::to_compact" },
+    { path = "serde_json::to_vec_pretty", reason = "use jsjson::to_pretty" },
+    { path = "serde_json::to_writer", reason = "use jsjson::to_compact" },
+    { path = "serde_json::to_writer_pretty", reason = "use jsjson::to_pretty" },
+    { path = "serde_json::to_value", reason = "use jsjson" },
+    { path = "serde_json::Map::remove", reason = "with preserve_order it swaps the last key into the hole; Node's delete keeps the order" },
+    { path = "std::fs::write", reason = "use durable::write" },
+    { path = "std::fs::rename", reason = "use durable::write" },
+    { path = "std::fs::OpenOptions::open", reason = "use durable.rs" },
+]

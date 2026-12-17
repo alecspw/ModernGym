@@ -1,12 +1,73 @@
+#![deny(clippy::await_holding_lock)]
+
+// Core mode (`--core`, HANDOFF-rust-plan.md 12): the skeleton. Its modules are stubs or unused until
+// the work packages that own them land, so dead code is expected until then.
+#[allow(dead_code)]
+mod admin_socket;
+#[allow(dead_code)]
+mod audit;
+#[allow(dead_code)]
+mod body;
+#[allow(dead_code)]
+mod boot_files;
+#[allow(dead_code)]
+mod cbor;
+#[allow(dead_code)]
+mod challenges;
 mod child;
+#[allow(dead_code)]
+mod coach_link;
+#[allow(dead_code)]
+mod commit;
+#[allow(dead_code)]
+mod core;
+#[allow(dead_code)]
+mod core_session;
+mod cors;
+mod csrf;
+#[allow(dead_code)]
+mod db;
 mod db_mirror;
+#[allow(dead_code)]
+mod device_link;
+#[allow(dead_code)]
+mod durable;
 mod env;
-#[allow(dead_code)] // the JSON layer arrives whole (plan 9a); later WPs use the rest
-mod jsjson;
+#[allow(dead_code)]
+mod ics;
+#[allow(dead_code)]
+mod media;
+#[allow(dead_code)]
+mod media_marks;
+#[allow(dead_code)]
+mod net_guard;
+#[allow(dead_code)]
+mod oauth;
+#[allow(dead_code)]
+mod pairing;
+#[allow(dead_code)]
+mod password;
+#[allow(dead_code)]
+mod permissions;
 mod proxy;
+#[allow(dead_code)]
+mod push;
+mod rate_limit;
 mod routes;
 mod session;
+#[allow(dead_code)]
+mod session_mint;
+#[allow(dead_code)]
+mod state;
 mod state_read;
+#[allow(dead_code)]
+mod ticks;
+#[allow(dead_code)]
+mod tokens;
+#[allow(dead_code)]
+mod watch_relay;
+#[allow(dead_code)]
+mod webauthn;
 
 use std::net::SocketAddr;
 use std::process::ExitCode;
@@ -51,8 +112,36 @@ async fn signal() {
     let _ = tokio::signal::ctrl_c().await;
 }
 
+/// Core mode: no Node child; the server answers by itself (C1: nothing yet, so every route Node has is a 501).
+async fn run_core(cfg: env::Config) -> Result<u8, String> {
+    let rp_id = std::env::var("RP_ID").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| "localhost".into());
+    let origin = std::env::var("ORIGIN").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| "http://localhost:8080".into());
+    let listener = match std::env::var("LISTEN_HOST").ok().filter(|v| !v.is_empty()) {
+        // as `server.listen(PORT, LISTEN_HOST)`
+        Some(host) => {
+            let addr = tokio::net::lookup_host((host.as_str(), cfg.port))
+                .await
+                .map_err(|e| format!("cannot resolve LISTEN_HOST {host}: {e}"))?
+                .next()
+                .ok_or_else(|| format!("cannot resolve LISTEN_HOST {host}"))?;
+            TcpListener::bind(addr).await
+        }
+        None => bind(cfg.port),
+    }
+    .map_err(|e| format!("cannot listen on port {}: {e}", cfg.port))?;
+    let port = listener.local_addr().map_err(|e| e.to_string())?.port();
+    let sh = core::Shared::new(cfg);
+    tokio::spawn(serve_core(listener, sh));
+    println!("gym-api on :{port} (rpID={rp_id}, origin={origin})");
+    signal().await;
+    Ok(0)
+}
+
 async fn run() -> Result<u8, String> {
     let cfg = env::Config::from_env()?;
+    if cfg.core {
+        return run_core(cfg).await;
+    }
     let secret = env::secret();
     let mut booted = child::spawn(&cfg, &secret).await?;
     let listener = bind(cfg.port).map_err(|e| format!("cannot listen on port {}: {e}", cfg.port))?;
@@ -124,6 +213,24 @@ async fn serve(listener: TcpListener, app: Router) {
                 .serve_connection(TokioIo::new(stream), TowerToHyperService::new(app))
                 .with_upgrades()
                 .await;
+        });
+    }
+}
+
+/// The same accept loop for core mode: one hyper service of our own, so a `Cut` drops the connection
+/// the way Node's `socket.destroy()` does.
+async fn serve_core(listener: TcpListener, sh: std::sync::Arc<core::Shared>) {
+    let timeout = header_timeout();
+    loop {
+        let Ok((stream, peer)) = listener.accept().await else {
+            tokio::time::sleep(Duration::from_millis(50)).await;
+            continue;
+        };
+        let _ = stream.set_nodelay(true);
+        let sh = sh.clone();
+        tokio::spawn(async move {
+            let svc = hyper::service::service_fn(move |req| routes::core_dispatch(sh.clone(), peer, req));
+            let _ = http1::Builder::new().timer(TokioTimer::new()).header_read_timeout(timeout).serve_connection(TokioIo::new(stream), svc).await;
         });
     }
 }

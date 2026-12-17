@@ -7,7 +7,6 @@ use serde_json::{Map, Value};
 
 use super::{Local, json_response};
 use crate::db_mirror::FILE_DEPTH;
-use crate::jsjson;
 
 fn load(l: &Local) -> Result<Arc<[u8]>, String> {
     let bytes = std::fs::read(l.data().join("vapid.json")).map_err(|e| format!("vapid.json: {e}"))?;

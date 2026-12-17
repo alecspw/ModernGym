@@ -1,0 +1,8 @@
+[package]
+name = "sync-stamps-rs"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Stub: the Rust twin of sync-stamps.js (U1), filled in by its own work package"
+
+[workspace]

@@ -8,45 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import { boundPort } from './helpers.mjs';
-
-const API = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGIN = 'http://localhost:8080';
-const bin = path.join(API, 'rust/app/target/release', process.platform === 'win32' ? 'mg-api.exe' : 'mg-api');
-const rustCmd = process.env.API_SERVER_CMD ? JSON.parse(process.env.API_SERVER_CMD) : fs.existsSync(bin) ? [bin] : null;
-const IMPLS = {
-  node: [process.execPath, ['server.js']],
-  rust: rustCmd && [rustCmd[0], rustCmd.slice(1)]
-};
-
-async function boot(t, impl, dataDir) {
-  const [cmd, args] = IMPLS[impl];
-  const child = spawn(cmd, args, {
-    cwd: API, stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, PORT: '0', DATA_DIR: dataDir, ORIGIN, RP_ID: 'localhost', LISTEN_HOST: '127.0.0.1', PASSWORD_LOGIN: '1', TRUST_PROXY: '1' }
-  });
-  let log = '';
-  child.stdout.on('data', d => log += d);
-  child.stderr.on('data', d => log += d);
-  const exited = new Promise(r => child.once('exit', r));
-  const port = await boundPort(child, () => log);
-  const stop = async () => { if (child.exitCode === null) { child.kill('SIGKILL'); await exited; } };
-  t.after(stop);
-  return { port, stop, base: `http://127.0.0.1:${port}`, log: () => log };
-}
-
-/* status, the headers that matter and the exact body bytes (not the framing: Node chunks, Rust sends a length) */
-async function seen(srv, p, init = {}) {
-  const r = await fetch(srv.base + p, init);
-  const body = Buffer.from(await r.arrayBuffer()).toString('utf8');
-  const h = n => r.headers.get(n);
-  return { status: r.status, type: h('content-type'), cache: h('cache-control'), acao: h('access-control-allow-origin'), vary: h('vary'), body, cookie: h('set-cookie') };
-}
-const post = (srv, p, body, cookie) => seen(srv, p, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '10.1.1.1', ...(cookie && { Cookie: cookie }) }, body: JSON.stringify(body) });
-const put = (srv, p, body, cookie) => seen(srv, p, { method: 'PUT', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify(body) });
-const sessionOf = r => /gymsid=[^;]+/.exec(r.cookie)[0];
+import { NO_BUILD, boot, seen, post, put, sessionOf } from './swap-helpers.mjs';
 
 /* the same questions asked of whichever server is up */
 async function probe(srv, cookies) {
@@ -68,7 +30,7 @@ async function probe(srv, cookies) {
 const STATE = { _ts: 5, unit: 'kg', workouts: [{ id: 'w1', d: '2026-07-20', name: 'Pull 💪', ex: [] }], routines: [], weights: [{ d: '2026-07-20', w: 80.5 }] };
 
 for (const [first, second] of [['node', 'rust'], ['rust', 'node']]) {
-  test(`data written under ${first} is served the same under ${second}`, { skip: !rustCmd && 'no rust build: cargo build --release in rust/app' }, async t => {
+  test(`data written under ${first} is served the same under ${second}`, { skip: NO_BUILD }, async t => {
     const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gym-swap-'));
     t.after(() => fs.rmSync(dataDir, { recursive: true, force: true }));
 

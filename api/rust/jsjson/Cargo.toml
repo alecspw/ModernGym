@@ -1,0 +1,13 @@
+[package]
+name = "jsjson"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "JSON the way Node reads and writes it (JSON.parse / JSON.stringify), byte for byte; shared by mg-api and the unit crates"
+
+[dependencies]
+ryu-js = "1"
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+
+[workspace]

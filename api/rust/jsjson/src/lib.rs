@@ -61,12 +61,11 @@ fn scan(b: &[u8]) -> (usize, bool) {
             match c {
                 b'"' => in_str = false,
                 b'\\' => {
-                    if b.get(i + 1) == Some(&b'u') {
-                        if let Some(u) = hex4(&b[i + 2..]) {
-                            if (0xD800..=0xDFFF).contains(&u) || u == 0xFDD0 {
-                                rw = true;
-                            }
-                        }
+                    if b.get(i + 1) == Some(&b'u')
+                        && let Some(u) = hex4(&b[i + 2..])
+                        && ((0xD800..=0xDFFF).contains(&u) || u == 0xFDD0)
+                    {
+                        rw = true;
                     }
                     i += 1;
                 }
@@ -232,7 +231,7 @@ impl<F: Formatter> Formatter for JsFmt<F> {
             if c != MARK {
                 continue;
             }
-            w.write_all(frag[start..i].as_bytes())?;
+            w.write_all(&frag.as_bytes()[start..i])?;
             let (j, next) = it.next().expect("marker without its pair");
             if next == MARK {
                 w.write_all("\u{FDD0}".as_bytes())?;
@@ -242,7 +241,7 @@ impl<F: Formatter> Formatter for JsFmt<F> {
             }
             start = j + next.len_utf8();
         }
-        w.write_all(frag[start..].as_bytes())
+        w.write_all(&frag.as_bytes()[start..])
     }
 }
 

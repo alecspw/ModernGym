@@ -1,15 +1,25 @@
 # The Rust front door (preview). Build context is api/:  docker build -f rust/Dockerfile ./api
 # Stage 1 builds a static musl `mg-api`; stage 2 is api/Dockerfile's default image (same files,
 # users, labels, healthcheck) with mg-api as the entrypoint. mg-api spawns `node server.js` from
-# the working directory (/app) on loopback and proxies to it. Same env contract as the node image.
+# the working directory (/app) on loopback and proxies to it; with `--core` (or MG_CORE=1) it
+# answers by itself and starts no Node. Same env contract as the node image.
 FROM rust:alpine AS build
 RUN apk add --no-cache musl-dev
-WORKDIR /src
+# The tree keeps its shape (/src/rust/app, /src/rust/jsjson, ...), because the app has path
+# dependencies on the crates beside it and embeds api/openapi.yaml (include_str!, routes/mod.rs).
+WORKDIR /src/rust/app
+COPY openapi.yaml /src/openapi.yaml
+COPY rust/jsjson /src/rust/jsjson
+COPY rust/sync-stamps-rs /src/rust/sync-stamps-rs
+COPY rust/queue-rs /src/rust/queue-rs
+COPY rust/nudge-rs /src/rust/nudge-rs
 # Dependencies first, so source edits do not recompile them.
 COPY rust/app/Cargo.toml rust/app/Cargo.lock ./
 RUN mkdir src && echo 'fn main() {}' > src/main.rs && cargo build --release --locked; rm -rf src target/release/mg-api target/release/deps/mg_api*
 COPY rust/app/src ./src
-RUN cargo build --release --locked
+# COPY keeps the sources' old mtimes, which cargo (1.100 keeps its outputs under target/release/build/)
+# would judge older than the stub build above and so ship the stub: touch them first.
+RUN find src -type f -exec touch {} + && cargo build --release --locked
 
 FROM node:26-alpine AS base
 
@@ -76,7 +86,7 @@ HEALTHCHECK --interval=30s \
             CMD wget --spider -q "http://127.0.0.1:${PORT}/api/health" || exit 1
 
 
-COPY --from=build /src/target/release/mg-api /usr/local/bin/mg-api
+COPY --from=build /src/rust/app/target/release/mg-api /usr/local/bin/mg-api
 # npm itself is only a build-time tool here: the server is started with `node server.js` and
 # nothing in it spawns npm. Its bundled dependency tree (tar, brace-expansion, ...) is where
 # every vulnerability the image scan ever reported lived — none of them was in a package the

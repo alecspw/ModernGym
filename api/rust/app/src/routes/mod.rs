@@ -91,3 +91,248 @@ pub fn json_response(status: StatusCode, body: impl Into<Body>, headers: &Header
     Some(r)
 }
 
+
+// ---------------------------------------------------------------------------------------------
+// Core mode (`--core`): the table of routes Rust answers by itself, and the dispatch that goes
+// with it (HANDOFF-rust-plan.md 12.7.7). server.js is never started and nothing here proxies.
+// ---------------------------------------------------------------------------------------------
+
+use std::collections::{HashMap, HashSet};
+use std::future::Future;
+use std::panic::AssertUnwindSafe;
+use std::pin::Pin;
+use std::sync::OnceLock;
+
+use axum::http::header::VARY;
+use futures_util::FutureExt;
+
+use crate::body::{self, BodyDeadline, HttpError};
+use crate::core::Shared;
+
+// One module per route group; each is a stub until its work package fills `routes()`.
+mod account_delete;
+mod admin;
+mod calendar;
+mod data;
+mod device_link;
+mod health;
+mod media;
+mod oauth;
+mod passkeys;
+mod password;
+mod push;
+mod session;
+mod ticks;
+mod tokens;
+mod watch;
+mod well_known;
+
+pub type Handler = fn(Ctx) -> Pin<Box<dyn Future<Output = Result<Response, HttpError>> + Send>>;
+
+#[allow(dead_code)] // the handlers that read these arrive with the work packages
+pub struct Ctx {
+    pub sh: Arc<Shared>,
+    pub req: Request,
+    pub peer: SocketAddr,
+    pub key: &'static str,
+    /// The path parameter of `GET /api/media/{hash}` and `GET /api/calendar/{token}.ics`.
+    pub param: Option<String>,
+}
+
+pub struct Route {
+    pub key: &'static str,
+    pub handler: Handler,
+}
+
+/// The core table: the concatenation of every module's `routes()`. Keys exactly as server.js and
+/// openapi.yaml write them ("PUT /api/data", "GET /api/media/{hash}").
+fn table() -> &'static HashMap<&'static str, Handler> {
+    static T: OnceLock<HashMap<&'static str, Handler>> = OnceLock::new();
+    T.get_or_init(|| {
+        let mut t = HashMap::new();
+        for rs in [
+            health::routes(),
+            data::routes(),
+            session::routes(),
+            password::routes(),
+            passkeys::routes(),
+            push::routes(),
+            ticks::routes(),
+            tokens::routes(),
+            calendar::routes(),
+            oauth::routes(),
+            well_known::routes(),
+            device_link::routes(),
+            watch::routes(),
+            media::routes(),
+            admin::routes(),
+            account_delete::routes(),
+        ] {
+            for r in rs {
+                assert!(t.insert(r.key, r.handler).is_none(), "route {} is in two modules", r.key);
+            }
+        }
+        t
+    })
+}
+
+/// openapi.yaml, embedded: "routes Node has" are its path+method pairs (`openapi-routes.test.js`
+/// keeps that file complete). The image's build stage COPYs api/openapi.yaml.
+const OPENAPI: &str = include_str!("../../../../openapi.yaml");
+
+fn node_routes() -> &'static HashSet<String> {
+    static S: OnceLock<HashSet<String>> = OnceLock::new();
+    S.get_or_init(|| openapi_keys(OPENAPI))
+}
+
+/// `paths:` entries are indented two spaces (`  /api/data:`), their methods four (`    get:`).
+fn openapi_keys(yaml: &str) -> HashSet<String> {
+    let mut keys = HashSet::new();
+    let (mut in_paths, mut path) = (false, "");
+    for line in yaml.lines().map(str::trim_end) {
+        if !line.starts_with(' ') && !line.is_empty() && !line.starts_with('#') {
+            in_paths = line == "paths:";
+            continue;
+        }
+        if !in_paths {
+            continue;
+        }
+        if line.starts_with("  /") && line.ends_with(':') {
+            path = &line[2..line.len() - 1];
+        } else if let Some(m) = line.strip_prefix("    ").and_then(|r| r.strip_suffix(':'))
+            && ["get", "put", "post", "delete", "patch", "head", "options"].contains(&m)
+            && !path.is_empty()
+        {
+            keys.insert(format!("{} {path}", m.to_ascii_uppercase()));
+        }
+    }
+    keys
+}
+
+/// A service error makes hyper drop the connection: Node's `socket.destroy()`.
+#[derive(Debug)]
+pub struct Cut;
+impl std::fmt::Display for Cut {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("connection cut")
+    }
+}
+impl std::error::Error for Cut {}
+
+pub fn unported() -> Response {
+    let mut o = serde_json::Map::new();
+    o.insert("error".into(), "not in the core image yet".into());
+    o.insert("code".into(), "core-unported".into());
+    body::json(501, &serde_json::Value::Object(o))
+}
+
+/// `/^\/api\/media\/([0-9a-f]{64})$/`
+fn media_hash(p: &str) -> Option<&str> {
+    let h = p.strip_prefix("/api/media/")?;
+    (h.len() == 64 && h.bytes().all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))).then_some(h)
+}
+
+/// `/^\/api\/calendar\/(ogt_[A-Za-z0-9_-]{43})\.ics$/`
+fn calendar_token(p: &str) -> Option<&str> {
+    let t = p.strip_prefix("/api/calendar/")?.strip_suffix(".ics")?;
+    (t.len() == 47 && t.starts_with("ogt_") && t[4..].bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')).then_some(t)
+}
+
+/// server.js :3760-3840, in its order. A route the table lacks is 501 when Node has it, 404 when not.
+pub async fn core_dispatch(sh: Arc<Shared>, peer: SocketAddr, req: hyper::Request<hyper::body::Incoming>) -> Result<Response, Cut> {
+    let mut req: Request = req.map(Body::new);
+    // 1. the body deadline
+    req.extensions_mut().insert(BodyDeadline(tokio::time::Instant::now() + body::body_timeout()));
+    // 2. the CORS echo goes on every answer
+    let origin = req.headers().get(ORIGIN).filter(|o| !o.is_empty()).cloned();
+    Ok(echo_origin(route(sh, peer, req).await?, origin))
+}
+
+fn echo_origin(mut r: Response, origin: Option<HeaderValue>) -> Response {
+    if let Some(o) = origin {
+        r.headers_mut().insert("access-control-allow-origin", o);
+        r.headers_mut().insert(VARY, HeaderValue::from_static("Origin"));
+    }
+    r
+}
+
+async fn route(sh: Arc<Shared>, peer: SocketAddr, req: Request) -> Result<Response, Cut> {
+    // 3. OPTIONS
+    if req.method() == Method::OPTIONS {
+        return Ok(crate::cors::preflight(&req));
+    }
+    // 4. a target that does not parse, or a sent path that is not the normalised one
+    let sent_target = req.uri().to_string();
+    let base = url::Url::parse("http://x").expect("a constant url");
+    let Ok(url) = base.join(&sent_target) else { return Ok(body::error_response(400, "bad request")) };
+    let sent = sent_target.split('?').next().unwrap_or("");
+    if sent.starts_with('/') && sent != url.path() {
+        return Ok(body::error_response(400, "bad request"));
+    }
+    // 5. the parametric paths, mapped onto their template keys
+    let path = url.path();
+    let (template, param): (Option<&str>, Option<String>) = if let Some(h) = media_hash(path) {
+        (Some("/api/media/{hash}"), Some(h.to_owned()))
+    } else if let Some(t) = calendar_token(path) {
+        (Some("/api/calendar/{token}.ics"), Some(t.to_owned()))
+    } else {
+        (None, None)
+    };
+    let key_string = format!("{} {}", req.method(), template.unwrap_or(path));
+    // 6. the Rust table
+    let Some((key, handler)) = table().get_key_value(key_string.as_str()).map(|(k, h)| (*k, *h)) else {
+        // 7. a route Node has is 501, never proxied; anything else is a 404
+        return Ok(if node_routes().contains(&key_string) { unported() } else { body::error_response(404, "not found") });
+    };
+    // 8. and 9. (stubs until A1)
+    if let Some(refused) = crate::csrf::check(&req, key) {
+        return Ok(refused);
+    }
+    if let Some(refused) = crate::rate_limit::throttle(&req, key, peer) {
+        return Ok(refused);
+    }
+    // 10. the handler; an HttpError or a panic becomes Node's catch-all answer and log line
+    let ctx = Ctx { sh, req, peer, key, param };
+    match AssertUnwindSafe(handler(ctx)).catch_unwind().await {
+        Ok(Ok(r)) => Ok(r),
+        Ok(Err(e)) => body::answer(&e).ok_or(Cut),
+        Err(panic) => {
+            let msg = panic.downcast_ref::<&str>().map(|s| s.to_string()).or_else(|| panic.downcast_ref::<String>().cloned()).unwrap_or_default();
+            eprintln!("{key} {msg}");
+            Ok(body::error_response(500, "server error"))
+        }
+    }
+}
+
+#[cfg(test)]
+mod core_tests {
+    use super::*;
+
+    #[test]
+    fn openapi_lists_the_routes_node_has() {
+        let k = node_routes();
+        for r in ["GET /api/data", "PUT /api/data", "GET /api/health", "GET /api/media/{hash}", "GET /api/calendar/{token}.ics", "POST /api/login/password"] {
+            assert!(k.contains(r), "{r}");
+        }
+        assert!(!k.contains("GET /api/nope") && !k.contains("HEAD /api/data/rev"));
+        assert!(k.len() > 100, "{}", k.len());
+    }
+
+    #[test]
+    fn parametric_paths_match_node_regexes() {
+        let h = "a".repeat(64);
+        assert_eq!(media_hash(&format!("/api/media/{h}")), Some(h.as_str()));
+        assert_eq!(media_hash(&format!("/api/media/{}", "A".repeat(64))), None);
+        assert_eq!(media_hash(&format!("/api/media/{}", "a".repeat(63))), None);
+        let t = format!("ogt_{}", "Ab_-".repeat(11).get(..43).unwrap());
+        assert_eq!(calendar_token(&format!("/api/calendar/{t}.ics")), Some(t.as_str()));
+        assert_eq!(calendar_token(&format!("/api/calendar/{t}x.ics")), None);
+        assert_eq!(calendar_token("/api/calendar/ogt_short.ics"), None);
+    }
+
+    #[test]
+    fn the_table_builds_without_duplicate_keys() {
+        // C1: every module is a stub, so nothing is answered yet and every route Node has is a 501
+        assert!(table().is_empty());
+    }
+}

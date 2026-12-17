@@ -1,3 +1,4 @@
+#![allow(clippy::disallowed_methods)] // test setup writes its fixtures directly
 //! The binary against a stub `server.js` (needs `node` on PATH).
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;

@@ -9,7 +9,6 @@ use std::time::{Duration, SystemTime};
 
 use serde_json::Value;
 
-use crate::jsjson;
 
 /// Node's own caps for JSON files (plan 9a): depth 8192.
 pub const FILE_DEPTH: usize = 8192;

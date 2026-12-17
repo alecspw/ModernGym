@@ -1,8 +1,12 @@
 # cargo deny check: permissive licences only, crates.io only.
-# RUSTSEC-2023-0071 (rsa, private-key timing) would be ignored here if `rsa` were in the tree;
-# it is not (plan 9a: only public-key verification is ever used), so no ignore is needed.
+# RUSTSEC-2023-0071 (rsa, private-key timing): `rsa` is in the tree since C1, for WebAuthn RS256 signature
+# VERIFICATION only (plan 9a). The advisory is about private-key operations, which mg-api never does:
+# there is no private RSA key in it to time.
+[advisories]
+ignore = [{ id = "RUSTSEC-2023-0071", reason = "rsa is used only to verify public-key signatures (WebAuthn RS256), never to sign or decrypt" }]
+
 [licenses]
-allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "CC0-1.0", "MPL-2.0"]
+allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "CC0-1.0", "MPL-2.0", "CDLA-Permissive-2.0"]
 confidence-threshold = 0.8
 
 [sources]

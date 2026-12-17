@@ -307,6 +307,20 @@ jobs:
       - name: cargo test
         working-directory: api/rust/app
         run: cargo test --release
+      # A warning fails the build (await_holding_lock, disallowed_methods included), in the app and in
+      # every crate beside it. The crates build on their own: each has its own Cargo.lock.
+      - name: cargo clippy
+        working-directory: api/rust
+        run: |
+          for d in app jsjson sync-stamps-rs queue-rs nudge-rs; do
+            (cd "$d" && cargo clippy --release --all-targets -- -D warnings)
+          done
+      - name: cargo test (crates)
+        working-directory: api/rust
+        run: |
+          for d in jsjson sync-stamps-rs queue-rs nudge-rs; do
+            (cd "$d" && cargo test --release)
+          done
       - name: cargo deny
         working-directory: api/rust/app
         run: cargo deny check
@@ -321,6 +335,15 @@ jobs:
           API_SERVER_CMD: '["${{ github.workspace }}/api/rust/app/target/release/mg-api"]'
         timeout-minutes: 12
         run: node --test --test-timeout=120000 --test-reporter=spec test/*.test.js
+      # --core (HANDOFF-rust-plan.md 12): the api tests that pass without Node (rust/core-tests/*.txt, one
+      # test file per line, added by the work package that makes them pass), the core-* tests and the swap
+      # tests. API_SERVER_CMD carries --core; the swap helper adds or drops it for each impl itself.
+      - name: Core tests through mg-api --core
+        working-directory: api
+        env:
+          API_SERVER_CMD: '["${{ github.workspace }}/api/rust/app/target/release/mg-api","--core"]'
+        timeout-minutes: 12
+        run: node --test --test-timeout=120000 --test-reporter=spec $(cat rust/core-tests/*.txt 2>/dev/null) test/core-*.test.js test/swap-*.test.js
       - name: Replay recording against mg-api
         working-directory: api
         # app-cases/ is generated (not committed): record the Node api first, then replay.
