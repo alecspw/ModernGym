@@ -1,3 +1,4 @@
+import { SOURCE_URL } from '../lib/brand.js'
 // Settings → Zepp OS watch (signed in to a server): pairing an Amazfit or other Zepp OS watch, and
 // the watches paired. The watch's Side Service lives in the Zepp app, so it reaches openGym through
 // this server (lib/watch-relay.js, docs/ZEPP_OS.md): the code below goes into the openGym watch
@@ -15,7 +16,7 @@ import { useUI } from '../store/useUI.js'
 import { connectServer } from '../components/ServerSync.jsx'
 
 // How to put the watch app on the watch while it is not in the Zepp App Store (docs/ZEPP_OS.md).
-export const ZEPP_INSTALL_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/docs/ZEPP_OS.md#installing-it'
+export const ZEPP_INSTALL_DOCS = `${SOURCE_URL}/blob/moderngym/docs/ZEPP_OS.md#installing-it`
 
 /** The address the Zepp app's settings page wants: the paired server, else this page's own. */
 const pairedServer = () => { try { return remoteAuth() } catch { return null } }

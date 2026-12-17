@@ -1,3 +1,4 @@
+import { SOURCE_URL } from '../lib/brand.js'
 import { useEffect, useState } from 'react'
 import { useUI } from '../store/useUI.js'
 import { useStore } from '../store/useStore.js'
@@ -14,7 +15,7 @@ import Icon from './Icon.jsx'
    the name and password, a daily backup on this device, Back up now and Restore. The rules and
    the client are lib/webdav.js; the runs lib/webdav-run.js. */
 
-export const WEBDAV_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/docs/WEBDAV_BACKUP.md'
+export const WEBDAV_DOCS = `${SOURCE_URL}/blob/moderngym/docs/WEBDAV_BACKUP.md`
 
 /** This device's WebDAV settings, with `foreign` while another account than the one active set them up. */
 export function useWebdavConfig() {

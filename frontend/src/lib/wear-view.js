@@ -1,3 +1,4 @@
+import { SOURCE_URL } from './brand.js'
 // What Settings → Wear OS watch says (views/WearSettings.jsx), from the phone's Wear OS link
 // (WatchBridge.status().wear, docs/WEAR_OS.md): pure, so every state has a test, and every state
 // tells the lifter what to do next.
@@ -11,7 +12,7 @@
 // other one looks exactly like a watch without the app, which is why the two "get it" lines differ.
 
 // How to put the watch app on a watch next to the sideloaded phone APK.
-export const WEAR_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/docs/WEAR_OS.md#installing'
+export const WEAR_DOCS = `${SOURCE_URL}/blob/moderngym/docs/WEAR_OS.md#installing`
 
 /**
  * The page's one line about the link, as a key (the page has the words), what it offers

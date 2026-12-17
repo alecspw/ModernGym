@@ -1,3 +1,4 @@
+import { SOURCE_URL } from '../lib/brand.js'
 import { offlineBuild } from '../lib/build-caps.js'
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
@@ -33,7 +34,7 @@ import { getCalendar } from '../lib/api-tokens.js'
    which card shows where; this file only draws them. */
 
 export const MCP_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/mcp/README.md'
-export const INTEGRATIONS_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/docs/INTEGRATIONS.md'
+export const INTEGRATIONS_DOCS = `${SOURCE_URL}/blob/moderngym/docs/INTEGRATIONS.md`
 
 const sheet = render => useUI.getState().openSheet(render)
 const nameOf = card => (card.translate ? t(card.name) : card.name)
