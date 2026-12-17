@@ -1145,6 +1145,7 @@ let auditCount = 0;
 // The address of whoever opened the socket. Behind the Rust front door (MG_FRONT, a per-boot secret)
 // that is X-MG-Peer, believed only with the matching X-MG-Front; otherwise every X-MG-* header is ignored.
 const MG_FRONT = process.env.MG_FRONT ? crypto.createHash('sha256').update(process.env.MG_FRONT).digest() : null;
+delete process.env.MG_FRONT;   // read once: nothing spawned later can inherit it
 function peerOf(req) {
   const h = req.headers['x-mg-front'];
   if (MG_FRONT && typeof h === 'string' && crypto.timingSafeEqual(crypto.createHash('sha256').update(h).digest(), MG_FRONT)) {

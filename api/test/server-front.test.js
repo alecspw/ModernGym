@@ -35,6 +35,21 @@ async function start(t, env) {
   };
 }
 
+test('LISTEN_HOST=127.0.0.1 binds loopback only', async t => {
+  const ext = Object.values(os.networkInterfaces()).flat().find(a => a && a.family === 'IPv4' && !a.internal);
+  if (!ext) return t.skip('no non-loopback IPv4 interface on this host');
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gym-front-'));
+  const child = spawn(...serverCmd(), { cwd: API, stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, PORT: '0', DATA_DIR: dataDir, ORIGIN, RP_ID: 'localhost', LISTEN_HOST: '127.0.0.1' } });
+  let log = '';
+  child.stdout.on('data', d => log += d);
+  child.stderr.on('data', d => log += d);
+  t.after(() => { child.kill('SIGKILL'); fs.rmSync(dataDir, { recursive: true, force: true }); });
+  const port = await boundPort(child, () => log);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/health`)).status, 200);
+  await assert.rejects(fetch(`http://${ext.address}:${port}/api/health`, { signal: AbortSignal.timeout(3000) }));
+});
+
 test('without MG_FRONT every X-MG header is ignored', async t => {
   const burst = await start(t, {});
   assert.equal(await burst(i => ({ 'X-MG-Front': 's', 'X-MG-Peer': `10.0.0.${i}` })), 429);
