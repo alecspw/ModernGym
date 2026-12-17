@@ -6302,4 +6302,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Tautan ini mengarah ke penulis asli {0}, yang karyanya menjadi dasar aplikasi ini. Tautan ini tidak mendanai aplikasi ini.",
   "Download the APK from GitHub": "Unduh APK dari GitHub",
   "What’s different": "Apa yang berbeda",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Apa yang berbeda dari {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} adalah versi modifikasi dari {1} oleh Duarte Santos, berlisensi AGPL-3.0-or-later.",
+  "Source:": "Sumber:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "Figur gerakan 3D untuk setiap latihan di katalog, dengan sakelar Gerakan dan Otot",
+  "Liquid Glass navigation layer and refined light and dark themes": "Navigasi Liquid Glass dan tema terang dan gelap yang disempurnakan",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Impor CSV Lyfta: latihan, set, jenis set, set berwaktu, dan kardio",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Rincian rentang repetisi, radar Keseimbangan Otot, dan target 1RM perkiraan",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Detak jantung di ringkasan latihan, istirahat adaptif, dan peringatan kelelahan",
+  "“Why this weight?” sheet, monthly report cards and form checks": "Lembar “Mengapa beban ini?”, kartu laporan bulanan, dan pemeriksaan bentuk",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Pintasan Siri: “Catat lagi set terakhirku” (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Dihapus: tema musiman dan hari raya",
 };

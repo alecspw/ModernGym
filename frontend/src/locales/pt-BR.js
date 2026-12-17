@@ -4,6 +4,9 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  // --- About: What’s different sheet ---
+  "“Why this weight?” sheet, monthly report cards and form checks": "Folha “Por que este peso?”, relatórios mensais e verificações de forma",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Atalho da Siri: “Registrar de novo minha última série” (iOS 17+)",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Feito por alguém da comunidade, não por um treinador. Treine dentro dos seus limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---

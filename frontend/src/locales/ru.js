@@ -6339,4 +6339,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Эти ссылки ведут к первоначальному автору {0}, на чьей работе построено это приложение. Они не финансируют это приложение.",
   "Download the APK from GitHub": "Скачать APK с GitHub",
   "What’s different": "Что отличается",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Чем отличается от {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} — изменённая версия {1} от Duarte Santos под лицензией AGPL-3.0-or-later.",
+  "Source:": "Исходный код:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "3D-фигура движения для каждого упражнения каталога с переключателем «Движение» и «Мышцы»",
+  "Liquid Glass navigation layer and refined light and dark themes": "Навигация Liquid Glass и обновлённые светлая и тёмная темы",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Импорт CSV из Lyfta: тренировки, подходы, типы подходов, подходы на время и кардио",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Разбивка по диапазонам повторений, радар баланса мышц и цели по расчётному 1ПМ",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Пульс в итогах тренировки, адаптивный отдых и предупреждение об усталости",
+  "“Why this weight?” sheet, monthly report cards and form checks": "Окно «Почему такой вес?», ежемесячные отчёты и проверка техники",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Команда Siri: «Записать последний подход ещё раз» (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Удалено: сезонные и праздничные темы",
 }

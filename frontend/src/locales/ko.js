@@ -6337,4 +6337,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "이 링크는 이 앱의 바탕이 된 {0}의 원작자에게 갑니다. 이 앱을 후원하는 것은 아닙니다.",
   "Download the APK from GitHub": "GitHub에서 APK 받기",
   "What’s different": "무엇이 다른가요",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "{0}와의 차이점",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0}은(는) Duarte Santos의 {1}을(를) 수정한 버전이며 AGPL-3.0-or-later 라이선스를 따릅니다.",
+  "Source:": "소스:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "카탈로그의 모든 운동에 3D 동작 피규어, 동작과 근육 전환 스위치 제공",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid Glass 내비게이션과 다듬어진 라이트·다크 테마",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta CSV 가져오기: 운동, 세트, 세트 유형, 시간 세트, 유산소",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "반복 범위별 분석, 근육 밸런스 레이더, 추정 1RM 목표",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "운동 요약의 심박수, 적응형 휴식, 피로 경고",
+  "“Why this weight?” sheet, monthly report cards and form checks": "“왜 이 무게?” 시트, 월간 리포트 카드, 자세 체크",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri 단축어: “마지막 세트 다시 기록” (iOS 17 이상)",
+  "Removed: seasonal and holiday themes": "제거됨: 계절 및 명절 테마",
 }

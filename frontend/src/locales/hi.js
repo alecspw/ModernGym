@@ -6337,4 +6337,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "ये लिंक {0} के मूल लेखक तक जाते हैं, जिनके काम पर यह ऐप बना है। ये इस ऐप को फंड नहीं करते।",
   "Download the APK from GitHub": "GitHub से APK डाउनलोड करें",
   "What’s different": "क्या अलग है",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "{0} से क्या अलग है",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0}, Duarte Santos के {1} का संशोधित संस्करण है, जो AGPL-3.0-or-later लाइसेंस के अंतर्गत है।",
+  "Source:": "स्रोत:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "कैटलॉग की हर एक्सरसाइज़ के लिए 3D मूवमेंट फ़िगर, मूवमेंट और मसल्स स्विच के साथ",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid Glass नेविगेशन और निखारी हुई लाइट और डार्क थीम",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta CSV इम्पोर्ट: वर्कआउट, सेट, सेट के प्रकार, टाइम्ड सेट और कार्डियो",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "रेप रेंज का ब्रेकडाउन, मसल बैलेंस रडार और अनुमानित 1RM लक्ष्य",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "वर्कआउट सारांश में हार्ट रेट, अनुकूली आराम और थकान की चेतावनी",
+  "“Why this weight?” sheet, monthly report cards and form checks": "“यह वज़न क्यों?” शीट, मासिक रिपोर्ट कार्ड और फ़ॉर्म चेक",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri शॉर्टकट: “मेरा आख़िरी सेट फिर से लॉग करो” (iOS 17+)",
+  "Removed: seasonal and holiday themes": "हटाया गया: मौसमी और त्योहार की थीम",
 }

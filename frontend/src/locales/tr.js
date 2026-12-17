@@ -6337,4 +6337,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Bu bağlantılar, bu uygulamanın temelini oluşturan {0} projesinin asıl yazarına gider. Bu uygulamayı fonlamaz.",
   "Download the APK from GitHub": "APK’yı GitHub’dan indir",
   "What’s different": "Neler farklı",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "{0} uygulamasından farkı",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0}, Duarte Santos’un {1} uygulamasının AGPL-3.0-or-later lisanslı, değiştirilmiş bir sürümüdür.",
+  "Source:": "Kaynak:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "Katalogdaki her egzersiz için 3D hareket figürü ve Hareket ile Kaslar arasında geçiş",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid Glass gezinme katmanı ve iyileştirilmiş açık ve koyu temalar",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta CSV içe aktarma: antrenmanlar, setler, set türleri, süreli setler ve kardiyo",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Tekrar aralığı dökümü, Kas Dengesi radarı ve tahmini 1RM hedefleri",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Antrenman özetinde kalp atış hızı, uyarlanabilir dinlenme ve yorgunluk uyarısı",
+  "“Why this weight?” sheet, monthly report cards and form checks": "“Neden bu ağırlık?” sayfası, aylık rapor kartları ve form kontrolleri",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri kısayolu: “Son setimi tekrar kaydet” (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Kaldırıldı: mevsimlik ve bayram temaları",
 }

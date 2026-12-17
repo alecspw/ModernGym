@@ -6330,4 +6330,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "這些連結會前往 {0} 的原作者，本應用程式建立在其作品之上。它們不會資助本應用程式。",
   "Download the APK from GitHub": "從 GitHub 下載 APK",
   "What’s different": "有何不同",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "與 {0} 的不同之處",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} 是 Duarte Santos 所作 {1} 的修改版本，採用 AGPL-3.0-or-later 授權。",
+  "Source:": "原始碼：",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "為目錄中的每個動作提供 3D 動作人偶，可在「動作」與「肌肉」間切換",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid Glass 導覽層，以及精修的淺色與深色主題",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta CSV 匯入：訓練、組、組類型、計時組與有氧",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "次數區間分佈、肌肉平衡雷達圖與預估 1RM 目標",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "訓練總結顯示心率，自適應休息與疲勞提醒",
+  "“Why this weight?” sheet, monthly report cards and form checks": "「為什麼是這個重量？」面板、月度報告卡與動作姿勢檢查",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri 捷徑：「再記錄一次我的上一組」（iOS 17+）",
+  "Removed: seasonal and holiday themes": "已移除：季節與節日主題",
 }

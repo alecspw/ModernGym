@@ -6416,4 +6416,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "এই লিংকগুলো {0}-এর মূল লেখকের কাছে যায়, যাঁর কাজের ওপর এই অ্যাপ তৈরি। এগুলো এই অ্যাপের খরচ চালায় না।",
   "Download the APK from GitHub": "GitHub থেকে APK ডাউনলোড করুন",
   "What’s different": "কী আলাদা",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "{0} থেকে কী আলাদা",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} হলো Duarte Santos-এর {1}-এর একটি পরিবর্তিত সংস্করণ, AGPL-3.0-or-later লাইসেন্সের অধীনে।",
+  "Source:": "সোর্স:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "ক্যাটালগের প্রতিটি এক্সারসাইজের জন্য 3D মুভমেন্ট ফিগার, মুভমেন্ট ও মাসলস সুইচ সহ",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid Glass নেভিগেশন এবং পরিমার্জিত লাইট ও ডার্ক থিম",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta CSV ইমপোর্ট: ওয়ার্কআউট, সেট, সেটের ধরন, টাইমড সেট ও কার্ডিও",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "রেপ রেঞ্জ ব্রেকডাউন, মাসল ব্যালান্স রাডার এবং আনুমানিক 1RM লক্ষ্য",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "ওয়ার্কআউট সারাংশে হার্ট রেট, অ্যাডাপটিভ বিশ্রাম এবং ক্লান্তির সতর্কতা",
+  "“Why this weight?” sheet, monthly report cards and form checks": "“এই ওজন কেন?” শিট, মাসিক রিপোর্ট কার্ড এবং ফর্ম চেক",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri শর্টকাট: “আমার শেষ সেটটি আবার লগ করো” (iOS 17+)",
+  "Removed: seasonal and holiday themes": "সরানো হয়েছে: মৌসুমী ও উৎসবের থিম",
 }

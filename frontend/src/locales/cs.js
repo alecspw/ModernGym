@@ -6303,4 +6303,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Tyto odkazy vedou k původnímu autorovi {0}, na jehož práci tato aplikace staví. Tuto aplikaci nefinancují.",
   "Download the APK from GitHub": "Stáhnout APK z GitHubu",
   "What’s different": "Co je jinak",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Čím se liší od {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} je upravená verze {1} od Duarte Santose, s licencí AGPL-3.0-or-later.",
+  "Source:": "Zdroj:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "3D figura pohybu pro každý cvik z katalogu s přepínačem Pohyb a Svaly",
+  "Liquid Glass navigation layer and refined light and dark themes": "Navigace Liquid Glass a vylepšené světlé a tmavé motivy",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Import CSV z Lyfty: tréninky, série, typy sérií, časované série a kardio",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Rozpis podle rozsahů opakování, radar svalové rovnováhy a cíle pro odhadované 1RM",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Tepová frekvence v souhrnu tréninku, adaptivní odpočinek a upozornění na únavu",
+  "“Why this weight?” sheet, monthly report cards and form checks": "List „Proč tato váha?“, měsíční přehledy a kontrola techniky",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Zkratka Siri: „Zapsat znovu moji poslední sérii“ (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Odstraněno: sezónní a sváteční motivy",
 }

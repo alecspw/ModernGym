@@ -6340,4 +6340,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Ezek a linkek a(z) {0} eredeti szerzőjéhez vezetnek, akinek a munkájára ez az app épül. Nem ezt az appot finanszírozzák.",
   "Download the APK from GitHub": "APK letöltése a GitHubról",
   "What’s different": "Mi más",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Miben más, mint a(z) {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "A(z) {0} a(z) {1} módosított változata, Duarte Santos munkája, AGPL-3.0-or-later licenccel.",
+  "Source:": "Forrás:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "3D mozgásfigura a katalógus minden gyakorlatához, Mozgás és Izmok váltóval",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid Glass navigáció és finomított világos és sötét témák",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta CSV-import: edzések, sorozatok, sorozattípusok, időzített sorozatok és kardió",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Ismétlési tartományok szerinti bontás, izomegyensúly-radar és becsült 1RM célok",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Pulzus az edzésösszegzőben, adaptív pihenő és fáradtságjelzés",
+  "“Why this weight?” sheet, monthly report cards and form checks": "„Miért ez a súly?” lap, havi jelentések és formaellenőrzés",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri-parancsikon: „Naplózd újra az utolsó sorozatomat” (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Eltávolítva: szezonális és ünnepi témák",
 }

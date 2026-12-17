@@ -6244,4 +6244,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Nämä linkit vievät {0}:n alkuperäiselle tekijälle, jonka työhön tämä sovellus perustuu. Ne eivät rahoita tätä sovellusta.",
   "Download the APK from GitHub": "Lataa APK GitHubista",
   "What’s different": "Mikä on erilaista",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Mikä eroaa {0}:sta",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} on Duarte Santosin tekemän {1}:n muokattu versio, lisenssinä AGPL-3.0-or-later.",
+  "Source:": "Lähdekoodi:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "3D-liikehahmo jokaiselle luettelon liikkeelle, ja Liike- ja Lihakset-kytkin",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid Glass -navigointi ja hiotut vaalea ja tumma teema",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta CSV -tuonti: treenit, sarjat, sarjatyypit, aikasarjat ja kardio",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Toistoalueiden erittely, lihastasapainotutka ja arvioidun 1RM:n tavoitteet",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Syke treenin yhteenvedossa, mukautuva lepo ja väsymysvaroitus",
+  "“Why this weight?” sheet, monthly report cards and form checks": "”Miksi tämä paino?” -näkymä, kuukausiraportit ja tekniikkatarkistukset",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri-oikotie: ”Kirjaa viimeinen sarjani uudelleen” (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Poistettu: kausi- ja juhlateemat",
 }

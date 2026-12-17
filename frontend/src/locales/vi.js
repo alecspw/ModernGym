@@ -6303,4 +6303,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Các liên kết này dẫn đến tác giả gốc của {0}, người mà công sức của họ là nền tảng cho ứng dụng này. Chúng không tài trợ cho ứng dụng này.",
   "Download the APK from GitHub": "Tải APK từ GitHub",
   "What’s different": "Điểm khác biệt",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Khác gì so với {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} là phiên bản chỉnh sửa của {1} do Duarte Santos phát triển, theo giấy phép AGPL-3.0-or-later.",
+  "Source:": "Mã nguồn:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "Hình 3D chuyển động cho mọi bài tập trong danh mục, có công tắc Chuyển động và Cơ",
+  "Liquid Glass navigation layer and refined light and dark themes": "Điều hướng Liquid Glass và giao diện sáng, tối được trau chuốt",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Nhập CSV từ Lyfta: buổi tập, hiệp, loại hiệp, hiệp tính giờ và cardio",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Phân tích theo khoảng số lần lặp, radar Cân bằng cơ và mục tiêu 1RM ước tính",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Nhịp tim trong tóm tắt buổi tập, nghỉ thích ứng và cảnh báo mệt mỏi",
+  "“Why this weight?” sheet, monthly report cards and form checks": "Trang “Vì sao mức tạ này?”, báo cáo hàng tháng và kiểm tra tư thế",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Phím tắt Siri: “Ghi lại hiệp cuối của tôi” (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Đã xóa: giao diện theo mùa và ngày lễ",
 };

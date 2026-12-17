@@ -6269,4 +6269,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "これらのリンクは、このアプリの土台となった {0} の元の作者に届きます。このアプリの資金にはなりません。",
   "Download the APK from GitHub": "GitHub から APK をダウンロード",
   "What’s different": "違いについて",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "{0} との違い",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} は、Duarte Santos 作の {1} を改変したバージョンで、AGPL-3.0-or-later でライセンスされています。",
+  "Source:": "ソース:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "カタログのすべての種目に3Dの動作フィギュア。「動作」と「筋肉」を切り替え可能",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid Glass のナビゲーションと、磨き上げたライト／ダークテーマ",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta CSV インポート：ワークアウト、セット、セット種別、時間制セット、有酸素",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "レップ数帯の内訳、筋バランスレーダー、推定1RMの目標",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "ワークアウト概要に心拍数、適応型レスト、疲労の警告",
+  "“Why this weight?” sheet, monthly report cards and form checks": "「なぜこの重量？」シート、月次レポートカード、フォームチェック",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri ショートカット：「直前のセットをもう一度記録」（iOS 17以降）",
+  "Removed: seasonal and holiday themes": "削除：季節・祝日テーマ",
 }

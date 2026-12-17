@@ -6384,4 +6384,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Dessa länkar går till den ursprungliga upphovspersonen till {0}, vars arbete den här appen bygger på. De finansierar inte den här appen.",
   "Download the APK from GitHub": "Hämta APK från GitHub",
   "What’s different": "Vad som är annorlunda",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Vad som skiljer sig från {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} är en modifierad version av {1} av Duarte Santos, med licensen AGPL-3.0-or-later.",
+  "Source:": "Källa:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "3D-rörelsefigur för varje övning i katalogen, med en växel mellan Rörelse och Muskler",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid Glass-navigering och förfinade ljusa och mörka teman",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta CSV-import: pass, set, settyper, tidsatta set och cardio",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Fördelning efter repetitionsintervall, muskelbalansradar och mål för uppskattad 1RM",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Puls i passammanfattningen, adaptiv vila och en trötthetsvarning",
+  "“Why this weight?” sheet, monthly report cards and form checks": "Bladet ”Varför den här vikten?”, månadsrapporter och formkontroller",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri-genväg: ”Logga mitt senaste set igen” (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Borttaget: säsongs- och högtidsteman",
 }

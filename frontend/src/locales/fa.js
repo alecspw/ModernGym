@@ -6303,4 +6303,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "این پیوندها به نویسندهٔ اصلی {0} می‌روند که این برنامه بر کار او بنا شده است. این‌ها هزینهٔ این برنامه را تأمین نمی‌کنند.",
   "Download the APK from GitHub": "APK را از GitHub دانلود کنید",
   "What’s different": "چه چیزی فرق دارد",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "تفاوت با {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} نسخه‌ای تغییریافته از {1} ساختهٔ Duarte Santos است، با مجوز AGPL-3.0-or-later.",
+  "Source:": "منبع:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "پیکرهٔ سه‌بعدی حرکت برای هر تمرین کاتالوگ، با کلید حرکت و عضلات",
+  "Liquid Glass navigation layer and refined light and dark themes": "ناوبری Liquid Glass و تم‌های روشن و تیرهٔ بهبودیافته",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "درون‌ریزی CSV از Lyfta: تمرین‌ها، ست‌ها، نوع ست‌ها، ست‌های زمانی و هوازی",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "تفکیک بازهٔ تکرار، رادار تعادل عضلات و هدف‌های 1RM تخمینی",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "ضربان قلب در خلاصهٔ تمرین، استراحت تطبیقی و هشدار خستگی",
+  "“Why this weight?” sheet, monthly report cards and form checks": "برگهٔ «چرا این وزنه؟»، گزارش‌های ماهانه و بررسی فرم",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "میان‌بر Siri: «آخرین ست من را دوباره ثبت کن» (iOS 17+)",
+  "Removed: seasonal and holiday themes": "حذف شد: تم‌های فصلی و مناسبتی",
 }

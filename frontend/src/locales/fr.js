@@ -6337,4 +6337,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Ces liens mènent à l’auteur original de {0}, dont le travail sert de base à cette appli. Ils ne financent pas cette appli.",
   "Download the APK from GitHub": "Télécharger l’APK depuis GitHub",
   "What’s different": "Ce qui est différent",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Ce qui change par rapport à {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} est une version modifiée de {1}, de Duarte Santos, sous licence AGPL-3.0-or-later.",
+  "Source:": "Code source :",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "Figure 3D du mouvement pour chaque exercice du catalogue, avec un sélecteur Mouvement et Muscles",
+  "Liquid Glass navigation layer and refined light and dark themes": "Navigation Liquid Glass et thèmes clair et sombre affinés",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Import CSV Lyfta : séances, séries, types de séries, séries chronométrées et cardio",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Répartition par plages de répétitions, radar d’équilibre musculaire et objectifs de 1RM estimé",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Fréquence cardiaque dans le résumé de séance, repos adaptatif et alerte de fatigue",
+  "“Why this weight?” sheet, monthly report cards and form checks": "Fiche « Pourquoi cette charge ? », bilans mensuels et vérification de la forme",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Raccourci Siri : « Enregistrer encore ma dernière série » (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Supprimé : thèmes saisonniers et de fêtes",
 }

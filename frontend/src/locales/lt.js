@@ -6333,4 +6333,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Šios nuorodos veda pas originalų {0} autorių, kurio darbu remiasi ši programa. Jos nefinansuoja šios programos.",
   "Download the APK from GitHub": "Atsisiųsti APK iš GitHub",
   "What’s different": "Kuo skiriasi",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Kuo skiriasi nuo {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} yra pakeista {1} versija, sukurta Duarte Santos, licencijuota pagal AGPL-3.0-or-later.",
+  "Source:": "Šaltinis:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "3D judesio figūra kiekvienam katalogo pratimui su Judesio ir Raumenų jungikliu",
+  "Liquid Glass navigation layer and refined light and dark themes": "„Liquid Glass“ naršymas ir patobulintos šviesi bei tamsi temos",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "„Lyfta“ CSV importas: treniruotės, serijos, serijų tipai, laiko serijos ir kardio",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Skirstymas pagal pakartojimų intervalus, raumenų balanso radaras ir numatomo 1RM tikslai",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Pulsas treniruotės santraukoje, prisitaikanti pertrauka ir nuovargio įspėjimas",
+  "“Why this weight?” sheet, monthly report cards and form checks": "Lapas „Kodėl šis svoris?“, mėnesio ataskaitos ir technikos patikra",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "„Siri“ nuoroda: „Dar kartą įrašyti mano paskutinę seriją“ (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Pašalinta: sezono ir švenčių temos",
 }

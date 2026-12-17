@@ -6357,4 +6357,16 @@ export default {
   "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Diese Links führen zum ursprünglichen Autor von {0}, auf dessen Arbeit diese App aufbaut. Sie finanzieren diese App nicht.",
   "Download the APK from GitHub": "APK von GitHub laden",
   "What’s different": "Was anders ist",
+  // --- About: What’s different sheet ---
+  "What’s different from {0}": "Was anders ist als bei {0}",
+  "{0} is a modified version of {1} by Duarte Santos, licensed under AGPL-3.0-or-later.": "{0} ist eine modifizierte Version von {1} von Duarte Santos, lizenziert unter AGPL-3.0-or-later.",
+  "Source:": "Quelle:",
+  "3D movement figure for every catalogue exercise, with a Movement and Muscles switch": "3D-Bewegungsfigur für jede Katalogübung, mit Umschalter zwischen Bewegung und Muskeln",
+  "Liquid Glass navigation layer and refined light and dark themes": "Liquid-Glass-Navigation und überarbeitete helle und dunkle Designs",
+  "Lyfta CSV import: workouts, sets, set types, timed sets and cardio": "Lyfta-CSV-Import: Trainings, Sätze, Satztypen, Zeitsätze und Cardio",
+  "Rep-range breakdown, Muscle Balance radar and estimated-1RM goals": "Aufschlüsselung nach Wiederholungsbereichen, Muskelbalance-Radar und Ziele für das geschätzte 1RM",
+  "Heart rate on the workout summary, adaptive rest and a fatigue warning": "Herzfrequenz in der Trainingszusammenfassung, adaptive Pausen und eine Ermüdungswarnung",
+  "“Why this weight?” sheet, monthly report cards and form checks": "Blatt „Warum dieses Gewicht?“, monatliche Berichtskarten und Technikchecks",
+  "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri-Kurzbefehl: „Letzten Satz nochmal eintragen“ (iOS 17+)",
+  "Removed: seasonal and holiday themes": "Entfernt: saisonale und Feiertagsdesigns",
 }
