@@ -138,4 +138,87 @@ describe('adding the "Keep profile as is" copy: merge rules', () => {
     expect(ids(useStore.getState().S.workouts)).toEqual(['d1', 's1'])
     expect(puts.at(-1).workouts.map(x => x.id).sort()).toEqual(['d1', 's1'])
   })
+
+  // Ported from #1884 (CodeRabbit): a guest's reset must not reset the account.
+  it('does not carry the kept copy\'s own reset into the profile', async () => {
+    const { k } = await keepAsideThen({ resetAt: 9e12, resetIds: { workouts: ['x'] }, workouts: [w('d1', '2026-12-01')] }, { workouts: [w('s1', '2026-11-20')] })
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(true)
+    const S = useStore.getState().S
+    expect(ids(S.workouts)).toEqual(['d1', 's1'])
+    expect(S.resetAt || 0).toBe(0)
+  })
+
+  // Ported from #1884: a guest's removal of a day's weigh-in is not the account's.
+  it('does not let the kept copy\'s removals take the account\'s entries', async () => {
+    const { k } = await keepAsideThen(
+      { workouts: [w('d1', '2026-12-01')], deleted: { bodyweight: { '2026-11-20': 9e12 } } },
+      { workouts: [w('s1', '2026-11-20')], bodyweight: [{ d: '2026-11-20', w: 80, t: 1000 }] })
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(true)
+    expect(useStore.getState().S.bodyweight.map(e => e.d)).toEqual(['2026-11-20'])
+  })
+
+  it('a 409 merges what another device wrote meanwhile and pushes again before the copy goes', async () => {
+    const { k, puts } = await keepAsideThen({ workouts: [w('d1', '2026-12-01')] }, { workouts: [w('s1', '2026-11-20')] })
+    const ok = api.getMockImplementation()
+    let refused = 0
+    api.mockImplementation(async (p, o) => {
+      if (o?.method === 'PUT' && !refused++) {
+        const other = { ...clone(DEF), _ts: 9e12, workouts: [w('s1', '2026-11-20'), w('s2', '2026-12-10')], _rev: 7 }
+        throw Object.assign(new Error('conflict'), { status: 409, data: { state: other, rev: 7 } })
+      }
+      return ok(p, o)
+    })
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(true)
+    expect(refused).toBe(2)
+    expect(ids(puts.at(-1).workouts)).toEqual(['d1', 's1', 's2'])
+    expect(ids(useStore.getState().S.workouts)).toEqual(['d1', 's1', 's2'])
+    expect(await useStore.getState().keptChanges()).toEqual([])
+  })
+
+  it('the preview changes neither the profile nor the copy', async () => {
+    const { k } = await keepAsideThen({ unit: 'lb', workouts: [w('d1', '2026-12-01')] }, { workouts: [w('s1', '2026-11-20')], deleted: { workouts: { x: 1 } } })
+    const S = JSON.stringify(useStore.getState().S)
+    const copy = JSON.stringify(await useStore.getState().keptState(k.server, k.uid))
+    await useStore.getState().keptPreview(k.server, k.uid)
+    expect(JSON.stringify(useStore.getState().S)).toBe(S)
+    expect(JSON.stringify(await useStore.getState().keptState(k.server, k.uid))).toBe(copy)
+  })
+
+  // "Keep profile as is" carries the running workout into the profile; the copy holds it too.
+  it('a workout running at the sign-in and finished since does not start again', async () => {
+    const active = { id: 'run', start: 1, entries: [] }
+    const { k } = await keepAsideThen({ active, workouts: [w('d1', '2026-12-01')] }, { workouts: [w('s1', '2026-11-20')] })
+    expect(useStore.getState().S.active?.id).toBe('run')
+    useStore.getState().update(S => { S.active = null; S.workouts.push(w('run', '2026-12-17')) })
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(true)
+    expect(useStore.getState().S.active).toBe(null)
+    expect(ids(useStore.getState().S.workouts)).toEqual(['d1', 'run', 's1'])
+    expect(await useStore.getState().keptChanges()).toEqual([])
+  })
+
+  it('a workout running now stays, and the copy still goes once the push lands', async () => {
+    const { k } = await keepAsideThen({ workouts: [w('d1', '2026-12-01')] }, { workouts: [w('s1', '2026-11-20')] })
+    useStore.getState().update(S => { S.active = { id: 'now', start: 1, entries: [] } })
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(true)
+    expect(useStore.getState().S.active?.id).toBe('now')
+    expect(await useStore.getState().keptChanges()).toEqual([])
+  })
+
+  it('a workout added back and deleted before a retry stays deleted', async () => {
+    const { k } = await keepAsideThen({ workouts: [w('d1', '2026-12-01'), w('d2', '2026-12-02')] }, { workouts: [w('s1', '2026-11-20')] })
+    const ok = api.getMockImplementation()
+    api.mockImplementation(async (p, o) => { if (o?.method === 'PUT') throw new Error('offline'); return ok(p, o) })
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(false)
+    useStore.getState().update(S => { S.workouts = S.workouts.filter(x => x.id !== 'd1') })
+    api.mockImplementation(ok)
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(true)
+    expect(ids(useStore.getState().S.workouts)).toEqual(['d2', 's1'])
+  })
+
+  it('stays where it is when nobody is signed in', async () => {
+    const { k } = await keepAsideThen({ workouts: [w('d1', '2026-12-01')] }, { workouts: [w('s1', '2026-11-20')] })
+    useStore.setState({ user: null })
+    expect(await useStore.getState().addKept(k.server, k.uid)).toBe(false)
+    expect(await useStore.getState().keptChanges()).toHaveLength(1)
+  })
 })
