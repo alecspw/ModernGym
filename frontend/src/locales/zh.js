@@ -6350,4 +6350,5 @@ export default {
   "“Why this weight?” sheet, monthly report cards and form checks": "“为什么是这个重量？”面板、月度报告卡和动作姿势检查",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri 快捷指令：“再记录一次我的上一组”（iOS 17+）",
   "Removed: seasonal and holiday themes": "已移除：季节和节日主题",
+  "App": "应用",
 }

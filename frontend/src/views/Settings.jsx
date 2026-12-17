@@ -1544,27 +1544,28 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
         <Row key={h.page + ':' + h.title} icon={h.icon} iconTint={h.tint} title={h.label} subtitle={h.trail} accessory="chevron" onClick={() => go(h)} />
       ))}
     </Section> : <div className="sp-empty">{t('No setting matches “{0}”.', q.trim())}</div>) : <>
-      <Section>
-        <button className="lrow tap sp-acct" data-tour="settings-account" onClick={() => open('account')}>
-          <AvatarFace name={faceName} />
-          <span className="lrow-m"><span className="lrow-t">{acct.title}</span><span className="lrow-s">{acct.sub}</span></span>
-          {/* Badges pinned to the profile (lib/levels.js), from Stats → Week streak → Level. */}
-          {ctx.mod('motivation') && <PinnedBadges />}
-          <Icon name="chevronRight" className="lrow-c" />
-        </button>
-      </Section>
-      {ROOT_GROUPS.map(g => ({ ...g, ids: g.ids.filter(id => onRoot(id, ctx)) })).filter(g => g.ids.length).map(g => (
-        <Section key={g.ids[0]} title={g.title && t(g.title)}>
+      {ROOT_GROUPS.map(g => ({ ...g, ids: g.ids.filter(id => onRoot(id, ctx)) })).filter(g => g.ids.length || g.account).map(g => (
+        <Section key={g.title} title={g.title && t(g.title)}>
+          {/* The account card: who this is, and the one line that matters about it. */}
+          {g.account && <>
+            <button className="lrow tap sp-acct" data-tour="settings-account" onClick={() => open('account')}>
+              <AvatarFace name={faceName} />
+              <span className="lrow-m"><span className="lrow-t">{acct.title}</span><span className="lrow-s">{acct.sub}</span></span>
+              {/* Badges pinned to the profile (lib/levels.js), from Stats → Week streak → Level. */}
+              {ctx.mod('motivation') && <PinnedBadges />}
+              <Icon name="chevronRight" className="lrow-c" />
+            </button>
+          </>}
           {g.ids.map(id => <Row key={id} icon={PAGES[id].icon} iconTint={PAGES[id].tint} title={t(PAGES[id].title)}
             value={preview[id]?.() || null} accessory="chevron" onClick={() => open(id)} className="sp-root-row" tour={'settings-' + id} />)}
-          {/* The phone app sets up its own Coach on the Coach page in Connections; in a hosted app the
+          {/* The phone app sets up its own Coach on the Coach page in Advanced; in a hosted app the
               Coach is the server's, set up by an admin on the admin dashboard. Its admins get the
               same row, in the same place, straight to that card; nobody else has anything to set. */}
-          {g.title === 'Connections' && adminCoach && <Row icon={PAGES.coach.icon} iconTint={PAGES.coach.tint} title={t(PAGES.coach.title)}
+          {g.title === 'Advanced' && adminCoach && <Row icon={PAGES.coach.icon} iconTint={PAGES.coach.tint} title={t(PAGES.coach.title)}
             value={t('Admin')} accessory="chevron" onClick={() => nav('/admin', { state: { section: 'coach' } })} className="sp-root-row" />}
           {/* Claude, ChatGPT or Gemini on the plan people already pay for, with openGym as their
               connector (views/Assistants.jsx). Everywhere but the offline build and the demo. */}
-          {g.title === 'Connections' && !DEMO && !ctx.offline && <Row icon="chat" iconTint="var(--acc)" title={t('Use your subscription')}
+          {g.title === 'Advanced' && !DEMO && !ctx.offline && <Row icon="chat" iconTint="var(--acc)" title={t('Use your subscription')}
             accessory="chevron" onClick={() => nav('/assistants')} className="sp-root-row" />}
         </Section>
       ))}

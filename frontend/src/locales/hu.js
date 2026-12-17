@@ -6353,4 +6353,5 @@ export default {
   "“Why this weight?” sheet, monthly report cards and form checks": "„Miért ez a súly?” lap, havi jelentések és formaellenőrzés",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri-parancsikon: „Naplózd újra az utolsó sorozatomat” (iOS 17+)",
   "Removed: seasonal and holiday themes": "Eltávolítva: szezonális és ünnepi témák",
+  "App": "Alkalmazás",
 }

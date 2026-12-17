@@ -6316,4 +6316,5 @@ export default {
   "“Why this weight?” sheet, monthly report cards and form checks": "برگهٔ «چرا این وزنه؟»، گزارش‌های ماهانه و بررسی فرم",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "میان‌بر Siri: «آخرین ست من را دوباره ثبت کن» (iOS 17+)",
   "Removed: seasonal and holiday themes": "حذف شد: تم‌های فصلی و مناسبتی",
+  "App": "برنامه",
 }

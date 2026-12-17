@@ -6397,4 +6397,5 @@ export default {
   "“Why this weight?” sheet, monthly report cards and form checks": "Bladet ”Varför den här vikten?”, månadsrapporter och formkontroller",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri-genväg: ”Logga mitt senaste set igen” (iOS 17+)",
   "Removed: seasonal and holiday themes": "Borttaget: säsongs- och högtidsteman",
+  "App": "App",
 }

@@ -59,13 +59,14 @@ export const PAGES = {
 }
 export const PAGE_IDS = Object.keys(PAGES)
 
-// The root, top to bottom, under headings (#1105): what you change week to week, what you set once,
-// what openGym talks to, then housekeeping. Whether a row shows is onRoot's call.
+// The root, top to bottom, under four headings: what you change week to week (Training), how the
+// app looks and talks (App), you and your data (Account: its card sits first, `account`), and what
+// connects it to other things (Advanced). Whether a row shows is onRoot's call.
 export const ROOT_GROUPS = [
-  { title: 'Training', ids: ['workout', 'alerts', 'plan', 'reminders'] },
-  { title: 'Set once', ids: ['units', 'equipment', 'look', 'modules'] },
-  { title: 'Connections', ids: ['watches', 'zepp', 'integrations', 'coach'] },
-  { ids: ['data', 'about'] },
+  { title: 'Training', ids: ['workout', 'alerts', 'plan', 'reminders', 'equipment'] },
+  { title: 'App', ids: ['units', 'look', 'modules', 'about'] },
+  { title: 'Account', account: true, ids: ['data'] },
+  { title: 'Advanced', ids: ['watches', 'zepp', 'integrations', 'coach'] },
 ]
 
 export const WATCH_PAGES = ['watch', 'wear', 'garmin', 'zepp']

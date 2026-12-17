@@ -6316,4 +6316,5 @@ export default {
   "“Why this weight?” sheet, monthly report cards and form checks": "Trang “Vì sao mức tạ này?”, báo cáo hàng tháng và kiểm tra tư thế",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Phím tắt Siri: “Ghi lại hiệp cuối của tôi” (iOS 17+)",
   "Removed: seasonal and holiday themes": "Đã xóa: giao diện theo mùa và ngày lễ",
+  "App": "Ứng dụng",
 };

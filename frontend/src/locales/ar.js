@@ -6405,4 +6405,5 @@ export default {
   "“Why this weight?” sheet, monthly report cards and form checks": "ورقة «لماذا هذا الوزن؟» وبطاقات تقارير شهرية وفحوصات الأداء",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "اختصار Siri: «سجّل مجموعتي الأخيرة مرة أخرى» (iOS 17+)",
   "Removed: seasonal and holiday themes": "أُزيلت: السمات الموسمية وسمات الأعياد",
+  "App": "التطبيق",
 }

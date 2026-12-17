@@ -6347,4 +6347,5 @@ export default {
   "“Why this weight?” sheet, monthly report cards and form checks": "Вікно «Чому така вага?», щомісячні звіти та перевірка техніки",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Команда Siri: «Записати останній підхід ще раз» (iOS 17+)",
   "Removed: seasonal and holiday themes": "Вилучено: сезонні та святкові теми",
+  "App": "Застосунок",
 }

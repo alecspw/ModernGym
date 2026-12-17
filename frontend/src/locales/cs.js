@@ -6316,4 +6316,5 @@ export default {
   "“Why this weight?” sheet, monthly report cards and form checks": "List „Proč tato váha?“, měsíční přehledy a kontrola techniky",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Zkratka Siri: „Zapsat znovu moji poslední sérii“ (iOS 17+)",
   "Removed: seasonal and holiday themes": "Odstraněno: sezónní a sváteční motivy",
+  "App": "Aplikace",
 }

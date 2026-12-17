@@ -6346,4 +6346,5 @@ export default {
   "“Why this weight?” sheet, monthly report cards and form checks": "Lapas „Kodėl šis svoris?“, mėnesio ataskaitos ir technikos patikra",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "„Siri“ nuoroda: „Dar kartą įrašyti mano paskutinę seriją“ (iOS 17+)",
   "Removed: seasonal and holiday themes": "Pašalinta: sezono ir švenčių temos",
+  "App": "Programėlė",
 }

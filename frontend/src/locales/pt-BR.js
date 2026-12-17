@@ -4606,6 +4606,8 @@ export const PT_BR_OVERRIDES = {
   "Machine settings at {0}": "Configurações da máquina em {0}",
   "Warm up first": "Aqueça primeiro",
   "Skip warm-up": "Pular aquecimento",
+  // --- Settings: root group headings ---
+  "App": "Aplicativo",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }
