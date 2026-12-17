@@ -119,18 +119,28 @@ test('twin: a stamped write leaves the same state file, byte for byte', { skip: 
   assert.equal(readState(db, ALICE), readState(da, ALICE));
 });
 
-test('twin: a body nested deeper than 4096 is refused as an invalid state', { skip: NO_BUILD }, async t => {
+test('a body nested deeper than 4096 is refused as an invalid state, and nothing is written', { skip: NO_BUILD }, async t => {
   const da = seed(t), db = seed(t);
   const node = await boot(t, 'node', da), core = await boot(t, 'core', db);
-  // 4097 is a divergence kept on purpose (plan 9a): core refuses, Node would store it. Deep enough
-  // for Node's stringify to fail too, both answer the same.
-  const b4097 = await call(core, 'PUT', '/api/data', { cookie: CA, raw: deepBody(4095), headers: { 'Content-Type': 'application/json' } });
-  assert.deepEqual([b4097.status, b4097.body], [400, '{"error":"invalid state"}']);
-  const opts = { cookie: CA, raw: deepBody(20000), headers: { 'Content-Type': 'application/json' } };
-  const a = await call(node, 'PUT', '/api/data', opts), b = await call(core, 'PUT', '/api/data', opts);
-  assert.deepEqual(b, a);
-  assert.equal(a.status, 400);
-  assert.equal(readState(db, ALICE), readState(da, ALICE), 'nothing written');
+  const before = readState(db, ALICE);
+  const opts = n => ({ cookie: CA, raw: deepBody(n), headers: { 'Content-Type': 'application/json' } });
+  // core's own rule (plan 9a): any body deeper than 4096 levels (root object, state, 4095 arrays = 4097)
+  for (const n of [4095, 20000]) {
+    const b = await call(core, 'PUT', '/api/data', opts(n));
+    assert.deepEqual([b.status, b.body], [400, '{"error":"invalid state"}'], `depth ${n + 2}`);
+    assert.equal(readState(db, ALICE), before, `nothing written at depth ${n + 2}`);
+  }
+  // Node has no cap: whether it refuses depends on its stack. On Windows its stampPut/stringify run
+  // out of stack at 20,002 levels and it answers the same 400; on Linux (8 MiB stack) it stores the
+  // document with a 200. The divergence is the one kept on purpose in plan 9a. Where Node refuses,
+  // the answers must be byte for byte the same, and neither side writes anything.
+  const a = await call(node, 'PUT', '/api/data', opts(20000)), b = await call(core, 'PUT', '/api/data', opts(20000));
+  if (a.status === 400) {
+    assert.deepEqual(b, a);
+    assert.equal(readState(da, ALICE), before, 'Node wrote nothing either');
+  } else {
+    assert.equal(a.status, 200, `Node's other defined answer: ${a.body}`);
+  }
 });
 
 /* the .gc.json trap: a mark Node set must go when core writes a state that references the file again */
