@@ -1,32 +1,22 @@
 // Estimated-1RM goals (S.liftGoals[exId] = { w, _ts }, w in the profile's unit): when the recent
-// trend of an exercise's e1RM reaches the goal. A straight line through the last 12 weeks.
-const DAY = 86400000
-const WINDOW_DAYS = 84
-const CAP_DAYS = 730
-const MIN_POINTS = 4
-
-const dayMs = iso => Date.parse(iso + 'T00:00:00Z')
+// trend of an exercise's e1RM reaches the goal. The forecast engine's robust fit (api/coach/core/forecast.js):
+// never past 12 weeks, always with a range.
+import { fitTrend, goalWindow, goalDates, PRESETS } from '../../../api/coach/core/forecast.js'
 
 /**
  * `series`: e1rmSeries points ({ t: ms, y }), `target` and `today` (YYYY-MM-DD).
- * { reached: true } once any point is at the target; { date, perWeek } for a rising trend that
- * gets there within two years; else null (too few points, flat or falling, or too far off).
+ * { reached: true } once any point is at the target; { date, perWeek, earliest, latest } when the trend likely
+ * gets there within 12 weeks (latest null: possibly later than that); else null (too little recent data, flat or
+ * falling, or likely more than 12 weeks away).
  */
 export function projectGoal(series, target, today) {
-  const goal = Number(target), now = dayMs(today)
-  if (!(goal > 0) || !Number.isFinite(now)) return null
+  const goal = Number(target)
+  if (!(goal > 0) || !Number.isFinite(Date.parse(today))) return null
   const pts = (series || []).filter(p => Number.isFinite(p?.t) && Number.isFinite(p?.y))
   if (pts.some(p => p.y >= goal)) return { reached: true }
-  const recent = pts.filter(p => p.t >= now - WINDOW_DAYS * DAY && p.t < now + DAY)
-  if (recent.length < MIN_POINTS) return null
-  const xs = recent.map(p => (p.t - now) / DAY), n = xs.length
-  const mx = xs.reduce((a, b) => a + b, 0) / n, my = recent.reduce((a, p) => a + p.y, 0) / n
-  let sxy = 0, sxx = 0
-  xs.forEach((x, i) => { sxy += (x - mx) * (recent[i].y - my); sxx += (x - mx) ** 2 })
-  if (!(sxx > 0)) return null
-  const slope = sxy / sxx // per day
-  if (!(slope > 0)) return null
-  const days = Math.max(0, Math.ceil((goal - (my - slope * mx)) / slope))
-  if (days > CAP_DAYS) return null
-  return { date: new Date(now + days * DAY).toISOString().slice(0, 10), perWeek: slope * 7 }
+  const fit = fitTrend(pts, { ...PRESETS.e1rm, today })
+  const w = goalWindow(fit, goal)
+  if (w?.likely == null) return null
+  const d = goalDates(w, today)
+  return { date: d.likely, perWeek: fit.b * 7, earliest: d.earliest, latest: d.latest }
 }
