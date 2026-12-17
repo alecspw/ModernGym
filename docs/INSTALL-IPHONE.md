@@ -36,6 +36,10 @@ Sideloadly needs the versions from Apple's website, not the Microsoft Store ones
    msiexec /i "C:\Users\YOU\Downloads\iCloudSetup\iCloud64.msi" IGNORE_MEDIAFEATUREPACK=1
    ```
    If it complains about the Store app, add `IGNORE_STORE_APP=1` to the end.
+   Why this works: `iCloud64.msi` only blocks with the Media features message when its launch
+   condition `Installed OR MS_MEDIAFEATUREPACK_INSTALLED OR IGNORE_MEDIAFEATUREPACK` is false, so
+   setting `IGNORE_MEDIAFEATUREPACK=1` lets it through. iCloud itself works without the pack.
+   In PowerShell, run it from the extracted folder with `msiexec /i .\iCloud64.msi IGNORE_MEDIAFEATUREPACK=1`.
    Skip `iCloud.msi`, `Bonjour.msi`, `AppleSoftwareUpdate.msi` and `SetupAdmin.exe`.
 7. Check that **Apple Mobile Device Support** is installed (Installed apps list). If not, download
    https://www.apple.com/itunes/download/win64, extract `iTunes64Setup.exe` with 7-Zip, and run only
