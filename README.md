@@ -36,7 +36,8 @@ ModernGym is a modified fork of [openGym](https://github.com/DuarteSantos8/openG
 ## Highlights
 
 - **3D movement figure** for every one of the 5,600+ exercises, with real equipment, grips and the plates for your next set on the bar. One switch flips between the demo, the figure and the muscles worked.
-- **Liquid Glass design** on the tab bar, headers and timers, a calm layout and a **Modern** theme in pure black.
+- **Modern, the default look:** native iOS styling in light and dark that follows your phone, grouped cards, Liquid Glass on the tab bar, headers and timers, and the openGym green throughout. Classic light and dark themes stay one tap away.
+- **A calm workout screen:** duration, volume and sets as three tiles, one hint per set with the rest a tap away, and the plates for each set drawn next to the numbers.
 - **Plans your next lift:** progression rules, "Why this weight?", adaptive rest, a fatigue warning and a readiness score from sleep, heart rate and your check-in.
 - **Reads your progress back:** estimated 1RM trends with likely ranges, a plateau detector, muscle balance, training load and monthly report cards.
 - **Beyond lifting:** treadmill runs with segments, holds such as planks and dead hangs, a stopwatch and timer.
@@ -53,7 +54,7 @@ The full list of what ModernGym adds to openGym is in [docs/MODERNGYM.md](docs/M
 | **Progress** | Linear, Greyskull LP, double and triple progression, estimated 1RM curves, a muscle map of volume and recovery, body weight and progress photos. |
 | **Data** | Passkey sign-in, field-by-field sync between devices, JSON and CSV export, works offline. |
 | **Phone and wrist** | iPhone, iPad and Android apps, Apple Watch and Wear OS, widgets and a Live Activity. |
-| **Optional** | Off by default: an [AI coach](docs/AI_COACH.md) with your own provider key, an [MCP server](mcp/README.md) and [webhooks](docs/INTEGRATIONS.md). See [modules](docs/MODULES.md). |
+| **Optional** | Off by default: an [AI coach](docs/AI_COACH.md) with your own provider key that can review your plan or a single routine and propose changes you accept one by one, an [MCP server](mcp/README.md) and [webhooks](docs/INTEGRATIONS.md). See [modules](docs/MODULES.md). |
 
 ## Get started
 
@@ -152,6 +153,8 @@ cd frontend && npm run build
 - Rest presets (strength, hypertrophy, conditioning), a longer default rest for compound lifts, and an optional warning before rest ends.
 - A fixed-weight warm-up row, profile-wide defaults for dumbbell weights and plate loading, and a review screen after a Lyfta import.
 - A Rust version of the server. The first step, the front door above, is built and tested; the AI coach stays in Node.
+- Personal records: a timeline of every PR, medals for records and milestones, and a banner the moment a set beats your best.
+- A long-press preview for exercises and routines, an accessibility pass, sharper exercise images on the web and a faster start.
 
 > [!IMPORTANT]
 > The native iOS and watch parts are compiled by CI but have not been tested on devices yet. The web app is the better-exercised path.
