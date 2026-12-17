@@ -50,6 +50,7 @@ export const PAGES = {
     { id: 'recent', label: 'Recent workouts', group: 'overview' },
     { id: 'bodyweight', label: 'Body weight', group: 'body', needs: 'body' },
     { id: 'progress', label: 'Exercise progress', group: 'lifts' },
+    { id: 'goals', label: 'Lift goals', group: 'lifts' },
     { id: 'muscles', label: 'Sets per muscle', group: 'lifts' },
     { id: 'repzones', label: 'Rep ranges', group: 'lifts' },
     { id: 'holdrecords', label: 'Hold records', group: 'lifts' },

@@ -4729,6 +4729,17 @@ export const PT_BR_OVERRIDES = {
   "Add a time": "Adicionar um tempo",
   "Tap the rest timer’s clock during a workout, then a time, to set the rest at once. An exercise’s own rest still decides how each rest starts.": "Durante o treino, toque no relógio do descanso e depois em um tempo para defini-lo na hora. O descanso próprio de um exercício continua decidindo como cada descanso começa.",
   "No quick times. The rest timer shows only the wheel.": "Sem tempos rápidos. O timer mostra só a roda.",
+  "Add goal": "Adicionar meta",
+  "Behind": "Atrasado",
+  "Edit goal for {0}": "Editar meta de {0}",
+  "Lift goal": "Meta de força",
+  "Lift goals": "Metas de força",
+  "Progress towards {0}": "Progresso até {0}",
+  "Reach it by": "Alcançar até",
+  "Set an estimated 1RM to work towards and see how close you are.": "Defina um 1RM estimado como meta e veja quão perto você está.",
+  "Target date": "Data alvo",
+  "by {0}": "até {0}",
+  "{0} since set": "{0} desde que foi definida",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

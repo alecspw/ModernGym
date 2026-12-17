@@ -1,0 +1,10 @@
+.lift-goals-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.lift-goals-list li + li { border-top: 1px solid var(--line, rgba(127, 127, 127, 0.2)); }
+.lift-goal { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 10px 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.lift-goal:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.lift-goal-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.lift-goal-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lift-goal-nums { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lift-goal-bar { display: block; height: 6px; border-radius: 3px; background: rgba(127, 127, 127, 0.18); overflow: hidden; }
+.lift-goal-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.3s ease; }
+@media (prefers-reduced-motion: reduce) { .lift-goal-bar i { transition: none; } }

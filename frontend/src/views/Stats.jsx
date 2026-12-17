@@ -64,6 +64,7 @@ import { e1rmForecast, e1rmPoints, goalTarget, goalWindow, goalDates, isForecast
 import { windowOf, curveOf, PRESETS } from '../../../api/coach/core/forecast.js'
 import { hiddenText, rangeText, basedOn, goalLine, AHEAD_WEEKS } from '../lib/forecast-view.js'
 import LiftGoalSheet from '../components/LiftGoalSheet.jsx'
+import LiftGoalsCard from '../components/LiftGoalsCard.jsx'
 import { useUI } from '../store/useUI.js'
 import { weighInAt } from '../lib/bodyweight.js'
 import { perSetSessions, perSetLines, dropOffSet } from '../lib/per-set.js'
@@ -1180,6 +1181,7 @@ export default function Stats() {
         })}</div>
       </> : <div className="muted small">{t('Finish your first workout and your progress curves will show up here.')}</div>}
     </div> },
+      { id: 'goals', node: (exHist.length > 0 || Object.keys(S.liftGoals || {}).length > 0) && <LiftGoalsCard S={S} lifts={exOrder.map(id => ({ value: id, label: exLabel(id) }))} labelOf={exLabel} /> },
       { id: 'muscles', node: (workouts.length > 0 || Object.keys(loadOfWeeklyPlan(S)).length > 0) && <MusclesCard S={S} planFocus={planFocus} /> },
       // Beginner to Elite for the main lifts (lib/strength-level.js); hidden without a weigh-in.
       { id: 'repzones', node: workouts.length > 0 && <RepZonesCard S={S} /> },

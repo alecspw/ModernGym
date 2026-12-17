@@ -202,7 +202,7 @@ export interface State {
   /** The standing note per exercise id (exNoteFor). */
   exNotes?: Record<string, string | undefined>
   /** An estimated-1RM goal per exercise id, in the profile's unit (lib/lift-goals.js). */
-  liftGoals?: Record<string, { w?: number; _ts?: number } | undefined>
+  liftGoals?: Record<string, { w?: number; from?: number; set?: number; by?: string; _ts?: number } | undefined>
   /** The effort scale logged: 'rir', 'rpe' or 'none' (lib/history/effort.ts effortOf). */
   effort?: string
   /** Before `effort`: the RIR column on or off. */
