@@ -6444,4 +6444,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Senesnės treniruotės lieka išsaugotos ir atsarginėse kopijose. Jos nebeskaičiuojamos į rekordus ir dingsta iš Istorijos.",
   "All history": "Visa istorija",
   "Count all history": "Skaičiuoti visą istoriją",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

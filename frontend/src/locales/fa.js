@@ -6414,4 +6414,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "تمرین‌های قدیمی‌تر ذخیره می‌مانند و در پشتیبان‌ها هستند. در رکوردها حساب نمی‌شوند و از تاریخچه کنار می‌روند.",
   "All history": "همه تاریخچه",
   "Count all history": "احتساب همه تاریخچه",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

@@ -6413,4 +6413,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Latihan yang lebih lama tetap tersimpan dan ada di cadangan. Tidak dihitung untuk rekor dan hilang dari Riwayat.",
   "All history": "Semua riwayat",
   "Count all history": "Hitung semua riwayat",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 };

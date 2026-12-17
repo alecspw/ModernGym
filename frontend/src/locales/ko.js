@@ -6448,4 +6448,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "이전 운동은 저장과 백업에 그대로 남습니다. 기록 집계에서 제외되고 기록 목록에서 사라집니다.",
   "All history": "전체 기록",
   "Count all history": "전체 기록 포함",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

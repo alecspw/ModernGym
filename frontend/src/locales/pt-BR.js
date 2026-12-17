@@ -4690,6 +4690,8 @@ export const PT_BR_OVERRIDES = {
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Um toque leve quando você marca uma série, liga uma chave ou gira uma roda. Os alertas continuam seguindo “Vibração”.",
   "Add another routine to this workout": "Adicionar outra rotina a este treino",
   "This exercise, this workout only": "Este exercício, só neste treino",
+  "{0} per side ({1} with plates)": "{0} por lado ({1} em anilhas)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} por lado ({1} em anilhas) na barra de {2}",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

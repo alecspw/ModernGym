@@ -6495,4 +6495,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Äldre pass finns kvar sparade och i säkerhetskopior. De räknas inte längre för rekord och försvinner från Historik.",
   "All history": "All historik",
   "Count all history": "Räkna all historik",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

@@ -6388,4 +6388,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Ældre træninger forbliver gemt og med i sikkerhedskopier. De tæller ikke længere med i rekorder og forsvinder fra Historik.",
   "All history": "Al historik",
   "Count all history": "Tæl al historik med",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

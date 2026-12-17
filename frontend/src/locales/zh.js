@@ -6448,4 +6448,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "更早的训练仍会保存并保留在备份中，但不再计入纪录，也不会显示在历史中。",
   "All history": "全部历史",
   "Count all history": "计入全部历史",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

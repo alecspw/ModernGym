@@ -6451,4 +6451,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "A régebbi edzések mentve maradnak és benne vannak a biztonsági mentésekben. Nem számítanak bele a rekordokba, és eltűnnek az Előzményekből.",
   "All history": "Teljes előzmény",
   "Count all history": "Teljes előzmény számítása",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

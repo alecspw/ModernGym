@@ -6414,4 +6414,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Buổi tập cũ hơn vẫn được lưu và có trong bản sao lưu. Chúng không còn tính vào kỷ lục và biến khỏi Lịch sử.",
   "All history": "Toàn bộ lịch sử",
   "Count all history": "Tính toàn bộ lịch sử",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 };

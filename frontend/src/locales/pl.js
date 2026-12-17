@@ -6448,4 +6448,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Starsze treningi pozostają zapisane i w kopiach zapasowych. Przestają liczyć się do rekordów i znikają z Historii.",
   "All history": "Cała historia",
   "Count all history": "Licz całą historię",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

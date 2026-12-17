@@ -6448,4 +6448,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Les anciennes séances restent enregistrées et dans les sauvegardes. Elles ne comptent plus pour les records et quittent l'Historique.",
   "All history": "Tout l'historique",
   "Count all history": "Compter tout l'historique",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

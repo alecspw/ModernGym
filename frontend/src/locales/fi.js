@@ -6355,4 +6355,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Vanhemmat treenit pysyvät tallessa ja varmuuskopioissa. Ne eivät enää lasketa ennätyksiin ja katoavat Historiasta.",
   "All history": "Koko historia",
   "Count all history": "Laske koko historia",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

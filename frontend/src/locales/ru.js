@@ -6450,4 +6450,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Старые тренировки остаются сохранёнными и в резервных копиях. Они не учитываются в рекордах и пропадают из Истории.",
   "All history": "Вся история",
   "Count all history": "Учитывать всю историю",
+  "{0} per side ({1} with plates)": "{0} на сторону ({1} на блинах)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} на сторону ({1} на блинах) на грифе {2}",
 }

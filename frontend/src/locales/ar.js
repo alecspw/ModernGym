@@ -6503,4 +6503,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "تبقى التمارين الأقدم محفوظة وفي النسخ الاحتياطية. لا تُحتسب في الأرقام القياسية وتختفي من السجل.",
   "All history": "كل السجل",
   "Count all history": "احتساب كل السجل",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

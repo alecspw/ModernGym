@@ -6527,4 +6527,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "পুরোনো ওয়ার্কআউট সংরক্ষিত থাকে এবং ব্যাকআপেও থাকে। সেগুলো রেকর্ডে গণ্য হয় না এবং ইতিহাস থেকে সরে যায়।",
   "All history": "সব ইতিহাস",
   "Count all history": "সব ইতিহাস গণনা করুন",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }

@@ -6414,4 +6414,6 @@ export default {
   "Older workouts stay saved and in backups. They stop counting toward records and leave History.": "Starší tréninky zůstanou uložené i v zálohách. Přestanou se počítat do rekordů a zmizí z Historie.",
   "All history": "Celá historie",
   "Count all history": "Počítat celou historii",
+  "{0} per side ({1} with plates)": "{0} per side ({1} with plates)",
+  "{0} per side ({1} with plates) on a {2} bar": "{0} per side ({1} with plates) on a {2} bar",
 }
