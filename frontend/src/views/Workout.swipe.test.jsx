@@ -23,8 +23,10 @@ const entry = (id, sets, extra = {}) => ({ id, target: { sets: sets.length, reps
 let root
 let container
 
-function setActive(entries, { cur = 0, wc, hints = { swipeSets: true }, editing = false } = {}) {
+function setActive(entries, { cur = 0, wc, hints = { swipeSets: true }, editing = false, prior = true } = {}) {
   const S = clone(DEF)
+  // the hint comes from the second workout on, so a finished one is already in the log
+  if (prior) S.workouts = [{ id: 'w0', d: '2026-10-01', name: 'Before', entries: [] }]
   S.wc = { ...S.wc, steppers: true, ...wc }
   S.hints = hints
   S.active = {
@@ -409,6 +411,22 @@ describe('the one-time hint', () => {
     expect(container.querySelector('.swhint').textContent).toBe('Psst: swipe a set. Left deletes, right copies.')
     act(() => vi.advanceTimersByTime(6100))
     expect(container.querySelector('.swhint')).toBeNull()
+  })
+
+  it('stays away in the very first workout, and while a toast or the rest bar shows', () => {
+    setActive([entry('1001', [row(80), row(80)])], { hints: {}, prior: false })
+    render()
+    act(() => vi.advanceTimersByTime(HINT_QUIET_MS + 2000))
+    expect(useUI.getState().swipeHint).toBeNull()
+    expect(useStore.getState().S.hints.swipeSets).toBeUndefined()
+    act(() => root.unmount()); container.remove()
+    setActive([entry('1001', [row(80), row(80)])], { hints: {} })
+    useUI.getState().toast('Workout started', { action: 'Undo', onAction: () => {}, ms: 3000 })
+    render()
+    act(() => vi.advanceTimersByTime(2000))
+    expect(useUI.getState().swipeHint).toBeNull()
+    act(() => vi.advanceTimersByTime(HINT_QUIET_MS + 3000))
+    expect(useUI.getState().swipeHint).toMatchObject({ idx: 0, i: 0 })
   })
 
   it('gives way to a real swipe while it is still nudging the row', () => {

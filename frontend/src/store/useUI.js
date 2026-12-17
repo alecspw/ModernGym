@@ -193,11 +193,23 @@ let toastSeq = 0
 // replaced): lib/undo.js commits there. Running the action itself drops it.
 let toastEnd = null
 const endToast = () => { const f = toastEnd; toastEnd = null; if (f) f() }
+// Toasts that asked to wait their turn (`queue: true`): shown one at a time, each for its full time
+// once its turn comes, and dropped then if `valid()` says its moment has passed.
+const toastQ = []
+let toastNext = null
+const nextToast = () => {
+  while (toastQ.length) {
+    const q = toastQ.shift()
+    if (q.opts.valid && !q.opts.valid()) continue
+    toastNext(q.msg, q.opts)
+    return
+  }
+}
 const runToast = set => {
   toastPaused = false
   toastT0 = Date.now()
   clearTimeout(toastTm)
-  toastTm = setTimeout(() => { set({ toastMsg: '', toastAction: null }); endToast() }, toastLeft)
+  toastTm = setTimeout(() => { set({ toastMsg: '', toastAction: null }); endToast(); nextToast() }, toastLeft)
 }
 let timerInt = null
 let timerTick = null
@@ -335,7 +347,7 @@ const runRest = (set, get) => {
       // on reopen reads like a bug. Only the loud parts (beep, vibration, flash) are gated.
       // The native alarm is left armed: this tick can come a little early, and with the screen
       // locked it never runs at all.
-      get().toast(t('Rest’s over. Next set!'))
+      get().toast(t('Rest’s over. Next set!'), { queue: true })
       if (!MOBILE) maybeRestNotification()
       cancelPushRestTimer()
       stopRestTicking()
@@ -396,7 +408,9 @@ export const useUI = create((set, get) => ({
   // the action as a button at its end and holds still while a finger rests on it (pauseToast). A
   // new toast replaces the one showing, action and all: the old Undo is gone, what it would have
   // undone stays done. The action runs once at most, and the toast goes with it.
-  toast(msg, { action, onAction, ms, onEnd } = {}) {
+  toast(msg, { action, onAction, ms, onEnd, queue, valid } = {}) {
+    toastNext = get().toast
+    if (queue && get().toastMsg) { toastQ.push({ msg, opts: { action, onAction, ms, onEnd, valid } }); return }
     const withAction = !!(action && typeof onAction === 'function')
     clearTimeout(toastTm)
     endToast()
@@ -413,6 +427,7 @@ export const useUI = create((set, get) => ({
     toastEnd = null
     set({ toastMsg: '', toastAction: null })
     act.run()
+    nextToast()
   },
   // The toast's ×: gone now, its action with it (what it would have undone stays done).
   dismissToast() {
@@ -420,6 +435,7 @@ export const useUI = create((set, get) => ({
     toastPaused = false
     set({ toastMsg: '', toastAction: null })
     endToast()
+    nextToast()
   },
   pauseToast() {
     if (!get().toastAction || toastPaused) return

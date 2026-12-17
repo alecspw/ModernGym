@@ -1633,14 +1633,18 @@ function ActiveWorkout() {
     const startedAt = Date.now()
     let tm = null
     const quietIn = () => Math.max(HINT_DELAY_MS - (Date.now() - startedAt), lastTouchAt + HINT_QUIET_MS - Date.now())
+    // One message at a time at the bottom: the hint waits while a toast or the rest bar shows.
+    const busy = () => { const u = useUI.getState(); return !!(u.toastMsg || u.timer || u.work || u.countIn) }
     const later = () => {
       const wait = quietIn()
       if (wait > 0) { tm = setTimeout(later, wait); return }
+      if (busy()) { tm = setTimeout(later, 1000); return }
       show()
     }
     const show = () => {
       const A2 = useStore.getState().S.active
-      if (!A2 || useStore.getState().S.hints?.swipeSets) return
+      // From the second workout on: the first one has enough to read already.
+      if (!A2 || useStore.getState().S.hints?.swipeSets || !useStore.getState().S.workouts?.length) return
       const c = Math.min(Math.max(A2.cur || 0, 0), A2.entries.length - 1)
       const shownUnit = unitOf(supersetUnits(A2.entries), c)
       const order = listMode ? [c, ...A2.entries.keys()] : shownUnit

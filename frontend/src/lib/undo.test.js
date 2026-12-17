@@ -137,3 +137,25 @@ describe('cancelling an accidentally started workout (#2070)', () => {
     expect(useUI.getState().toastMsg).toBe('')
   })
 })
+
+describe('queued toasts', () => {
+  it('waits behind the toast showing, then gets its full time, or is dropped when no longer valid', () => {
+    const ui = useUI.getState()
+    ui.toast('first', { action: 'Undo', onAction: () => {}, ms: 5000 })
+    ui.toast('second', { queue: true, ms: 2000 })
+    let ok = false
+    ui.toast('stale', { queue: true, valid: () => ok })
+    expect(useUI.getState().toastMsg).toBe('first')
+    vi.advanceTimersByTime(4999); expect(useUI.getState().toastMsg).toBe('first')
+    vi.advanceTimersByTime(2); expect(useUI.getState().toastMsg).toBe('second')
+    vi.advanceTimersByTime(1990); expect(useUI.getState().toastMsg).toBe('second')
+    vi.advanceTimersByTime(20); expect(useUI.getState().toastMsg).toBe('')   // 'stale' was dropped
+    ok = true
+  })
+  it('a queued toast follows an Undo that was taken or dismissed', () => {
+    const ui = useUI.getState()
+    ui.toast('first', { action: 'Undo', onAction: () => {} })
+    ui.toast('next', { queue: true })
+    undo(); expect(useUI.getState().toastMsg).toBe('next')
+  })
+})
