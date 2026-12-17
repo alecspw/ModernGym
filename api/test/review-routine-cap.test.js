@@ -131,3 +131,17 @@ test('#471: what the cap is for still holds — a review cannot grow a plan past
   assert.equal(r8.ok, false);
   assert.match(r8.errors.join('\n'), capped);
 });
+
+test('a review keeps up to three "what to improve" lines, trimmed and short', () => {
+  const plan = reviewPayload([...OWN, ...COACH]).plan;
+  const answer = JSON.parse(ANSWER);
+  answer.focus = ['  Chest gets 6 hard sets a week, your back 16 ', '', 42, 'Bench has not gone up in 4 weeks', 'x'.repeat(400), 'a fourth line']
+  const r = validateReview(answer, plan);
+  assert.equal(r.ok, true);
+  assert.equal(r.proposal.focus.length, 3);
+  assert.equal(r.proposal.focus[0], 'Chest gets 6 hard sets a week, your back 16');
+  assert.equal(r.proposal.focus[1], 'Bench has not gone up in 4 weeks');
+  assert.ok(r.proposal.focus[2].length <= 201);
+  const none = validateReview(JSON.parse(ANSWER), plan);
+  assert.deepEqual(none.proposal.focus, []);
+});

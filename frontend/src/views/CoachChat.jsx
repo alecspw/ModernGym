@@ -498,6 +498,7 @@ function ReviewCard({ p, S, update, toast, refresh }) {
       <div className="pcard-hd">
         <div className="pcard-eyebrow">{t('Suggestions')}</div>
         <h2 className="pcard-h">{tn('{0} suggestion', '{0} suggestions', marked.changes.length)}</h2>
+        {marked.focus?.length > 0 && <ul className="pcard-focus">{marked.focus.map((f, i) => <li key={i}>{f}</li>)}</ul>}
         {!!marked.summary && <p className="pcard-sum">{marked.summary}</p>}
         {!!marked.evidence?.sessions && <p className="pcard-sum" style={{ fontSize: 'var(--fs-footnote)' }}>
           {t('Based on your last {0} sessions', marked.evidence.sessions)}{marked.evidence.from ? ` · ${fmtDate(marked.evidence.from)} – ${fmtDate(marked.evidence.to)}` : ''}

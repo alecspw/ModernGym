@@ -40,6 +40,7 @@ Prefer few, high-conviction changes over many small ones. Never propose more tha
 {
   "coach_contract": 1,
   "summary": "<2-4 sentences: what you saw and what you are proposing — describe only changes that are actually encoded below>",
+  "focus": ["<up to 3 short lines: one thing to improve each, with the number that shows it, e.g. \"Chest gets 6 hard sets a week, your back 16\" or \"Bench has not gone up in 4 weeks\">"],
   "evidence": { "from": "<first date read>", "to": "<last date read>", "sessions": <count> },
   "changes": [
     {

@@ -945,6 +945,8 @@ export function validateReview(data, plan, ctx = {}) {
     ok: true,
     proposal: {
       summary: clampText(data.summary || '', 4000),
+      // What to improve and why, at most three short lines, read before the change list.
+      focus: (Array.isArray(data.focus) ? data.focus : []).filter(isStr).map(f => f.trim()).filter(Boolean).slice(0, 3).map(f => clampText(f, 200)),
       evidence: {
         // Clamped because this is stored verbatim in the synced coach log, and trim() cannot
         // shrink a single oversized entry — one answer could push a profile permanently over

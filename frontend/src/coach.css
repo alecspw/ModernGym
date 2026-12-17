@@ -287,3 +287,7 @@
 .cs-steps li{padding:2px 0}
 /* Your own exercise keeps the casing you typed (views/CoachChat.jsx). */
 .pcard-ex-n.nocap,.ins-row-n.nocap{text-transform:none}
+/* A review's "what to improve" lines, above its summary and the changes. */
+.pcard-focus{margin:8px 0 4px;padding:0;list-style:none;display:grid;gap:6px}
+.pcard-focus li{position:relative;padding-inline-start:16px;font-size:var(--fs-subhead);line-height:1.35;color:var(--label)}
+.pcard-focus li::before{content:"";position:absolute;inset-inline-start:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--acc)}

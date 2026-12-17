@@ -18,6 +18,8 @@ export const REVIEW_SCHEMA = {
     nochange: { type: 'boolean' },
     reading: STR,
     summary: STR,
+    // Up to three plain lines on what to improve and why, shown above the changes.
+    focus: { type: 'array', maxItems: 3, items: STR },
     evidence: {
       type: 'object',
       properties: { from: STR, to: STR, sessions: { type: 'integer' } }
