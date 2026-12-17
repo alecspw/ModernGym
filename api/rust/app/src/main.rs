@@ -48,6 +48,8 @@ mod pairing;
 #[allow(dead_code)]
 mod password;
 #[allow(dead_code)]
+mod password_letters;
+#[allow(dead_code)]
 mod permissions;
 mod proxy;
 #[allow(dead_code)]
@@ -138,6 +140,10 @@ async fn run_core(cfg: env::Config) -> Result<u8, String> {
     let sh = core::Shared::booted(cfg, files);
     db::boot(&sh).await?;
     audit::boot(&sh);
+    if sh.cfg.password_login {
+        // server.js `if (PASSWORD_LOGIN) warmUp()`: the first sign-in with an unknown name must not pay for the dummy hash
+        tokio::spawn(password::warm_up());
+    }
     let (stop_tx, stop_rx) = tokio::sync::watch::channel(false);
     let (done_tx, mut done_rx) = tokio::sync::mpsc::channel::<()>(1);
     tokio::spawn(serve_core(listener, sh, stop_rx, done_tx));

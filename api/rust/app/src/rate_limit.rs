@@ -278,11 +278,15 @@ impl Window {
     }
 }
 
-/// The limiter state of the server (`Core.limits`): server.js AUTH_BURST and ADDR_FAILS. A2 adds
-/// ACCOUNT_FAILS here, later WPs their own windows.
+/// The limiter state of the server (`Core.limits`): server.js AUTH_BURST, ADDR_FAILS and (A2)
+/// ACCOUNT_FAILS; later WPs add their own windows.
 pub struct Mem {
     pub auth_burst: Window,
     pub addr_fails: Backoff,
+    /// Wrong passwords per account (`acct:<id>`, or `id:<fold>` for a name nobody holds): 5 free, then
+    /// 1 min doubling to 1 h, forgotten after a day. Its `keep` rule (an account with a password is
+    /// never evicted) needs the db, so callers pass it per call (`keep_account`).
+    pub account_fails: Backoff,
     last_sweep: f64,
 }
 
@@ -291,6 +295,7 @@ impl Default for Mem {
         Mem {
             auth_burst: Window::new(60, MINUTE, 10000),
             addr_fails: Backoff::new(20, 30000.0, 15.0 * MINUTE, 3_600_000.0, 10000),
+            account_fails: Backoff::new(5, MINUTE, 60.0 * MINUTE, 24.0 * 60.0 * MINUTE, 10000),
             last_sweep: 0.0,
         }
     }
@@ -304,8 +309,15 @@ impl Mem {
             self.last_sweep = now;
             self.auth_burst.sweep(now);
             self.addr_fails.sweep(now);
+            self.account_fails.sweep(now);
         }
     }
+}
+
+/// ACCOUNT_FAILS `keep`: `k.startsWith('acct:') && hasPassword(db.users.find(u => u.id === k.slice(5)))`.
+/// At most one key per profile with a password, so what it keeps cannot grow without bound.
+pub fn keep_account(db: &Value, k: &str) -> bool {
+    k.strip_prefix("acct:").and_then(|id| crate::db::find_user(db, id)).is_some_and(crate::password::has_password)
 }
 
 pub fn now_ms() -> f64 {

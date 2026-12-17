@@ -23,6 +23,14 @@ pub struct Config {
     pub test_commit_delay: Duration,
     /// BODY_TIMEOUT_MS, read once at boot: how long a request has to deliver its whole body.
     pub body_timeout: Duration,
+    /// PASSWORD_LOGIN: while off, every password route is a plain 404 (Node does not register them).
+    pub password_login: bool,
+    /// INVITE_ONLY: signups need an invite code.
+    pub invite_only: bool,
+    /// FIRST_USER_ADMIN: the first profile on an instance with none becomes its admin and owner.
+    pub first_user_admin: bool,
+    /// ADMIN_UIDS: `split(',').map(trim).filter(Boolean)`.
+    pub admin_uids: Vec<String>,
 }
 
 /// The image that still has what `--core` leaves out.
@@ -87,7 +95,11 @@ impl Config {
         // capped at a second: a typo must not turn every state write into a stall
         let test_commit_delay = Duration::from_millis(non_empty("MG_TEST_COMMIT_DELAY_MS").and_then(|v| v.parse::<u64>().ok()).unwrap_or(0).min(1000));
         let body_timeout = crate::body::body_timeout();
-        Ok(Config { port, dir, node, data, origin, secure, core, test_commit_delay, body_timeout })
+        let admin_uids = std::env::var("ADMIN_UIDS").unwrap_or_default().split(',').map(|s| crate::session::js_trim(s).to_owned()).filter(|s| !s.is_empty()).collect();
+        Ok(Config {
+            port, dir, node, data, origin, secure, core, test_commit_delay, body_timeout,
+            password_login: truthy("PASSWORD_LOGIN"), invite_only: truthy("INVITE_ONLY"), first_user_admin: truthy("FIRST_USER_ADMIN"), admin_uids,
+        })
     }
 }
 
@@ -95,7 +107,7 @@ impl Config {
 impl Config {
     /// A core config over one directory, for the unit tests.
     pub fn for_data(data: &std::path::Path) -> Config {
-        Config { port: 0, dir: PathBuf::new(), node: "node".into(), data: data.to_path_buf(), origin: "http://localhost:8080".into(), secure: false, core: true, test_commit_delay: Duration::ZERO, body_timeout: Duration::from_secs(300) }
+        Config { port: 0, dir: PathBuf::new(), node: "node".into(), data: data.to_path_buf(), origin: "http://localhost:8080".into(), secure: false, core: true, test_commit_delay: Duration::ZERO, body_timeout: Duration::from_secs(300), password_login: true, invite_only: false, first_user_admin: false, admin_uids: vec![] }
     }
 }
 

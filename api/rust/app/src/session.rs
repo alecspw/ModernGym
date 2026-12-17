@@ -27,6 +27,14 @@ pub fn verify_sig<'a>(secret: &str, token: &'a str) -> Option<&'a str> {
     (mac.len() == expect.len() && bool::from(mac.as_bytes().ct_eq(expect.as_bytes()))).then_some(payload)
 }
 
+/// A token signed the way `sign` does, for the tests of the modules that read one.
+#[cfg(test)]
+pub fn sign_for_tests(secret: &str, payload: &str) -> String {
+    let mut m = <Hmac<Sha256> as Mac>::new_from_slice(secret.as_bytes()).unwrap();
+    m.update(payload.as_bytes());
+    format!("{payload}.{}", URL_SAFE_NO_PAD.encode(m.finalize().into_bytes()))
+}
+
 /// The cookie name(s) in the order cookieToken tries them.
 fn names(secure: bool) -> &'static [&'static str] {
     if secure { &["__Host-gymsid", "gymsid"] } else { &["gymsid"] }
@@ -34,7 +42,7 @@ fn names(secure: bool) -> &'static [&'static str] {
 
 /// cookieToken: for the first name that appears, its value, or None when two copies differ.
 /// `Err` = a header Rust will not interpret (not visible ASCII).
-fn cookie_token(headers: &HeaderMap, secure: bool) -> Result<Option<String>, ()> {
+pub(crate) fn cookie_token(headers: &HeaderMap, secure: bool) -> Result<Option<String>, ()> {
     let mut all = Vec::new(); // Node joins repeated Cookie headers with "; "
     for v in headers.get_all(COOKIE) {
         all.push(v.to_str().map_err(|_| ())?);

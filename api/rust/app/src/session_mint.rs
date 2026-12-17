@@ -30,7 +30,7 @@ pub fn session_days(v: Option<&str>) -> f64 {
     (if n == f64::NEG_INFINITY || (n.is_finite() && n != 0.0) { n } else { 90.0 }).max(1.0)
 }
 
-fn js_number(v: &str) -> f64 {
+pub(crate) fn js_number(v: &str) -> f64 {
     let t = crate::session::js_trim(v);
     if t.is_empty() {
         return 0.0;

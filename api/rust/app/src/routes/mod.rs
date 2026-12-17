@@ -284,7 +284,11 @@ async fn route(sh: Arc<Shared>, peer: SocketAddr, req: Request) -> Result<Respon
         (None, None)
     };
     let key_string = format!("{} {}", req.method(), template.unwrap_or(path));
-    // 6. the Rust table
+    // 6. the Rust table. The password routes are not registered at all while PASSWORD_LOGIN is off,
+    // so they are 404s here too, ahead of the origin check and the throttle.
+    if !sh.cfg.password_login && password::GATED.contains(&key_string.as_str()) {
+        return Ok(body::error_response(404, "not found"));
+    }
     let Some((key, handler)) = table().get_key_value(key_string.as_str()).map(|(k, h)| (*k, *h)) else {
         // 7. a route Node has is 501, never proxied; anything else is a 404
         return Ok(if node_routes().contains(&key_string) { unported() } else { body::error_response(404, "not found") });
