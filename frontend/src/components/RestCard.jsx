@@ -14,7 +14,7 @@ const clock = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '
 
 // The rest as a big ring in the exercise whose set started it (presentation only: the same timer
 // state and actions as the bar in RestTimer.jsx). While it is on screen the bar steps aside
-// (body.restcard, RestCard.css); scrolled away, or minimised, the bar is the one that shows.
+// (body.rest-card-on, RestCard.css); scrolled away, or minimised, the bar is the one that shows.
 export default function RestCard({ entryIdx }) {
   const timer = useUI(s => s.timer)
   const busy = useUI(s => !!(s.work || s.countIn))
@@ -25,9 +25,9 @@ export default function RestCard({ entryIdx }) {
   useEffect(() => {
     const el = ref.current
     if (!shown || !el || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(([e]) => document.body.classList.toggle('restcard', !!e?.isIntersecting), { threshold: 0.6 })
+    const io = new IntersectionObserver(([e]) => document.body.classList.toggle('rest-card-on', !!e?.isIntersecting), { threshold: 0.6 })
     io.observe(el)
-    return () => { io.disconnect(); document.body.classList.remove('restcard') }
+    return () => { io.disconnect(); document.body.classList.remove('rest-card-on') }
   }, [shown])
   if (!shown) return null
   const frac = timer.total > 0 ? Math.max(0, Math.min(1, timer.left / timer.total)) : 0

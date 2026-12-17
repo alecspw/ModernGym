@@ -10,5 +10,5 @@
 .rc-next{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0;max-width:100%}
 .rc-next b{font-weight:600;overflow-wrap:anywhere}
 .rc-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-body.restcard #timer.rest:not(.ready):not(.paused):not(.switch){display:none}
+body.rest-card-on #timer.rest:not(.ready):not(.paused):not(.switch){display:none}
 @media (prefers-reduced-motion:reduce){.rc-arc{transition:none}}
