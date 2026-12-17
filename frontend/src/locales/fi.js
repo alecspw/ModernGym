@@ -3796,6 +3796,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Vain itse suunnittelemasi lämmittelyt.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Porrastettu työpainon mukaan: enemmän portaita raskailla painoilla, vähemmän kevyillä.",
   "Remove warm-up {0}": "Poista lämmittely {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Vaihda lämmittely {0} osuuden ja kiinteän painon välillä",
   "Revise programme “{0}”": "Muokkaa treenijaksoa ”{0}”",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Ohjelmat, liikkeet, sarjat ja toistot, lämmittelyt, treenijaksot, viikkoaikataulusi, progression asetukset ja salisi painovalikoima.",
   "Running on empty": "Takki tyhjänä",

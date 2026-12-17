@@ -3889,6 +3889,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Bara den uppvärmning du planerar själv.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Steg från arbetsvikten: fler när det är tungt, färre när det är lätt.",
   "Remove warm-up {0}": "Ta bort uppvärmning {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Växla uppvärmning {0} mellan andel och fast vikt",
   "Revise programme “{0}”": "Revidera programmet ”{0}”",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Rutiner, övningar, set och reps, uppvärmning, program, ditt veckoschema, progressionsinställningar och vad ditt gym kan lasta.",
   "Running on empty": "Helt slut",

@@ -3810,6 +3810,7 @@ export default {
   'Only the warm-ups you plan yourself.': 'Chỉ các hiệp khởi động bạn tự lên kế hoạch.',
   'Ramped from the work weight: more rungs when it is heavy, fewer when it is light.': 'Tăng dần từ mức tạ chính: nhiều bậc hơn khi nặng, ít hơn khi nhẹ.',
   'Remove warm-up {0}': 'Xóa hiệp khởi động {0}',
+  "Switch warm-up {0} between a share and a fixed weight": "Chuyển khởi động {0} giữa phần trăm và mức tạ cố định",
   'Revise programme “{0}”': 'Chỉnh sửa chương trình “{0}”',
   'Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.': 'Lịch tập, bài tập, hiệp và reps, khởi động, chương trình, lịch tuần, cài đặt tăng tiến và những gì phòng tập của bạn có thể tải.',
   'Running on empty': 'Cạn năng lượng',

@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { t } from '../lib/i18n.js'
-import { rampOf, cleanOwnRow, MAX_OWN_WARMUPS } from '../lib/warmup-ramp.js'
+import { rampOf, cleanOwnRow, rowLoadLabel, MAX_OWN_WARMUPS } from '../lib/warmup-ramp.js'
 import { isoRun } from '../lib/bidi.js'
 import { OwnWarmupRows } from './WarmupConfig.jsx'
 import { Button } from './ui.jsx'
@@ -16,7 +16,7 @@ const STARTER = [{ wb: true, r: 10 }, { wp: 40, r: 5 }, { wp: 60, r: 3 }, { wp: 
 export function rampLine(S) {
   const rows = rampOf(S)
   if (!rows.length) return t('Built-in')
-  return rows.map(r => isoRun((r.wb ? t('Bar') : r.wp + '%') + ' × ' + r.r)).join(' · ')
+  return rows.map(r => isoRun(rowLoadLabel(r, t('Bar'), S?.unit === 'lb' ? 'lb' : 'kg') + ' × ' + r.r)).join(' · ')
 }
 
 export default function WarmupRampSheet({ close }) {
@@ -36,7 +36,7 @@ export default function WarmupRampSheet({ close }) {
   return <>
     <h3>{t('Your warm-up ramp')}</h3>
     <p className="intg-lead">{t('Set it once and every automatic warm-up follows it, scaled to the work weight. An exercise set to My own starts from it too.')}</p>
-    <OwnWarmupRows rows={rows} setRows={setRows} lowest={0} bar />
+    <OwnWarmupRows rows={rows} setRows={setRows} lowest={0} bar unit={S.unit === 'lb' ? 'lb' : 'kg'} />
     <p className="muted small nexd-note" style={{ marginTop: 10 }}>{t('No bar on the lift? That row is skipped. Exercises with their own warm-ups keep them.')}</p>
     <Button variant="primary" onClick={save}>{t('Save')}</Button>
     {saved.length > 0 && <Button variant="plain" onClick={reset}>{t('Back to the built-in ramp')}</Button>}

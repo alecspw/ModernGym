@@ -3845,6 +3845,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Csak a magad tervezte bemelegítés.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Lépcsők a munkasúlyból: nehéz súlynál több, könnyűnél kevesebb.",
   "Remove warm-up {0}": "{0}. bemelegítés törlése",
+  "Switch warm-up {0} between a share and a fixed weight": "{0}. bemelegítés váltása százalék és fix súly között",
   "Revise programme “{0}”": "„{0}” program átdolgozása",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Rutinok, gyakorlatok, sorozatok és ismétlések, bemelegítések, programok, a heti beosztásod, progressziós beállítások és hogy mit tud terhelni a termed.",
   "Running on empty": "Nincs erőm",

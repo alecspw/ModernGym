@@ -3458,6 +3458,7 @@ export default {
   "Only the warm-ups you plan yourself.": "自分で設定したウォームアップのみ行います。",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "メインセットの重量を基に段階的に重量を上げます。重ければ段階を増やし、軽ければ減らします。",
   "Remove warm-up {0}": "ウォームアップ{0}を削除",
+  "Switch warm-up {0} between a share and a fixed weight": "ウォームアップ {0} を割合と固定重量で切り替え",
   "Revise programme “{0}”": "プログラム「{0}」を見直す",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "ルーティン、種目、セット数と回数、ウォームアップ、プログラム、週間スケジュール、負荷の増やし方の設定、ジムで使える重量。",
   "Running on empty": "力が出ない",

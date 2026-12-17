@@ -3810,6 +3810,7 @@ export default {
   'Only the warm-ups you plan yourself.': 'فقط گرم‌کردن‌هایی که خودتان برنامه‌ریزی می‌کنید.',
   'Ramped from the work weight: more rungs when it is heavy, fewer when it is light.': 'به صورت افزایشی از وزنه اصلی: وقتی سنگین است پله‌های بیشتر، وقتی سبک است کمتر.',
   'Remove warm-up {0}': 'حذف گرم‌کردن {0}',
+  "Switch warm-up {0} between a share and a fixed weight": "تغییر گرم‌کردن {0} بین درصد و وزن ثابت",
   'Revise programme “{0}”': 'بازنگری دوره تمرینی «{0}»',
   'Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.': 'روتین‌ها، تمرین‌ها، ست‌ها و تکرارها، گرم‌کردن‌ها، دوره‌های تمرینی، زمان‌بندی هفتگی، تنظیمات پیشرفت و وزنه‌هایی که باشگاهتان دارد.',
   'Running on empty': 'باتری خالی',

@@ -3842,6 +3842,7 @@ export default {
   "Only the warm-ups you plan yourself.": "只用你自己安排的热身。",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "从工作重量往下排阶梯：重的多几级，轻的少几级。",
   "Remove warm-up {0}": "删除热身 {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "将热身 {0} 在百分比与固定重量间切换",
   "Revise programme “{0}”": "修改计划“{0}”",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "计划、动作、组数和次数、热身、周期计划、每周安排、进阶设置，以及你的健身房能上的重量。",
   "Running on empty": "没力气",

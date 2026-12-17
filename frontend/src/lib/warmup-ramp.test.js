@@ -226,3 +226,26 @@ describe('saving today’s warm-ups as your own', () => {
     expect(warmupBlock(state(), cfg(BENCH, { weight: 0, warmup: 'own', warmupRows: [{ wp: 50, r: 5 }] }), [{ w: 0, r: 5 }], { grid: 2.5 })).toEqual([])
   })
 })
+
+describe('fixed-weight warm-up rows (#1702)', () => {
+  it('cleanOwnRow keeps a fixed weight and drops junk', () => {
+    expect(cleanOwnRow({ wk: 42.5, r: 5 })).toEqual({ wk: 42.5, r: 5 })
+    expect(cleanOwnRow({ wk: 0, r: 5 })).toBeNull()
+    expect(cleanOwnRow({ wk: 'x', r: 5 })).toBeNull()
+  })
+  it('builds the exact weight, leaving out one at or over the work weight, and reramp does not move it', () => {
+    const rungs = [{ wk: 42.5, r: 5 }, { wp: 60, r: 3 }, { wk: 200, r: 1 }]
+    const rows = rungRows(rungs, { work: 100, grid: 2.5 })
+    expect(rows.map(r => [r.w, r.r, r.wk, r.wp])).toEqual([[42.5, 5, 42.5, undefined], [60, 3, undefined, 60]])
+    const re = rerampWarmups([...rows, { w: 120, r: 5, done: false }], 2.5)
+    expect(warm(re).map(r => r.w)).toEqual([42.5, 70])
+  })
+  it('lb weights: a fixed row converts with the profile unit', async () => {
+    const { convertStateUnit } = await import('./units.js')
+    const S = state({ warmupRamp: [{ wk: 45, r: 5 }, { wp: 50, r: 5 }], routines: [{ id: 'R', ex: [cfg(SQUAT, { warmup: 'own', warmupRows: [{ wk: 20, r: 8 }] })] }] })
+    const out = convertStateUnit(S, 'lb')
+    expect(out.warmupRamp[0].wk).toBeCloseTo(99.2, 0)
+    expect(out.warmupRamp[1]).toEqual({ wp: 50, r: 5 })
+    expect(out.routines[0].ex[0].warmupRows[0].wk).toBeCloseTo(44.1, 0)
+  })
+})

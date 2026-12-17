@@ -3835,6 +3835,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Tik pačių suplanuotos apšilimo serijos.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Palaipsnis svorio didinimas nuo darbo svorio: daugiau laiptelių, kai svoris didelis, mažiau – kai mažas.",
   "Remove warm-up {0}": "Pašalinti apšilimo seriją {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Perjungti apšilimą {0} tarp dalies ir fiksuoto svorio",
   "Revise programme “{0}”": "Patikslinti treniruočių planą „{0}“",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Programos, pratimai, serijos ir pakartojimai, apšilimo serijos, treniruočių planai, savaitės tvarkaraštis, progresavimo nustatymai ir sporto salėje turima įranga.",
   "Running on empty": "Trūksta energijos",

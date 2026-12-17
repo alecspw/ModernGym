@@ -41,4 +41,12 @@ describe('Your warm-up ramp', () => {
     await act(async () => { btn('Save').click() })
     expect('warmupRamp' in mocks.S).toBe(false)
   })
+  it('a row can switch to a fixed weight in the profile unit and saves as wk', async () => {
+    mocks.S = { unit: 'lb', warmupRamp: [{ wp: 50, r: 5 }] }
+    act(() => root.render(<WarmupRampSheet close={vi.fn()} />))
+    await act(async () => { btn('Switch warm-up 1 between a share and a fixed weight').click() })
+    await act(async () => { btn('Save').click() })
+    expect(mocks.S.warmupRamp).toEqual([{ wk: 40, r: 5 }])
+    expect(rampLine(mocks.S)).toBe('40 lb × 5')
+  })
 })

@@ -3842,6 +3842,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Só os aquecimentos que planeias tu.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Em degraus a partir do peso de trabalho: mais quando é pesado, menos quando é leve.",
   "Remove warm-up {0}": "Remover aquecimento {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Alternar o aquecimento {0} entre percentagem e peso fixo",
   "Revise programme “{0}”": "Rever o programa “{0}”",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Rotinas, exercícios, séries e repetições, aquecimentos, programas, o plano semanal, definições de progressão e o que o teu ginásio consegue carregar.",
   "Running on empty": "Sem energia",

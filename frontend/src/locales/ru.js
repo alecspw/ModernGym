@@ -3844,6 +3844,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Только разминка, которую вы планируете сами.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Ступени от рабочего веса: больше, когда тяжело, меньше, когда легко.",
   "Remove warm-up {0}": "Удалить разминку {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Переключить разминку {0} между процентом и фиксированным весом",
   "Revise programme “{0}”": "Изменить программу «{0}»",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Программы, упражнения, подходы и повторы, разминка, циклы, расписание на неделю, настройки прогрессии и что можно навесить в вашем зале.",
   "Running on empty": "Нет сил",

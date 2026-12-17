@@ -3810,6 +3810,7 @@ export default {
   'Only the warm-ups you plan yourself.': "Jen rozcvičky, které si naplánuješ.",
   'Ramped from the work weight: more rungs when it is heavy, fewer when it is light.': "Odstupňované podle pracovní váhy: u těžké víc stupňů, u lehké méně.",
   'Remove warm-up {0}': "Odebrat rozcvičovací sérii {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Přepnout zahřívací sérii {0} mezi procentem a pevnou váhou",
   'Revise programme “{0}”': 'Upravit program „{0}“',
   'Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.': "Sestavy, cviky, série a opakování, rozcvičovací série, programy, tvůj týdenní rozvrh, nastavení progrese a co se dá v tvé posilovně naložit.",
   'Running on empty': "Nemám energii",

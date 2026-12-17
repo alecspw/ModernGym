@@ -3842,6 +3842,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Yalnızca kendi planladığın ısınmalar.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Çalışma ağırlığından basamaklar: ağırsa daha çok, hafifse daha az.",
   "Remove warm-up {0}": "{0}. ısınmayı kaldır",
+  "Switch warm-up {0} between a share and a fixed weight": "{0}. ısınmayı yüzde ile sabit ağırlık arasında değiştir",
   "Revise programme “{0}”": "“{0}” programını düzenle",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Rutinler, egzersizler, setler ve tekrarlar, ısınmalar, programlar, haftalık planın, ilerleme ayarları ve salonunda takılabilecek ağırlıklar.",
   "Running on empty": "Enerjim yok",

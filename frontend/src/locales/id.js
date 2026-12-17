@@ -3798,6 +3798,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Hanya pemanasan yang kamu rencanakan sendiri.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Ditingkatkan bertahap dari beban set utama: lebih banyak tahapan saat berat, lebih sedikit saat ringan.",
   "Remove warm-up {0}": "Hapus pemanasan {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Beralih pemanasan {0} antara persentase dan beban tetap",
   "Revise programme “{0}”": "Revisi program “{0}”",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Rutinitas, latihan, set dan repetisi, pemanasan, program, jadwal mingguanmu, pengaturan progresi, serta beban yang tersedia di gym-mu.",
   "Running on empty": "Kehabisan tenaga",

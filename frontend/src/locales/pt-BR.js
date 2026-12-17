@@ -4,6 +4,7 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "Switch warm-up {0} between a share and a fixed weight": "Alternar o aquecimento {0} entre porcentagem e peso fixo",
   // --- About: What’s different sheet ---
   "“Why this weight?” sheet, monthly report cards and form checks": "Folha “Por que este peso?”, relatórios mensais e verificações de forma",
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Atalho da Siri: “Registrar de novo minha última série” (iOS 17+)",

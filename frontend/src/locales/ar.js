@@ -3897,6 +3897,7 @@ export default {
   "Only the warm-ups you plan yourself.": "فقط الإحماء الذي تخطط له بنفسك.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "تدرّج من وزن العمل: درجات أكثر عند الثقل وأقل عند الخفة.",
   "Remove warm-up {0}": "إزالة الإحماء {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "بدّل الإحماء {0} بين نسبة ووزن ثابت",
   "Revise programme “{0}”": "تعديل البرنامج «{0}»",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "الروتينات والتمارين والمجموعات والتكرارات والإحماء والبرامج وجدولك الأسبوعي وإعدادات التقدّم وما تستطيع صالتك تحميله.",
   "Running on empty": "بلا طاقة",

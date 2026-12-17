@@ -3355,6 +3355,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Només els escalfaments que planifiquis manualment.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Progressió fins al pes efectiu: més esglaons quan és pesant i menys quan és lleuger.",
   "Remove warm-up {0}": "Elimina l'escalfament {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Canvia l'escalfament {0} entre un percentatge i un pes fix",
   "Revise programme “{0}”": "Revisa el programa «{0}»",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Rutines, exercicis, sèries i repeticions, escalfaments, programes, planificació setmanal, ajustaments de progressió i material disponible al gimnàs.",
   "Running on empty": "Sense energia",

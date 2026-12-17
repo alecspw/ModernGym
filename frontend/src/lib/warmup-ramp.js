@@ -18,7 +18,7 @@
 // the active gym can actually load (its plates, its dumbbells, the machine's stack, else the
 // exercise's step: plates.js dropGrid), never under the bar and never as heavy as the work set.
 //
-// A generated row remembers the rung it came from (`wp` percent, `wb` the bare bar), so when the
+// A generated row remembers the rung it came from (`wp` percent, `wb` the bare bar, `wk` a fixed weight in the profile unit, #1702), so when the
 // work weight moves the open rungs move with it (history.js rerampWarmups) and a block saved as
 // your own scales with your progress instead of freezing at the day you saved it.
 import { isOn } from './modules.js'
@@ -35,6 +35,8 @@ export const MAX_OWN_WARMUPS = 5
 export const OWN_PCT_MIN = 5
 export const OWN_PCT_MAX = 95
 export const OWN_REPS_MAX = 30
+/** The heaviest fixed warm-up weight a row may hold (kg or lb, the profile's unit). */
+export const OWN_FIXED_MAX = 1000
 
 const LB_KG = 0.45359237
 
@@ -71,6 +73,11 @@ export function cleanOwnRow(row) {
   const r = clampInt(row.r, 1, OWN_REPS_MAX)
   if (r == null) return null
   if (row.wb === true) return { wb: true, r }
+  // A fixed weight in the profile unit (#1702), to the hundredth.
+  if (row.wk != null) {
+    const wk = Math.round(Number(row.wk) * 100) / 100
+    return Number.isFinite(wk) && wk > 0 ? { wk: Math.min(OWN_FIXED_MAX, wk), r } : null
+  }
   const wp = Number(row.wp)
   if (!Number.isFinite(wp)) return null
   // 0 is the body alone on a weighted bodyweight lift; anything else sits in the usual range.
@@ -167,7 +174,7 @@ export function rungRows(rungs, { work, grid, floor = 0, perSide = false, assist
       if (w <= last) continue
     }
     last = w
-    const row = { w, r: rung.r, done: false, phase: 'warmup', warmup: true, ...(rung.wb ? { wb: true } : { wp: rung.wp }) }
+    const row = { w, r: rung.r, done: false, phase: 'warmup', warmup: true, ...(rung.wb ? { wb: true } : rung.wk > 0 ? { wk: rung.wk } : { wp: rung.wp }) }
     out.push(perSide ? makeSideSet({ ...row, r: rung.r * 2 }) : row)
   }
   return out
@@ -237,4 +244,5 @@ const isSideSetRow = row => !!row?.sides && typeof row.sides === 'object'
 export const sameOwnRows = (a, b) => JSON.stringify((a || []).map(cleanOwnRow)) === JSON.stringify((b || []).map(cleanOwnRow))
 
 /** A block as one short line: "Bar × 10 · 40% × 5 · 60% × 3". `bar` is the translated word. */
-export const ownRowsLine = (rows, bar = 'Bar') => (rows || []).map(r => isoRun((r.wb ? bar : r.wp === 0 ? '0' : r.wp + '%') + ' × ' + r.r)).join(' · ')
+export const rowLoadLabel = (r, bar = 'Bar', unit = '') => (r.wb ? bar : r.wk > 0 ? r.wk + (unit ? ' ' + unit : '') : r.wp === 0 ? '0' : r.wp + '%')
+export const ownRowsLine = (rows, bar = 'Bar', unit = '') => (rows || []).map(r => isoRun(rowLoadLabel(r, bar, unit) + ' × ' + r.r)).join(' · ')

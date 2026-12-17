@@ -3796,6 +3796,7 @@ export default {
   "Only the warm-ups you plan yourself.": "רק החימומים שתכננת בעצמך.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "מדורג לפי משקל העבודה: יותר שלבים כשהוא כבד, פחות כשהוא קל.",
   "Remove warm-up {0}": "הסרת חימום {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "החלפת חימום {0} בין אחוז למשקל קבוע",
   "Revise programme “{0}”": "עדכון התוכנית “{0}”",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "תוכניות אימון, תרגילים, סטים וחזרות, חימומים, תוכניות, לוח הזמנים השבועי, הגדרות התקדמות ומה אפשר להעמיס בחדר הכושר שלך.",
   "Running on empty": "אין כוח",

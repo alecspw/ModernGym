@@ -6,7 +6,7 @@ import { SelectRow, Stepper, Button } from './ui.jsx'
 import { fmtNum } from '../lib/format.ts'
 import { MAX_PLANNED_WARMUPS, barFloor, isBw, modeOf } from '../lib/history.ts'
 import { dropGrid } from '../lib/plates.ts'
-import { warmupAutoOf, warmupModeOf, warmupBlock, isCompoundEx, ownRowsOf, autoRungs, rampOf, MAX_OWN_WARMUPS, OWN_PCT_MAX } from '../lib/warmup-ramp.js'
+import { warmupAutoOf, warmupModeOf, warmupBlock, isCompoundEx, ownRowsOf, autoRungs, rampOf, rowLoadLabel, MAX_OWN_WARMUPS, OWN_PCT_MAX, OWN_FIXED_MAX } from '../lib/warmup-ramp.js'
 import { isWarmupRow } from '../lib/workout-model.ts'
 import { isAssisted } from '../lib/exercises.ts'
 import { isoRun } from '../lib/bidi.js'
@@ -82,7 +82,7 @@ export default function WarmupConfig({ st, ex, c, setC }) {
       <Stepper label={t('Warm-up sets')} value={c.warmupSets || 1} step={1} min={1} max={MAX_PLANNED_WARMUPS} decimal={false}
         onChange={v => setC(x => ({ ...x, warmupSets: Math.max(1, Math.min(MAX_PLANNED_WARMUPS, Math.round(v) || 1)) }))} />
     </div>}
-    {choice === 'own' && <OwnWarmupRows rows={rows} setRows={setRows} lowest={lowest} bar={floor > 0} />}
+    {choice === 'own' && <OwnWarmupRows rows={rows} setRows={setRows} lowest={lowest} bar={floor > 0} unit={unit} work={work} />}
     <div className="small dim" style={{ marginTop: 6 }}>
       {/* Settings > Units can count warm-ups in volume (#719); records and progression never do. */}
       {preview ? t('With {0} {1} today: {2}', fmtNum(work), unit, preview)
@@ -100,27 +100,36 @@ export default function WarmupConfig({ st, ex, c, setC }) {
   </div>
 }
 
-const pctLabel = r => (r.wb ? t('Bar') : r.wp === 0 ? t('Body') : r.wp + '%')
+const pctLabel = (r, unit) => (r.wb ? t('Bar') : r.wp === 0 ? t('Body') : rowLoadLabel(r, '', unit))
 
 /**
  * The rows of a block of your own: a share of the work weight and the reps, per row. `lowest` is
  * the lightest a row may go (0 lets it reach the bar or the body alone), `bar` whether that 0 is
  * the bar. Shared by an exercise's settings and Settings → Your warm-up ramp (#1423).
  */
-export function OwnWarmupRows({ rows, setRows, lowest = 5, bar = false }) {
+// A row is a share of the work weight or, with the kg/lb button, a fixed weight (#1702) that stays put.
+export function OwnWarmupRows({ rows, setRows, lowest = 5, bar = false, unit = 'kg', work = 0 }) {
+  const fixedStep = unit === 'lb' ? 5 : 2.5
+  const toggle = i => setRows(rows.map((x, j) => j !== i ? x : x.wk > 0
+    ? { wp: Math.max(5, Math.min(OWN_PCT_MAX, work > 0 ? Math.round((x.wk / work) * 100) : 50)), r: x.r }
+    : { wk: Math.max(fixedStep, work > 0 && x.wp > 0 ? Math.round(work * x.wp / 100 / fixedStep) * fixedStep : fixedStep * 8), r: x.r }))
   return <div className="warmup-rows">
     {rows.map((r, i) => <div className="row cfgrow warmup-row" key={i} style={{ marginBottom: 6, alignItems: 'flex-end' }}>
-      <Stepper label={t('Warm-up {0}', i + 1)} value={r.wb ? 0 : r.wp} step={5} min={lowest} max={OWN_PCT_MAX} decimal={false}
+      {r.wk > 0 ? <Stepper label={t('Warm-up {0}', i + 1)} value={r.wk} step={fixedStep} min={fixedStep} max={OWN_FIXED_MAX}
+        ariaLabel={t('Warm-up {0}', i + 1) + ': ' + pctLabel(r, unit)} unit={unit}
+        onChange={v => setRows(rows.map((x, j) => j !== i ? x : { wk: v, r: x.r }))} />
+      : <Stepper label={t('Warm-up {0}', i + 1)} value={r.wb ? 0 : r.wp} step={5} min={lowest} max={OWN_PCT_MAX} decimal={false}
         ariaLabel={t('Warm-up {0}', i + 1) + ': ' + pctLabel(r)}
         unit="%" display={r.wb ? t('Bar') : r.wp === 0 ? t('Body') : undefined}
-        onChange={v => setRows(rows.map((x, j) => j !== i ? x : v <= 0 ? (bar ? { wb: true, r: x.r } : { wp: 0, r: x.r }) : { wp: Math.max(5, v), r: x.r }))} />
+        onChange={v => setRows(rows.map((x, j) => j !== i ? x : v <= 0 ? (bar ? { wb: true, r: x.r } : { wp: 0, r: x.r }) : { wp: Math.max(5, v), r: x.r }))} />}
+      <Button size="sm" aria-label={t('Switch warm-up {0} between a share and a fixed weight', i + 1)} aria-pressed={r.wk > 0} disabled={r.wb} onClick={() => toggle(i)}>{r.wk > 0 ? unit : '%'}</Button>
       <Stepper label={t('Reps')} value={r.r} step={1} min={1} max={30} decimal={false}
         onChange={v => setRows(rows.map((x, j) => j !== i ? x : { ...x, r: Math.max(1, Math.round(v) || 1) }))} />
       <Button size="sm" icon="trash" aria-label={t('Remove warm-up {0}', i + 1)} onClick={() => setRows(rows.filter((_, j) => j !== i))} />
     </div>)}
     {rows.length < MAX_OWN_WARMUPS && <Button size="sm" icon="plus" onClick={() => {
       const last = rows[rows.length - 1]
-      const next = last ? { wp: Math.min(OWN_PCT_MAX, (last.wb ? 40 : last.wp) + 20), r: Math.max(1, last.r - 2) } : { wp: 50, r: 8 }
+      const next = last ? { wp: Math.min(OWN_PCT_MAX, (last.wb || last.wk ? 40 : last.wp) + 20), r: Math.max(1, last.r - 2) } : { wp: 50, r: 8 }
       setRows([...rows, next])
     }}>{t('Add a warm-up')}</Button>}
   </div>

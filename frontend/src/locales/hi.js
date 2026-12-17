@@ -3842,6 +3842,7 @@ export default {
   "Only the warm-ups you plan yourself.": "सिर्फ़ वही वार्म-अप जो आप ख़ुद प्लान करते हैं।",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "वर्क वेट से सीढ़ीदार: भारी हो तो ज़्यादा, हल्का हो तो कम।",
   "Remove warm-up {0}": "वार्म-अप {0} हटाएँ",
+  "Switch warm-up {0} between a share and a fixed weight": "वार्म-अप {0} को प्रतिशत और तय वज़न के बीच बदलें",
   "Revise programme “{0}”": "प्रोग्राम “{0}” में बदलाव",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "रूटीन, एक्सरसाइज़, सेट और रेप, वार्म-अप, प्रोग्राम, आपका साप्ताहिक शेड्यूल, प्रोग्रेशन सेटिंग्स और आपके जिम में कितना वज़न लगाया जा सकता है।",
   "Running on empty": "बिल्कुल थका हूँ",

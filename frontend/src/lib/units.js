@@ -69,6 +69,7 @@ export const mapSetWeights = (set, c, prev) => {
     L: mapSetWeights(set.sides.L, c, p?.sides?.L), R: mapSetWeights(set.sides.R, c, p?.sides?.R),
   } })
   if (out.w != null) out.w = c(out.w, p?.w)
+  if (out.wk > 0) out.wk = c(out.wk, p?.wk)
   if (Array.isArray(out.drops)) out.drops = out.drops.map((d, i) => ({ ...d, w: c(d.w, p?.drops?.[i]?.w) }))
   return out
 }
@@ -93,6 +94,8 @@ export const mapTargetWeights = (cfg, c, prev, cInc = c, units = null) => {
   if (out.inc > 0 && (out.mode == null || out.mode === 'reps')) out.inc = cInc(out.inc, p.inc)
   // The step a session's back-off sets were built with is that same increment.
   if (out.backoffStep > 0) out.backoffStep = cInc(out.backoffStep, p.backoffStep)
+  // A fixed warm-up weight (#1702) is a load in the profile unit like the rest.
+  if (Array.isArray(out.warmupRows)) out.warmupRows = out.warmupRows.map((w, i) => (w && w.wk > 0 ? { ...w, wk: c(w.wk, p.warmupRows?.[i]?.wk) } : w))
   if (Array.isArray(out.warmup)) out.warmup = out.warmup.map((w, i) => (w && w.weight != null ? { ...w, weight: c(w.weight, p.warmup?.[i]?.weight) } : w))
   // A pyramid's own weight per set; 0 ("no plan for this set") stays 0.
   if (Array.isArray(out.pyramidWeight)) out.pyramidWeight = out.pyramidWeight.map((w, i) => (w > 0 ? c(w, p.pyramidWeight?.[i]) : w))
@@ -179,6 +182,7 @@ export function convertStateUnit(S, to) {
   // switching back finds the old list as you left it. The dumbbell list (S.dumbbells) and your
   // bars (S.barDefaults) are kept per unit the same way. The load kinds (S.loadKind) and what a
   // dumbbell weight means (S.dbLoad) hold no weight.
+  if (Array.isArray(S.warmupRamp)) out.warmupRamp = S.warmupRamp.map(w => (w && w.wk > 0 ? { ...w, wk: grid(w.wk) } : w))
   if (Array.isArray(S.routines)) out.routines = S.routines.map(r => ({ ...r, ex: (r.ex || []).map(convTarget) }))
   if (Array.isArray(S.workouts)) out.workouts = S.workouts.map(convSession)
   if (S.active) out.active = convSession(S.active)

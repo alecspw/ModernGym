@@ -3839,6 +3839,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Лише розминка, яку плануєш сам.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Сходинки від робочої ваги: більше, коли важко, менше, коли легко.",
   "Remove warm-up {0}": "Видалити розминку {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Перемкнути розминку {0} між відсотком і фіксованою вагою",
   "Revise programme “{0}”": "Змінити програму «{0}»",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Програми, вправи, підходи й повтори, розминка, цикли, тижневий розклад, налаштування прогресії й те, що можна навісити у твоєму залі.",
   "Running on empty": "Нема сил",

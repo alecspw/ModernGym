@@ -47,6 +47,8 @@ export function snapUp(x, grid) {
 export function rungWeight(rung, work, grid, floor = 0) {
   if (!(work > 0)) return 0
   if (rung.wb) return Math.min(work, Math.max(0, floor))
+  // A fixed weight (`wk`, in the profile unit) is the number you typed, not snapped: it is yours to load.
+  if (Number(rung.wk) > 0) return Math.min(work, Number(rung.wk))
   const pct = Number(rung.wp)
   if (!(pct > 0)) return 0
   return Math.min(work, Math.max(0, floor, snapDown(work * pct / 100, grid)))
@@ -63,6 +65,7 @@ export function rungWeight(rung, work, grid, floor = 0) {
  */
 export function assistedRungWeight(rung, work, grid) {
   if (!(work > 0) || rung.wb) return 0
+  if (Number(rung.wk) > 0) return rung.wk > work ? tidy(Number(rung.wk)) : 0
   const pct = Number(rung.wp)
   if (!(pct > 0 && pct < 100)) return 0
   const x = work * (200 - pct) / 100
@@ -72,4 +75,4 @@ export function assistedRungWeight(rung, work, grid) {
 }
 
 /** Whether a set row was made from a rung (a generated or a saved warm-up), not by halving. */
-export const isRungRow = row => !!row && (row.wb === true || Number.isFinite(row.wp))
+export const isRungRow = row => !!row && (row.wb === true || Number.isFinite(row.wp) || Number(row.wk) > 0)

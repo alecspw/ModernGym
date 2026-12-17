@@ -3842,6 +3842,7 @@ export default {
   "Only the warm-ups you plan yourself.": "직접 계획한 워밍업만 사용합니다.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "작업 중량에서 단계적으로: 무거우면 더 많이, 가벼우면 더 적게.",
   "Remove warm-up {0}": "워밍업 {0} 삭제",
+  "Switch warm-up {0} between a share and a fixed weight": "워밍업 {0}을(를) 비율과 고정 무게 간 전환",
   "Revise programme “{0}”": "프로그램 “{0}” 수정",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "루틴, 운동, 세트와 반복 수, 워밍업, 프로그램, 주간 일정, 진행 설정, 그리고 체육관에서 걸 수 있는 무게.",
   "Running on empty": "기운이 없어요",

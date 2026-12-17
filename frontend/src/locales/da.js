@@ -3805,6 +3805,7 @@ export default {
   "Only the warm-ups you plan yourself.": "Kun de opvarmningssæt, du selv planlægger.",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "Trappet op fra arbejdsvægten: flere trin, når det er tungt, færre, når det er let.",
   "Remove warm-up {0}": "Fjern opvarmning {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "Skift opvarmning {0} mellem en andel og en fast vægt",
   "Revise programme “{0}”": "Revidér programmet “{0}”",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "Rutiner, øvelser, sæt og gentagelser, opvarmning, programmer, dit ugeskema, progressionsindstillinger og hvad dit center kan lægge på.",
   "Running on empty": "Kører på reserven",

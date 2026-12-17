@@ -3921,6 +3921,7 @@ export default {
   "Only the warm-ups you plan yourself.": "শুধু আপনার নিজের প্ল্যান করা ওয়ার্ম-আপ।",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "ওয়ার্কিং ওজন থেকে ধাপে ধাপে: ভারী হলে বেশি ধাপ, হালকা হলে কম।",
   "Remove warm-up {0}": "ওয়ার্ম-আপ {0} সরান",
+  "Switch warm-up {0} between a share and a fixed weight": "ওয়ার্ম-আপ {0} শতাংশ ও নির্দিষ্ট ওজনের মধ্যে বদলান",
   "Revise programme “{0}”": "প্রোগ্রাম “{0}” সংশোধন",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "রুটিন, ব্যায়াম, সেট ও রেপ, ওয়ার্ম-আপ, প্রোগ্রাম, আপনার সাপ্তাহিক সূচি, প্রগ্রেশন সেটিংস আর আপনার জিমে কত ওজন লোড করা যায়।",
   "Running on empty": "একদম শক্তি নেই",

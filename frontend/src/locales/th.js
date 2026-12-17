@@ -3853,6 +3853,7 @@ export default {
   "Only the warm-ups you plan yourself.": "เฉพาะวอร์มอัพที่คุณวางแผนเอง",
   "Ramped from the work weight: more rungs when it is heavy, fewer when it is light.": "ไต่จากน้ำหนักทำงาน: หนักมีหลายขั้น เบามีน้อยขั้น",
   "Remove warm-up {0}": "ลบวอร์มอัพ {0}",
+  "Switch warm-up {0} between a share and a fixed weight": "สลับวอร์มอัป {0} ระหว่างเปอร์เซ็นต์และน้ำหนักคงที่",
   "Revise programme “{0}”": "ปรับโปรแกรม “{0}”",
   "Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.": "รูทีน ท่า เซ็ตและจำนวนครั้ง วอร์มอัพ โปรแกรม ตารางรายสัปดาห์ การตั้งค่าการเพิ่มระดับ และน้ำหนักที่ยิมของคุณใส่ได้",
   "Running on empty": "หมดแรง",
