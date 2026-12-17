@@ -429,7 +429,7 @@ function Schedule({ S, update, nav, mode }) {
  * (lib/use-list-reorder.js), the way every list in the app moves. A move puts the routine where
  * the one it was dropped on sits in S.routines, so the routines of other folders keep their place.
  */
-function HeldRoutines({ list, className, data, update, children }) {
+function HeldRoutines({ list, className, data, update, locked, children }) {
   const ids = list.map(r => r.id)
   const r = useListReorder(list.length, (from, to) => update(s => {
     const a = s.routines.findIndex(x => x.id === ids[from]), b = s.routines.findIndex(x => x.id === ids[to])
@@ -437,6 +437,8 @@ function HeldRoutines({ list, className, data, update, children }) {
     const [m] = s.routines.splice(a, 1)
     s.routines.splice(b, 0, m)
   }))
+  // locked (a search is on): a filtered subset must never write a partial order into S.routines.
+  if (locked) return <div className={className} {...data}>{list.map(x => <div key={x.id}>{children(x, true)}</div>)}</div>
   return <div className={className} ref={r.listRef} {...data}>{list.map((x, i) =>
     <div key={x.id} data-reorder-row data-reorder-key={x.id} style={r.rowStyle(i)} {...r.press(i)}>{children(x, () => !r.lifted())}</div>)}</div>
 }
@@ -531,7 +533,7 @@ function Routines({ S, update, nav }) {
           ...groupRoutines(routines.filter(r => !isFavRoutine(r)))].map(g => {
           if (!g.routines.length) return null
           const open = !g.folder || searching || (openFolders[g.folder.toLowerCase()] ?? folderOpen(g.folder))
-          const list = open && <HeldRoutines key={'l' + (g.fav ? '*' : g.folder)} list={g.routines} update={update} className="list routine-list plan-routines"
+          const list = open && <HeldRoutines locked={searching} key={'l' + (g.fav ? '*' : g.folder)} list={g.routines} update={update} className="list routine-list plan-routines"
             data={{ 'data-folder': g.folder || undefined, 'data-favs': g.fav || undefined }}>{(r, canSwipe) => {
           const row = <div className="item plan-routine" {...tappable(() => nav('/plan/r/' + r.id))}>
             <span className="lrow-i"><Icon name={glyphOf(r.emoji)} /></span>
