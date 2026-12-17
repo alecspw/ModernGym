@@ -38,7 +38,10 @@ export function workoutVolume(w: WorkoutLike, { warmups = false, bodyweight = 0,
   // no resistance leaves the set as it always was. The saved `vol` never passes it, like body weight.
   ;(Array.isArray(w?.entries) ? w.entries : []).forEach(e => {
     const f = volumeFactor(e)
-    const body = bodyweight > 0 ? bodyLoadOf(e?.id) : null
+    const load = bodyLoadOf(e?.id)
+    // An assistance machine's logged weight is help, not lifted: without body weight it adds nothing.
+    if (bodyweight <= 0 && load?.assisted) return
+    const body = bodyweight > 0 ? load : null
     const own = body ? bodyweight * (body.share as number) : 0
     const helped = body ? !!body.assisted : !!bands && bandsHelp(e)
     ;(Array.isArray(e?.sets) ? e.sets : []).forEach(s => {
