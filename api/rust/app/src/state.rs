@@ -39,9 +39,15 @@ fn still_signed_in(sh: &Shared, uid: &str, sv: Option<u64>) -> bool {
         return false;
     };
     let disabled = u.get("disabled").is_some_and(|d| !matches!(d, Value::Null | Value::Bool(false)) && d.as_f64() != Some(0.0) && d.as_str() != Some(""));
-    // shortcut: a non-integer or negative stored `sv` reads as 0, as every `sv` this server writes is a counter
-    let now = u.get("sv").and_then(Value::as_u64).unwrap_or(0);
-    !disabled && sv.is_none_or(|s| s == now)
+    // server.js `sessionVersion` = `user.sv || 0`, compared with `===` to the integer the token carried:
+    // a falsy stored value is 0, a number is itself, anything else (string, true, object) matches no token.
+    let stored = match u.get("sv") {
+        None | Some(Value::Null | Value::Bool(false)) => 0.0,
+        Some(Value::String(s)) if s.is_empty() => 0.0,
+        Some(Value::Number(n)) => n.as_f64().filter(|f| *f != 0.0).unwrap_or(0.0),
+        Some(_) => f64::NAN,
+    };
+    !disabled && sv.is_none_or(|s| s as f64 == stored)
 }
 
 /// Lock the profile, check the session is still live, read the stored document (`None` = none yet),
@@ -79,8 +85,10 @@ fn with_state_blocking<T>(
                 eprintln!("state write failed for {uid}: {e}");
                 HttpError::new(500, "internal error")
             })?;
-            // The rev cache (state_read::States) keys its entries on (inode, mtime, size), and the rename
-            // changes the inode, so a write invalidates it without an explicit evict.
+            // after the write, inside the lock: no `/api/data/rev` may answer from before it
+            crate::state_read::states(&sh.cfg.data).evict(uid);
+            // Depth: bodies are parsed to at most 4096 levels and files to 8192, so `to_compact` never sees
+            // more; Node's RangeError "too deep" answer has no threshold to port.
             // media_marks::note(sh, &key, &doc) goes here when S1 lands it (12.7.5): inside this lock, best effort.
             Ok(out)
         }
@@ -147,6 +155,25 @@ mod tests {
         std::fs::write(d.join("state-u1.json"), b"{not json").unwrap();
         let e = with_state_blocking(&sh, "u1", None, |_| Ok(Step::Keep(()))).unwrap_err();
         assert!(matches!(e, HttpError::Status(s, m) if s == 503 && m == "state unreadable"));
+        std::fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn stored_sv_is_read_like_server_js() {
+        let (sh, d) = shared("ws-sv");
+        let cases = [
+            (json!({"id": "a"}), 0, true),
+            (json!({"id": "a", "sv": null}), 0, true),
+            (json!({"id": "a", "sv": 0}), 0, true),
+            (json!({"id": "a", "sv": 1.5}), 1, false),
+            (json!({"id": "a", "sv": "2"}), 2, false),
+            (json!({"id": "a", "sv": true}), 1, false),
+            (json!({"id": "a", "sv": 3}), 3, true),
+        ];
+        for (user, claimed, ok) in cases {
+            sh.with_core(|c| c.db = json!({"users": [user.clone()]}));
+            assert_eq!(still_signed_in(&sh, "a", Some(claimed)), ok, "{user} vs {claimed}");
+        }
         std::fs::remove_dir_all(d).unwrap();
     }
 

@@ -38,7 +38,20 @@ pub fn rev_body(doc: &Value) -> Vec<u8> {
     jsjson::to_compact(&Value::Object(out))
 }
 
+/// The one process-wide cache, so `state::with_state` can evict what it wrote. Built on first use
+/// from the data dir (one per process).
+pub fn states(data: &Path) -> &'static States {
+    static S: std::sync::OnceLock<States> = std::sync::OnceLock::new();
+    S.get_or_init(|| States::new(data))
+}
+
 impl States {
+    /// Drop a profile's entry: a write of this server must never be answered from before it
+    /// (without inodes, e.g. on Windows, two equal-size writes in one mtime tick share a stamp).
+    pub fn evict(&self, uid: &str) {
+        self.cache.lock().unwrap().remove(uid);
+    }
+
     pub fn new(data: &Path) -> States {
         States { dir: data.to_path_buf(), cache: Mutex::new(HashMap::new()) }
     }
@@ -95,6 +108,19 @@ mod tests {
         for s in ["null", "[1]", "5", "\"x\"", "true"] {
             assert_eq!(body(s), r#"{"rev":0}"#, "{s}");
         }
+    }
+
+    #[test]
+    fn evict_makes_the_next_read_see_an_equal_size_rewrite() {
+        let d = crate::durable::test_util::scratch("evict");
+        let st = States::new(&d);
+        let f = d.join("state-u1.json");
+        crate::durable::write(&f, br#"{"_rev":1}"#, None).unwrap();
+        assert_eq!(&*st.rev("u1").unwrap(), br#"{"rev":1}"#);
+        crate::durable::write(&f, br#"{"_rev":2}"#, None).unwrap();
+        st.evict("u1");
+        assert_eq!(&*st.rev("u1").unwrap(), br#"{"rev":2}"#);
+        std::fs::remove_dir_all(d).unwrap();
     }
 
     #[test]
