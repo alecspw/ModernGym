@@ -77,7 +77,7 @@ Open <http://localhost:8080>, tap **Create profile**, and you're in. Building lo
 <details>
 <summary>Optional: the Rust front door (preview)</summary>
 
-`api/rust/Dockerfile` builds an api image whose entrypoint is `mg-api`, a small Rust server that starts `node server.js` on loopback and sits in front of it. Today it answers two read-only routes itself, proxies everything else to Node unchanged, and writes nothing, so your data stays exactly as Node keeps it.
+`api/rust/Dockerfile` builds an api image whose entrypoint is `mg-api`, a small Rust server that starts `node server.js` on loopback and sits in front of it. Today it answers a few read-only routes itself (`GET /api/data/rev`, `GET /api/push/public-key` and, with `MCP` on, the four OAuth discovery documents under `/.well-known/`), proxies everything else to Node unchanged, and writes nothing, so your data stays exactly as Node keeps it.
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.rs.yml up -d --build

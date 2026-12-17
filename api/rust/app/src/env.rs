@@ -37,7 +37,7 @@ pub struct Config {
 const NODE_IMAGE: &str = "ghcr.io/alecspw/moderngym-api";
 
 /// server.js `/^(1|true|yes|on)$/i.test(process.env.X || "")`.
-fn truthy(k: &str) -> bool {
+pub fn truthy(k: &str) -> bool {
     std::env::var(k).is_ok_and(|v| ["1", "true", "yes", "on"].iter().any(|t| v.eq_ignore_ascii_case(t)))
 }
 

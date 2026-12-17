@@ -6,6 +6,8 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+- The optional Rust front door now also answers the MCP sign-in discovery documents itself, when MCP is on.
+
 ## v1.1.0 (2026-12-17)
 
 **ModernGym 1.1.** Forecasts, a deeper Stats tab, a calmer look and a handful of long-asked-for settings.

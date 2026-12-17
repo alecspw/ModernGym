@@ -17,6 +17,7 @@ use crate::session::js_trim;
 use crate::state_read::States;
 
 mod data_rev;
+mod oauth_meta;
 mod push_key;
 
 pub struct Local {
@@ -27,10 +28,12 @@ pub struct Local {
     pub mirror: Mirror,
     pub states: States,
     pub push_key: Mutex<Option<Arc<[u8]>>>,
+    /// The OAuth discovery documents; None while MCP is off.
+    oauth: Option<oauth_meta::OauthMeta>,
 }
 
 impl Local {
-    pub fn new(data: &Path, secure: bool) -> Local {
+    pub fn new(data: &Path, secure: bool, origin: &str) -> Local {
         // server.js: fs.readFileSync(secretFile, 'utf8').trim()
         let secret = match std::fs::read(data.join("secret")) {
             Ok(b) => Some(js_trim(&String::from_utf8_lossy(&b)).to_owned()),
@@ -39,7 +42,7 @@ impl Local {
                 None
             }
         };
-        Local { data: data.to_path_buf(), secure, secret, mirror: Mirror::new(data), states: States::new(data), push_key: Mutex::new(None) }
+        Local { data: data.to_path_buf(), secure, secret, mirror: Mirror::new(data), states: States::new(data), push_key: Mutex::new(None), oauth: oauth_meta::OauthMeta::from_env(origin) }
     }
     pub fn data(&self) -> &Path {
         &self.data
@@ -64,6 +67,7 @@ async fn dispatch(state: State<Front>, peer: ConnectInfo<SocketAddr>, req: Reque
         let r = match req.uri().path() {
             "/api/data/rev" => data_rev::answer(&state.0.local, req.headers()),
             "/api/push/public-key" => push_key::answer(&state.0.local, req.headers()),
+            p if p.starts_with("/.well-known/") => state.0.local.oauth.as_ref().and_then(|m| m.answer(p, req.headers())),
             _ => None,
         };
         if let Some(r) = r {
