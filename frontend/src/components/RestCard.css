@@ -1,0 +1,14 @@
+/* The rest's big ring in the exercise's set area (components/RestCard.jsx). Flat card; the bar
+   below steps aside while this is on screen. */
+.restcard{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px;padding:16px;border-radius:var(--r-card,20px);background:var(--surface)}
+.rc-dial{position:relative;width:132px;aspect-ratio:1;padding:0}
+.rc-dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rc-track,.rc-arc{fill:none;stroke-width:8}
+.rc-track{stroke:var(--surface-3)}
+.rc-arc{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.rc-t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.25rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rc-next{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0;max-width:100%}
+.rc-next b{font-weight:600;overflow-wrap:anywhere}
+.rc-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+body.restcard #timer.rest:not(.ready):not(.paused):not(.switch){display:none}
+@media (prefers-reduced-motion:reduce){.rc-arc{transition:none}}
