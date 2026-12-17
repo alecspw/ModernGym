@@ -4,6 +4,8 @@
 
 A self-hosted training log that plans your next lift and reads your progress back to you. ModernGym is a modified fork of [openGym](https://github.com/DuarteSantos8/openGym) by Duarte Santos.
 
+**Latest release: [ModernGym 1.0](https://github.com/alecspw/ModernGym/releases/tag/moderngym-v1.0.0)** (iPhone install files attached; see [CHANGELOG.md](CHANGELOG.md)).
+
 <table>
 <tr>
 <td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-dark.png"><img src="assets/screenshots/home-light.png" alt="Home" width="180"></picture></td>
@@ -26,6 +28,11 @@ Screenshots follow your light or dark setting on GitHub. The demo data is made u
 - **Redesigned app:** a calmer layout with a floating tab bar, a simpler Home, and a workout screen built around a set table. Light and dark themes.
 - **Simpler sign-in and first run:** one sign-in screen (passkey, create a profile or guest) and a short setup.
 - **Undo** for deletes and for a workout you started by mistake.
+- **Machine settings per exercise:** seat height, pin, handle and a note, saved per gym and shown during the workout.
+- **Warm-up before a workout:** a 5 to 8 minute mobility routine built from the day's muscles, with a hold timer and spoken cues. It is never logged as training.
+- **Treadmill on the lock screen:** the current segment, pace and the next segment in the Live Activity and the Android notification.
+- **Readiness and plateau widgets** for the iPhone and Android home screen.
+- **A coach that knows your data:** readiness, stalled lifts, fatigue, runs, holds and rep ranges, summarised and gated by the existing consent switches.
 
 - **3D movement figure** for every catalogue exercise: a cartoon mannequin you can drag to rotate, its movements checked one by one against the catalogue animations.
   - Real equipment: lever machines whose arms swing with the rep, weight stacks that lift with the cable, rings and bands that hang from a bar, post or your feet, and the real plates for your next set on the bar.
@@ -65,17 +72,17 @@ Screenshots follow your light or dark setting on GitHub. The demo data is made u
 - **Plateau detector:** flags lifts with no progress for 3 weeks and suggests a deload, a rep-range change or a variation.
 - **Lyfta routine import:** rebuilds your Lyfta workouts as routines (exercise order, sets and typical rep range), also available from Settings for any imported history.
 - **Automatic backups:** daily, weekly or monthly, with a backup list to restore from. On the web, a reminder with a one-tap download.
-- **Faster:** a smaller startup download, faster exercise search, cached Stats and History calculations, and a smaller offline cache. A size budget check runs in CI.
+- **Faster:** the startup download went from about 906 kB to 833 kB (gzip). With 1,000 workouts at 4x CPU slowdown, ticking a set takes about 100 ms (was 256 ms), opening Stats about 180 ms (was about 1.85 s) and a Library search keystroke about 90 ms. A size budget and an interaction speed test run in CI.
+- **Fixes from openGym issues, round 3:** finish summary, history, timed holds, typo check and dumbbell progression (15 issues).
 - **Removed:** the seasonal and holiday themes.
 
 The full list is in [docs/MODERNGYM.md](docs/MODERNGYM.md).
 
 ### Coming next
 
-- Machine settings per exercise (seat, pin, handle), saved per gym.
-- Treadmill segments on the lock screen, and readiness and plateau widgets.
-- A short warm-up before each workout, and a coach that knows your readiness, plateaus and runs.
-- More speed work.
+- A cleaner workout screen: one line of context above the sets, one message at a time, and a big rest timer.
+- A quieter Home, Settings in four groups, and tidier Library rows.
+- A Rust version of the server, shipped first as an optional Docker image (the AI coach stays in Node).
 
 ### Status
 
