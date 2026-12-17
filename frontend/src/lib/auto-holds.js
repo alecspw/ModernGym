@@ -157,7 +157,7 @@ export function shouldWait ({ sheets = 0, activeTag = '', editable = false } = {
 const restAfterRow = (S, entries, idx, i) => {
   const e = entries[idx]
   const rows = e.sets
-  const rest = restSecFor(entries, [idx], S.restSec, { idx, sec: pyramidRestFor(e.target, rows, i) })
+  const rest = restSecFor(entries, [idx], S.restSec, { idx, sec: pyramidRestFor(e.target, rows, i) }, S.restCompoundSec)
   const own = ownSetRest(rows[i])
   return own ?? adaptedRestFor(S, e, i, warmupRestSecFor(e, i, rest, S.warmupRestSec, S.warmupRestTiers))
 }

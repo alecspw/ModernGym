@@ -519,7 +519,7 @@ function setRests (e: LiveEntry, S: WatchProfile | null | undefined): (number | 
   return rows.map((row, i) => {
     try {
       // @ts-expect-error restSecFor's JS default (setRest = null) infers the option as null only
-      const work = restSecFor([e], [0], S.restSec, { idx: 0, sec: pyramidRestFor(e.target, rows, i) })
+      const work = restSecFor([e], [0], S.restSec, { idx: 0, sec: pyramidRestFor(e.target, rows, i) }, S.restCompoundSec)
       const r = ownSetRest(row) ?? adaptedRestFor(S, e, i, warmupRestSecFor(e, i, work, S.warmupRestSec, S.warmupRestTiers))
       return Number.isFinite(r) && r !== base ? r : null
     } catch { return null }

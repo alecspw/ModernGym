@@ -107,7 +107,7 @@ export function upcomingSets (S) {
   for (const unit of order) {
     const rounds = Math.max(0, ...unit.map(i => (A.entries[i]?.sets || []).length))
     let rest = 0
-    try { rest = restSecFor(A.entries, unit, num(S.restSec) || 0) || 0 } catch { rest = num(S.restSec) || 0 }
+    try { rest = restSecFor(A.entries, unit, num(S.restSec) || 0, null, S.restCompoundSec) || 0 } catch { rest = num(S.restSec) || 0 }
     if (unit.length > 1) {
       // A member's warm-up ramp runs on its own (#2051, supersetFlowStep): its open ramp sets go
       // right before its work set of that round, each with the ramp's rest (warmupRestSecFor).

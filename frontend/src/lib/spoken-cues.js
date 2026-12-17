@@ -227,6 +227,8 @@ export const cues = {
   },
   /** A rest's second ticked: 10 s before the end once, on rests long enough for it to help. */
   restLeft(left, total) { if (left === 10 && total >= 20) { const S = live(); if (S) moment(S, 'tenLeft') } },
+  /** The heads-up before a rest ends (Settings → Rest): spoken at 30 s only, the 10 s line is restLeft's. */
+  restWarn(n) { if (n !== 10) { const S = live(); if (S) say(S, tn('{0} second', '{0} seconds', n), { queue: false }) } },
   /** The rest ran out on screen. */
   restOver() { const S = live(); if (S) moment(S, 'restOver') },
   /** A set just earned a record trophy (views/Workout.jsx cheerRecord). */

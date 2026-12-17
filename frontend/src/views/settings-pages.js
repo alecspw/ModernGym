@@ -150,6 +150,9 @@ export const SEARCH = [
   // Workout
   { page: 'workout', title: 'Automatic warm-ups', icon: 'sunrise', tint: 'var(--orange)', mod: 'plates', kw: 'warm-up warmup ramp automatic generator compounds' },
   { page: 'workout', title: 'Rest timer', icon: 'timer', tint: 'var(--orange)', kw: 'rest pause break seconds minutes timer countdown' },
+  { page: 'workout', title: 'Rest preset', icon: 'target', tint: 'var(--orange)', kw: 'rest preset strength hypertrophy conditioning muscle size power training focus break default', opts: ['Strength', 'Hypertrophy', 'Conditioning'] },
+  { page: 'workout', title: 'Longer rest for compounds', icon: 'timer', tint: 'var(--orange)', kw: 'rest compound lifts squat deadlift press row heavy multi-joint longer break', when: c => c.rest },
+  { page: 'workout', title: 'Heads-up before the rest ends', icon: 'bell', tint: 'var(--pink)', kw: 'rest warning warn ten thirty seconds before end soon alert tone cue countdown', when: c => c.rest },
   { page: 'workout', title: 'Adaptive rest', icon: 'timer', tint: 'var(--orange)', kw: 'adaptive rest smart auto longer shorter heavy light reps rir break' },
   { page: 'workout', title: 'Rest-pause rest', icon: 'bolt', tint: 'var(--orange)', kw: 'burst cluster rest pause' },
   { page: 'workout', title: 'Rest between warm-ups', icon: 'timer', tint: 'var(--yellow)', kw: 'warm-up warmup ramp rest break timer shorter no rest by weight load percent light medium heavy' },

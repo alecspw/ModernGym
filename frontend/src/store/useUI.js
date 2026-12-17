@@ -17,6 +17,7 @@ import { cues, bindCueState } from '../lib/spoken-cues.js'
 import { cueCrossed } from '../lib/countdown-cues.ts'
 import { cueTone } from '../lib/cue-tone.js'
 import { holdCuesOn } from '../lib/hold-cues.js'
+import { restWarnOf } from '../lib/rest-preset.js'
 import { restNextLine, restOverTitle } from '../lib/rest-next.js'
 import { rowAfterPhaseMove } from '../lib/history.ts'
 
@@ -356,6 +357,9 @@ const runRest = (set, get) => {
     }
     if (left <= 3) beep(snd, 660, 0.1)
     if (seenLive) cues.restLeft(left, tm.total)
+    // Settings → Rest → heads-up (lib/rest-preset.js): one pip, and "30 seconds" aloud, when the rest crosses it.
+    const warn = restWarnOf(st)
+    if (seenLive && warn && st.sound !== false && tm.left > warn && left <= warn && tm.total >= warn * 2) { cueTone(st); cues.restWarn(warn) }
     set({ timer: { ...tm, left } })
   }
   timerInt = setInterval(timerTick, 1000)

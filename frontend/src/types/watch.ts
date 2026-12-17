@@ -66,6 +66,7 @@ export interface WatchProfile extends State {
   routines: Routine[]
   active?: LiveWorkout | null
   restSec?: number | null
+  restCompoundSec?: number | null
   warmupRestSec?: number | null
   /** Deleted ids and when (lib/sync-merge.js tombstones). */
   deleted?: { workouts?: Record<string, unknown>; [key: string]: unknown } | null

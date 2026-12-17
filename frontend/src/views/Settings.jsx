@@ -115,6 +115,7 @@ import ZeppSettingsPage from './ZeppSettings.jsx'
 import ModulesPage from './Modules.jsx'
 import { isOn, presetOf } from '../lib/modules.js'
 import { presetCopy } from '../lib/modules-copy.js'
+import { REST_PRESETS, restPresetOf, restWarnOf, compoundSuggestion } from '../lib/rest-preset.js'
 import { reportSheet } from '../components/ReportSheet.jsx'
 import { csvExportSheet } from '../components/CsvExportSheet.jsx'
 import GymReminderPage, { GymEditPage, GymFindPage } from './GymReminder.jsx'
@@ -504,6 +505,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     library: libraryOn(config, user),
     rotation: scheduleModeOf(S) === 'rotation' && !externalQ,
     spokenCues: S.spokenCues === true,
+    rest: S.restSec > 0,
     // Settings → Modules: which feature areas are on (pageVisible and the search ask it).
     mod: id => isOn(S, id),
   }
@@ -657,7 +659,26 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           ]} />
       </Section>}
       <Section title={t('Rest')} footer={t('Each exercise can have its own rest too. Set it in the exercise settings of a routine.')}>
+        {/* Rest presets (#1895, lib/rest-preset.js): a focus sets the default rest; the time below stays editable. */}
+        <SelectRow icon="target" iconTint="var(--orange)" title={t('Rest preset')}
+          value={restPresetOf(S.restSec) || 'custom'} onChange={v => { if (REST_PRESETS[v]) update(s => { s.restSec = REST_PRESETS[v] }) }}
+          options={[
+            { value: 'strength', label: t('Strength'), subtitle: t('3:00. Heavy, low-rep sets get their full recovery.') },
+            { value: 'hypertrophy', label: t('Hypertrophy'), subtitle: t('1:30. Enough to keep your reps up without dragging.') },
+            { value: 'conditioning', label: t('Conditioning'), subtitle: t('0:45. Short breaks keep your heart rate up.') },
+            { value: 'custom', label: t('Custom'), subtitle: t('Your own time, set below.') },
+          ]} />
         {restRow}
+        {S.restSec > 0 && <Row icon="timer" iconTint="var(--orange)" title={t('Longer rest for compounds')} value={S.restCompoundSec > 0 ? fmtRest(S.restCompoundSec) : t('Same as default')} accessory="chevron"
+          onClick={() => durationSheet({
+            title: t('Longer rest for compounds'), value: S.restCompoundSec > 0 ? S.restCompoundSec : compoundSuggestion(S.restSec), max: REST_MAX, off: t('Same as default'),
+            footer: t('Squats, presses, rows and the like rest this long. They are recognised by name. An exercise’s own rest still wins.'),
+            onDone: v => update(s => { s.restCompoundSec = v }),
+          })} />}
+        {S.restSec > 0 && <SelectRow icon="bell" iconTint="var(--pink)" title={t('Heads-up before the rest ends')}
+          subtitle={t('A short tone, and the time said aloud when spoken cues are on.')}
+          value={restWarnOf(S)} onChange={v => update(s => { s.restWarnSec = v })}
+          options={[{ value: 0, label: t('Off') }, { value: 10, label: t('{0} seconds', 10) }, { value: 30, label: t('{0} seconds', 30) }]} />}
         {/* lib/adaptive-rest.js: opt-in, the rest after a set leans on its reps and RIR. */}
         <Row icon="timer" iconTint="var(--orange)" title={t('Adaptive rest')} subtitle={t('Longer after heavy sets, shorter after light ones')}>
           <Switch aria-label={t('Adaptive rest')} checked={S.adaptiveRest === true}
