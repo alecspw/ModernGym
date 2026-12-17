@@ -82,8 +82,7 @@
      page. Same dark and lime as the native splash. lib/boot.js takes it away the moment the
      app can draw, so it never adds a wait. -->
 <style>
-  #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12;transition:opacity .22s ease-out}
-  #boot.out{opacity:0;pointer-events:none}
+  #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12}
   #boot svg{width:112px;height:auto;overflow:visible}
   #boot rect,#boot ellipse{transform-box:fill-box;transform-origin:center}
   #boot .bar{animation:boot-bar .32s cubic-bezier(.3,.7,.4,1) both}
