@@ -6520,4 +6520,7 @@ export default {
   "{0} hard sets": "{0}টি কঠিন সেট",
   "Haptic feedback": "হ্যাপটিক ফিডব্যাক",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "সেট টিক দিলে, সুইচ উল্টালে বা চাকা ঘোরালে হালকা স্পর্শ। অ্যালার্ট এখনও “ভাইব্রেট” অনুসারে চলে।",
+  "Exercise defaults": "ব্যায়ামের ডিফল্ট",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "যে ব্যায়ামের নিজস্ব কোনো পছন্দ নেই, সব সেটি ব্যবহার করে। প্রতিটি ব্যায়াম নিজের সেটিংসে এটি বদলাতে পারে।",
+  "By equipment": "সরঞ্জাম অনুযায়ী",
 }

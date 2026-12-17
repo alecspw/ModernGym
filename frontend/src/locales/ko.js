@@ -6441,4 +6441,7 @@ export default {
   "{0} hard sets": "고강도 세트 {0}개",
   "Haptic feedback": "햅틱 피드백",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "세트를 체크하거나 스위치를 켜고 끄거나 휠을 돌릴 때 가볍게 진동합니다. 알림은 계속 “진동” 설정을 따릅니다.",
+  "Exercise defaults": "운동 기본값",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "자체 설정이 없는 모든 운동에 적용됩니다. 각 운동은 자신의 설정에서 이를 덮어쓸 수 있습니다.",
+  "By equipment": "장비에 따라",
 }

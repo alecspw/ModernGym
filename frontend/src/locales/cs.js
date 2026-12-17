@@ -6407,4 +6407,7 @@ export default {
   "{0} hard sets": "{0} těžkých sérií",
   "Haptic feedback": "Hmatová odezva",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Lehké klepnutí, když odškrtnete sérii, přepnete spínač nebo otočíte kolečkem. Upozornění se dál řídí volbou „Vibrace“.",
+  "Exercise defaults": "Výchozí hodnoty cviků",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Používá je každý cvik, který nemá vlastní volbu. Každý cvik je může v nastavení přepsat.",
+  "By equipment": "Podle vybavení",
 }

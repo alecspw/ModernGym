@@ -6438,4 +6438,7 @@ export default {
   "{0} hard sets": { one: "{0} важкий підхід", few: "{0} важкі підходи", many: "{0} важких підходів", other: "{0} важкого підходу" },
   "Haptic feedback": "Тактильний відгук",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Легкий відгук, коли ви відзначаєте підхід, перемикаєте тумблер чи крутите колесо. Сповіщення, як і раніше, залежать від «Вібрація».",
+  "Exercise defaults": "Типові значення вправ",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Використовуються кожною вправою без власного вибору. Будь-яка вправа може змінити їх у своїх налаштуваннях.",
+  "By equipment": "За обладнанням",
 }

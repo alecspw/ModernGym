@@ -16,7 +16,7 @@ import { weightIncrement } from '../lib/progression.ts'
 import { REST } from '../lib/rotation.js'
 import { starterProgrammeOptions, buildStarterProgramme } from '../lib/starter.js'
 import { exView, viewTarget, exUnitOf } from '../lib/ex-unit.js'
-import { dbLoadOf } from '../lib/dumbbells.ts'
+import { dbLoadFor } from '../lib/dumbbells.ts'
 import {
   programmesOf, programmeById, programmeStatus, newProgramme, saveProgramme, deleteProgramme, resizeWeeks,
   stepWeek, cleanWeek, currentSchedule, startProgramme, pauseProgramme, resumeProgramme, endProgramme,
@@ -201,7 +201,7 @@ function WeekSheet({ id, index, close }) {
         const pct = w.t?.[cfg.id]?.pct ?? null
         // Worked out and rounded in the lift's own weight unit (#657): 5 lb steps on a lb-pinned bar.
         const unit = exUnitOf(S, cfg.id)
-        const as = dbLoadOf(cfg.dbLoad) || dbLoadOf(S?.dbLoad?.[cfg.id]) || undefined
+        const as = dbLoadFor(S, cfg) === 'as' ? undefined : dbLoadFor(S, cfg)
         const est = pct != null ? pctWeight(exView(S, cfg.id), cfg.id, pct, { step: weightIncrement(viewTarget(S, cfg.id, cfg), unit), as }) : null
         return <div key={cfg.id} className="lrow prog-lift">
           <span className="lrow-m"><span className="lrow-t">{exerciseNameText(exOr(cfg.id))}</span>

@@ -6434,4 +6434,7 @@ export default {
   "{0} hard sets": "{0} 組高強度",
   "Haptic feedback": "觸感回饋",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "勾選一組、撥動開關或轉動滾輪時輕觸一下。提醒仍然依照「震動提醒」。",
+  "Exercise defaults": "動作預設值",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "沒有自己設定的動作都會使用。每個動作仍可在自己的設定中覆寫。",
+  "By equipment": "依器材",
 }

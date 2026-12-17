@@ -6348,4 +6348,7 @@ export default {
   "{0} hard sets": "{0} סטים קשים",
   "Haptic feedback": "משוב haptic",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "נקישה קלה כשמסמנים סט, מחליפים מתג או מסובבים גלגל. ההתראות עדיין פועלות לפי “רטט”.",
+  "Exercise defaults": "ברירות מחדל לתרגילים",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "משמש כל תרגיל שאין לו בחירה משלו. כל תרגיל יכול עדיין לעקוף זאת בהגדרות שלו.",
+  "By equipment": "לפי ציוד",
 }

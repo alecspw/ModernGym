@@ -6407,4 +6407,7 @@ export default {
   "{0} hard sets": "{0} hiệp nặng",
   "Haptic feedback": "Phản hồi xúc giác",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Một cú chạm nhẹ khi bạn đánh dấu một set, bật tắt công tắc hoặc xoay bánh xe. Cảnh báo vẫn theo mục “Rung”.",
+  "Exercise defaults": "Mặc định cho bài tập",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Áp dụng cho mọi bài tập chưa có lựa chọn riêng. Mỗi bài tập vẫn có thể ghi đè trong phần cài đặt của nó.",
+  "By equipment": "Theo dụng cụ",
 };

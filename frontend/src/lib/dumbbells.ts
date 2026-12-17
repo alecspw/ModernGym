@@ -61,7 +61,10 @@ export function dbLoadOf(value: unknown): DbLoad | null {
  */
 export function dbLoadFor(S: DbState, cfgOrId: string | ExerciseCfg | null | undefined): DbLoad {
   const cfg = typeof cfgOrId === 'string' ? { id: cfgOrId } : (cfgOrId || {})
-  return dbLoadOf(cfg.dbLoad) || dbLoadOf(S?.dbLoad?.[cfg.id!]) || 'as'
+  const own = S?.dbLoad?.[cfg.id!]
+  // An entry the exercise holds (even "as entered", a stamped null) is its own choice; only an
+  // exercise with none follows the profile default (S.defDbLoad, bells only).
+  return dbLoadOf(cfg.dbLoad) || dbLoadOf(own) || (own != null ? 'as' : isBellEx(cfg.id) && dbLoadOf(S?.defDbLoad) || 'as')
 }
 
 /**

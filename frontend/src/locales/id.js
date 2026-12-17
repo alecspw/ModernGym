@@ -6406,4 +6406,7 @@ export default {
   "{0} hard sets": "{0} set berat",
   "Haptic feedback": "Umpan balik haptik",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Sentuhan ringan saat kamu mencentang set, mengalihkan sakelar, atau memutar roda. Peringatan tetap mengikuti “Bergetar”.",
+  "Exercise defaults": "Default latihan",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Dipakai semua latihan yang tidak punya pilihan sendiri. Setiap latihan tetap bisa menimpanya di pengaturannya.",
+  "By equipment": "Sesuai alat",
 };

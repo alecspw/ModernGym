@@ -6496,4 +6496,7 @@ export default {
   "{0} hard sets": "{0} مجموعات شاقة",
   "Haptic feedback": "الاستجابة اللمسية",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "لمسة خفيفة عند وضع علامة على مجموعة أو تبديل مفتاح أو تدوير عجلة. تظل التنبيهات تتبع «الاهتزاز».",
+  "Exercise defaults": "إعدادات التمارين الافتراضية",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "تستخدمها كل التمارين التي ليس لها اختيار خاص. يمكن لكل تمرين تجاوزها من إعداداته.",
+  "By equipment": "حسب المعدات",
 }

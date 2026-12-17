@@ -289,3 +289,13 @@ describe('change plates beyond the standard set', () => {
     expect(inventoryFor(S).map(p => p.w)).toEqual([25, 20, 15, 10, 5, 2.5, 2, 1.25])
   })
 })
+
+describe('profile default loading (#1982)', () => {
+  test('decides only what the equipment leaves open', () => {
+    const S = { unit: 'kg', defLoadKind: 'single' }
+    expect(loadKindFor(S, '0289')).toBe('none')   // dumbbell bench press
+    expect(loadKindFor(S, '0043')).toBe('pairs')  // barbell squat
+    expect(loadKindFor({ unit: 'kg', defLoadKind: 'auto' }, '0289')).toBe('none')
+    expect(loadKindFor({ ...S, loadKind: { '0043': { kind: 'none', _ts: 1 } } }, '0043')).toBe('none')
+  })
+})

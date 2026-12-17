@@ -6381,4 +6381,7 @@ export default {
   "{0} hard sets": "{0} hårde sæt",
   "Haptic feedback": "Haptisk feedback",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Et let tryk, når du afkrydser et sæt, skifter en kontakt eller drejer et hjul. Advarsler følger stadig „Vibrer“.",
+  "Exercise defaults": "Standarder for øvelser",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Bruges af alle øvelser uden et eget valg. Hver øvelse kan stadig tilsidesætte det i sine indstillinger.",
+  "By equipment": "Efter udstyr",
 }

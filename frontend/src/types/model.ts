@@ -211,5 +211,8 @@ export interface State {
   warmupEffort?: boolean
   /** Count warm-ups in volume (#719). */
   volumeWarmups?: boolean
+  /** Profile defaults for exercises with no choice of their own: what a bell's weight means, and plate loading (lib/dumbbells.ts dbLoadFor, lib/plates.ts loadKindFor). */
+  defDbLoad?: string
+  defLoadKind?: string
   [key: string]: unknown
 }

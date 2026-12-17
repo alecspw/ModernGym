@@ -6451,4 +6451,7 @@ export default {
   "{0} hard sets": "{0} serie dure",
   "Haptic feedback": "Feedback tattile",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Un leggero tocco quando spunti una serie, attivi un interruttore o giri una rotella. Gli avvisi seguono ancora «Vibrazione».",
+  "Exercise defaults": "Impostazioni predefinite degli esercizi",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Usate da ogni esercizio senza una scelta propria. Ogni esercizio può comunque cambiarle nelle sue impostazioni.",
+  "By equipment": "In base all'attrezzatura",
 }

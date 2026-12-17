@@ -277,3 +277,15 @@ describe('one-bell exercises by id (#2097)', () => {
     expect(volumeFactor({ id: '2290', target: { dbLoad: 'each', side: true }, sets: [] })).toBe(2)
   })
 })
+
+describe('profile defaults (#1982)', () => {
+  it('a bell exercise with no choice follows S.defDbLoad; its own choice, even as entered, wins', () => {
+    expect(dbLoadFor({ defDbLoad: 'each' }, BENCH)).toBe('each')
+    expect(dbLoadFor({ defDbLoad: 'each', dbLoad: { [BENCH]: { mode: null, _ts: 1 } } }, BENCH)).toBe('as')
+    expect(dbLoadFor({ defDbLoad: 'each', dbLoad: { [BENCH]: { mode: 'total', _ts: 1 } } }, BENCH)).toBe('total')
+    expect(dbLoadFor({ defDbLoad: 'each' }, { id: BENCH, dbLoad: 'as' })).toBe('as')
+  })
+  it('never touches a barbell lift', () => {
+    expect(dbLoadFor({ defDbLoad: 'each' }, SQUAT)).toBe('as')
+  })
+})

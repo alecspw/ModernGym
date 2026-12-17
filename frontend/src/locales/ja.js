@@ -6373,4 +6373,7 @@ export default {
   "{0} hard sets": "ハードセット{0}回",
   "Haptic feedback": "触覚フィードバック",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "セットにチェックを入れたり、スイッチを切り替えたり、ホイールを回したりするときに軽く振動します。アラートは引き続き「振動」に従います。",
+  "Exercise defaults": "種目のデフォルト",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "個別の設定がない種目すべてに使われます。各種目の設定で上書きすることもできます。",
+  "By equipment": "器具に合わせる",
 }

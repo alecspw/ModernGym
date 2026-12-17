@@ -6443,4 +6443,7 @@ export default {
   "{0} hard sets": { one: "{0} тяжёлый подход", few: "{0} тяжёлых подхода", many: "{0} тяжёлых подходов", other: "{0} тяжёлого подхода" },
   "Haptic feedback": "Тактильный отклик",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Лёгкий отклик, когда вы отмечаете подход, переключаете тумблер или крутите колесо. Сигналы по-прежнему зависят от «Вибрация».",
+  "Exercise defaults": "Значения упражнений по умолчанию",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Используются каждым упражнением без собственного выбора. Любое упражнение может переопределить их в своих настройках.",
+  "By equipment": "По оборудованию",
 }

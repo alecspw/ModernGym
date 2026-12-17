@@ -4,6 +4,7 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Usadas por todos os exercícios sem escolha própria. Cada exercício ainda pode substituí-las nas configurações dele.",
   "Switch warm-up {0} between a share and a fixed weight": "Alternar o aquecimento {0} entre porcentagem e peso fixo",
   // --- About: What’s different sheet ---
   "“Why this weight?” sheet, monthly report cards and form checks": "Folha “Por que este peso?”, relatórios mensais e verificações de forma",

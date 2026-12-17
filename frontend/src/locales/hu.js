@@ -6444,4 +6444,7 @@ export default {
   "{0} hard sets": "{0} kemény sorozat",
   "Haptic feedback": "Tapintásos visszajelzés",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Könnyű koppintás, amikor kipipálsz egy sorozatot, átkapcsolsz egy kapcsolót vagy elforgatsz egy kereket. A riasztások továbbra is a „Rezgés” beállítást követik.",
+  "Exercise defaults": "Gyakorlatok alapértékei",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Minden olyan gyakorlat ezt használja, amelynek nincs saját választása. Minden gyakorlat felülbírálhatja a saját beállításaiban.",
+  "By equipment": "Eszköz szerint",
 }

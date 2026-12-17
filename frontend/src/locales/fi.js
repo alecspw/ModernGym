@@ -6348,4 +6348,7 @@ export default {
   "{0} hard sets": "{0} kovaa sarjaa",
   "Haptic feedback": "Haptinen palaute",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Kevyt napautus, kun merkitset sarjan, vaihdat kytkimen tai käännät rullaa. Hälytykset noudattavat edelleen asetusta ”Värinä”.",
+  "Exercise defaults": "Liikkeiden oletukset",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Käytössä jokaisella liikkeellä, jolla ei ole omaa valintaa. Jokainen liike voi silti ohittaa sen omissa asetuksissaan.",
+  "By equipment": "Välineen mukaan",
 }

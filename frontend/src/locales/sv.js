@@ -6488,4 +6488,7 @@ export default {
   "{0} hard sets": "{0} tuffa set",
   "Haptic feedback": "Haptisk återkoppling",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "En lätt knackning när du bockar av ett set, växlar en reglage eller vrider ett hjul. Aviseringar följer fortfarande ”Vibrera”.",
+  "Exercise defaults": "Standardvärden för övningar",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Används av varje övning som saknar eget val. Varje övning kan fortfarande åsidosätta dem i sina inställningar.",
+  "By equipment": "Efter utrustning",
 }

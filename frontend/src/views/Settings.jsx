@@ -659,6 +659,16 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             { value: 'all', label: t('Every loaded lift'), subtitle: t('Heavy lifts get more rungs, light ones one or none.') },
           ]} />
       </Section>}
+      {/* Profile defaults (#1982) for an exercise with no choice of its own: stored as plain
+          settings (S.defDbLoad, S.defLoadKind), read by lib/dumbbells.ts and lib/plates.ts. */}
+      <Section title={t('Exercise defaults')} footer={t('Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.')}>
+        <SelectRow icon="dumbbell" iconTint="var(--teal)" title={t('Weight means')}
+          value={S.defDbLoad || 'as'} onChange={v => update(s => { s.defDbLoad = v })}
+          options={[{ value: 'as', label: t('As entered') }, { value: 'each', label: t('Each') }, { value: 'total', label: t('Both') }]} />
+        <SelectRow icon="plate" iconTint="var(--orange)" title={t('Plate loading')}
+          value={S.defLoadKind || 'auto'} onChange={v => update(s => { s.defLoadKind = v })}
+          options={[{ value: 'auto', label: t('By equipment') }, { value: 'pairs', label: t('Per side') }, { value: 'single', label: t('Single stack') }, { value: 'none', label: t('Off') }]} />
+      </Section>
       <Section title={t('Rest')} footer={t('Each exercise can have its own rest too. Set it in the exercise settings of a routine.')}>
         {/* Rest presets (#1895, lib/rest-preset.js): a focus sets the default rest; the time below stays editable. */}
         <SelectRow icon="target" iconTint="var(--orange)" title={t('Rest preset')}

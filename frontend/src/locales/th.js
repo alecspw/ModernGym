@@ -6452,4 +6452,7 @@ export default {
   "{0} hard sets": "เซตหนัก {0} เซต",
   "Haptic feedback": "การตอบสนองด้วยการสั่น",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "แตะเบา ๆ เมื่อคุณติ๊กเซต สลับสวิตช์ หรือหมุนวงล้อ การแจ้งเตือนยังคงเป็นไปตาม “การสั่น”",
+  "Exercise defaults": "ค่าเริ่มต้นของท่าออกกำลังกาย",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "ใช้กับทุกท่าที่ไม่มีตัวเลือกของตัวเอง แต่ละท่ายังเปลี่ยนค่านี้ได้ในการตั้งค่าของท่านั้น",
+  "By equipment": "ตามอุปกรณ์",
 }

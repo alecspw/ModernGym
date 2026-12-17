@@ -6441,4 +6441,7 @@ export default {
   "{0} hard sets": "{0} कठिन सेट",
   "Haptic feedback": "हैप्टिक फीडबैक",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "जब आप सेट टिक करते हैं, स्विच पलटते हैं या पहिया घुमाते हैं तो हल्का स्पर्श। अलर्ट अब भी “कंपन” के अनुसार चलते हैं।",
+  "Exercise defaults": "व्यायाम के डिफ़ॉल्ट",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "हर उस व्यायाम पर लागू, जिसकी अपनी कोई पसंद नहीं है। हर व्यायाम अपनी सेटिंग में इसे बदल सकता है।",
+  "By equipment": "उपकरण के अनुसार",
 }

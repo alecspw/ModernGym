@@ -6441,4 +6441,7 @@ export default {
   "{0} hard sets": "{0} zor set",
   "Haptic feedback": "Dokunsal geri bildirim",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Bir seti işaretlediğinde, bir anahtarı çevirdiğinde ya da bir çarkı döndürdüğünde hafif bir dokunuş. Uyarılar yine “Titreşim” ayarını izler.",
+  "Exercise defaults": "Egzersiz varsayılanları",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Kendi seçimi olmayan her egzersiz bunu kullanır. Her egzersiz yine de kendi ayarlarında bunu değiştirebilir.",
+  "By equipment": "Ekipmana göre",
 }

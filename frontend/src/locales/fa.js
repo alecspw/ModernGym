@@ -6407,4 +6407,7 @@ export default {
   "{0} hard sets": "{0} ست سخت",
   "Haptic feedback": "بازخورد لمسی",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "وقتی ستی را تیک می‌زنید، کلیدی را می‌زنید یا چرخی را می‌چرخانید، یک ضربه‌ی سبک حس می‌کنید. هشدارها همچنان از «لرزش» پیروی می‌کنند.",
+  "Exercise defaults": "پیش‌فرض‌های حرکت‌ها",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "هر حرکتی که انتخاب خودش را ندارد از آن استفاده می‌کند. هر حرکت همچنان می‌تواند آن را در تنظیمات خودش تغییر دهد.",
+  "By equipment": "بر اساس تجهیزات",
 }

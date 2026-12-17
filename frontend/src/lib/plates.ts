@@ -13,7 +13,7 @@ import { exerciseOf as exOf } from './exercises.ts'
 import { usesBar, barTypeWeight } from './bar.ts'
 import { isBw } from './history.ts'
 import { weightIncrement } from './progression.ts'
-import { ownedWeightsFor, ownedFloor } from './dumbbells.ts'
+import { ownedWeightsFor, ownedFloor, isBellEx } from './dumbbells.ts'
 import type { Millis, State, WeightUnit } from '../types/model.ts'
 import type { DropGrid, ExerciseCfg } from '../types/training.ts'
 import type { ExOrId, LoadKind, PlateInventory, PlateStack, RowLoad } from '../types/library.ts'
@@ -240,7 +240,8 @@ export function loadKindFor(S: PlateState, cfgOrId: string | ExerciseCfg | null 
   if (usesBar(ex)) return 'pairs'
   if (ex?.eq === 'band' || ex?.eq === 'resistance band') return 'none'
   if (SINGLE_EQ.has(ex?.eq) || isBw(cfg)) return 'single'
-  return 'none'
+  // The profile default (S.defLoadKind) only decides what the equipment leaves open: not bells.
+  return isBellEx(ex) ? 'none' : loadKindOf(S?.defLoadKind) ?? 'none'
 }
 
 /**

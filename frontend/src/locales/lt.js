@@ -6437,4 +6437,7 @@ export default {
   "{0} hard sets": { "one": "{0} sunki serija", "few": "{0} sunkios serijos", "many": "{0} sunkios serijos", "other": "{0} sunkių serijų" },
   "Haptic feedback": "Lytėjimo atsakas",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Lengvas bakstelėjimas, kai pažymi seriją, perjungi jungiklį ar pasuki ratuką. Įspėjimai ir toliau seka „Vibracija“.",
+  "Exercise defaults": "Pratimų numatytosios reikšmės",
+  "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Naudojamos kiekvieno pratimo, kuris neturi savo pasirinkimo. Kiekvienas pratimas gali jas pakeisti savo nustatymuose.",
+  "By equipment": "Pagal įrangą",
 }
