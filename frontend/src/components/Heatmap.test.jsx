@@ -155,7 +155,35 @@ it('gives every day a grid cell with a spoken date and summary, and the legend i
   expect(cells.every(c => c.getAttribute('aria-label'))).toBe(true)
   const hit = cells.find(c => c.title.startsWith(day))
   expect(hit.getAttribute('aria-label')).toContain('1 workout')
-  expect(hit.tabIndex).toBe(0)
+  expect(hit.tabIndex).toBe(-1)   // one tab stop for the whole grid, on today
   expect(cells.find(c => c.getAttribute('aria-label').endsWith('No workout'))).toBeTruthy()
   expect(host.querySelector('.hm-legend').title).toMatch(/^Shades step up at /)
+})
+
+it('is one tab stop; arrows move between days, Home and End jump, Enter opens the day', () => {
+  const d = new Date(); d.setDate(d.getDate() - 1)
+  const day = isoOf(d)
+  const S = { workouts: [{ d: day, start: +d, end: +d + 30 * 60000, vol: 500 }], unit: 'kg' }
+  const onDay = vi.fn()
+  host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
+  act(() => root.render(<Heatmap S={S} onDay={onDay} />))
+  const stops = () => [...host.querySelectorAll('.hm-c[role="gridcell"]')].filter(c => c.tabIndex === 0)
+  expect(stops().length).toBe(1)
+  expect(stops()[0].dataset.d).toBe(isoOf(new Date()))
+  const key = (el, k) => act(() => { el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })) })
+  key(stops()[0], 'ArrowUp')   // a day back (rows are weekdays)
+  expect(stops().length).toBe(1)
+  expect(stops()[0].dataset.d).toBe(day)
+  expect(document.activeElement).toBe(stops()[0])
+  key(stops()[0], 'Enter'); expect(onDay).toHaveBeenCalledWith(day)
+  key(stops()[0], 'ArrowLeft')   // a week back
+  const w = new Date(day + 'T12:00:00'); w.setDate(w.getDate() - 7)
+  expect(stops()[0].dataset.d).toBe(isoOf(w))
+  key(stops()[0], 'End'); expect(stops()[0].dataset.d).toBe(isoOf(new Date()))
+  key(stops()[0], 'ArrowRight'); key(stops()[0], 'ArrowDown')   // never past today
+  expect(stops()[0].dataset.d).toBe(isoOf(new Date()))
+  key(stops()[0], 'Home')
+  expect(stops()[0].dataset.d < isoOf(new Date(Date.now() - 360 * 864e5))).toBe(true)
+  key(stops()[0], 'ArrowUp'); key(stops()[0], 'ArrowLeft')   // never before the first day
+  expect(stops().length).toBe(1)
 })

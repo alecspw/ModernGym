@@ -3008,9 +3008,9 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
   --red-ink:#d70015;
   --teal-ink:#0e7490;
   --blue-ink:#0058c4;
-  /* On the white card: four of the five are under 3:1, so every chart that uses them names its lines
-     at their ends and has a "Show as table" view. */
-  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600; --series-5:#ee7fac;
+  /* On the white card (validated: all five >= 3:1, adjacent CVD dE >= 10, normal >= 16). Lines are still
+     named at their ends and have a "Show as table" view, since colour alone is never the only cue. */
+  --series-1:#257de0; --series-2:#d4541a; --series-3:#008a6e; --series-4:#9c6e00; --series-5:#d23f7d;
 }
 /* The flame: a warm gradient with a light core; three gentle flickers when it appears, then still. */
 .flame{display:inline-block;flex:none;overflow:visible;vertical-align:-.12em}

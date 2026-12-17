@@ -15,6 +15,9 @@ const normalizeMetric = value => value === 'vol' ? 'vol' : 'time'
 // [fewer, more] words at the ends of the scale and `countLabel(n)` a day's tooltip.
 export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChange, counts, legend, countLabel }) {
   const wrapRef = useRef(null)
+  const moved = useRef(false)
+  // The grid is one tab stop: only this day is in the tab order, arrow keys move it.
+  const [focusKey, setFocusKey] = useState(todayISO)
   const [localMetric, setLocalMetric] = useState(() => normalizeMetric(selectedMetric ?? S?.heatmapMetric))
   // Scrolled to today on the next frame, not inside the mount: reading scrollWidth there forced a
   // layout while the rest of Stats was still mounting (review 1.4.6).
@@ -22,6 +25,12 @@ export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChan
     const id = requestAnimationFrame(() => { if (wrapRef.current) wrapRef.current.scrollLeft = wrapRef.current.scrollWidth })
     return () => cancelAnimationFrame(id)
   }, [])
+
+  useEffect(() => {
+    if (!moved.current) return
+    moved.current = false
+    wrapRef.current?.querySelector('[data-d="' + focusKey + '"]')?.focus()
+  }, [focusKey])
 
   const metric = normalizeMetric(selectedMetric ?? localMetric)
   const metricValue = counts ? 'n' : metric === 'vol' ? 'vol' : 'min'
@@ -60,6 +69,22 @@ export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChan
   const end = new Date(today); end.setDate(today.getDate() - weekDayOffset(today.getDay(), ws))
   const start = new Date(end); start.setDate(end.getDate() - 52 * 7)
 
+  const lo = isoOf(start), hi = todayISO()
+  // Columns are weeks and rows are weekdays, so Up and Down step a day and Left and Right a week.
+  const onGridKey = e => {
+    const cur = e.target.dataset?.d
+    if (!cur) return
+    const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 }[e.key]
+    let next
+    if (e.key === 'Home') next = lo
+    else if (e.key === 'End') next = hi
+    else if (step) { const d = new Date(cur + 'T12:00:00'); d.setDate(d.getDate() + step); next = isoOf(d) }
+    else return
+    e.preventDefault()
+    moved.current = true
+    setFocusKey(next < lo ? lo : next > hi ? hi : next)
+  }
+
   const dayLabels = Array(7).fill(null)
   dayLabels[weekDayOffset(1, ws)] = 'Mon'
   dayLabels[weekDayOffset(3, ws)] = 'Wed'
@@ -90,7 +115,7 @@ export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChan
       // keeps its shape and Enter or Space still opens the day.
       cells.push(<div key={d} className={cls} title={key + (sum ? ' · ' + sum : '')}
         aria-label={fmtDate(key, true, true) + ' · ' + (sum || t('No workout'))}
-        {...tappable(a || note ? () => onDay?.(key) : undefined)} role="gridcell" />)
+        {...tappable(a || note ? () => onDay?.(key) : undefined)} role="gridcell" data-d={key} tabIndex={key === focusKey ? 0 : -1} />)
     }
     cols.push(<div key={wk} className="hm-col" role="row">{cells}</div>)
   }
@@ -106,7 +131,7 @@ export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChan
       <div className="hm-months" style={{ marginInlineStart: 30 }}>{months}</div>
       <div className="hm-body">
         <div className="hm-days">{dayLabels.map((lbl, i) => <span key={i}>{lbl ? t(lbl) : ''}</span>)}</div>
-        <div className="hm-grid" role="grid" aria-label={counts ? t('Days with photos') : t('Activity, last 52 weeks')}>{cols}</div>
+        <div className="hm-grid" role="grid" onKeyDown={onGridKey} aria-label={counts ? t('Days with photos') : t('Activity, last 52 weeks')}>{cols}</div>
       </div>
     </div>
     <div className="hm-legend" title={scale}>{less} <div className="hm-c l0" /><div className="hm-c l1" /><div className="hm-c l2" /><div className="hm-c l3" /><div className="hm-c l4" /> {more}</div>

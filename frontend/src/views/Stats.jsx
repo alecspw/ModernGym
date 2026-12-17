@@ -517,7 +517,7 @@ function EffortCard({ S }) {
         {/* Harder is up on either scale, and the axis says so in words: an RIR axis counts down
             as the sets get harder, so its 0 sits at the top. */}
         <div className="chart"><LineChart points={pts} h={140} unit={hd} color="var(--gold-ink)" invert={kind === 'rir'}
-          yHint={{ hi: t('Harder') }} tickPrefix={hd + ' '} ariaLabel={t('Week by week')} /></div>
+          yHint={{ hi: t('Harder') }} tickPrefix={hd + ' '} ariaLabel={t('Week by week')} table /></div>
       </>}
       <h4 className="sec">{t('Where the sets land')}</h4>
       <StackBar parts={parts} ariaLabel={t('Where the sets land')}
