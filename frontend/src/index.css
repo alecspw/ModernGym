@@ -488,8 +488,6 @@ body.no-tabbar.resting #app{padding-bottom:calc(96px + var(--sab))}
 @media (max-width:360px){.hdr.lib-hdr>.sub.lib-count{white-space:normal;overflow:visible;text-overflow:clip}}
 /* With the Community button (LIBRARY=on) three buttons share the row: at 360 px "By muscle" broke
    in two and Ladders ran off the screen (full QA 146). Each keeps one line, and the row wraps. */
-.hdr.lib-hdr .lib-hdr-btns{flex-wrap:wrap;row-gap:6px;min-width:0}
-.hdr.lib-hdr .lib-hdr-btns .btn{white-space:nowrap}
 .hdr.lib-hdr>.hdr-actions{margin-inline-start:auto}
 
 .iconbtn{
@@ -573,10 +571,11 @@ h4.sec{
 /* ----------------------------------------------------------------- card -- */
 .card{
   background:var(--surface);border-radius:var(--r-card);
-  padding:var(--pad);margin-bottom:12px;
+  padding:var(--pad);margin-bottom:16px;
 }
-/* Home and Stats cards (and the plain Recent-workouts block, #2027) sit a section apart. */
-.arr>.card,.arr>.stats-recent{margin-bottom:var(--sect-gap)}
+/* Home and Stats cards (and the plain Recent-workouts block, #2027): one gap between every card,
+   16, so a page of cards reads as one list; a section heading brings the larger gap (unslop). */
+.arr>.card,.arr>.stats-recent{margin-bottom:16px}
 .card .big{font-size:1.875rem;font-weight:600;letter-spacing:-.026em;line-height:1.1}
 /* Arrange your own Home and Stats (components/PageLayout.jsx, #1119). A folded card is one line
    with its name; open, the line stays as the card's header so the same tap closes it. */
@@ -1048,12 +1047,9 @@ h4.sec{
    picker's "+" carries an inline padding/margin that widens its hit area in a row; on a card it
    sits on the picture, so those give way here. */
 .ex-grid .item>.tag{position:absolute;top:14px;inset-inline-start:14px}
-.ex-grid .item:not(.ex-new)>.chev{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;margin:0 !important;padding:8px !important;border-radius:50%;background:var(--surface)}
+.ex-grid .item>.chev{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;margin:0 !important;padding:8px !important;border-radius:50%;background:var(--surface)}
 .ex-grid .item>.btn{width:100%}
 /* "Create your own exercise" stays a row across the top of the grid */
-.ex-grid .item.ex-new{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:10px 12px}
-.ex-grid .item.ex-new .thumb{width:50px;height:50px;border-radius:9px}
-.ex-grid .item.ex-new .thumb-x{font-size:1.3125rem}
 /* The list/cards button (ExerciseViewToggle) at the end of the search field, as tall as it and
    dressed like it; pressed while the cards are on. */
 .search-row{display:flex;gap:8px}
@@ -1115,9 +1111,8 @@ h4.sec{
 .chips.wrap{flex-wrap:wrap;overflow:visible;touch-action:auto}
 .lib-fsheet .chip.on{background:var(--surface-3);color:var(--label)}
 /* the row's "add to my plan": a quiet trailing icon button instead of a tinted "+ Plan" on every row */
-.item .lib-add{width:auto;min-width:32px;height:32px;padding:0 10px;gap:4px;display:inline-flex;align-items:center;font-size:var(--fs-subhead);background:var(--surface-2);color:var(--label-2)}
-.lib-add-t{font-size:var(--fs-footnote);font-weight:500}
-.chips.wrap.lib-filters{gap:6px}
+.item .lib-add{width:32px;min-width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-subhead);background:var(--surface-2);color:var(--label);border-radius:50%}
+.chips.lib-filters{gap:6px}
 .chip .qstate{text-transform:none}
 /* On a phone these rows scroll by swipe. On a pointer device lib/hchips.js lets you
    click-drag anywhere on the row to pull it along; a grab cursor on rows that actually
@@ -1596,6 +1591,11 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .fig-layer.on{opacity:1;visibility:visible;transition-delay:0s}
 .fig3d{width:100%;height:100%;cursor:grab;background:radial-gradient(120% 90% at 15% 0%,#d6e6fb 0%,#f4f8fd 45%,#fff 75%);background:radial-gradient(46% 38% at 50% 62%,color-mix(in srgb,var(--acc) 20%,transparent) 0%,transparent 100%),radial-gradient(120% 90% at 15% 0%,#d6e6fb 0%,#f4f8fd 45%,#fff 75%)}
 .fig3d:active{cursor:grabbing}
+.fig3d{position:relative}
+.fig3d-host{position:absolute;inset:0}
+.fig3d-slow{position:absolute;inset-inline-start:8px;bottom:8px;z-index:2;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#3a3f47;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.fig3d-slow.on{background:var(--acc);color:#fff}
+.fig3d-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;max-width:calc(100% - 100px);padding:5px 10px;border-radius:12px;background:rgba(20,24,32,.72);color:#fff;font-size:12px;line-height:1.3;text-align:center;pointer-events:none}
 .fig-flip{position:relative;width:100%;height:100%;perspective:900px;touch-action:pan-y;cursor:pointer;background:var(--surface-2)}
 .fig-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 450ms cubic-bezier(.4,0,.2,1)}
 .fig-card[data-side="back"]{transform:rotateY(180deg)}
@@ -1813,7 +1813,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .pp-tile-date{inset-inline-start:5px;bottom:5px}
 .pp-flash{animation:pp-flash .9s var(--ease)}
 @keyframes pp-flash{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 3px var(--acc)}}
-.pp-check{font-variant-numeric:tabular-nums;font-weight:700;color:var(--on-acc)}
+.pp-check{font-variant-numeric:tabular-nums;font-weight:600;color:var(--on-acc)}
 /* Adding photos, one at a time with each its own day (#940). */
 .pp-preview{height:min(34vh,260px);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);
   display:flex;align-items:center;justify-content:center;color:var(--label-3);font-size:1.75rem}
@@ -1862,7 +1862,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .pp-cam-timer{justify-self:end;display:inline-flex;align-items:center;gap:4px;min-width:44px;height:44px;padding:0 10px;justify-content:center;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:var(--fs-footnote);font-weight:600;font-variant-numeric:tabular-nums}
 .pp-cam-timer.on{background:var(--acc);color:var(--on-acc,#000)}
 .pp-cam-timer:disabled{opacity:.4}
-.pp-cam-count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(40cqw,160px);font-weight:700;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6);pointer-events:none;font-variant-numeric:tabular-nums}
+.pp-cam-count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(40cqw,160px);font-weight:600;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6);pointer-events:none;font-variant-numeric:tabular-nums}
 .pp-cam-choose{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
 .pp-cam-choose::-webkit-scrollbar{display:none}
 .pp-cam-none,.pp-cam-pick{position:relative;flex:none;width:64px;aspect-ratio:3/4;border:0;padding:0;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px}
@@ -2022,7 +2022,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 /* effort picker: the ⋯-menu list with the value in the icon square, tinted per band; the
    exact-value row carries the same stepper as the logged cell in the set row. */
 .effpick.menu-list .menu-item .effpick-n{
-  background:var(--bc);color:#fff;font-size:var(--fs-footnote);font-weight:700;letter-spacing:-.02em;
+  background:var(--bc);color:#fff;font-size:var(--fs-footnote);font-weight:600;letter-spacing:-.02em;
   font-variant-numeric:tabular-nums;
 }
 .effpick .menu-item.on{background:var(--surface);background:color-mix(in srgb,var(--bc) 14%,var(--surface))}
@@ -2253,13 +2253,13 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .setrow .n::before{content:'';position:absolute;inset:-10px}
 /* A set taken to failure: a small "F" on the number's corner, in the colour the effort scale
    gives "nothing left" (effort.js EFFORT_BANDS). */
-.setrow .n .failmark,.setrow-side>.n .failmark{position:absolute;top:-5px;inset-inline-end:-6px;min-width:13px;height:13px;padding:0 2px;border-radius:7px;background:var(--purple);color:#fff;font-size:.5625rem;font-weight:700;line-height:13px;text-align:center;pointer-events:none}
+.setrow .n .failmark,.setrow-side>.n .failmark{position:absolute;top:-5px;inset-inline-end:-6px;min-width:13px;height:13px;padding:0 2px;border-radius:7px;background:var(--purple);color:#fff;font-size:.5625rem;font-weight:600;line-height:13px;text-align:center;pointer-events:none}
 /* Set vs last time (#907): a small arrow on the set's number, the bottom corner (the failure "F"
    has the top one). A raised chip with a hairline (P11), so it reads over a ticked number's
    green; the glyph in the status inks, never the bare system colours (1.4.5 features pass). */
 .setrow .n .settrend,.setrow-side>.n .settrend{position:absolute;bottom:-6px;inset-inline-end:-7px;min-width:15px;height:15px;padding:0 2px;border-radius:8px;
-  background:var(--surface-raised);box-shadow:0 0 0 1px var(--raised-line);font-size:var(--fs-caption2);font-weight:700;line-height:15px;text-align:center;pointer-events:none}
-.settrend.inline{display:inline-block;margin-inline-start:4px;font-weight:700;font-size:.95em}
+  background:var(--surface-raised);box-shadow:0 0 0 1px var(--raised-line);font-size:var(--fs-caption2);font-weight:600;line-height:15px;text-align:center;pointer-events:none}
+.settrend.inline{display:inline-block;margin-inline-start:4px;font-weight:600;font-size:.95em}
 .settrend.up{color:var(--green-ink)}
 .settrend.same{color:var(--label-2)}
 .settrend.down{color:var(--orange-ink)}
@@ -2723,7 +2723,12 @@ body.no-tabbar #timer{bottom:calc(8px + var(--sab));padding:14px 16px 12px}
 .chart-i:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:6px}
 /* The tooltip's words for a screen reader: present, never seen. */
 .chart-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.chart-tbl-btn{margin-top:4px}
+/* One quiet table switch at the chart's end corner, a small list glyph before its words (unslop:
+   it sat under every chart as a full ghost button). */
+.chart-tbl-btn.btn{display:flex;margin:8px 0 0 auto;min-height:32px;padding:0 8px;gap:6px;
+  font-size:var(--fs-footnote);font-weight:500;color:var(--label-2)}
+.chart-tbl-btn.btn::before{content:"";width:14px;height:14px;flex:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M8.4 6.6h11.2M8.4 12h11.2M8.4 17.4h11.2M4.6 6.6h.01M4.6 12h.01M4.6 17.4h.01'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* --- activity heatmap --- */
 .hm-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
@@ -3046,7 +3051,7 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 @keyframes flame-sway{0%,100%{transform:none}35%{transform:skewX(-3deg) scaleY(1.04)}70%{transform:skewX(2deg) scaleY(.97)}}
 @keyframes flame-core{0%,100%{transform:none}50%{transform:scale(.9,1.1)}}
 .streak-flame-wrap{position:relative;display:inline-flex}
-.streak-num{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:2.125rem;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.streak-num{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:2.125rem;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .streak-num .flame{font-size:.92em;vertical-align:0}
 .streak-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:end}
 
@@ -3086,7 +3091,7 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .level-bar:active{background:var(--press-fill)}
 .level-n{flex:none;display:grid;justify-items:center;min-width:44px;line-height:1}
 .level-k{font-size:var(--fs-caption);color:var(--label-2)}
-.level-n b{font-size:var(--fs-title2);font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;color:var(--streak-ink)}
+.level-n b{font-size:var(--fs-title2);font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;color:var(--streak-ink)}
 .level-m{flex:1;min-width:0;display:grid}
 .level-bar .chev{flex:none;color:var(--label-3)}
 .lv-parts{display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -3226,7 +3231,7 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 /* With an action (Undo): the message, then the button at the end, and the toast takes taps. */
 #toast.has-action{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 6px;text-align:start}
 #toast.has-action .toast-msg{flex:1;min-width:0;padding:8px 0}
-#toast .toast-act{flex:none;display:inline-flex;align-items:center;gap:4px;color:var(--glass-ink);font-weight:700;padding:8px 12px;border-radius:14px;min-height:36px}
+#toast .toast-act{flex:none;display:inline-flex;align-items:center;gap:4px;color:var(--glass-ink);font-weight:600;padding:8px 12px;border-radius:14px;min-height:36px}
 #toast .toast-act:active{background:var(--label-4);background:color-mix(in srgb,var(--label) 10%,transparent)}
 #toast .toast-act .icn{font-size:var(--fs-callout)}
 #toast .toast-x{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--label-2)}
@@ -3365,7 +3370,7 @@ button.cal-wk:active{background:var(--press-fill)}
 .streak-sum{margin-bottom:14px}
 .streak-sum-top{display:flex;align-items:center;gap:10px}
 .streak-sum-flame{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--flame-soft);font-size:1.5rem;flex:none}
-.streak-sum-n{font-size:var(--fs-title3);font-weight:700;letter-spacing:var(--ls-title);line-height:var(--lh-title);font-variant-numeric:tabular-nums}
+.streak-sum-n{font-size:var(--fs-title3);font-weight:600;letter-spacing:var(--ls-title);line-height:var(--lh-title);font-variant-numeric:tabular-nums}
 .streak-sum-i{flex:none;color:var(--label-2)}
 .streak-sum-frz{display:flex;align-items:center;gap:8px;margin-top:10px;padding-inline-start:50px;line-height:var(--lh-small)}
 .streak-sum-frz .streak-freezes{font-size:var(--fs-caption);flex:none}
@@ -3475,7 +3480,7 @@ button.cal-wk:active{background:var(--press-fill)}
 .ss-label-btn .ss-label-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ss-label-btn .dim{font-weight:500;white-space:nowrap}
 /* A1, A2…: a member's place in the round (#293). */
-.ss-pos{flex:none;min-width:26px;height:22px;padding:0 4px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.7188rem;font-weight:700;color:var(--acc-ink);background:var(--acc-soft, var(--surface-2))}
+.ss-pos{flex:none;min-width:26px;height:22px;padding:0 4px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.7188rem;font-weight:600;color:var(--acc-ink);background:var(--acc-soft, var(--surface-2))}
 .item.in-ss{box-shadow:inset 3px 0 0 var(--acc)}
 /* A past workout's detail: each exercise opens its history, and a superset's exercises share the
    routine editor's label and bar. */
@@ -3822,7 +3827,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .dw-it.out{color:var(--label-4)}
 .dw-unit{position:absolute;top:calc(var(--dw-item) * 2);height:var(--dw-item);display:flex;align-items:center;
   inset-inline-start:calc(50% + 8px);font-size:var(--fs-body);font-weight:600;color:var(--label);pointer-events:none}
-.dw-read{text-align:center;font-size:2.125rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:-4px 0 2px}
+.dw-read{text-align:center;font-size:2.125rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:-4px 0 2px}
 .dw-foot{text-align:center;margin:-6px 0 14px;line-height:1.4}
 @media (hover:hover){.dw-it:hover{color:var(--label)}}
 
@@ -3841,14 +3846,14 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
    than lose its end to an ellipsis next to a whole back label. */
 .sp-title{text-align:center;font-weight:600;font-size:var(--fs-body);line-height:1.2;margin:0;overflow:hidden;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;text-wrap:balance}
-.sp-root-title{font-size:var(--fs-large);line-height:var(--lh-tight);font-weight:700;letter-spacing:var(--ls-large);margin:2px 0 10px}
+.sp-root-title{font-size:var(--fs-large);line-height:var(--lh-tight);font-weight:600;letter-spacing:var(--ls-large);margin:2px 0 10px}
 .sp-search{margin-bottom:16px}
 /* the account card on top of the root: a big round avatar, the name, one line under it */
 .lrow.sp-acct{padding-block:12px;gap:14px}
 .sp-avatar{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:1.875rem;
   background:linear-gradient(160deg,var(--surface-3),var(--surface-2));color:var(--label-2)}
 .sp-acct .lrow-t{font-size:1.1875rem;font-weight:600}
-.sp-avatar.on{background:var(--acc-soft);color:var(--acc-ink);font-size:1.5rem;font-weight:700}
+.sp-avatar.on{background:var(--acc-soft);color:var(--acc-ink);font-size:1.5rem;font-weight:600}
 /* The profile picture (components/Avatar.jsx): a photo fills the circle, a built-in one sits on
    the accent's tint like the letter does. */
 .sp-avatar{overflow:hidden;position:relative}
@@ -4210,7 +4215,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* Your week / Your month: four tiles in the sheet. The figure is a display size in a fixed box. */
 .recap-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .recap-tile{padding:12px;border-radius:var(--r-card);background:var(--surface-2);min-width:0}
-.recap-v{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recap-v{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .recap-most{display:flex;align-items:center;gap:6px;margin:4px 0 16px}
 .recap-most .icn{flex:none}
 
@@ -4340,7 +4345,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* one member */
 .tr-detail{padding-bottom:12px}
 .tr-dh{display:flex;align-items:center;gap:14px;margin:8px 0 16px}
-.tr-dh h2{font-size:var(--fs-title2);font-weight:700;letter-spacing:var(--ls-title);line-height:var(--lh-title);overflow-wrap:anywhere}
+.tr-dh h2{font-size:var(--fs-title2);font-weight:600;letter-spacing:var(--ls-title);line-height:var(--lh-title);overflow-wrap:anywhere}
 .tr-dh .sub{color:var(--label-2);font-size:var(--fs-subhead);margin-top:2px}
 .tr-dh-t{min-width:0}
 .tr-back{flex:none;margin-inline-end:-4px}
@@ -4363,7 +4368,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tr-line-v b.down{color:var(--red);font-weight:600}
 .tr-line-i{color:var(--label-2);font-size:var(--fs-footnote)}
 .tr-pr{color:var(--yellow);font-size:var(--fs-footnote)}
-.tr-note{flex-basis:100%;font-size:var(--fs-footnote);color:var(--label-2);font-style:italic}
+.tr-note{flex-basis:100%;font-size:var(--fs-footnote);color:var(--label-2)}
 .tr-badge{font-size:var(--fs-caption2);font-weight:600;padding:1px 8px;border-radius:99px;color:var(--acc-ink);background:var(--acc-soft)}
 .tr-by{font-size:var(--fs-caption);color:var(--label-2);margin-top:6px}
 .tr-x{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:0;background:var(--surface-2);color:var(--label-2);cursor:pointer;font-size:var(--fs-caption2)}
@@ -4464,8 +4469,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 
 /* Stats: the all-time sums under "Lifted in total", and the cardio week card (1.4.5, Q9/Q13). */
 .kpis .lifetime-sub{margin-top:2px;font-variant-numeric:tabular-nums}
-.kpis .lifetime-like{margin-top:2px;color:var(--label-2);font-style:italic}
-.cardio-week .cardio-num{font-size:var(--fs-title2,22px);font-weight:700;letter-spacing:-.01em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpis .lifetime-like{margin-top:2px;color:var(--label-2)}
+.cardio-week .cardio-num{font-size:var(--fs-title2,22px);font-weight:600;letter-spacing:-.01em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .cardio-week .cardio-done{color:var(--win-ink);margin-bottom:4px}
 .cardio-week .pbar{margin:8px 0 2px}
 .cardio-week .pbar i{background:var(--acc)}
@@ -4506,14 +4511,14 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* the pill stays small; its tap area is 44px tall (neighbours are text and non-tappable pills) */
 .tag.tempo-tag{position:relative}
 .tag.tempo-tag::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
-.tempo-big{font-size:2.125rem;font-weight:700;letter-spacing:.04em;text-align:center;margin:4px 0 12px;font-variant-numeric:tabular-nums;color:var(--label)}
+.tempo-big{font-size:2.125rem;font-weight:600;letter-spacing:.04em;text-align:center;margin:4px 0 12px;font-variant-numeric:tabular-nums;color:var(--label)}
 .tempo-stage{display:grid;place-items:center;gap:2px;min-height:168px;margin:6px 0 14px;padding:16px 12px;border-radius:18px;
   background:var(--surface-2);text-align:center;transition:background-color .25s ease}
 .tempo-stage.ph-down,.tempo-stage.ph-back{background:var(--surface-2);background:color-mix(in srgb,var(--blue) 18%,var(--surface-2))}
 .tempo-stage.ph-up{background:var(--surface-2);background:color-mix(in srgb,var(--green) 20%,var(--surface-2))}
 .tempo-stage.ph-bottom,.tempo-stage.ph-top,.tempo-stage.ph-hold{background:var(--surface-2);background:color-mix(in srgb,var(--orange) 16%,var(--surface-2))}
-.tempo-phase{font-size:var(--fs-title2);font-weight:700;color:var(--label)}
-.tempo-count{font-size:4rem;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--label)}
+.tempo-phase{font-size:var(--fs-title2);font-weight:600;color:var(--label)}
+.tempo-count{font-size:4rem;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;color:var(--label)}
 .tempo-sub{font-size:var(--fs-footnote);color:var(--label-2)}
 @media (prefers-reduced-motion:reduce){.tempo-stage{transition:none}}
 /* WebDAV backup (#582): the last run's line, in the warning tint when it failed. */
@@ -4628,7 +4633,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .cp-ring-fg{stroke:var(--cp-phase);stroke-linecap:round}
 .cp-clock-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
 .cp-word{font-size:var(--fs-callout);font-weight:600;color:var(--cp-phase)}
-.cp-time{font-size:clamp(3.5rem,19vw,6.5rem);font-weight:700;line-height:1;letter-spacing:-.04em}
+.cp-time{font-size:clamp(3.5rem,19vw,6.5rem);font-weight:600;line-height:1;letter-spacing:-.04em}
 .cp-cap{font-size:var(--fs-footnote);color:var(--label-dim);text-align:center}
 .cp-station{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .cp-kicker{font-size:var(--fs-footnote);font-weight:600;color:var(--cp-phase)}
@@ -4665,11 +4670,11 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .cp-ready-go{width:100%;margin-top:auto;padding-top:12px}
 .cp-ready-go .btn,.cp-result>.btn,.cp-ask>.btn{width:100%;min-height:56px}
 .cp-ask{justify-content:center}
-.cp-ask-n{font-size:5rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.cp-ask-n{font-size:5rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
 .cp-ask-row{display:flex;gap:24px;margin-bottom:12px}
 .cp-ask-row .cp-round-btn{width:64px;height:64px;font-size:1.625rem}
 .cp-result-ico{font-size:3.25rem;color:var(--acc-ink);display:flex;margin-top:8px}
-.cp-score{font-size:clamp(2rem,9vw,2.75rem);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:center}
+.cp-score{font-size:clamp(2rem,9vw,2.75rem);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:center}
 .cp-rounds,.cp-next-l{list-style:none;margin:0;padding:0;width:100%;background:var(--surface);border-radius:var(--r-card)}
 .cp-rounds li,.cp-next-l li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;min-height:44px;align-items:center}
 .cp-rounds li+li,.cp-next-l li+li{box-shadow:inset 0 var(--hair) 0 var(--sep)}
@@ -4705,7 +4710,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .cr{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;text-align:start}
 .cr-i{padding:12px 14px;border-radius:var(--r-card);background:var(--surface)}
 .cr-h{display:flex;align-items:center;gap:6px;font-size:var(--fs-footnote);font-weight:600;color:var(--acc-ink)}
-.cr-v{font-size:var(--fs-title3,1.25rem);font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.cr-v{font-size:var(--fs-title3,1.25rem);font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
 .cr-s{font-size:var(--fs-footnote);color:var(--label-2,var(--label-dim));font-variant-numeric:tabular-nums;margin-top:2px}
 .cr-s.accent{color:var(--acc-ink)}
 /* Favourite routines (#327): the starred ones under their own quiet heading on Plan. */
@@ -4747,7 +4752,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* Settings → About & updates → Network log (views/NetworkLog.jsx): the count first, big, then who. */
 .netlog-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:8px 16px 24px}
 .netlog-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(48,209,88,.16);background:color-mix(in srgb, var(--green) 16%, transparent);color:var(--green);font-size:1.625rem}
-.netlog-n{font-size:var(--fs-title2);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:6px}
+.netlog-n{font-size:var(--fs-title2);font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:6px}
 .netlog-lead{margin:0;max-width:34ch;font-size:var(--fs-subhead);color:var(--label-2);line-height:1.4;text-wrap:pretty}
 .netlog-url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--fs-footnote);word-break:break-all}
 
@@ -4905,7 +4910,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gl-stage-island{justify-content:flex-start;background:var(--surface-2);min-height:0}
 .gl-stage-android{background:var(--surface-2);min-height:0;padding:12px}
 .gl-stage-app{min-height:0;background:var(--bg);padding:0}
-.gl-wall-time{align-self:center;font-size:3.25rem;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--gl-ink);opacity:.9;margin:4px 0 auto;font-variant-numeric:tabular-nums}
+.gl-wall-time{align-self:center;font-size:3.25rem;line-height:1;font-weight:600;letter-spacing:-.02em;color:var(--gl-ink);opacity:.9;margin:4px 0 auto;font-variant-numeric:tabular-nums}
 
 /* The Lock Screen: at most 160 points tall on the phone, so the same here. */
 .gl-lock{box-sizing:border-box;max-height:160px;min-height:120px;padding:14px;border-radius:22px;background:var(--gl-mat);color:var(--gl-ink);
@@ -4920,7 +4925,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gl-bigrow .gl-sub{margin-inline-start:auto;flex:none}
 .gl-big-long{font-size:1.25rem}
 /* The numbers are never cut: the set's line beside them gives way first (flex:none here). */
-.gl-big{flex:none;font-size:1.625rem;font-weight:700;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:plaintext}
+.gl-big{flex:none;font-size:1.625rem;font-weight:600;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:plaintext}
 /* unicode-bidi:plaintext: "80 kg × 8" keeps its order in a right-to-left language, as the phone's
    own text does (the page's direction turned it into "kg × 8 80" in Arabic). */
 .gl-bigline{display:flex;align-items:baseline;gap:8px;min-width:0;margin-top:2px}
@@ -4932,14 +4937,14 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gl-steps{display:flex;align-items:center;gap:6px;min-width:0}
 .gl-step{display:inline-flex;align-items:center;gap:4px;flex:none}
 .gl-step-btn{height:30px;min-width:30px;padding:0}
-.gl-step-v{font-size:1.1875rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.gl-step-v{font-size:1.1875rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
 .gl-step-x{color:var(--gl-ink-2);font-weight:600;margin-inline-end:2px}
 .gl-step-sub{margin-inline-start:auto;min-width:0}
 .gl-since{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:.75rem;font-weight:600;color:var(--gl-ink-2);font-variant-numeric:tabular-nums}
 .gl-primary.gl-icon-only{padding:0 12px}
 .gl-timer{display:flex;flex-direction:column;flex:none}
 .gl-timer.end{align-items:flex-end}
-.gl-countdown{font-size:2.125rem;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc-ink)}
+.gl-countdown{font-size:2.125rem;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc-ink)}
 .gl-countdown.sm{font-size:1.375rem}
 .gl-split{gap:16px;align-items:center}
 .gl-elapsed{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--gl-ink-2)}
@@ -4978,12 +4983,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gl-cap+.gl-pill,.gl-cap+.gl-island{margin-top:-6px}
 .gl-island-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;--gl-ink:#fff;--gl-ink-2:rgba(235,235,245,.62);--gl-btn:rgba(255,255,255,.14)}
 .gl-pill{display:flex;align-items:center;gap:8px;width:236px;height:37px;padding:0 12px;border-radius:99px;background:#000;color:#fff;box-sizing:border-box}
-.gl-pill-side{flex:1;display:flex;align-items:center;min-width:0;font-size:.8125rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
+.gl-pill-side{flex:1;display:flex;align-items:center;min-width:0;font-size:.8125rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--acc)}
 .gl-pill-side.end{justify-content:flex-end}
 .gl-cam{width:86px;height:24px;border-radius:99px;background:#111;flex:none}
 .gl-island{width:100%;box-sizing:border-box;padding:16px 16px 14px;border-radius:44px;background:#000;color:#fff;display:flex;flex-direction:column;gap:8px}
 .gl-isl-row{display:flex;align-items:flex-start;gap:12px}
-.gl-isl-big{font-size:1.0625rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+.gl-isl-big{font-size:1.0625rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 .gl-island .gl-countdown{color:var(--acc)}
 .gl-island .gl-btn{color:var(--acc)}
 .gl-island .gl-primary{color:var(--on-acc)}
@@ -5012,7 +5017,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* ---------------------------------------------------------- brand lockup -- */
 /* The openGym logo (components/BrandLogo.jsx, assets/logo): brand colours whatever the accent, the
    type 700 with tight tracking, the mark 1.07em high with its middle 0.36em over the baseline. */
-.brand-lockup{display:inline-block;font-weight:700;letter-spacing:-.036em;line-height:1.1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+.brand-lockup{display:inline-block;font-weight:600;letter-spacing:-.036em;line-height:1.1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
 .brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 352 / 174);vertical-align:-.175em;margin-inline-end:.2em;fill:#a3e635}
 .brand-lockup-open{color:#eef1f6}
 .brand-lockup-gym{color:#a3e635}

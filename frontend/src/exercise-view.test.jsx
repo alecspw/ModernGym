@@ -67,10 +67,11 @@ describe('exercise list or cards', () => {
     expect(isCards(render(<Library />))).toBe(false)
   })
 
-  it('keeps "Create your own exercise" a full-width row above the cards', () => {
+  it('keeps "Create your own exercise" in the header, out of the cards', () => {
     setView('cards')
-    const first = render(<Library />).querySelector('.list.ex-grid > .item')
-    expect(first.classList.contains('ex-new')).toBe(true)
+    const host = render(<Library />)
+    expect(host.querySelector('.list.ex-grid > .ex-new')).toBeNull()
+    expect(host.querySelector('.lib-hdr [data-tour="lib-new"]')).toBeTruthy()
   })
 
   it('picker: follows the same setting and switches it beside its own search, by muscle too', () => {

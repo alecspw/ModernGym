@@ -6469,3 +6469,6 @@ export default {
   "All history": "Gesamter Verlauf",
   "Count all history": "Gesamten Verlauf zählen",
 }
+  "Improve with Coach": "Mit dem Coach verbessern",
+  "What to change in your plan, and why": "Was du an deinem Plan ändern solltest, und warum",
+  "What to change in this routine, and why": "Was du an dieser Routine ändern solltest, und warum",

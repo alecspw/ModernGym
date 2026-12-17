@@ -1,4 +1,8 @@
 import { isFavRoutine, toggleFavRoutine } from '../lib/routine-favs.js'
+import { coachAvailable } from '../lib/coach.js'
+import { DEMO } from '../lib/demo.js'
+import { MOBILE } from '../lib/mobile.js'
+import { isOn } from '../lib/modules.js'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
@@ -390,6 +394,9 @@ export default function RoutineEdit() {
   const nav = useNavigate()
   const { id } = useParams()
   const S = useStore(s => s.S)
+  // "Improve with Coach" shows where the Coach is set up, by the same predicate Plan uses.
+  const coachConfig = useStore(s => s.config), coachUser = useStore(s => s.user), coachMode = useStore(s => s.coachLocal?.mode)
+  const showCoach = isOn(S, 'coach') && coachAvailable(coachConfig, coachUser, { demo: DEMO, mobile: MOBILE, coachMode })
   const update = useStore(s => s.update)
   const toast = useUI(s => s.toast)
   const r = S.routines.find(x => x.id === id)
@@ -694,6 +701,7 @@ export default function RoutineEdit() {
       }}><Icon name="copy" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Copy routine')}</span></span></button>
       {/* A link a friend taps to add this routine to their own openGym (components/RoutineShare.jsx). */}
       <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={() => shareRoutineSheet(r)}><Icon name="share" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Share with a friend')}</span></span></button>
+      {showCoach && <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={() => nav('/coach', { state: { improve: r.id } })}><Icon name="wrench" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Improve with Coach')}</span><span className="lrow-s">{t('What to change in this routine, and why')}</span></span></button>}
       <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={printRoutine}><Icon name="download" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Print / Save as PDF')}</span></span></button>
     </div>
     <div className="sect-b re-acts re-danger">

@@ -6415,3 +6415,6 @@ export default {
   "All history": "Celá historie",
   "Count all history": "Počítat celou historii",
 }
+  "Improve with Coach": "Improve with Coach",
+  "What to change in your plan, and why": "What to change in your plan, and why",
+  "What to change in this routine, and why": "What to change in this routine, and why",

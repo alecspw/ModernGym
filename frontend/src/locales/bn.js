@@ -6528,3 +6528,6 @@ export default {
   "All history": "সব ইতিহাস",
   "Count all history": "সব ইতিহাস গণনা করুন",
 }
+  "Improve with Coach": "Improve with Coach",
+  "What to change in your plan, and why": "What to change in your plan, and why",
+  "What to change in this routine, and why": "What to change in this routine, and why",

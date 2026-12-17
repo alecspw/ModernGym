@@ -596,7 +596,7 @@ export default {
   '5×5': '5×5',
   'Five sets of five on the main barbell lifts.': 'Cinq séries de cinq sur les gros mouvements à la barre.',
   'Build my own plan': 'Créer mon propre plan',
-  '{0} week streak': 'série de {0} semaines',
+  '{0} week streak': 'Série de {0} semaines',
   'this week': 'cette semaine',
   '{0} workout total': '{0} séance au total',
   '{0} workouts total': '{0} séances au total',
@@ -6449,3 +6449,6 @@ export default {
   "All history": "Tout l'historique",
   "Count all history": "Compter tout l'historique",
 }
+  "Improve with Coach": "Améliorer avec le Coach",
+  "What to change in your plan, and why": "Ce qu’il faut changer dans ton plan, et pourquoi",
+  "What to change in this routine, and why": "Ce qu’il faut changer dans cette routine, et pourquoi",

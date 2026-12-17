@@ -6478,3 +6478,6 @@ export default {
   "All history": "Tot l'historial",
   "Count all history": "Compta tot l'historial",
 }
+  "Improve with Coach": "Improve with Coach",
+  "What to change in your plan, and why": "What to change in your plan, and why",
+  "What to change in this routine, and why": "What to change in this routine, and why",

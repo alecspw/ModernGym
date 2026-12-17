@@ -38,7 +38,7 @@ function renderTop() {
   const sheet = useUI.getState().sheets.at(-1)
   return render(sheet.render(() => useUI.getState().closeSheet(sheet.id)))
 }
-const rows = host => host.querySelectorAll('.list > .item').length - 1   // drop "Create your own"
+const rows = host => host.querySelectorAll('.list > .item').length   // Create your own sits in the header
 const showMore = host => [...host.querySelectorAll('button')].find(b => b.textContent === 'Show more')
 
 beforeEach(() => {
@@ -67,9 +67,9 @@ describe('lists load their next page as you scroll', () => {
   it('picker: the next 50, the same way', () => {
     exercisePicker(vi.fn())
     const host = renderTop()
-    expect(rows(host)).toBe(50)
+    expect(rows(host)).toBe(51)   // the picker keeps its Create your own row
     comeIntoView()
-    expect(rows(host)).toBe(100)
+    expect(rows(host)).toBe(101)
   })
 
   it('muscle explorer: the results of a muscle load on too', () => {

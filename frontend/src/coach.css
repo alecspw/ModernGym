@@ -77,8 +77,9 @@
 }
 .chat-hdr .chat-av{
   width:38px;height:38px;border-radius:99px;background:var(--acc);color:var(--on-acc);
-  display:flex;align-items:center;justify-content:center;font-size:var(--fs-title3);flex:none
+  display:flex;align-items:center;justify-content:center;font-size:var(--fs-title3);flex:none;overflow:hidden
 }
+.chat-hdr .chat-av .coach-mascot{width:100%;height:100%;display:block}
 .chat-hdr h1{font-size:var(--fs-title3);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.1}
 .chat-hdr .chat-st{font-size:var(--fs-footnote);color:var(--label-2);margin-top:2px}
 .chat-hdr .chat-st.live{color:var(--acc-ink)}

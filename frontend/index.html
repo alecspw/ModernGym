@@ -83,7 +83,7 @@
      app can draw, so it never adds a wait. -->
 <style>
   #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12}
-  #boot svg{width:112px;height:auto;overflow:visible}
+  #boot svg{width:96px;height:auto;overflow:visible}
   #boot rect,#boot ellipse{transform-box:fill-box;transform-origin:center}
   #boot .bar{animation:boot-bar .32s cubic-bezier(.3,.7,.4,1) both}
   #boot .pl{animation:boot-plate .28s cubic-bezier(.3,.7,.4,1.3) both}
@@ -95,8 +95,8 @@
   @keyframes boot-bar{from{transform:scaleX(0)}}
   @keyframes boot-plate{from{transform:translateX(-40px);opacity:0}}
   @keyframes boot-plate-r{from{transform:translateX(40px);opacity:0}}
-  @keyframes boot-rep{50%{transform:translateY(-26px)}}
-  @keyframes boot-shadow{50%{transform:scaleX(.72);opacity:.05}}
+  @keyframes boot-rep{50%{transform:translateY(-14px)}}
+  @keyframes boot-shadow{50%{transform:scaleX(.94);opacity:.08}}
   #boot.fail{place-items:center;padding:24px}
   #boot.fail div{max-width:340px;font:15px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#e6e8ec;text-align:center}
   #boot.fail .h{font-size:19px;font-weight:600;margin:0 0 8px}
@@ -109,14 +109,22 @@
   }
 </style>
 <div id="boot" aria-hidden="true">
-  <svg viewBox="80 140 352 250">
-    <ellipse cx="256" cy="372" rx="150" ry="9"/>
-    <g class="db" fill="#a3e635">
-      <rect class="bar" x="80" y="242" width="352" height="28"/>
-      <rect class="pl in" x="131" y="169" width="47" height="174"/>
-      <rect class="pr in" x="334" y="169" width="47" height="174"/>
-      <rect class="pl outer" x="80" y="199" width="36" height="114"/>
-      <rect class="pr outer" x="396" y="199" width="36" height="114"/>
+  <svg viewBox="92 88 328 340">
+    <ellipse cx="256" cy="420" rx="90" ry="7"/>
+    <g fill="#a3e635">
+      <g class="db">
+        <rect class="bar" x="100" y="132" width="312" height="16" rx="8"/>
+        <rect class="pl in" x="154" y="108" width="22" height="66" rx="10"/>
+        <rect class="pr in" x="338" y="108" width="22" height="66" rx="10"/>
+        <rect class="pl outer" x="118" y="96" width="32" height="90" rx="10"/>
+        <rect class="pr outer" x="362" y="96" width="32" height="90" rx="10"/>
+        <rect x="188" y="140" width="24" height="110" rx="12"/>
+        <rect x="300" y="140" width="24" height="110" rx="12"/>
+      </g>
+      <rect x="228" y="160" width="56" height="56" rx="28"/>
+      <rect x="200" y="226" width="112" height="110" rx="28"/>
+      <rect x="216" y="320" width="34" height="96" rx="17"/>
+      <rect x="262" y="320" width="34" height="96" rx="17"/>
     </g>
   </svg>
 </div>

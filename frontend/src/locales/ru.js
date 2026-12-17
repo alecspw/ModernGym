@@ -590,7 +590,7 @@ export default {
   '5×5': '5×5',
   'Five sets of five on the main barbell lifts.': 'Пять подходов по пять в основных движениях со штангой.',
   'Build my own plan': 'Создать свой план',
-  '{0} week streak': 'серия: {0} нед.',
+  '{0} week streak': 'Серия: {0} нед.',
   'this week': 'на этой неделе',
   'Progress & history': 'Прогресс и история',
   'Workouts': 'Тренировки',
@@ -6451,3 +6451,6 @@ export default {
   "All history": "Вся история",
   "Count all history": "Учитывать всю историю",
 }
+  "Improve with Coach": "Улучшить с тренером",
+  "What to change in your plan, and why": "Что изменить в плане и почему",
+  "What to change in this routine, and why": "Что изменить в этой тренировке и почему",

@@ -6452,3 +6452,6 @@ export default {
   "All history": "Teljes előzmény",
   "Count all history": "Teljes előzmény számítása",
 }
+  "Improve with Coach": "Improve with Coach",
+  "What to change in your plan, and why": "What to change in your plan, and why",
+  "What to change in this routine, and why": "What to change in this routine, and why",

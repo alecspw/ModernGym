@@ -263,11 +263,17 @@ export function repRecordTable(S, exId, { as = 'as', formula = DEFAULT_FORMULA, 
 
 /** The words of the line before a set (lib/set-records.js recordHint), or null. */
 export function recordHintText(hint) {
-  if (!hint) return null
+  const parts = recordHintParts(hint)
+  return parts.length ? parts.join(' · ') : null
+}
+
+/** The same words as separate lines, the record first and the e1RM share second; [] when none. */
+export function recordHintParts(hint) {
+  if (!hint) return []
   const parts = []
   if (hint.record.includes('weight')) parts.push(t('Heavier than ever. No pressure.'))
   else if (hint.record.includes('reps')) parts.push(t('These reps would be a record'))
   else if (hint.moreReps != null) parts.push(tn('{0} more rep for a record at this weight', '{0} more reps for a record at this weight', hint.moreReps))
   if (hint.pct != null) parts.push(hint.pct > 100 ? t('Beats your best e1RM') : t('{0}% of your best estimated 1RM', hint.pct))
-  return parts.length ? parts.join(' · ') : null
+  return parts
 }

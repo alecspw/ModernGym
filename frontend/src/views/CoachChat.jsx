@@ -12,8 +12,9 @@
 // proposal — every change, accepted or not, the notes, the evidence — is kept, so saying yes
 // or no never makes it disappear. Turning the Coach off is the admin's decision, not a control
 // on this screen.
+import CoachMascot from '../components/CoachMascot.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { closeThenNav } from '../lib/nav.js'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -151,6 +152,18 @@ export default function CoachChat() {
 
   useEffect(() => { if (typeof endRef.current?.scrollIntoView === 'function') endRef.current.scrollIntoView({ block: 'end' }) }, [S.coach?.chat?.length, !!job, !!pending])
 
+  // "Improve with Coach" from Plan or a routine (state.improve: 'plan' or a routine id): the review
+  // starts on arrival, once, so the way in is one tap; the state is cleared so Back does not ask again.
+  // Above the early return, as hooks must be; the helpers it calls exist whenever ready is true.
+  const loc = useLocation()
+  const improve = loc?.state?.improve
+  useEffect(() => {
+    if (!improve || !ready || busy || job) return
+    nav(loc.pathname, { replace: true, state: null })
+    const r = improve !== 'plan' && (S.routines || []).find(x => x.id === improve)
+    if (r) askImproveRef.current?.(r); else askReviewRef.current?.()
+  }, [improve, ready, busy, !!job]) // eslint-disable-line react-hooks/exhaustive-deps
+  const askReviewRef = useRef(null), askImproveRef = useRef(null)
   if (!ready) return null
   const coach = S.coach || emptyCoach()
   // Decided here but the server has not caught up yet: the card must not come back for a second tap.
@@ -200,6 +213,7 @@ export default function CoachChat() {
   const askImprove = r => ask(
     () => requestReview(t('Focus only on my routine “{0}”. Improve it: exercise choice, order, sets and reps, rep ranges, progression. Leave the other routines alone.', r.name)),
     t('Improve my routine “{0}”.', r.name))
+  askReviewRef.current = askReview; askImproveRef.current = askImprove
 
   const pickRoutine = () => openSheet(close => <div className="chat-menu">
     <h3>{t('Improve which routine?')}</h3>
@@ -251,7 +265,7 @@ export default function CoachChat() {
   return <div className="narrow chat">
     <div className="chat-hdr">
       <button className="iconbtn" data-back="/plan" onClick={() => nav('/plan')} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
-      <div className="chat-av"><Icon name="sparkles" /></div>
+      <div className="chat-av"><CoachMascot /></div>
       <div className="grow">
         <h1>{t('Coach')}</h1>
         <div className={'chat-st' + (job ? ' live' : '')}>{status}</div>

@@ -159,6 +159,7 @@ export default function Plan() {
         { icon: 'clipboard', label: t('Load starter plan'), onClick: starterPlanSheet },
         { icon: 'history', label: t('Routine from a past workout'), disabled: !routineSources(S.workouts, 1).length, onClick: () => routineFromWorkoutSheet(id => nav('/plan/r/' + id)) },
         { icon: 'calendar', label: t('Programmes'), sub: t('Your routines as a block of weeks, with starter programmes to try.'), onClick: () => nav('/plan/programmes') },
+        ...(showCoach ? [{ icon: 'wrench', label: t('Improve with Coach'), sub: t('What to change in your plan, and why'), disabled: !has, onClick: () => nav('/coach', { state: { improve: 'plan' } }) }] : []),
       ],
     })
   }

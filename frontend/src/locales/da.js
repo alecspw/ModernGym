@@ -6389,3 +6389,6 @@ export default {
   "All history": "Al historik",
   "Count all history": "Tæl al historik med",
 }
+  "Improve with Coach": "Forbedr med Coachen",
+  "What to change in your plan, and why": "Hvad du kan ændre i din plan, og hvorfor",
+  "What to change in this routine, and why": "Hvad du kan ændre i denne rutine, og hvorfor",

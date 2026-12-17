@@ -6381,3 +6381,6 @@ export default {
   "All history": "すべての履歴",
   "Count all history": "すべての履歴を対象にする",
 }
+  "Improve with Coach": "コーチと改善",
+  "What to change in your plan, and why": "プランで変えるべき点とその理由",
+  "What to change in this routine, and why": "このルーティンで変えるべき点とその理由",

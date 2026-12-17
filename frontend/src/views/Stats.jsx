@@ -1226,7 +1226,7 @@ export default function Stats() {
       // Cardio minutes a week, with a goal if you set one (D#84).
       { id: 'cardio', node: workouts.length > 0 && <CardioWeekCard S={S} /> },
       { id: 'runrecords', node: workouts.length > 0 && runRecs && <RunRecords records={runRecs} unit={distUnitOf(S)} S={S} /> },
-      { id: 'activity', node: <div className="card">
+      { id: 'activity', node: <div className="card" data-activity>
       <h2>{t('Activity (last 12 months)')}</h2>
       <Heatmap
         S={S.heatmapMetric === 'vol' ? S : logS}

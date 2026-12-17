@@ -6445,3 +6445,6 @@ export default {
   "All history": "Visa istorija",
   "Count all history": "Skaičiuoti visą istoriją",
 }
+  "Improve with Coach": "Improve with Coach",
+  "What to change in your plan, and why": "What to change in your plan, and why",
+  "What to change in this routine, and why": "What to change in this routine, and why",

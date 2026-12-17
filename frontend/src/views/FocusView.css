@@ -14,7 +14,7 @@
 .focus-card-header h2{flex:1;min-width:0;overflow-wrap:anywhere;font-size:var(--fs-title3);line-height:1.2}
 .focus-warmup{font-size:var(--fs-callout)}
 /* The set on screen is taken to failure: the same purple "F" the set rows wear. */
-.focus-failure{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--purple);color:#fff;font-size:var(--fs-caption);font-weight:700}
+.focus-failure{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--purple);color:#fff;font-size:var(--fs-caption);font-weight:600}
 .focus-context{display:grid;gap:5px;margin-top:10px}
 .focus-tags{display:flex;flex-wrap:wrap;gap:5px}
 .focus-note,.focus-last,.focus-guidance{color:var(--label-2);font-size:var(--fs-caption);line-height:1.35}
@@ -30,7 +30,7 @@
 .focus-badge.plan{background:var(--acc-soft);color:var(--acc-ink);white-space:normal}
 .focus-badge.warning{background:rgba(255,159,10,0.14);background:color-mix(in srgb,var(--orange) 14%,transparent);color:var(--orange);white-space:normal}
 .focus-badge .short{color:var(--orange)}
-.focus-badge-action{margin-inline-start:2px;color:inherit;font-size:var(--fs-footnote);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.focus-badge-action{margin-inline-start:2px;color:inherit;font-size:var(--fs-footnote);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .focus-set>.stp-w,.focus-side>.stp-w{margin-top:12px}
 .focus-set.complete .stp .num:disabled,.focus-set.locked .stp .num:disabled,.focus-set.complete .focus-timed strong,.focus-set.locked .focus-timed strong{color:color-mix(in srgb,var(--label) 48%,var(--surface))!important;-webkit-text-fill-color:color-mix(in srgb,var(--label) 48%,var(--surface))!important;opacity:1}
 /* No color-mix() before Safari 16.2; see index.css for why a color falls back this way. */

@@ -56,7 +56,7 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 **ModernGym 1.0, the first release.** ModernGym is a fork of openGym (AGPL), based on openGym 1.4.7. Version numbers start again at 1.0.0; the history below this entry is openGym's own.
 
 **Design**
-- A new look in the style of Lyfta: calmer spacing, a lime brand colour, a workout screen with a summary card, a PREVIOUS column and a set type sheet, and a routine preview with folders.
+- A new look: calmer spacing, a lime brand colour, a workout screen with a summary card, a PREVIOUS column and a set type sheet, and a routine preview with folders.
 - Simpler sign-in and first run: one welcome screen with one main action, other ways to sign in tucked behind it, then two short setup steps (units, equipment, starter plan) with sensible defaults for your language.
 - The exercise page switches between Demo, 3D and Muscles. Small animations are now the default.
 - The app, the watch apps and the server say ModernGym everywhere. The seasonal themes are gone.

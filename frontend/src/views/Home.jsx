@@ -257,7 +257,7 @@ export default function Home() {
           weigh-in is switched off. This is that door, and it starts nothing on its own. */}
       {!S.active && <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>
         {/* A rest day with nothing logged: a gentle suggestion, into the Library's stretching and mobility exercises. */}
-        {restDay && <Button size="sm" variant="ghost" className="dim" icon="sparkles" onClick={() => nav('/library', { state: { cat: ['stretching', 'mobility'] } })}>{t('Do a mobility session?')}</Button>}
+        {restDay && <Button size="sm" variant="ghost" className="dim" icon="stretch" onClick={() => nav('/library', { state: { cat: ['stretching', 'mobility'] } })}>{t('Do a mobility session?')}</Button>}
         <Button size="sm" variant="ghost" className="dim" icon="swap" onClick={startPickerSheet}>
           {t('Choose a different workout')}
         </Button>

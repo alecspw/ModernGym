@@ -144,13 +144,13 @@ const scrollPositions = new Map()
 bindUI(useUI)   // lets the shared controls open sheets without importing the store at module scope
 
 // theme === 'system' follows the OS/browser preference instead of a fixed choice.
-// theme === 'modern' is the dark theme with its own look (theme-modern.css): flat black, outlined
-// boxes, white pill buttons and a blue accent of its own, whatever accent is picked.
+// theme === 'modern' (the default) is the native iOS look (theme-modern.css) over the light or dark
+// theme, following the system like 'system', always in the original openGym green ('brand', #a3e635)
+// whatever accent is picked.
 const resolveTheme = theme => theme === 'light' || theme === 'dark'
   ? theme
-  : theme === 'modern' ? 'dark'
   : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-const MODERN_ACCENT = '#1e9bf0'
+const followsSystem = theme => theme !== 'light' && theme !== 'dark'
 let modernCss = null
 
 function applyPrefs(theme, accent) {
@@ -160,7 +160,7 @@ function applyPrefs(theme, accent) {
     // The stylesheet loads only for those who pick the look, so the startup bundle stays as it was.
     modernCss ||= import('./theme-modern.css').catch(() => { modernCss = null })
     de.dataset.look = 'modern'
-    accent = MODERN_ACCENT
+    accent = 'brand'
   } else delete de.dataset.look
   applyAccent(de, accent, de.dataset.theme)
   const meta = document.querySelector('meta[name="theme-color"]')
@@ -263,7 +263,7 @@ function Shell() {
   // the next mount — a fixed 'dark'/'light' choice never re-fires this since matchMedia
   // isn't consulted for those.
   useEffect(() => {
-    if (S.theme !== 'system' || !window.matchMedia) return
+    if (!followsSystem(S.theme) || !window.matchMedia) return
     const mql = window.matchMedia('(prefers-color-scheme: dark)')
     const onChange = () => applyPrefs(S.theme, accent)
     mql.addEventListener('change', onChange)

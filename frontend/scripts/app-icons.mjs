@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-/* The alternate home-screen icons (Settings → Look & Home → App icon), drawn from
- * src/lib/app-icon-variants.js and the dumbbell in resources/icon.svg.
+/* Every home-screen icon and splash screen, drawn from src/lib/app-icon-variants.js and the glyph in
+ * resources/icon.svg: ModernGym's mark, five rounded bars hanging from one line, longest at the
+ * edges, that read as an M and as weight plates.
  *
- * The glyph is five rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
- * edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on
+ * The glyph is five rounded rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for
+ * the edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on
  * every machine, which the test checks. Written per variant:
  *   resources/icons/<id>.svg                                  the source
  *   public/app-icons/<id>.png                                 112 px preview for the settings row
@@ -14,13 +15,14 @@
  *   android/app/src/main/res/drawable/ic_launcher_monochrome.xml  the glyph alone, for Android 13's
  *                                                             themed icons (Material You, #311); every
  *                                                             adaptive icon names it, the default too
- * The default icon keeps the files @capacitor/assets made for it (docs/MOBILE.md); only its
- * preview comes from here.
+ * The default icon is written here too: the iOS primary icon, Android's ic_launcher set, and the
+ * web's icon-180.png / icon-512.png. So are the splash screens, each at the size already committed
+ * (the icon's colours: the green glyph on system blue).
  *
  * Usage: node scripts/app-icons.mjs            write everything
  *        node scripts/app-icons.mjs --check    exit 1 when a committed file differs from a fresh draw */
-import { deflateSync } from 'node:zlib'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { deflateSync, inflateSync } from 'node:zlib'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { APP_ICON_VARIANTS } from '../src/lib/app-icon-variants.js'
@@ -33,11 +35,20 @@ export const DENSITIES = { ldpi: 0.75, mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, 
 export const PREVIEW = 112
 export const IOS_SIZE = 1024
 
-/** The glyph's rectangles, in the 512 grid of resources/icon.svg: one source for every icon. */
+/** The glyph's rectangles [x, y, w, h, rx], in the 512 grid of resources/icon.svg: one source for
+ * every icon. rx rounds the corners (0 when the rect has none). */
 export function glyph(svg = readFileSync(join(ROOT, 'resources/icon.svg'), 'utf8')) {
   const g = svg.match(/<g[^>]*>([\s\S]*?)<\/g>/)?.[1] || ''
-  return [...g.matchAll(/<rect\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"/g)]
-    .map(m => m.slice(1, 5).map(Number))
+  return [...g.matchAll(/<rect\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"(?:\s+rx="(\d+)")?/g)]
+    .map(m => [...m.slice(1, 5).map(Number), Number(m[5] || 0)])
+}
+
+/** Where a rect covers the line y, as [from, to], or null: rounded corners narrow it near the ends. */
+function spanAt([rx0, ry, rw, rh, r], y) {
+  if (y < ry || y >= ry + rh) return null
+  const d = y < ry + r ? ry + r - y : y > ry + rh - r ? y - (ry + rh - r) : 0
+  const cut = d ? r - Math.sqrt(Math.max(0, r * r - d * d)) : 0
+  return [rx0 + cut, rx0 + rw - cut]
 }
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
@@ -53,7 +64,7 @@ export function draw(v, size, { round = false, rects = glyph() } = {}) {
   const spans = []
   for (let s = 0; s < size * k; s++) {
     const gy = (s + 0.5) / k * scale
-    spans.push(rects.filter(([, ry, , rh]) => gy >= ry && gy < ry + rh).map(([rx, , rw]) => [rx, rx + rw]))
+    spans.push(rects.map(r => spanAt(r, gy)).filter(Boolean))
   }
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     let inside = 0, on = 0
@@ -107,10 +118,10 @@ export function pngInfo(buf) {
 }
 
 const svgOf = (v, rects) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
-  <!-- openGym app icon "${v.id}", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
+  <!-- ModernGym app icon "${v.id}", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
   <rect width="512" height="512" fill="${v.bg}"/>
   <g fill="${v.fg}">
-${rects.map(([x, y, w, h]) => `    <rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('\n')}
+${rects.map(([x, y, w, h, r]) => `    <rect x="${x}" y="${y}" width="${w}" height="${h}"${r ? ` rx="${r}"` : ''}/>`).join('\n')}
   </g>
 </svg>
 `
@@ -143,10 +154,45 @@ export const monochrome = rects => `<?xml version="1.0" encoding="utf-8"?>
     <group android:translateX="128" android:translateY="128">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="${rects.map(([x, y, w, h]) => `M${x},${y}h${w}v${h}h${-w}z`).join('')}" />
+            android:pathData="${rects.map(rectPath).join('')}" />
     </group>
 </vector>
 `
+
+// One rect as path data, its corners as quarter arcs when it is rounded.
+function rectPath([x, y, w, h, r]) {
+  if (!r) return `M${x},${y}h${w}v${h}h${-w}z`
+  const a = (dx, dy) => `a${r},${r} 0 0 1 ${dx},${dy}`
+  return `M${x + r},${y}h${w - 2 * r}${a(r, r)}v${h - 2 * r}${a(-r, r)}h${-(w - 2 * r)}${a(-r, -r)}v${-(h - 2 * r)}${a(r, -r)}z`
+}
+
+/** A w x h opaque screen of colour bg with the glyph in fg, `glyphPx` across, centred: a splash. */
+export function drawSplash(w, h, bg, fg, glyphPx, rects = glyph()) {
+  const icon = drawRaw({ bg, fg }, glyphPx, rects)
+  const out = Buffer.alloc(w * h * 3)
+  const b = rgb(bg)
+  for (let i = 0; i < w * h; i++) out.set(b, i * 3)
+  const ox = Math.round((w - glyphPx) / 2), oy = Math.round((h - glyphPx) / 2)
+  for (let y = 0; y < glyphPx; y++) icon.copy(out, ((oy + y) * w + ox) * 3, y * glyphPx * 3, (y + 1) * glyphPx * 3)
+  return png(w, h, out, 3)
+}
+// draw()'s pixels before the PNG wrapper, square and opaque.
+function drawRaw(v, size, rects) {
+  const buf = draw(v, size, { rects })
+  return inflateRaw(buf, size)
+}
+function inflateRaw(pngBuf, size) {
+  // Undo png(): find the IDAT, inflate, drop each row's filter byte.
+  let o = 8, idat = null
+  while (o < pngBuf.length) {
+    const len = pngBuf.readUInt32BE(o), type = pngBuf.toString('ascii', o + 4, o + 8)
+    if (type === 'IDAT') { idat = pngBuf.subarray(o + 8, o + 8 + len); break }
+    o += 12 + len
+  }
+  const raw = inflateSync(idat), row = size * 3, px = Buffer.alloc(size * row)
+  for (let y = 0; y < size; y++) raw.copy(px, y * row, y * (row + 1) + 1, (y + 1) * (row + 1))
+  return px
+}
 
 const iosContents = `{
   "images" : [
@@ -164,13 +210,49 @@ const iosContents = `{
 }
 `
 
+// The primary icon: what @capacitor/assets used to make, at the names and sizes the projects expect.
+function defaultIcon(v, rects) {
+  const out = [
+    ['resources/icon.svg', () => svgOf(v, rects).replace(/<!--[^]*?-->/, '<!-- ModernGym app icon, the source of every icon and splash: node scripts/app-icons.mjs. -->')],
+    ['ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png', () => draw(v, IOS_SIZE, { rects })],
+    ['public/icon-180.png', () => draw(v, 180, { rects })],
+    ['public/icon-512.png', () => draw(v, 512, { rects })],
+  ]
+  for (const [dpi, f] of Object.entries(DENSITIES)) {
+    const s = Math.round(48 * f), a = Math.round(108 * f)
+    out.push([`${RES}/mipmap-${dpi}/ic_launcher.png`, () => draw(v, s, { rects })])
+    out.push([`${RES}/mipmap-${dpi}/ic_launcher_round.png`, () => draw(v, s, { rects, round: true })])
+    out.push([`${RES}/mipmap-${dpi}/ic_launcher_foreground.png`, () => draw(v, a, { rects })])
+    out.push([`${RES}/mipmap-${dpi}/ic_launcher_background.png`, () => draw({ bg: v.bg, fg: v.bg }, a, { rects: [] })])
+  }
+  return out
+}
+
+// Every committed splash, redrawn at its own size: the icon's own colours, the green glyph on system
+// blue in light and dark alike (the -night / -dark files keep their slot), a fifth of the short side.
+export const SPLASH = { light: '#0c0e12', dark: '#0c0e12', glyph: '#a3e635' }
+function splashes(rects) {
+  const out = []
+  const add = (rel, dark) => {
+    const p = join(ROOT, rel)
+    if (!existsSync(p)) return
+    const { width, height } = pngInfo(readFileSync(p))
+    out.push([rel, () => drawSplash(width, height, dark ? SPLASH.dark : SPLASH.light, SPLASH.glyph, Math.round(Math.min(width, height) / 2.5), rects)])
+  }
+  const res = join(ROOT, RES)
+  for (const d of readdirSync(res).filter(d => d.startsWith('drawable')).sort()) add(`${RES}/${d}/splash.png`, d.includes('night'))
+  const ios = 'ios/App/App/Assets.xcassets/Splash.imageset'
+  if (existsSync(join(ROOT, ios))) for (const f of readdirSync(join(ROOT, ios)).filter(f => f.endsWith('.png')).sort()) add(`${ios}/${f}`, f.includes('dark'))
+  return out
+}
+
 /** Every file this script owns, as [path relative to frontend/, () => contents]: drawn on demand. */
 export function files(rects = glyph()) {
   const out = []
   const colors = []
   for (const v of APP_ICON_VARIANTS) {
     out.push([`public/app-icons/${v.id}.png`, () => draw(v, PREVIEW, { rects })])
-    if (v.id === 'default') continue
+    if (v.id === 'default') { out.push(...defaultIcon(v, rects)); continue }
     out.push([`resources/icons/${v.id}.svg`, () => svgOf(v, rects)])
     const set = `ios/App/App/Assets.xcassets/${v.ios}.appiconset`
     out.push([`${set}/Contents.json`, () => iosContents])
@@ -185,6 +267,7 @@ export function files(rects = glyph()) {
     colors.push(`    <color name="ic_launcher_${v.id}_background">${v.bg}</color>`)
   }
   out.push([`${RES}/drawable/ic_launcher_monochrome.xml`, () => monochrome(rects)])
+  out.push(...splashes(rects))
   out.push([`${RES}/values/app_icons.xml`, () => `<?xml version="1.0" encoding="utf-8"?>
 <!-- Written by scripts/app-icons.mjs: behind each alternate launcher icon. -->
 <resources>

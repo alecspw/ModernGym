@@ -7,7 +7,7 @@
 .hr-arc{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
 .hr-in .hr-arc{stroke:var(--orange)}
 .hr-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.hr-t{font-size:clamp(4rem,22vw,6rem);font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hr-t{font-size:clamp(4rem,22vw,6rem);font-weight:600;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .hr-lbl{font-size:var(--fs-footnote);color:var(--label-dim)}
 .hr-acts{display:flex;gap:12px;padding:8px;border:1px solid transparent;border-radius:calc(var(--r-xl) + 8px);
   background:linear-gradient(var(--glass-tint),var(--glass-tint)) padding-box,var(--glass-rim) border-box;

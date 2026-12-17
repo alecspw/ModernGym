@@ -6442,3 +6442,6 @@ export default {
   "All history": "全部歷史",
   "Count all history": "計入全部歷史",
 }
+  "Improve with Coach": "讓教練改進",
+  "What to change in your plan, and why": "計畫中該改什麼，以及原因",
+  "What to change in this routine, and why": "這個訓練中該改什麼，以及原因",

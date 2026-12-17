@@ -28,7 +28,7 @@
 /* The byline: face + "by Anna · 3 Nov". */
 .com-by{display:inline-flex;align-items:center;gap:6px;margin-top:3px;max-width:100%;color:var(--label-2);font-size:var(--fs-caption);font-weight:500;line-height:1.2}
 .com-by>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.com-face{flex:none;display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;color:#fff;font-size:var(--fs-caption2);font-weight:700;
+.com-face{flex:none;display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;color:#fff;font-size:var(--fs-caption2);font-weight:600;
   box-shadow:0 0 0 1.5px var(--surface),0 0 0 2.5px var(--sep)}
 .com-face img{width:100%;height:100%;object-fit:cover;display:block}
 

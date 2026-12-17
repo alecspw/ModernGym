@@ -6449,3 +6449,6 @@ export default {
   "All history": "전체 기록",
   "Count all history": "전체 기록 포함",
 }
+  "Improve with Coach": "코치와 개선하기",
+  "What to change in your plan, and why": "플랜에서 바꿀 점과 그 이유",
+  "What to change in this routine, and why": "이 루틴에서 바꿀 점과 그 이유",

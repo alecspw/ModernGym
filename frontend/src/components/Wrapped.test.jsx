@@ -49,7 +49,7 @@ describe('Home: the December card', () => {
     expect(host.querySelector('[data-wrapped-home]')).toBeNull()
     localStorage.setItem(NOW_KEY, '2026-12-01')
     render(<Card key="2" />)
-    expect(host.textContent).toContain('Your 2026 in ModernGym is ready 🎉')
+    expect(host.textContent).toContain('Your 2026 in ModernGym is ready')
     act(() => host.querySelector('[data-wrapped-home] .tap-main').click())
     expect(useWrappedUI.getState().year).toBe(2026)
   })

@@ -6356,3 +6356,6 @@ export default {
   "All history": "כל ההיסטוריה",
   "Count all history": "ספור את כל ההיסטוריה",
 }
+  "Improve with Coach": "Improve with Coach",
+  "What to change in your plan, and why": "What to change in your plan, and why",
+  "What to change in this routine, and why": "What to change in this routine, and why",

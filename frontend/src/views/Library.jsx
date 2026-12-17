@@ -14,13 +14,13 @@ import { fmtNum, exCount, exerciseNameText, capFirst } from '../lib/format.ts'
 import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { said } from '../lib/a11y-name.js'
 import { Thumb } from '../components/Media.jsx'
-import { exerciseDetailSheet, addToRoutineSheet, customExSheet, exercisePeekSheet, useHoldToPeek } from '../sheets.jsx'
+import { exerciseDetailSheet, addToRoutineSheet, customExSheet, exercisePeekSheet, useHoldToPeek, menuSheet } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
 import SyncIcon from '../components/SyncIcon.jsx'
 import ExerciseViewToggle from '../components/ExerciseViewToggle.jsx'
 import GymHiddenLine from '../components/GymHiddenLine.jsx'
 import { Button } from '../components/ui.jsx'
-import { tappable, useRevealActiveChip } from '../lib/use-sheet-keyboard.js'
+import { useRevealActiveChip } from '../lib/use-sheet-keyboard.js'
 import { useAutoMore } from '../lib/use-auto-more.js'
 import { isFav, sortFavouritesFirst, sortYoursFirst, usageOf } from '../lib/favourites.js'
 import { libraryOn } from '../lib/shared-api.js'
@@ -107,18 +107,25 @@ export default function Library() {
       {profile && !showAll && <NotHereButton profile={profile} ex={e} />}
       {/* a quiet trailing button (P7): the accent stays on the one action of the screen */}
       <button type="button" className="iconbtn lib-add" aria-label={t('Add “{0}” to my plan', said(exerciseNameText(e)))} title={t('Add to my plan')}
-        onClick={() => addToRoutineSheet(e)}><Icon name="plus" /><span className="lib-add-t">{t('Add')}</span></button>
+        onClick={() => addToRoutineSheet(e)}><Icon name="plus" /></button>
     </div>
   }
 
   return <>
+    {/* Two header buttons where there were three pills and a row (unslop 2026-12-17): + creates an
+        exercise, ⋯ holds the other ways in, By muscle, Ladders (bodyweight skill chains, easiest to
+        hardest, components/Ladders.jsx) and Community. */}
     <div className="hdr lib-hdr"><div><h1>{t('Exercises')}</h1></div>
-      <div className="hdr-actions"><SyncIcon /></div>
-      <div className="row lib-hdr-btns" style={{ gap: 6 }}>
-        {community && <Button size="sm" variant="tinted" icon="globe" onClick={() => nav('/community')}>{t('Community')}</Button>}
-        <Button size="sm" variant="tinted" icon="figureStrength" onClick={() => nav('/muscles')}>{t('By muscle')}</Button>
-        {/* Bodyweight skill chains, easiest to hardest (components/Ladders.jsx). */}
-        <Button size="sm" variant="tinted" icon="stairs" onClick={laddersSheet} data-ladders>{t('Ladders')}</Button>
+      <div className="hdr-actions"><SyncIcon />
+        <button type="button" className="iconbtn" data-tour="lib-new" aria-label={t('Create your own exercise')} aria-haspopup="dialog"
+          onClick={() => customExSheet(null, ex => exerciseDetailSheet(ex), q.trim())}><Icon name="plus" /></button>
+        <button type="button" className="iconbtn lib-more" aria-label={t('More')} aria-haspopup="dialog" onClick={() => menuSheet({
+          items: [
+            { icon: 'figureStrength', label: t('By muscle'), onClick: () => nav('/muscles') },
+            { icon: 'stairs', label: t('Ladders'), onClick: laddersSheet },
+            ...(community ? [{ icon: 'globe', label: t('Community'), onClick: () => nav('/community') }] : []),
+          ],
+        })}><Icon name="more" /></button>
       </div>
       <div className="sub lib-count">{ownCount
         ? tn('{1} animated exercises + 1 of your own', '{1} animated exercises + {0} of your own', ownCount, EXDB.length)
@@ -143,7 +150,7 @@ export default function Library() {
         old "All" chip). Changing body part keeps the equipment filter (issue #71): the eqOn
         fallback above drops it only for the current view if the new body part has nothing under
         it, without forgetting the choice. */}
-    <div className="chips wrap lib-filters" data-tour="lib-filters" ref={bpStrip}>
+    <div className="chips lib-filters" data-tour="lib-filters" ref={bpStrip}>
       <button type="button" className={'chip nocap ichip lib-fbtn' + (sheetOn ? ' on' : '')} aria-haspopup="dialog" onClick={openFilters}>
         <Icon name="slider" />{t('Filters')}{sheetOn ? <span className="lib-fn">{sheetOn}</span> : null}
       </button>
@@ -153,10 +160,6 @@ export default function Library() {
         onClick={() => { setBp(bp === b ? '' : b); setShown(40) }}>{capFirst(t(b))}{bp === b && <Icon name="xmark" />}</button>)}
     </div>
     <div className={'list' + (S.exerciseView === 'cards' ? ' ex-grid' : '')}>
-      <div className="item ex-new" data-tour="lib-new" {...tappable(() => customExSheet(null, ex => exerciseDetailSheet(ex), q.trim()))}>
-        <div className="thumb thumb-x"><Icon name="plusCircle" /></div>
-        <div className="grow"><div className="tt">{t('Create your own exercise')}</div><div className="ss">{t('name + body part, and a photo or video if you like')}</div></div><Icon name="plus" className="chev" />
-      </div>
       {f.slice(0, shown).map(row)}
       {f.length === 0 && !similar.length && <div className="empty"><div className="ico"><Icon name="magnifier" /></div>{t('No match')}</div>}
       {f.length <= shown && <GymHiddenLine count={gymHidden} profile={profile} onShowAll={() => setShowAll(true)} />}

@@ -6460,3 +6460,6 @@ export default {
   "All history": "ประวัติทั้งหมด",
   "Count all history": "นับประวัติทั้งหมด",
 }
+  "Improve with Coach": "Improve with Coach",
+  "What to change in your plan, and why": "What to change in your plan, and why",
+  "What to change in this routine, and why": "What to change in this routine, and why",

@@ -4693,3 +4693,6 @@ export const PT_BR_OVERRIDES = {
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }
+  "Improve with Coach": "Melhorar com o Coach",
+  "What to change in your plan, and why": "O que mudar no seu plano e por quê",
+  "What to change in this routine, and why": "O que mudar nesta rotina e por quê",

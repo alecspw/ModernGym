@@ -34,7 +34,7 @@ function render() {
   act(() => root.render(<Library />))
   return host
 }
-const names = host => [...host.querySelectorAll('.item .tt')].map(el => el.textContent.toLowerCase()).slice(1)   // drop "Create your own"
+const names = host => [...host.querySelectorAll('.item .tt')].map(el => el.textContent.toLowerCase())   // the list holds only exercises (Create sits in the header)
 const cssSource = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8')
 
 beforeEach(() => {
@@ -53,17 +53,20 @@ describe('the sync button in the Exercises header', () => {
     const ic = cap.querySelector(':scope > button.sync-ic')
     expect(ic.getAttribute('aria-label')).toBe('All synced')
     expect(kids.indexOf(cap)).toBeGreaterThan(kids.indexOf(hdr.querySelector('h1').parentElement))
-    expect(kids.indexOf(cap)).toBeLessThan(kids.indexOf(hdr.querySelector('.lib-hdr-btns')))
+    // + and ⋯ share the capsule with it: the old row of three buttons is gone (unslop 2026-12-17).
+    expect(cap.querySelector('[data-tour="lib-new"]')).toBeTruthy()
+    expect(cap.querySelector('.lib-more')).toBeTruthy()
+    expect(hdr.querySelector('.lib-hdr-btns')).toBeNull()
   })
 })
 
 describe('Library rows', () => {
-  it('say Add beside the plus, and the filter chips wrap instead of running off the screen', () => {
+  it('end in a small + named for the screen reader, and the filter chips are one sideways row', () => {
     const host = render()
     const add = host.querySelector('.item .lib-add')
-    expect(add.textContent).toBe('Add')
+    expect(add.textContent).toBe('')
     expect(add.getAttribute('aria-label')).toMatch(/^Add “/)
-    expect(host.querySelector('.lib-filters').classList.contains('wrap')).toBe(true)
+    expect(host.querySelector('.lib-filters').classList.contains('wrap')).toBe(false)
   })
 })
 
@@ -77,7 +80,7 @@ describe('Library favourites', () => {
     const shown = names(host)
     expect(shown.slice(0, 2)).toEqual(plain.filter(n => fav.includes(n)))
     expect(shown.slice(2)).toEqual(plain.filter(n => !fav.includes(n)))
-    const rows = [...host.querySelectorAll('.item')].slice(1)
+    const rows = [...host.querySelectorAll('.item')]
     expect(rows[0].querySelector('.fav-star')).not.toBeNull()
     expect(rows[2].querySelector('.fav-star')).toBeNull()
   })

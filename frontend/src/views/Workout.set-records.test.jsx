@@ -46,6 +46,9 @@ describe('records on the set in the workout', () => {
     expect(container.querySelectorAll('.setrec')).toHaveLength(0)
     const hint = container.querySelector('.setrec-hint')
     expect(hint.textContent).toContain('Heavier than ever')
+    // One line shows; the e1RM share waits behind a tap on it (components/SetHints.jsx).
+    expect(hint.textContent).not.toContain('Beats your best e1RM')
+    act(() => { hint.querySelector('.setrec-hint-b').click() })
     expect(hint.textContent).toContain('Beats your best e1RM')
   })
   it('ticking a record set shows the trophy with its kinds, buzzes and cheers', () => {
@@ -60,7 +63,10 @@ describe('records on the set in the workout', () => {
     expect(vibrate).toHaveBeenCalledWith('success')
     expect(vi.mocked(beep).mock.calls.some(c => c[1] === 1760)).toBe(true)
     // The hint moved to the next open set: 70 × 6, under the 8 reps done at 80.
-    expect(container.querySelector('.setrec-hint').textContent).toMatch(/% of your best estimated 1RM/)
+    const next = container.querySelector('.setrec-hint')
+    expect(next.textContent).toMatch(/more reps? for a record/)
+    act(() => { next.querySelector('.setrec-hint-b').click() })
+    expect(next.textContent).toMatch(/% of your best estimated 1RM/)
   })
   it('the switches hide the trophy and the hint, and keep the sound out', () => {
     mount({ liveRecords: false, recordHints: false })

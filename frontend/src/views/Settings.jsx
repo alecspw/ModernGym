@@ -517,7 +517,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   const layout = ['list', 'compact', 'focus'].includes(S.workoutView) ? S.workoutView : 'cards'
   const layoutLabel = { cards: t('Cards'), list: t('List'), compact: t('Compact'), focus: t('Focus') }[layout] || t('Cards')
   const activeProfile = (S.equipProfiles || []).find(p => p.id === S.activeEquipId)
-  const themeLabel = { dark: t('Dark'), light: t('Light'), modern: t('Modern'), system: t('System') }[S.theme || 'dark'] || t('Dark')
+  const themeLabel = { dark: t('Dark'), light: t('Light'), modern: t('Modern'), system: t('System') }[S.theme || 'modern'] || t('Modern')
   // The value a root row shows, so most questions are answered without opening the page.
   const preview = {
     workout: () => (S.restSec > 0 ? t('{0} rest', fmtRest(S.restSec)) : t('No rest timer')) + ' · ' + layoutLabel,
@@ -1213,7 +1213,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             onChange={v => update(s => { s.theme = v })}
           />
         </Row>
-        {/* Modern brings its own blue, so the accent choice waits until another theme is picked. */}
+        {/* Modern always wears the original openGym green, so the accent choice waits until another theme is picked. */}
         {S.theme !== 'modern' && <div className="lrow" style={{ flexWrap: 'wrap', rowGap: 12, paddingBottom: 14 }}>
           <span className="lrow-i" style={{ '--tint': 'var(--purple)' }}><Icon name="palette" /></span>
           <span className="lrow-m"><span className="lrow-t">{t('Accent color')}</span></span>
@@ -1270,6 +1270,12 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             value={figureOf(S)}
             onChange={v => update(s => { s.exFigure = v })}
           />
+        </Row>
+        {/* The 3D figure lights the muscles an exercise works (lib/figure3d/glow.js). On unless turned off. */}
+        <Row icon="figureStrength" iconTint="var(--red)" title={t('Muscle glow on the 3D figure')}
+          subtitle={t('The muscles an exercise works, or a stretch reaches, light up and pulse.')}>
+          <Switch aria-label={t('Muscle glow on the 3D figure')} checked={S.muscleGlow !== false}
+            onChange={v => update(s => { if (v) delete s.muscleGlow; else s.muscleGlow = false })} />
         </Row>
       </Section>
       <Section title={t('On Home')}>

@@ -560,7 +560,7 @@ export default {
   'Set up your weekly routine to get going, or grab a ready-made starter plan.': 'Налаштуй свій тижневий план, щоб почати, або візьми готовий стартовий план.',
   'Load starter plan': 'Завантажити стартовий план',
   'Build my own plan': 'Створити свій план',
-  '{0} week streak': 'серія: {0} тижн.',
+  '{0} week streak': 'Серія: {0} тижн.',
   'this week': 'цього тижня',
   '{0} workout total': 'усього тренувань: {0}',
   '{0} workouts total': { one: 'усього {0} тренування', few: 'усього {0} тренування', many: 'усього {0} тренувань' },
@@ -6446,3 +6446,6 @@ export default {
   "All history": "Уся історія",
   "Count all history": "Враховувати всю історію",
 }
+  "Improve with Coach": "Покращити з тренером",
+  "What to change in your plan, and why": "Що змінити в плані та чому",
+  "What to change in this routine, and why": "Що змінити в цьому тренуванні та чому",

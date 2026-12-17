@@ -6449,3 +6449,6 @@ export default {
   "All history": "पूरा इतिहास",
   "Count all history": "पूरा इतिहास गिनें",
 }
+  "Improve with Coach": "Improve with Coach",
+  "What to change in your plan, and why": "What to change in your plan, and why",
+  "What to change in this routine, and why": "What to change in this routine, and why",

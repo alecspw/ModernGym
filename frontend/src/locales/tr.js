@@ -6449,3 +6449,6 @@ export default {
   "All history": "Tüm geçmiş",
   "Count all history": "Tüm geçmişi say",
 }
+  "Improve with Coach": "Koç ile geliştir",
+  "What to change in your plan, and why": "Planında neyi değiştirmeli, neden",
+  "What to change in this routine, and why": "Bu rutinde neyi değiştirmeli, neden",

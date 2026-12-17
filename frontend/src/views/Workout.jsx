@@ -106,8 +106,8 @@ import { formulaOf } from '../lib/onerm.ts'
 import { cues } from '../lib/spoken-cues.js'
 import { recordBaseline, entryRecords, recordHint, liveRecordsOn, recordHintsOn, recordSoundOn } from '../lib/set-records.js'
 import RestCard from '../components/RestCard.jsx'
-import { RecordMark, RecordHintLine } from '../components/SetRecord.jsx'
-import PrChance from '../components/PrChance.jsx'
+import { RecordMark } from '../components/SetRecord.jsx'
+import SetHints from '../components/SetHints.jsx'
 import { setNoteOf } from '../lib/set-notes.js'
 import { SET_TAGS, setTagOf, setTagName, withSetTag } from '../lib/set-tags.js'
 import { isOn } from '../lib/modules.js'
@@ -426,8 +426,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   })() : null
   const recordLine = i => <>
     {recs?.[i]?.length > 0 && <RecordMark kinds={recs[i]} assisted={recBase.assisted} />}
-    {hint && hintAt === i && <RecordHintLine hint={hint} assisted={recBase.assisted} />}
-    {hintAt === i && <PrChance S={S} exId={entry.id} />}
+    {hintAt === i && <SetHints hint={hint} S={S} exId={entry.id} />}
   </>
   const bestKept = (H.exWeights[entry.id] || {}).w || 0
   const best = cardio ? 0
@@ -654,7 +653,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     const d = prev && !dense && (wc.steppers || !key.includes(':d')) ? plateDelta(prev.plates, L.plates) : null
     const moves = d ? [...d.strip.map(w => '−' + fmtPlate(w)), ...d.add.map(w => '+' + fmtPlate(w))] : []
     return <div className="plateline">
-      <Icon name="plate" />
+      {L.kind === 'pairs' && L.plates.length > 0 ? <PlateBars plates={L.plates} unit={S.unit} /> : <Icon name="plate" />}
       <span>{text}{L.missing > 0 && <> · <span className="short">{t('{0} short', fmtPlate(L.missing) + ' ' + S.unit)}</span></>}</span>
       {moves.length > 0 && <span className="moves">{moves.join(' ')}</span>}
     </div>
@@ -3382,6 +3381,16 @@ function RoutineNoteCard({ name, note }) {
 if (typeof document !== 'undefined') document.addEventListener('pointerdown', () => { lastTouchAt = Date.now() }, true)
 // Test seam: a fresh launch, nobody has touched anything yet.
 export function _resetHintQuiet() { lastTouchAt = 0 }
+
+
+// One side of the bar as plates, heaviest at the bar: rounded bars whose height follows the plate,
+// the same shapes as the app icon. Decoration beside the words, which say the same.
+function PlateBars({ plates, unit }) {
+  const top = unit === 'lb' ? 45 : 25
+  return <span className="platebars" aria-hidden="true">
+    {plates.slice(0, 8).map((w, i) => <i key={i} style={{ height: Math.round(5 + 13 * Math.min(1, w / top)) }} />)}
+  </span>
+}
 
 export default function Workout() {
   const active = useStore(s => s.S.active)

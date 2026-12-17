@@ -11,7 +11,6 @@ import { syncWrappedNotification, onWrappedNotificationOpen } from '../lib/wrapp
 import { t } from '../lib/i18n.js'
 import Icon from './Icon.jsx'
 import CardHead from './CardHead.jsx'
-import { EmojiText } from './Glyph.jsx'
 
 const Wrapped = lazy(() => import('./Wrapped.jsx'))
 
@@ -22,7 +21,7 @@ export function WrappedHomeCard({ S }) {
   if (!year) return null
   // One quiet row: today's workout stays the first thing on Home. The whole row opens the stories; × puts it away.
   return <div className="card wr-home wr-slim tap-host" data-wrapped-home>
-    <CardHead icon="sparkles" eyebrow={t('Your year in openGym')} title={<EmojiText text={t('Your {0} in openGym is ready 🎉', String(year))} />}
+    <CardHead icon="calendar" eyebrow={t('Your year in openGym')} title={t('Your {0} in openGym is ready 🎉', String(year)).replace(/\s*\p{Extended_Pictographic}\uFE0F?/gu, '')}
       open={{ onClick: () => openWrapped(year), haspopup: 'dialog' }}
       action={<button type="button" className="iconbtn wr-x" aria-label={t('Not now')} onClick={() => update(s => { s.wrapped = withYear(s, 'dismissed', year) })}><Icon name="xmark" /></button>} />
   </div>

@@ -1,99 +1,119 @@
 /* ============================================================================
-   Theme "Modern" (Settings → Look & Home → Theme). Loaded only when picked (App.jsx applyPrefs),
-   on top of the dark theme, under :root[data-look="modern"].
+   Theme "Modern", the default (Settings → Look & Home → Theme). Loaded when picked (App.jsx
+   applyPrefs), on top of the light or dark theme, under :root[data-look="modern"]. It follows the
+   system's light or dark setting.
 
-   The look of a clean iPhone training log: a true black page with no filled cards, content
-   in outlined boxes with a soft hairline, white pill buttons with black words for the main
-   action and graphite pills for the rest, a blue accent for the live numbers (the clock, a
-   set's number, Finish), column headings in small capitals, and round graphite icons in the
-   menus. The navigation layer stays Liquid Glass.
+   The look of a native iOS 26 app:
+   - light: a pale grey-blue page, white cards with no outline, a soft shadow and large rounded
+     corners; dark: graphite cards on black
+   - each Stats card names itself with a coloured symbol beside a semibold title
+   - big rounded numbers, grey tiles inside a card
+   - always the original openGym green (App.jsx), pill buttons, iOS segmented controls
+   The navigation layer stays Liquid Glass (index.css, lib/liquid-glass.js).
    ========================================================================== */
 
 :root[data-look="modern"]{
+  --r-card:26px;
+  --m-shadow:none;
+  --m-tile:var(--surface-2);
   --bg:#000;
-  --bg-el:#1c1c1e;
-  --surface:#000;
-  --surface-2:#1c1c1e;
-  --surface-3:#3a3a3c;
-  --surface-raised:#1c1c1e;
-  --sheet-body:#1c1c1e;
-  --m-line:#2e2e32;          /* the outline of a box */
-  --m-field:#3a3a3c;         /* the outline of a number field */
-  --m-pill:#262628;          /* the graphite pill */
-  --sep:rgba(255,255,255,.1);
-  --label-2:rgba(235,235,245,.62);
-  --r-card:18px;
-  --press-fill:#121214;
+  --bg-el:#111113;
+  --surface:#1c1c1e;
+  --surface-2:#2c2c2e;
+  --surface-raised:#2c2c2e;
+}
+:root[data-look="modern"][data-theme="light"]{
+  --bg:#f2f3f7;
+  --bg-el:#f7f8fa;
+  --surface:#fff;
+  --surface-2:#f2f2f7;
+  --surface-3:#e5e5ea;
+  --surface-raised:#fff;
+  --m-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --scrim-strong:rgba(242,243,247,.6);
+  --scrim-soft:rgba(242,243,247,.5);
+  --bar-solid:rgba(242,243,247,.92);
 }
 
-/* --------------------------------------------------------------- boxes -- */
-:root[data-look="modern"] .card{background:transparent;border:1px solid var(--m-line)}
-:root[data-look="modern"] .fold-h{background:transparent;border:1px solid var(--m-line)}
-:root[data-look="modern"] .fold.open:has(>.fold-b>.card:first-child) .fold-h{border-bottom:0}
-:root[data-look="modern"] .fold.open>.fold-b>.card:first-child{border-top:0}
-:root[data-look="modern"] .list{background:transparent;border:1px solid var(--m-line);border-radius:var(--r-card)}
+/* --------------------------------------------------------------- cards -- */
+:root[data-look="modern"] .card,
+:root[data-look="modern"] .list,
+:root[data-look="modern"] .kpis,
+:root[data-look="modern"] .fold-h{border:0;box-shadow:var(--m-shadow)}
+:root[data-look="modern"] .card{padding:18px 20px}
+:root[data-look="modern"] .sheet .card,:root[data-look="modern"] .sheet .list{box-shadow:none}
+
+/* A card's title: 17/600 in the label colour, its symbol in front. */
+:root[data-look="modern"] .card>h2,
+:root[data-look="modern"] .card>.bw-head>h2{font-size:var(--fs-headline,1.0625rem);font-weight:600;color:var(--label);letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-transform:none}
+:root[data-look="modern"] .card>h2 .dim{flex-basis:100%;font-size:var(--fs-footnote);font-weight:400;color:var(--label-2)}
+
+/* The symbols: one shape per kind of card, each in its own system colour. */
+:root[data-look="modern"] :is([data-muscles],.effort-card,[data-rep-zones],[data-exercise-time],[data-tour="stats-records"],[data-activity],[data-consistency],[data-training-load],[data-period-compare],[data-plateaus],.cardio-week)>h2::before,
+:root[data-look="modern"] .card>.bw-head>h2::before{
+  content:"";flex:none;width:22px;height:22px;background:var(--ic-c,var(--acc));
+  -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;
+}
+:root[data-look="modern"] [data-muscles]{--ic-c:var(--indigo);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8zM5 8h14v2.4h-4.6V22h-2.5v-5.6h-.2V22H9.2V10.4H5z'/%3E%3C/svg%3E")}
+:root[data-look="modern"] .effort-card{--ic-c:var(--orange);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.5 1.5c1 4.2 6.5 6.3 6.5 12.5a7 7 0 0 1-14 0c0-3.3 2-5.6 3.4-6.8 0 2.4 1 3.8 2.3 3.8.2-4.4-.6-6.6 1.8-9.5z'/%3E%3C/svg%3E")}
+:root[data-look="modern"] [data-rep-zones],:root[data-look="modern"] [data-period-compare]{--ic-c:var(--orange);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 12A8.5 8.5 0 0 1 18 6l2.2-2.2V10h-6.2l2.3-2.3A6 6 0 0 0 6 12zm17 0A8.5 8.5 0 0 1 6 18l-2.2 2.2V14H10l-2.3 2.3A6 6 0 0 0 18 12z'/%3E%3C/svg%3E")}
+:root[data-look="modern"] [data-exercise-time]{--ic-c:var(--teal);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.2 4.5v6.2l4.8 2.9 1.2-2-3.6-2.1V6.5z'/%3E%3C/svg%3E")}
+:root[data-look="modern"] [data-tour="stats-records"],:root[data-look="modern"] [data-training-load]{--ic-c:var(--blue);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4.5' height='9' rx='1.4'/%3E%3Crect x='9.75' y='7' width='4.5' height='14' rx='1.4'/%3E%3Crect x='16.5' y='3' width='4.5' height='18' rx='1.4'/%3E%3C/svg%3E")}
+:root[data-look="modern"] [data-activity],:root[data-look="modern"] [data-consistency]{--ic-c:var(--green);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M7 1.5h2.2V4h5.6V1.5H17V4h2a2.5 2.5 0 0 1 2.5 2.5V19a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 19V6.5A2.5 2.5 0 0 1 5 4h2zM5 9.5V19h14V9.5z'/%3E%3C/svg%3E")}
+:root[data-look="modern"] [data-plateaus]{--ic-c:var(--yellow);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 2.5h11v2h3v3.2a4.3 4.3 0 0 1-4.3 4.3h-.5a5.3 5.3 0 0 1-3.5 3.2V18h3.3v3.5H8.5V18h3.3v-2.8A5.3 5.3 0 0 1 8.3 12h-.5a4.3 4.3 0 0 1-4.3-4.3V4.5h3zm0 4H5.6v1.2c0 .9.4 1.6.9 2zm11 0v3.2c.5-.4.9-1.1.9-2V6.5z'/%3E%3C/svg%3E")}
+:root[data-look="modern"] .cardio-week{--ic-c:var(--red);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.3s-8-4.9-9.8-9.7C.8 8 3.2 4.3 6.8 4.3c2.1 0 3.5 1 5.2 3.1 1.7-2.1 3.1-3.1 5.2-3.1 3.6 0 6 3.7 4.6 7.3-1.8 4.8-9.8 9.7-9.8 9.7z'/%3E%3C/svg%3E")}
+:root[data-look="modern"] .card:has(>.bw-head){--ic-c:var(--purple);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M6 2.5h12A3.5 3.5 0 0 1 21.5 6v12a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 18V6A3.5 3.5 0 0 1 6 2.5zm6 3a6 6 0 0 0-5.6 3.9l3.1 1.3h1.2l.4-3h1.8l.4 3h1.2l3.1-1.3A6 6 0 0 0 12 5.5z'/%3E%3C/svg%3E")}
+
+/* Home's card headers keep the colour each card was given; untinted ones take the accent. */
+:root[data-look="modern"] .card-head .lrow-i{background:transparent;color:var(--tint,var(--acc));font-size:1.25rem;width:26px}
+
+/* ------------------------------------------------------------- numbers -- */
+:root[data-look="modern"] :is(.tile .v,.stat-v,.card .big,.kpis .tile .v,.wk-sum .wk-dur>:first-child,.wk-sum>div>:first-child){
+  font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.02em;
+}
+/* Tiles inside a card: grey rounded boxes, as in the Health app. */
+:root[data-look="modern"] .card .tiles .tile{background:var(--m-tile);border-radius:16px}
+:root[data-look="modern"] .kpis{border-radius:var(--r-card)}
 
 /* ------------------------------------------------------------- buttons -- */
-:root[data-look="modern"] .btn{border-radius:999px;font-weight:500;letter-spacing:-.01em}
-:root[data-look="modern"] .btn:not(.sm):not(.xs):not(.ghost):not(.plain):not(.pill){min-height:52px}
-:root[data-look="modern"] .btn.primary{background:#fff;color:#000}
-:root[data-look="modern"] .btn.primary:active{background:#d9d9de}
-:root[data-look="modern"] .btn.tinted,
-:root[data-look="modern"] .btn:not(.primary):not(.ghost):not(.plain):not(.danger){background:var(--m-pill);color:var(--label)}
+:root[data-look="modern"] .btn{border-radius:999px;font-weight:600}
 :root[data-look="modern"] .btn.sm,:root[data-look="modern"] .btn.xs{border-radius:999px}
-/* Finish in the workout header: the one blue pill. */
-:root[data-look="modern"] .btn.pill.whdr-finish{background:var(--acc);color:#fff;font-weight:600}
-/* Add exercises white, More graphite: the two pills at the end of a workout. */
-:root[data-look="modern"] .wk-end2{display:flex;flex-direction:column;gap:12px}
-:root[data-look="modern"] .wk-end2 .btn.ghost,:root[data-look="modern"] .wk-end2 .btn.plain{background:var(--m-pill);color:var(--label);min-height:52px;font-weight:500}
+:root[data-look="modern"] .btn.tinted{background:rgba(10,132,255,.16);background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc-ink)}
+:root[data-look="modern"] .chip{border-radius:999px}
 
-/* ------------------------------------------------------------ workout -- */
-/* The summary box: the label over its number, the clock in blue. */
-:root[data-look="modern"] .card.wk-sum{padding:16px 12px}
-:root[data-look="modern"] .wk-sum .wk-dur,:root[data-look="modern"] .wk-sum>div{display:flex;flex-direction:column-reverse;gap:2px}
-:root[data-look="modern"] .wk-sum .wk-dur>:first-child{color:var(--acc)}
-/* The sets sit on the page, no box around them. */
-:root[data-look="modern"] .card.wk-sets{border:0;padding-inline:0;background:transparent}
-:root[data-look="modern"] .sethead{text-transform:uppercase;letter-spacing:.04em;font-size:var(--fs-footnote);font-weight:500;color:var(--label-2)}
-:root[data-look="modern"] .setrow .n,
-:root[data-look="modern"] .wk-sets .setrow:not(.eff3)>.n,:root[data-look="modern"] .wk-sets .setrow-side:not(:has(.eff3))>.n{background:transparent;color:var(--acc);font-size:var(--fs-title3);font-weight:600}
-:root[data-look="modern"] .setrow.done .n{background:transparent;color:var(--acc)}
-:root[data-look="modern"] .setrow .chk .icn{font-size:1.25rem}
-:root[data-look="modern"] .setrow .wk-prev{color:var(--label-2)}
-:root[data-look="modern"] .setrow .stp{background:transparent;border:1px solid var(--m-field);border-radius:10px}
-:root[data-look="modern"] .setrow .stp input{background:transparent}
-:root[data-look="modern"] .setrow .chk{width:52px;height:34px;border-radius:17px;background:#48484a;color:#fff;box-shadow:none}
-:root[data-look="modern"] .setrow .chk .icn{transform:none}
-:root[data-look="modern"] .setrow .chk.on{background:var(--acc);color:#fff}
-:root[data-look="modern"] .setrow.done{background:transparent}
-:root[data-look="modern"] .btn.wk-addset{background:var(--m-pill);color:var(--label);border-radius:999px}
-/* An exercise's picture: a white card with a soft edge. */
-:root[data-look="modern"] .wthumb img.thumb,:root[data-look="modern"] img.thumb{background:#fff;border-radius:12px;border:1px solid var(--m-line)}
-:root[data-look="modern"] .wk-meta-b.acc{color:var(--acc)}
-/* The exercise steps: outlined circles, the current one filled. */
-:root[data-look="modern"] .wchip{background:transparent;border:1px solid var(--m-field);color:var(--label-2)}
-:root[data-look="modern"] .wchip.cur{background:var(--acc);border-color:var(--acc);color:#fff}
+/* --------------------------------------------------------- segmented -- */
+/* The iOS control: a grey track, a white thumb with a soft shadow (dark: a lighter graphite). */
+:root[data-look="modern"] .seg{border-radius:999px;background:rgba(118,118,128,.24)}
+:root[data-look="modern"][data-theme="light"] .seg{background:rgba(118,118,128,.12)}
+:root[data-look="modern"] .seg>.seg-sel{border-radius:999px;background:#636366;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+:root[data-look="modern"][data-theme="light"] .seg>.seg-sel{background:#fff}
+/* the Stats Muscles tabs stay text tabs */
+:root[data-look="modern"] .seg.seg-tabs{background:transparent;border-radius:0}
+:root[data-look="modern"] .seg.seg-tabs>.seg-sel{background:var(--acc);box-shadow:none;border-radius:2px}
+
+/* ------------------------------------------------------------- fields -- */
+:root[data-look="modern"] .search .input,:root[data-look="modern"] .searchf .field{border-radius:999px}
 
 /* -------------------------------------------------------------- sheets -- */
-:root[data-look="modern"] .sheet{border-radius:38px 38px 0 0;padding-inline:20px}
+:root[data-look="modern"] .sheet{border-radius:38px 38px 0 0}
 :root[data-look="modern"] .sheet h3{text-align:center;font-weight:600}
-/* Menu rows: a large round graphite icon, the words beside it. */
-:root[data-look="modern"] .menu-list .menu-item .lrow-i{width:52px;height:52px;border-radius:50%;background:var(--surface-3);color:#fff;font-size:1.375rem}
-:root[data-look="modern"] .menu-list .menu-item.danger .lrow-i{color:var(--red)}
-/* Choices in a sheet (set type, layout): outlined rows. */
-:root[data-look="modern"] .sheet .lp-opt,:root[data-look="modern"] .sheet .opt-row{background:transparent;border:1px solid var(--m-field);border-radius:16px}
 
-/* ------------------------------------------------------------- tab bar -- */
-/* Still Liquid Glass; the start disc follows the white main button. */
-:root[data-look="modern"] #tabbar button.start .cir{background:#fff;color:#000}
-:root[data-look="modern"] #tabbar button.start span{color:var(--label)}
-:root[data-look="modern"] #tabbar button.start.rec .cir{background:var(--acc);color:#fff}
-:root[data-look="modern"] #tabbar button.start.rec span{color:var(--acc)}
+/* ------------------------------------------------------------- workout -- */
+/* Duration, volume and sets as three small tiles: the label over a rounded tabular figure. */
+:root[data-look="modern"] .wk-sum.card{display:grid;gap:8px;padding:0;background:none;box-shadow:none;text-align:start}
+:root[data-look="modern"] .wk-sum>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;
+  padding:10px 12px;border-radius:16px;background:var(--surface);box-shadow:var(--m-shadow,none)}
+:root[data-look="modern"] .wk-sum>div+div{border:0}
+:root[data-look="modern"] .wk-sum>div>span{margin:0;font-size:var(--fs-caption);color:var(--label-2)}
+:root[data-look="modern"] .wk-sum b{font-size:var(--fs-title3)}
+:root[data-look="modern"] .whdr.stick .wk-sum>div{padding:6px 10px}
+:root[data-look="modern"] .whdr.stick .wk-sum b{font-size:var(--fs-body)}
 
-/* ---------------------------------------------------------- the rest -- */
-:root[data-look="modern"] .seg{background:var(--m-pill);border-radius:999px}
-:root[data-look="modern"] .seg-sel,:root[data-look="modern"] .seg.seg-scroll>button.on{background:#48484a;border-radius:999px}
-:root[data-look="modern"] .chip{border-radius:999px}
-:root[data-look="modern"] .search .input,:root[data-look="modern"] .searchf .field{background:var(--m-pill);border-radius:999px}
-/* Inside a sheet the rows sit on the sheet itself, no box and no lines between them. */
-:root[data-look="modern"] .sheet .menu-list,:root[data-look="modern"] .sheet .list{background:transparent;border:0;--sep:transparent}
+/* The set tick: a rounded square, a faint green well while open, filled green once done. */
+:root[data-look="modern"] .setrow .chk{border-radius:9px;background:rgba(163,230,53,.14);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+:root[data-look="modern"] .setrow .chk.on{background:var(--acc);box-shadow:none;color:var(--on-acc)}
+:root[data-look="modern"] .wchip.cur{border-color:var(--acc)}
+
+@media (prefers-contrast:more){
+  :root[data-look="modern"] .card,:root[data-look="modern"] .list,:root[data-look="modern"] .kpis{box-shadow:none;border:1px solid var(--sep)}
+}
