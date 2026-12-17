@@ -249,3 +249,15 @@ describe('fixed-weight warm-up rows (#1702)', () => {
     expect(out.routines[0].ex[0].warmupRows[0].wk).toBeCloseTo(44.1, 0)
   })
 })
+
+import { warmupGroupOf } from './warmup-ramp.js'
+describe('warmupGroupOf', () => {
+  it('counts warm-ups, ticks and rungs, skipping work sets', () => {
+    const g = warmupGroupOf([{ warmup: true, w: 20, r: 10, done: true }, { warmup: true, w: 40, r: 5 }, { w: 60, r: 8, done: true }])
+    expect(g).toEqual({ count: 2, done: 1, rungs: [{ w: 20, r: 10 }, { w: 40, r: 5 }] })
+  })
+  it('is empty without warm-ups', () => {
+    expect(warmupGroupOf([{ w: 60, r: 8 }])).toEqual({ count: 0, done: 0, rungs: [] })
+    expect(warmupGroupOf(undefined).count).toBe(0)
+  })
+})

@@ -68,7 +68,7 @@ import { progressionGuidance, progressionReasonText } from '../lib/progression-c
 import { rpeAs } from '../lib/programmes.js'
 import { buildPlannedEntry, buildSessionEntry, plannedConfigOf, builtOutOfProgression } from '../lib/session-start.js'
 import { routineChangesFromEntry, updateRoutineFromEntry, routineSlotIndex, ownWarmupsChange, keepOwnWarmups, replaceSlotExercise } from '../lib/routines.ts'
-import { ownRowsLine } from '../lib/warmup-ramp.js'
+import { ownRowsLine, warmupGroupOf } from '../lib/warmup-ramp.js'
 import { useCoachGate } from '../lib/use-coach-gate.js'
 // Opened in the same tick as the menu closes, like every other sheet from that menu: a sheet that
 // opened a moment later (after a dynamic import) took the menu's history entry with it on close.
@@ -257,6 +257,8 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   // The plan chips, last time, progression why and ladder fold into one line (the summary) that
   // opens them; the sets table sits right under the name.
   const [infoOpen, setInfoOpen] = useState(false)
+  // The warm-up group folds to one summary line when you tap its label; open by default.
+  const [warmFold, setWarmFold] = useState(false)
   // Rows are keyed by index: one added or removed above would put the player under another set.
   const rowCount = entry?.sets?.length
   useEffect(() => { setVideoAt(null) }, [rowCount])
@@ -1202,8 +1204,16 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
         const [spanStart, spanCount] = setSpanAt(entry.sets, i)
         const pairHead = spanCount === 2 && spanStart === i
         const pairTail = spanCount === 2 && spanStart !== i
-        return <div key={i}>
-          {isFirstWarmup && <div className="setph">{t('Warm-up')}</div>}
+        const wg = warm ? warmupGroupOf(entry.sets) : null
+        const warmShut = warm && warmFold
+        if (warmShut && !isFirstWarmup) return null
+        const warmHead = isFirstWarmup && <button type="button" className="setph wk-warmhd" aria-expanded={!warmShut} onClick={() => setWarmFold(!warmShut)}>
+          <Icon name={warmShut ? 'chevronRight' : 'chevronDown'} />{t('Warm-up')}
+          <span className="wk-warmsum">{t('{0} of {1} done', wg.done, wg.count)}{warmShut && wg.rungs.length ? ' · ' + wg.rungs.map(g => (g.w > 0 ? fmtNum(g.w) : t('Bar')) + ' × ' + g.r).join(' · ') : ''}</span>
+        </button>
+        if (warmShut) return <div key={i} className="wk-warmgrp">{warmHead}</div>
+        return <div key={i} className={warm ? 'wk-warmrow' : undefined}>
+          {warmHead}
           {!warm && warmBefore && <div className="setsep" />}
           {/* A pyramid's Max set: the reps are what you managed, not a number to hit. */}
           {/* With the record to beat at this set's weight or heavier, from before this session. */}

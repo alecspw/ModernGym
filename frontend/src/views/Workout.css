@@ -118,3 +118,11 @@
 /* The plate line's drawn plates (PlateBars): heaviest first, each a rounded bar sized by weight. */
 .platebars{flex:none;display:inline-flex;align-items:center;gap:2px;height:18px;min-width:12px}
 .platebars i{display:block;width:4px;border-radius:2px;background:var(--acc-ink)}
+
+/* The warm-up group: a lighter band above the work sets, its label folds it to one line. */
+.wk-warmrow .setrow{background:rgba(255,204,0,.06);background:color-mix(in srgb,var(--yellow) 6%,transparent)}
+.wk-warmrow .setrow input{font-weight:400}
+.wk-warmhd{width:100%;border:0;background:none;padding:4px 0;font:inherit;font-size:var(--fs-caption);font-weight:500;color:var(--label-2);cursor:pointer;text-align:left;border-radius:6px}
+.wk-warmhd svg{width:14px;height:14px;flex:none}
+.wk-warmhd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wk-warmsum{font-weight:400;color:var(--label-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
