@@ -6537,4 +6537,11 @@ export default {
   "Hide until it improves": "Ocultar hasta que mejore",
   "Plateau": "Estancamiento",
   "My {0} has not improved for {1} weeks. What should I change?": "Mi {0} no ha mejorado en {1} semanas. ¿Qué debería cambiar?",
+  "Exact match": "Coincidencia exacta",
+  "Best guess": "Mejor suposición",
+  "Weight unit in the file": "Unidad de peso del archivo",
+  "Already logged, skipped: {0}": "Ya registrados, omitidos: {0}",
+  "Import {0} workout": "Importar {0} entrenamiento",
+  "Import {0} workouts": "Importar {0} entrenamientos",
+  "New exercise": "Ejercicio nuevo",
 }

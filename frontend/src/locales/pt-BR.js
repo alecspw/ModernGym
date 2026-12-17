@@ -4780,6 +4780,13 @@ export const PT_BR_OVERRIDES = {
   "Hide until it improves": "Ocultar até melhorar",
   "Plateau": "Estagnação",
   "My {0} has not improved for {1} weeks. What should I change?": "Meu {0} não melhora há {1} semanas. O que devo mudar?",
+  "Exact match": "Correspondência exata",
+  "Best guess": "Melhor palpite",
+  "Weight unit in the file": "Unidade de peso do arquivo",
+  "Already logged, skipped: {0}": "Já registrados, ignorados: {0}",
+  "Import {0} workout": "Importar {0} treino",
+  "Import {0} workouts": "Importar {0} treinos",
+  "New exercise": "Novo exercício",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

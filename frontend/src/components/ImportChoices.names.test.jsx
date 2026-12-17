@@ -18,5 +18,6 @@ it('names the exercise a file name becomes the way lists show it', () => {
   act(() => root.render(<ImportChoices names={names} choices={freshChoices()} setChoices={() => {}} remembered={new Set()}
     bounds={{}} notesSeen={0} effortSeen={0} onMenu={() => {}} onLibrary={() => {}} />))
   act(() => host.querySelector('.imp-choices-h').click())
-  expect(host.querySelector('.imp-name .ss').textContent).toBe('Becomes Barbell Full Squat')
+  expect(host.querySelector('.imp-name .ss').firstChild.textContent).toBe('Becomes Barbell Full Squat')
+  expect(host.querySelector('.imp-name .imp-pick').textContent).toBe('Best guess')
 })

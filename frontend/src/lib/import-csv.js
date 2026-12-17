@@ -465,9 +465,10 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
       w = num(cell(r, 'weight'))
       const u = cell(r, 'weightUnit').toLowerCase()
       rowUnit = u.startsWith('lb') ? 'lb' : u.startsWith('kg') ? 'kg' : ''
-      // Lyfta's file never says its unit (kg or lb follows the exporter's app): the import sheet asks.
-      if (!rowUnit && source === 'Lyfta' && w) rowUnit = srcUnit
     }
+    // The unit picked on the import review wins: a file that never says its unit (Lyfta's follows
+    // the exporter's app) or one that says the wrong one is read in the unit you chose.
+    if (srcUnit && w) rowUnit = srcUnit
     if (rowUnit === 'lb') sawLb = true
     if (rowUnit === 'kg') sawKg = true
 

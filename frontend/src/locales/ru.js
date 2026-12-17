@@ -6539,4 +6539,11 @@ export default {
   "Hide until it improves": "Hide until it improves",
   "Plateau": "Plateau",
   "My {0} has not improved for {1} weeks. What should I change?": "My {0} has not improved for {1} weeks. What should I change?",
+  "Exact match": "Точное совпадение",
+  "Best guess": "Лучшая догадка",
+  "Weight unit in the file": "Единица веса в файле",
+  "Already logged, skipped: {0}": "Уже записаны, пропущены: {0}",
+  "Import {0} workout": "Импортировать {0} тренировку",
+  "Import {0} workouts": {"one": "Импортировать {0} тренировку", "few": "Импортировать {0} тренировки", "many": "Импортировать {0} тренировок", "other": "Импортировать {0} тренировки"},
+  "New exercise": "Новое упражнение",
 }
