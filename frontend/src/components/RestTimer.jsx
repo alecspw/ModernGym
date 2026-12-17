@@ -4,6 +4,7 @@ import { useStore } from '../store/useStore.js'
 import { t } from '../lib/i18n.js'
 import { REST_MAX } from '../lib/duration.js'
 import { durationSheet } from './DurationWheel.jsx'
+import { quickRestsOf } from '../lib/rest-quick.js'
 import { Button } from './ui.jsx'
 import Icon from './Icon.jsx'
 import { holdRingSheet } from './HoldRing.jsx'
@@ -23,6 +24,8 @@ export function adjustRestSheet() {
   durationSheet({
     title: t('Time left'), value: opened, max: REST_MAX, off: t('Skip'),
     footer: t('Scroll to 0:00 to end the rest now.'),
+    // A tap on a quick time sets the rest to it at once (lib/rest-quick.js, Settings → Workout).
+    presets: quickRestsOf(useStore.getState().S.restQuick),
     onDone: v => applyRestLeft(v, opened),
   })
 }

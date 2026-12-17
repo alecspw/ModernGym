@@ -6453,4 +6453,9 @@ export default {
   "Group by body part": "Group by body part",
   "Show as one list": "Show as one list",
   "Cardio and other": "Cardio and other",
+  "Quick rest times": "Quick rest times",
+  "Add a quick rest time": "Add a quick rest time",
+  "Add a time": "Add a time",
+  "Tap the rest timer’s clock during a workout, then a time, to set the rest at once. An exercise’s own rest still decides how each rest starts.": "Tap the rest timer’s clock during a workout, then a time, to set the rest at once. An exercise’s own rest still decides how each rest starts.",
+  "No quick times. The rest timer shows only the wheel.": "No quick times. The rest timer shows only the wheel.",
 };

@@ -154,6 +154,7 @@ export const SEARCH = [
   { page: 'workout', title: 'Start history from', icon: 'calendar', tint: 'var(--teal)', kw: 'history cutoff date fresh start reset records PR hide older workouts' },
   { page: 'workout', title: 'Rest timer', icon: 'timer', tint: 'var(--orange)', kw: 'rest pause break seconds minutes timer countdown' },
   { page: 'workout', title: 'Rest preset', icon: 'target', tint: 'var(--orange)', kw: 'rest preset strength hypertrophy conditioning muscle size power training focus break default', opts: ['Strength', 'Hypertrophy', 'Conditioning'] },
+  { page: 'workout', title: 'Quick rest times', icon: 'timer', tint: 'var(--orange)', kw: 'rest timer preset quick times chips 60 90 seconds minutes' },
   { page: 'workout', title: 'Longer rest for compounds', icon: 'timer', tint: 'var(--orange)', kw: 'rest compound lifts squat deadlift press row heavy multi-joint longer break', when: c => c.rest },
   { page: 'workout', title: 'Heads-up before the rest ends', icon: 'bell', tint: 'var(--pink)', kw: 'rest warning warn ten thirty seconds before end soon alert tone cue countdown', when: c => c.rest },
   { page: 'workout', title: 'Adaptive rest', icon: 'timer', tint: 'var(--orange)', kw: 'adaptive rest smart auto longer shorter heavy light reps rir break' },

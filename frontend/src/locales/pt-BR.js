@@ -4724,6 +4724,11 @@ export const PT_BR_OVERRIDES = {
   "Group by body part": "Agrupar por parte do corpo",
   "Show as one list": "Mostrar como uma lista só",
   "Cardio and other": "Cardio e outros",
+  "Quick rest times": "Tempos de descanso rápidos",
+  "Add a quick rest time": "Adicionar um tempo de descanso rápido",
+  "Add a time": "Adicionar um tempo",
+  "Tap the rest timer’s clock during a workout, then a time, to set the rest at once. An exercise’s own rest still decides how each rest starts.": "Durante o treino, toque no relógio do descanso e depois em um tempo para defini-lo na hora. O descanso próprio de um exercício continua decidindo como cada descanso começa.",
+  "No quick times. The rest timer shows only the wheel.": "Sem tempos rápidos. O timer mostra só a roda.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

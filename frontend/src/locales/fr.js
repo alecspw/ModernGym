@@ -6487,4 +6487,9 @@ export default {
   "Group by body part": "Grouper par partie du corps",
   "Show as one list": "Afficher en une seule liste",
   "Cardio and other": "Cardio et autres",
+  "Quick rest times": "Temps de repos rapides",
+  "Add a quick rest time": "Ajouter un temps de repos rapide",
+  "Add a time": "Ajouter un temps",
+  "Tap the rest timer’s clock during a workout, then a time, to set the rest at once. An exercise’s own rest still decides how each rest starts.": "Pendant la séance, touchez l’horloge du minuteur, puis un temps, pour régler le repos aussitôt. Le repos propre à un exercice décide toujours du début de chaque repos.",
+  "No quick times. The rest timer shows only the wheel.": "Aucun temps rapide. Le minuteur affiche seulement la molette.",
 }

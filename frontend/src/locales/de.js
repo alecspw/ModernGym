@@ -6507,4 +6507,9 @@ export default {
   "Group by body part": "Nach Körperteil gruppieren",
   "Show as one list": "Als eine Liste zeigen",
   "Cardio and other": "Cardio und Sonstiges",
+  "Quick rest times": "Schnelle Pausenzeiten",
+  "Add a quick rest time": "Schnelle Pausenzeit hinzufügen",
+  "Add a time": "Zeit hinzufügen",
+  "Tap the rest timer’s clock during a workout, then a time, to set the rest at once. An exercise’s own rest still decides how each rest starts.": "Tippe im Training auf die Uhr des Pausentimers und dann auf eine Zeit, um die Pause sofort zu setzen. Die eigene Pause einer Übung bestimmt weiterhin, wie jede Pause beginnt.",
+  "No quick times. The rest timer shows only the wheel.": "Keine schnellen Zeiten. Der Pausentimer zeigt nur das Rad.",
 }
