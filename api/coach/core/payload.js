@@ -606,8 +606,10 @@ export function workoutMeta(S, workoutId) {
   let sets = 0;
   (w.entries || []).forEach(en => (en.sets || []).forEach(s => {
     if (!s.done || isWarmupSet(s)) return;
+    const side = s.sides && typeof s.sides === 'object';
     sets++;
-    vol += (s.w || 0) * (s.r || 0);
+    // Each limb at its own load: the mirror row's w = max(L, R), r = L + R is a headline, not a product.
+    (side ? [s.sides.L, s.sides.R] : [s]).forEach(x => { if (x?.done) vol += (x.w || 0) * (x.r || 0); });
   }));
   return {
     id: w.id || null, d: w.d, name: w.name || null,

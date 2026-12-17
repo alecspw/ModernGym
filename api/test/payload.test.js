@@ -258,6 +258,10 @@ test('workoutMeta counts done work sets, keeps the stored volume and the PR coun
   // No stored volume: computed from the work sets.
   const S = sampleState({ workouts: [{ id: 'q', d: D('2026-07-01'), start: 1, end: 60001, entries: [{ id: '0001', sets: [{ w: 10, r: 10, done: true }, { w: 10, r: 10, done: true, phase: 'warmup' }] }] }] });
   assert.equal(payload.workoutMeta(S, 'q').vol, 100);
+  // A per-side row counts each side at its own load (the mirror is w = max, r = L + R).
+  const side = { sides: { L: { w: 14, r: 10, done: true }, R: { w: 12.5, r: 6, done: true } }, w: 14, r: 16, done: true };
+  const P = sampleState({ workouts: [{ id: 'p', d: D('2026-07-01'), start: 1, end: 60001, entries: [{ id: '0001', sets: [side] }] }] });
+  assert.equal(payload.workoutMeta(P, 'p').vol, 215);
 });
 
 test('the cohort rides along on a review and a debrief only when handed in', () => {

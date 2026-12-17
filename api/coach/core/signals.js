@@ -32,6 +32,17 @@ const isWarm = s => {
   return ph ? ph === 'warmup' || ph === 'warm-up' || ph === 'warm_up' : s?.warmup === true;
 };
 const sidesOf = s => (isMap(s?.sides) ? [s.sides.L, s.sides.R] : [s]);
+// The reps a rest-pause row is read at (lib/onerm.ts oneRmRepsOf): its activation set, not the total or a later burst.
+const activationReps = s => {
+  const total = n(s?.r), parts = list(s?.clusters).map(c => n(c?.r));
+  if (s?.type !== 'restpause' || !parts.length) return total;
+  const biggest = Math.max(0, ...parts);
+  if (s.cluster === true) return Math.min(total, biggest) || total;
+  const before = total - parts.reduce((a, b) => a + b, 0);
+  return before > 0 ? before : Math.min(total, biggest) || total;
+};
+// An assistance machine (lib/exercises.ts isAssisted): the logged weight is help, less is better.
+const isAssistedEntry = en => (typeof en?.target?.assisted === 'boolean' ? en.target.assisted : (() => { const x = LIB_BY_ID.get(en?.id); return x?.eq === 'leverage machine' && /\bassist(ed)?\b/i.test(x.n); })());
 const doneRows = en => list(en?.sets).filter(s => s && !isWarm(s)).flatMap(s => sidesOf(s)).filter(s => s && s.done === true);
 
 function recent(S) {
@@ -73,8 +84,12 @@ function scoreOf(en) {
   if (holds.length) return Math.max(...holds.map(s => n(s.sec)));
   const reps = rows.filter(s => n(s.r) > 0 && !(n(s.min) > 0));
   if (!reps.length) return 0;
-  const est = Math.max(...reps.map(s => e1rm(n(s.w), n(s.r))));
-  return est > 0 ? est : Math.max(...reps.map(s => n(s.r)));
+  // Assisted: less help is better, scored as -min(help) like plateau.js (so the score is negative).
+  if (isAssistedEntry(en)) return -Math.min(...reps.map(s => n(s.w)));
+  // shortcut: always Epley; the app uses the profile's formula (S.oneRmFormula). Same plateau for any
+  // formula that moves with load and reps; upgrade if the formulas get a shared module.
+  const est = Math.max(...reps.map(s => e1rm(n(s.w), activationReps(s))));
+  return est > 0 ? est : Math.max(...reps.map(s => activationReps(s)));
 }
 export function plateausOf(S, now) {
   const t0 = Date.parse(iso(now) + 'T12:00:00Z'), per = new Map();
@@ -84,7 +99,7 @@ export function plateausOf(S, now) {
     for (const en of list(w.entries)) {
       if (typeof en?.id !== 'string') continue;
       const y = scoreOf(en);
-      if (y > 0) { if (!per.has(en.id)) per.set(en.id, []); per.get(en.id).push({ t, y }); }
+      if (y !== 0) { if (!per.has(en.id)) per.set(en.id, []); per.get(en.id).push({ t, y }); }
     }
   }
   const out = [];
@@ -93,9 +108,10 @@ export function plateausOf(S, now) {
     const cut = t0 - 21 * DAY, before = pts.filter(p => p.t < cut), rec = pts.filter(p => p.t >= cut);
     if (!before.length || !rec.length) continue;
     const bb = Math.max(...before.map(p => p.y));
-    if (Math.max(...rec.map(p => p.y)) > bb * 1.01) continue;
-    const at = Math.max(...before.filter(p => p.y >= bb * 0.99).map(p => p.t));
-    out.push({ id: id.slice(0, 64), name: LIB_BY_ID.get(id)?.n || null, weeks: Math.max(3, Math.floor((t0 - at) / (7 * DAY))), best: r1(bb) });
+    const tol = Math.abs(bb) * 0.01;
+    if (Math.max(...rec.map(p => p.y)) > bb + tol) continue;
+    const at = Math.max(...before.filter(p => p.y >= bb - tol).map(p => p.t));
+    out.push({ id: id.slice(0, 64), name: LIB_BY_ID.get(id)?.n || null, weeks: Math.max(3, Math.floor((t0 - at) / (7 * DAY))), best: r1(Math.abs(bb)) });
   }
   return out.sort((a, b) => b.weeks - a.weeks).slice(0, MAX_PLATEAUS);
 }
@@ -213,7 +229,7 @@ export function repMixOf(S, now) {
     for (const en of list(w.entries)) for (const s of list(en?.sets)) {
       if (!s || isWarm(s)) continue;
       for (const row of sidesOf(s)) {
-        const r = n(row?.r);
+        const r = activationReps(row);
         if (row?.done !== true || r <= 0 || n(row.min) > 0) continue;
         const share = isMap(s.sides) ? 0.5 : 1;
         z[r <= 5 ? 'strength' : r <= 12 ? 'hypertrophy' : 'endurance'] += share; total += share;

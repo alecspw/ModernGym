@@ -1,10 +1,11 @@
 /* api/coach/core/signals.js re-implements run records, hold bests, rep-range mix and the run-name
  * rule over raw state (the api image has no frontend/). Pinned here against the real modules. */
 import { describe, it, expect } from 'vitest'
-import { runsOf, holdsOf, repMixOf, isRunName } from '../../../api/coach/core/signals.js'
+import { runsOf, holdsOf, repMixOf, plateausOf, isRunName } from '../../../api/coach/core/signals.js'
 import { runRecords } from './run-records.ts'
 import { holdBest } from './hold-records.ts'
 import { repZones } from './rep-zones.ts'
+import { plateaus } from './plateau.js'
 import { kindOfName } from './cardio-goals.js'
 
 const NOW = Date.parse('2026-11-08T12:00:00Z')
@@ -36,5 +37,22 @@ describe('coach signals match the app', () => {
     const z = repZones(W), m = repMixOf({ workouts: W }, NOW)
     expect(m.strengthPct).toBe(Math.round(z.sets.strength / z.total * 100))
     expect(m.endurancePct).toBe(Math.round(z.sets.endurance / z.total * 100))
+  })
+  it('rest-pause rows are zoned by the activation set, like rep-zones', () => {
+    const rp = { w: 60, r: 14, done: true, type: 'restpause', clusters: [{ r: 4 }, { r: 2 }] }
+    const W = [{ d: day(3), entries: [{ id: '0025', sets: Array.from({ length: 10 }, () => rp) }] }]
+    expect(repZones(W).sets.hypertrophy).toBe(10)
+    expect(repMixOf({ workouts: W }, NOW).hypertrophyPct).toBe(100)
+  })
+  it('plateau on an assistance machine: less help is progress (parity with plateau.js)', () => {
+    const mk = helps => ({ workouts: helps.map(([d, h]) => ({ id: 'w' + d, d: day(d), entries: [{ id: '0017', sets: [{ w: h, r: 8, done: true }] }] })), }
+    )
+    const improving = mk([[40, 40], [30, 40], [20, 35], [10, 30], [2, 25]])
+    const stuck = mk([[40, 30], [30, 30], [20, 30], [10, 30], [2, 30]])
+    const worse = mk([[40, 30], [30, 30], [20, 35], [10, 40], [2, 45]])
+    for (const [S, expected] of [[improving, 0], [stuck, 1], [worse, 1]]) {
+      expect(plateaus(S, { today: day(0), now: NOW }).length).toBe(expected)
+      expect(plateausOf(S, NOW).length).toBe(expected)
+    }
   })
 })
