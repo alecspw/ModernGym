@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { MUSCLES, INERT, MUSCLE_NAME, levelsOf } from '../lib/muscles.ts'
 import { t } from '../lib/i18n.js'
 import { regionLevel } from '../lib/body-geometry-level.js'
@@ -35,7 +35,8 @@ const isSel = (selected, slug) => (Array.isArray(selected) ? selected.includes(s
 // With no tap handler there is no button to name, so `label` names the whole picture instead and
 // `hide` takes the view out of the accessibility tree; either way the shapes themselves are never
 // announced, which is what left 116 unnamed symbols where one sentence belongs.
-function View({ view, levels, onMuscle, selected, silent, label, hide }) {
+function View({ view, levels, onMuscle, selected, silent, label, hide, shade }) {
+  const sid = 'bms' + useId().replace(/:/g, '')
   const heard = (slug, i) => !!onMuscle && i === 0 && !silent?.(slug)
   const activate = (event, slug) => {
     if (event.key !== 'Enter' && event.key !== ' ') return
@@ -62,6 +63,22 @@ function View({ view, levels, onMuscle, selected, silent, label, hide }) {
         >
           <title>{t(MUSCLE_NAME[slug])}</title>
         </path>))}
+      {/* Form: every shape gets its own soft light, brightest up and to the left and falling off
+          to a shade at its edge, so a muscle reads as a rounded belly instead of a flat cut-out.
+          Drawn over the colours (they show through), never tapped, and left off the thumbnails. */}
+      {shade && <>
+        <defs>
+          <radialGradient id={sid} cx=".38" cy=".3" r=".85">
+            <stop offset="0" stopColor="#fff" stopOpacity=".26" />
+            <stop offset=".45" stopColor="#fff" stopOpacity="0" />
+            <stop offset=".8" stopColor="#000" stopOpacity=".12" />
+            <stop offset="1" stopColor="#000" stopOpacity=".3" />
+          </radialGradient>
+        </defs>
+        <g className="bm-shade" fill={`url(#${sid})`} aria-hidden="true">
+          {[...INERT, ...MUSCLES].map(slug => (view.p[slug] || []).map((d, i) => <path key={slug + i} d={d} />))}
+        </g>
+      </>}
     </svg>
   )
 }
@@ -83,13 +100,14 @@ export default function BodyMap({ load = {}, thresholds, levels: given, body = '
   const g = paths && (paths[body] || paths.male)
   // The order the caller gave is the message (most worked first), so it is kept, but a key that
   // is not a muscle is dropped rather than read out as "undefined".
+  const shade = !/\bbm-mini\b/.test(className)
   const named = onMuscle ? '' : (hits || []).filter(m => MUSCLES.includes(m)).map(m => t(MUSCLE_NAME[m])).join(', ')
   return (
     <div className={'bodymap ' + className}>
       {g ? <>
-        {view !== 'back' && <View view={g.front} levels={levels} onMuscle={onMuscle} selected={selected} label={named || undefined} hide={!onMuscle && !named} />}
+        {view !== 'back' && <View view={g.front} shade={shade} levels={levels} onMuscle={onMuscle} selected={selected} label={named || undefined} hide={!onMuscle && !named} />}
         {/* One body, not two loads: the back view adds shapes, never muscles the front lacks. */}
-        {view !== 'front' && <View view={g.back} levels={levels} onMuscle={onMuscle} selected={selected}
+        {view !== 'front' && <View view={g.back} shade={shade} levels={levels} onMuscle={onMuscle} selected={selected}
           silent={view === 'both' ? slug => !!g.front.p[slug]?.length : undefined}
           label={view === 'back' ? named || undefined : undefined} hide={view === 'back' ? !onMuscle && !named : !onMuscle} />}
       </> : <div className="bm-ph" aria-hidden="true" />}

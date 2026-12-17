@@ -73,7 +73,9 @@ const BIG_KEY = 'gym_ex_fig_big'
 const readBig = () => { try { return localStorage.getItem(BIG_KEY) === '1' } catch { return false } }
 
 // peek: just the moving figure (the long-press quick look), without the switch or resize.
-export default function ExerciseViews({ ex, peek = false, ...media }) {
+// floating: the switch rides over the picture as a small glass capsule instead of a bar above it,
+// for screens where every line counts (the workout); the stage is shorter there too.
+export default function ExerciseViews({ ex, peek = false, floating = false, ...media }) {
   const id = !ex || ex.missing || isCustomEx(ex) ? null : ex.id
   const [got, setGot] = useState({ id: null, spec: undefined })
   const [failed, setFailed] = useState(false)
@@ -102,9 +104,11 @@ export default function ExerciseViews({ ex, peek = false, ...media }) {
   const hasDemo = !isCustomEx(ex) || !!(ex.media || ex.url || mediaSourceOf(ex))
   const opts = [hasDemo && { value: 'demo', label: t('Demo') }, has3d && { value: '3d', label: t('3D') }, { value: 'muscles', label: t('Muscles') }].filter(Boolean)
   const shown = opts.some(o => o.value === view) ? view : opts[0].value
-  return <div className={'figbox' + (!big && shown === '3d' ? ' compact' : '')}>
-    {opts.length > 1 && <Segmented className="fig-seg" value={shown} onChange={setView} options={opts} />}
+  const seg = opts.length > 1 && <Segmented className={'fig-seg' + (floating ? ' fig-seg-float' : '')} value={shown} onChange={setView} options={opts} />
+  return <div className={'figbox' + (floating ? ' floating' : '') + (!big && shown === '3d' ? ' compact' : '')} data-shown={shown}>
+    {!floating && seg}
     <div className="fig-stage">
+      {floating && seg}
       {hasDemo && <div className={'fig-layer fig-demo' + (shown === 'demo' ? ' on' : '')} aria-hidden={shown !== 'demo' ? 'true' : undefined} inert={shown !== 'demo'}>
         <Media ex={ex} {...media} />
       </div>}

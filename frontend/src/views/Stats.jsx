@@ -80,6 +80,7 @@ import { exView, exUnitOf, shownWeight } from '../lib/ex-unit.js'
 import { isOn } from '../lib/modules.js'
 import { activityStimuli, activitiesOn } from '../lib/activities.js'
 import { isoRun } from '../lib/bidi.js'
+import './Stats.css'
 
 // Set 1 to 5 on the per-set chart — system colours, so each line keeps its hue in dark mode.
 const SET_COLORS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)']
@@ -328,7 +329,7 @@ function MusclesCard({ S, planFocus = false }) {
 
   return <div className="card muscles-card" id="weekly-volume" data-tour="stats-body" data-muscles>
     <h2>{t('Muscles')}</h2>
-    <Segmented className="seg-range" of={t('Muscles')} value={view} onChange={v => { setView(v); setMore(false) }}
+    <Segmented className="seg-range seg-tabs" of={t('Muscles')} value={view} onChange={v => { setView(v); setMore(false) }}
       options={[{ value: 'sets', label: t('Sets') }, { value: 'fatigue', label: t('Fatigue') }, { value: 'strength', label: t('Strength') }, { value: 'balance', label: t('Balance') }]} />
     {view === 'sets' ? <div data-weekly-volume-comparison data-mode={mode} data-week={weekly && !planned ? selectedWeek : undefined}>
       {/* One line of controls: what to count, and over which stretch. */}

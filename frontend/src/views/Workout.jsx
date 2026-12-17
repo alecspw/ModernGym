@@ -34,6 +34,7 @@ import { adaptedRestFor } from '../lib/adaptive-rest.js'
 import { defaultRestFor } from '../lib/rest-preset.js'
 import { insertionIndexAfterCurrentUnit, nextUnfinishedUnit, setProgressHighWater, supersetFlowStep, supersetGapRest, restAfterSet, restOnRecheck, recheckRestShape, restSecFor, warmupRestSecFor, sideRestFor, ownSetRest, ownExerciseRest, stepUnitIndex, advanceAfterTimedRest, transitionRestFor, restKindAfter } from '../lib/supersetFlow.js'
 import Media from '../components/Media.jsx'
+import ExerciseViews from '../components/ExerciseViews.jsx'
 import WorkoutScrollAnchor from '../components/WorkoutScrollAnchor.jsx'
 import WorkoutChips from '../components/WorkoutChips.jsx'
 import { filmSetSheet, SetVideoBadge, ActiveSetVideo } from '../components/SetVideo.jsx'
@@ -1092,7 +1093,12 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   return <>
     {/* Animations set to Small: a thumbnail beside the name instead of a strip above it, so the
         first set is on screen without scrolling; a tap brings the full animation back. */}
-    {!dense && !thumb && <Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} />}
+    {/* Demo, 3D and Muscles, the same three views as the exercise's detail sheet, switched by a
+        small capsule over the picture. Animation minimized or hidden (Settings, or its own
+        minimize button): the plain strip as before, which carries the control to bring it back. */}
+    {!dense && !thumb && (S.gifSize === 'mini' || S.gifSize === 'off' || compact
+      ? <Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} />
+      : <ExerciseViews ex={ex} floating notes={entry.target?.notes} key={entry.id} minimizable sayAs={exSay} />)}
     <div className="row between exhd wk-exhd">
       {thumb && <WorkoutThumb ex={ex} dense sayAs={exSay} onExpand={() => exerciseDetailSheet(ex)} />}
       <div className="wk-exname">

@@ -1,0 +1,5 @@
+/* The activity heatmap (Heatmap.jsx), loaded with the screens that draw it.
+   Scrolled away from its start, the strip fades in at that edge, so a month name cut by the edge
+   fades out instead of showing as a stray sliver. */
+.hm-wrap[data-sl]{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px);mask-image:linear-gradient(to right,transparent,#000 28px)}
+[dir="rtl"] .hm-wrap[data-sl]{-webkit-mask-image:linear-gradient(to left,transparent,#000 28px);mask-image:linear-gradient(to left,transparent,#000 28px)}

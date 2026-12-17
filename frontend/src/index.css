@@ -2831,7 +2831,7 @@ body.no-tabbar #timer{bottom:calc(8px + var(--sab));padding:14px 16px 12px}
    but invisible on a white card. */
 .bodymap{
   display:flex;gap:6px;justify-content:center;align-items:flex-start;
-  --bm-base:color-mix(in srgb,var(--label) 11%,var(--surface));
+  --bm-base:color-mix(in srgb,var(--label) 15%,var(--surface));
 }
 .bm-v{flex:1;min-width:0;height:auto;max-height:min(46vh,340px)}
 .bm-ph{height:200px}                       /* holds the space while the geometry loads */
@@ -2897,6 +2897,12 @@ body.no-tabbar #timer{bottom:calc(8px + var(--sab));padding:14px 16px 12px}
 /* A hairline in the surface colour separates neighbouring muscles; the artwork has no
    outline path of its own, so without this the body reads as one flat blob. */
 .bm-v path{stroke:var(--surface);stroke-width:2.5;stroke-linejoin:round}
+/* The form layer (BodyMap.jsx): no gaps of its own and never in the way of a tap. */
+.bm-shade{pointer-events:none}
+.bm-shade path{stroke:none}
+/* A hairline of light around the whole figure, so it stands off the card as one body. */
+.bodymap:not(.bm-mini) .bm-v{filter:drop-shadow(0 0 .6px rgba(235,235,245,.42))}
+:root[data-theme="light"] .bodymap:not(.bm-mini) .bm-v{filter:drop-shadow(0 0 .6px rgba(0,0,0,.28))}
 
 .mrow{display:flex;align-items:center;gap:8px;padding:4px 0}
 .mrow .nm{flex:1;min-width:0;font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

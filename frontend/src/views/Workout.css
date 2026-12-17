@@ -78,3 +78,29 @@
 .wk-reorder-n{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .setrow,.wk-sets{transition:opacity var(--med) var(--ease),transform var(--med) var(--ease)}
 @starting-style{.setrow,.wk-sets{opacity:0;transform:translateY(8px)}}
+
+/* ExerciseViews floating (components/ExerciseViews.jsx), only used here. */
+/* floating (the workout): the switch is a small capsule over the top of the picture, Liquid
+   Glass's clear variant over media, so the three views cost no line of their own. It sits at the
+   top because the animation keeps its own Minimize and pause controls along the bottom. */
+.figbox.floating .fig-stage{height:250px}
+.figbox.floating.compact .fig-stage{height:200px}
+:root .fig-seg.fig-seg-float{
+  position:absolute;z-index:3;top:8px;left:50%;translate:-50% 0;width:min(calc(var(--n) * 76px),calc(100% - 96px));margin:0;
+  padding:2px;border-radius:999px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.16);
+}
+:root .fig-seg.fig-seg-float>button{flex:1 1 0;min-height:30px;padding:0 6px;border-radius:999px;color:rgba(28,28,30,.72);font-size:var(--fs-footnote);font-weight:500;text-shadow:none}
+:root .fig-seg.fig-seg-float>button.on{color:#1c1c1e;font-weight:600}
+:root .fig-seg.fig-seg-float>.seg-sel{background:#fff;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+/* the 3D layer's size button moves below the capsule's row */
+.figbox.floating .fig-size{top:auto;bottom:8px}
+@media (prefers-reduced-transparency:reduce){:root .fig-seg.fig-seg-float{background:#f2f2f7;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Over the Muscles view's dark stage the glass takes a dark tint and light words (the material
+   adapts to what is under it), and the figure starts below the capsule instead of under it. */
+:root .figbox.floating[data-shown="muscles"] .fig-seg-float{background:rgba(28,28,30,.55);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 14px rgba(0,0,0,.3)}
+:root .figbox.floating[data-shown="muscles"] .fig-seg-float>button{color:rgba(235,235,245,.7)}
+:root .figbox.floating[data-shown="muscles"] .fig-seg-float>button.on{color:#1c1c1e}
+.figbox.floating .fig-face .bm-v{height:192px;margin-top:44px}

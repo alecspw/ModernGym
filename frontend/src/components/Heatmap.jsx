@@ -6,6 +6,7 @@ import { tappable } from '../lib/use-sheet-keyboard.js'
 import { Segmented } from './ui.jsx'
 import { dayNoteOf, dayNoteLine } from '../lib/day-notes.js'
 import { activitiesOf, activityLine } from '../lib/activities.js'
+import './Heatmap.css'
 
 const normalizeMetric = value => value === 'vol' ? 'vol' : 'time'
 
@@ -127,7 +128,9 @@ export default function Heatmap({ S, onDay, metric: selectedMetric, onMetricChan
   return <>
     {!counts && <Segmented value={metric} onChange={changeMetric}
       options={[{ value: 'time', label: t('Time') }, { value: 'vol', label: t('Volume') }]} />}
-    <div className="hm-wrap" ref={wrapRef}>
+    {/* Scrolled away from its start, the strip fades in at that edge (index.css .hm-wrap[data-sl]),
+        so a month name cut by the edge fades out instead of showing as a stray sliver. */}
+    <div className="hm-wrap" ref={wrapRef} onScroll={e => e.currentTarget.toggleAttribute('data-sl', Math.abs(e.currentTarget.scrollLeft) > 2)}>
       <div className="hm-months" style={{ marginInlineStart: 30 }}>{months}</div>
       <div className="hm-body">
         <div className="hm-days">{dayLabels.map((lbl, i) => <span key={i}>{lbl ? t(lbl) : ''}</span>)}</div>
