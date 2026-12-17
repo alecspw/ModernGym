@@ -10,6 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { NO_BUILD, ORIGIN, boot } from './swap-helpers.mjs';
@@ -327,4 +328,24 @@ test('twin: a rehash that lands while a password is being changed does not undo 
     for (const r of await Promise.all(logins)) assert.ok([200, 401].includes(r.status), who + ' ' + r.status);
     assert.equal((await call(srv, 'POST', '/api/login/password', { body: { name: 'Olga', password: 'a much better passphrase' }, ip: '10.6.0.2' })).status, 200, who);
   }
+});
+
+test('core: a client that hangs up does not cancel the request (Node runs every request to the end)', { skip: NO_BUILD }, async t => {
+  const d = seed(t);
+  const srv = await boot(t, 'core', d);
+  const body = JSON.stringify({ name: 'Ana', password: PW });
+  // register hashes the password (about 100 ms) before it writes anything: hang up during that
+  const sock = net.connect(srv.port, '127.0.0.1');
+  await new Promise(r => sock.once('connect', r));
+  sock.write(`POST /api/register/password HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(body)}\r\nConnection: close\r\n\r\n${body}`);
+  await new Promise(r => setTimeout(r, 15));
+  sock.destroy();
+  const dbFile = path.join(d, 'db.json'), auditFile = path.join(d, 'audit.log');
+  let ok = false;
+  for (let i = 0; i < 100 && !ok; i++) {
+    await new Promise(r => setTimeout(r, 50));
+    ok = JSON.parse(fs.readFileSync(dbFile, 'utf8')).users.length === 1 && fs.existsSync(auditFile) && /auth\.register\.ok/.test(fs.readFileSync(auditFile, 'utf8'));
+  }
+  assert.ok(ok, 'the user was saved and the audit line written although nobody was left to answer');
+  assert.equal((await call(srv, 'POST', '/api/login/password', { body: { name: 'Ana', password: PW } })).status, 200);
 });

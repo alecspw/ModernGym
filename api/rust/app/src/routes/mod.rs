@@ -99,12 +99,10 @@ pub fn json_response(status: StatusCode, body: impl Into<Body>, headers: &Header
 
 use std::collections::{HashMap, HashSet};
 use std::future::Future;
-use std::panic::AssertUnwindSafe;
 use std::pin::Pin;
 use std::sync::OnceLock;
 
 use axum::http::header::VARY;
-use futures_util::FutureExt;
 
 use crate::body::{self, BodyDeadline, HttpError};
 use crate::core::Shared;
@@ -300,13 +298,15 @@ async fn route(sh: Arc<Shared>, peer: SocketAddr, req: Request) -> Result<Respon
     if let Some(refused) = crate::rate_limit::throttle(&sh, &req, key, peer) {
         return Ok(refused);
     }
-    // 10. the handler; an HttpError or a panic becomes Node's catch-all answer and log line
+    // 10. the handler, in a task of its own: a client that hangs up drops this future, and Node runs
+    // a request to the end whether anyone is left to answer or not (12.7.7). An HttpError or a
+    // panic becomes Node's catch-all answer and log line.
     let ctx = Ctx { sh, req, peer, key, param };
-    match AssertUnwindSafe(handler(ctx)).catch_unwind().await {
+    match tokio::spawn(handler(ctx)).await {
         Ok(Ok(r)) => Ok(r),
         Ok(Err(e)) => body::answer(&e).ok_or(Cut),
-        Err(panic) => {
-            let msg = panic.downcast_ref::<&str>().map(|s| s.to_string()).or_else(|| panic.downcast_ref::<String>().cloned()).unwrap_or_default();
+        Err(e) => {
+            let msg = e.try_into_panic().ok().and_then(|p| p.downcast_ref::<&str>().map(|s| s.to_string()).or_else(|| p.downcast_ref::<String>().cloned())).unwrap_or_default();
             eprintln!("{key} {msg}");
             Ok(body::error_response(500, "server error"))
         }

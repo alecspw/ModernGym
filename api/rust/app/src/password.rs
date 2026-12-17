@@ -83,6 +83,10 @@ fn parse_phc(s: &str) -> Option<Phc> {
     if !(10..=17).contains(&ln) || !(1..=16).contains(&r) || !(1..=16).contains(&p) || 128u64 * (1 << ln) * r as u64 > 256 * 1024 * 1024 {
         return None;
     }
+    // what scrypt itself refuses (log N must stay under 16 r): Node throws there, here it is no hash at all
+    if scrypt::Params::new(ln as u8, r, p, 32).is_err() {
+        return None;
+    }
     let (salt, key) = (b64_lenient(salt), b64_lenient(key));
     if salt.len() < 8 || key.len() < 16 || key.len() > 128 {
         return None;
@@ -98,9 +102,17 @@ fn scrypt_raw(secret: &str, salt: &[u8], (ln, r, p): (u8, u32, u32), len: usize)
     out
 }
 
+/// One place in the queue behind the slots, given back on drop.
+struct Waiting;
+impl Drop for Waiting {
+    fn drop(&mut self) {
+        SLOT.waiting.fetch_sub(1, Ordering::SeqCst);
+    }
+}
+
 /// password.js `scrypt()`: at most `SLOTS` run at once and `QUEUE` wait behind them; past that, `Busy`.
 async fn scrypt(secret: String, salt: Vec<u8>, params: (u8, u32, u32), len: usize) -> Result<Vec<u8>, Busy> {
-    let _permit = match SLOT.sem.try_acquire() {
+    let permit = match SLOT.sem.try_acquire() {
         Ok(p) => p,
         Err(_) => {
             // the queue holds QUEUE waiters; one more is turned away
@@ -114,12 +126,18 @@ async fn scrypt(secret: String, salt: Vec<u8>, params: (u8, u32, u32), len: usiz
                     Err(now) => n = now,
                 }
             }
-            let p = SLOT.sem.acquire().await.expect("the semaphore is never closed");
-            SLOT.waiting.fetch_sub(1, Ordering::SeqCst);
-            p
+            // leaves the queue when the slot comes, and also when this future is dropped while waiting
+            let _in_queue = Waiting;
+            SLOT.sem.acquire().await.expect("the semaphore is never closed")
         }
     };
-    Ok(tokio::task::spawn_blocking(move || scrypt_raw(&secret, &salt, params, len)).await.expect("scrypt panicked"))
+    // the slot stays taken while the thread runs, even if this future is dropped: the permit moves in
+    Ok(tokio::task::spawn_blocking(move || {
+        let _slot = permit;
+        scrypt_raw(&secret, &salt, params, len)
+    })
+    .await
+    .expect("scrypt panicked"))
 }
 
 fn random(n: usize) -> Vec<u8> {
@@ -455,6 +473,41 @@ mod tests {
         assert!(parse_phc("$scrypt$v=1$ln=17,r=16,p=1$AAECAwQFBgcICQoLDA0ODw==$AAECAwQFBgcICQoLDA0ODw==").is_some());
         assert_eq!(b64_lenient("AAECAw"), vec![0, 1, 2, 3]);
         assert_eq!(b64_lenient("AAECAw=="), vec![0, 1, 2, 3]);
+    }
+
+    #[test]
+    fn a_hash_scrypt_would_refuse_is_no_hash() {
+        // ln 17 with r 1 is under the 256 MiB bound but past 16 r
+        assert!(parse_phc("$scrypt$v=1$ln=17,r=1,p=1$AAECAwQFBgcICQoLDA0ODw==$AAECAwQFBgcICQoLDA0ODw==").is_none());
+        assert!(parse_phc("$scrypt$v=1$ln=16,r=1,p=1$AAECAwQFBgcICQoLDA0ODw==$AAECAwQFBgcICQoLDA0ODw==").is_none());
+        assert!(parse_phc("$scrypt$v=1$ln=15,r=1,p=1$AAECAwQFBgcICQoLDA0ODw==$AAECAwQFBgcICQoLDA0ODw==").is_some());
+    }
+
+    /// A dropped hash gives its queue place back, and a dropped one that is already hashing keeps its slot until the thread ends.
+    #[tokio::test]
+    async fn a_dropped_hash_frees_its_place_and_holds_its_slot_until_scrypt_ends() {
+        let _turn = TURN.lock().await;
+        let idle = (SLOT.sem.available_permits(), SLOT.waiting.load(Ordering::SeqCst));
+        assert_eq!(idle, (SLOTS, 0));
+        let tasks: Vec<_> = (0..SLOTS + 3).map(|_| tokio::spawn(hash_password("a perfectly fine passphrase"))).collect();
+        tokio::time::sleep(std::time::Duration::from_millis(40)).await;
+        assert_eq!(SLOT.waiting.load(Ordering::SeqCst), 3);
+        // abort one that is queued (the last) and one that is running (the first)
+        tasks[SLOTS + 2].abort();
+        tasks[0].abort();
+        tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+        assert_eq!(SLOT.waiting.load(Ordering::SeqCst), 2, "the queued one left the queue");
+        assert_eq!(SLOT.sem.available_permits(), 0, "the aborted running one still holds its slot while scrypt runs");
+        for t in tasks {
+            let _ = t.await;
+        }
+        for _ in 0..200 {
+            if SLOT.sem.available_permits() == SLOTS {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+        }
+        assert_eq!((SLOT.sem.available_permits(), SLOT.waiting.load(Ordering::SeqCst)), idle);
     }
 
     #[tokio::test]

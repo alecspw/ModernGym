@@ -373,16 +373,34 @@ fn public_user(sh: &Shared, db: &Value, u: &Value) -> Value {
     Value::Object(o)
 }
 
+/// `sessionVersion(user) + 1` with JS's arithmetic: `(user.sv || 0) + 1`. A number stays a number; a value
+/// that is no number keeps being one no session version equals (a string gets a "1" on its end, as in JS).
+fn next_sv(v: Option<&Value>) -> Value {
+    let from = |f: f64| if f.fract() == 0.0 && f.abs() < 9e15 { Value::from(f as i64) } else { serde_json::Number::from_f64(f).map_or(Value::Null, Value::Number) };
+    match v {
+        Some(Value::Number(n)) => from(n.as_f64().filter(|f| *f != 0.0).unwrap_or(0.0) + 1.0),
+        Some(Value::String(s)) if !s.is_empty() => format!("{s}1").into(),
+        Some(Value::Bool(true)) => 2.into(),
+        Some(Value::Array(_) | Value::Object(_)) => format!("{}1", js_str(v)).into(),
+        _ => 1.into(),
+    }
+}
+
 /// `setPassword(user, h)`: a new record, never an edit of the old one; every other session of the
 /// account ends (`sv` up), pending pairing codes and device links with them.
 fn set_password(c: &mut Core, uid: &str, h: &str, now: f64) {
     if let Some(u) = find_user_mut(&mut c.db, uid) {
-        u["pw"] = obj([("h", h.into()), ("set", iso(now).into())]);
+        // a record is told apart by its `set` (same_record), so two in one millisecond get distinct ones
+        let old = u.get("pw").and_then(|p| p.get("set")).cloned();
+        let mut set = iso(now);
+        if old.as_ref().and_then(Value::as_str) == Some(&set) {
+            set = iso(now + 1.0);
+        }
+        u["pw"] = obj([("h", h.into()), ("set", set.into())]);
         if let Some(m) = u.as_object_mut() {
             m.shift_remove("pwReset");
         }
-        let sv = core_session::sv_of(u);
-        u["sv"] = Value::from(sv as i64 + 1);
+        u["sv"] = next_sv(u.get("sv"));
     }
     crate::pairing::drop_for_user(&mut c.pairing, uid);
     crate::device_link::drop_device_links(&mut c.db, uid);
@@ -445,8 +463,8 @@ async fn prove_owner(cx: &Cx, user: &Value, body: &Value, act: &str, recs: &mut 
         recs.push(Rec::new("auth.proof.fail").failed().user(user).msg("step-up-failed").act(act));
         return Err(reply(403, obj([("error", "the passkey could not be verified".into()), ("code", "passkey".into())])));
     }
-    // passwordWayIn(user): PASSWORD_LOGIN is on whenever these routes exist
-    if !has_password(user) {
+    // passwordWayIn(user): `PASSWORD_LOGIN && hasPassword(u)`
+    if !(sh.cfg.password_login && has_password(user)) {
         return Err(reply(403, obj([("error", "confirm with your passkey first".into()), ("code", "passkey-required".into())])));
     }
     let wrong_current = || reply(403, obj([("error", "your current password is not right".into()), ("code", "current-wrong".into())]));
@@ -1058,4 +1076,26 @@ pub fn routes() -> &'static [Route] {
         Route { key: "DELETE /api/account/email", handler: |c| Box::pin(email_remove(c)) },
         Route { key: "POST /api/login/password-reset", handler: |c| Box::pin(reset(c)) },
     ]
+}
+
+#[cfg(test)]
+#[allow(clippy::disallowed_methods)] // json! in tests
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    /// The right-hand sides are what `(user.sv || 0) + 1` gives in JS.
+    #[test]
+    fn the_session_version_counts_up_like_js() {
+        assert_eq!(next_sv(None), json!(1));
+        assert_eq!(next_sv(Some(&json!(0))), json!(1));
+        assert_eq!(next_sv(Some(&json!(null))), json!(1));
+        assert_eq!(next_sv(Some(&json!(""))), json!(1));
+        assert_eq!(next_sv(Some(&json!(41))), json!(42));
+        assert_eq!(next_sv(Some(&json!(1.5))), json!(2.5));
+        assert_eq!(next_sv(Some(&json!(-1))), json!(0));
+        assert_eq!(next_sv(Some(&json!("3"))), json!("31"), "a string stays a string, which no token version equals");
+        assert_eq!(next_sv(Some(&json!(true))), json!(2));
+        assert_eq!(next_sv(Some(&json!(1e300))), json!(1e300));
+    }
 }
