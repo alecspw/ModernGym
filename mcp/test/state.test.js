@@ -82,7 +82,8 @@ describe('a read failure is not "you never signed in"', () => {
   // Root reads a mode-000 file anyway (the GitLab CI container runs as root), so the failure this
   // needs cannot be made there.
   const asRoot = typeof process.getuid === 'function' && process.getuid() === 0
-  test.skipIf(asRoot)('a permission failure names the file, not the server\'s path', async () => {
+  // Windows ignores mode 000 (chmod only toggles read-only), so the read succeeds there too.
+  test.skipIf(asRoot || process.platform === 'win32')('a permission failure names the file, not the server\'s path', async () => {
     const dir = mk({ 'db.json': DB, 'state-alex.json': '{}' })
     fs.chmodSync(path.join(dir, 'state-alex.json'), 0o000)
     const { getState } = await load(dir)

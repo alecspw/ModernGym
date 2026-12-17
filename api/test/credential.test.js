@@ -166,7 +166,7 @@ test('jobEnv only ever carries the credential it was handed', () => {
   assert.equal(Object.values(none).some(v => String(v).includes('tok-for-env')), false);
 });
 
-test('ensureCredentialHome locks a bind-mounted directory to 0700 and skips symlinks', () => {
+test('ensureCredentialHome locks a bind-mounted directory to 0700 and skips symlinks', { skip: process.platform === 'win32' && 'POSIX file modes: Windows has no 0700, chmod only toggles read-only' }, () => {
   const ids = typeof process.getuid === 'function' ? { uid: process.getuid(), gid: process.getgid() } : null;
   const authDir = path.join(dir, 'coach-auth');
   fs.mkdirSync(authDir, { mode: 0o755 });

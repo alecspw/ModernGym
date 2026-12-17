@@ -16,17 +16,20 @@ const today = iso(Math.max(...workouts.map(w => Date.parse(w.d + 'T12:00:00Z')))
 const S = { unit: 'kg', workouts, routines: [], bodyweight: [] }
 const ms = fn => { const t0 = performance.now(); const r = fn(); return [performance.now() - t0, r] }
 
+// Timing budgets hold exactly on CI; a busy dev machine (Windows, a parallel run) gets PERF_SLACK times them (default 3).
+const SLACK = process.env.CI ? 1 : Number(process.env.PERF_SLACK) || 3
+
 describe('analytics on 1,200 workouts', () => {
   it('has the size it claims', () => { expect(workouts.length).toBe(1200); expect(START).toBeGreaterThan(0) })
   it('e1RM series plus forecast for 30 exercises under 400 ms (about 50 ms alone; headroom for full-suite load)', () => {
     const [t, shown] = ms(() => ids.map(id => (e1rmSeries(S, id), e1rmForecast(S, id, today))).filter(isForecast).length)
     console.log('e1rm series + forecast x30:', Math.round(t), 'ms,', shown, 'forecasts')
     expect(shown).toBeGreaterThan(0)
-    expect(t).toBeLessThan(400)
+    expect(t).toBeLessThan(400 * SLACK)
   })
   it('plateaus() under 300 ms', () => {
     const [t] = ms(() => plateaus(S, { today }))
     console.log('plateaus:', Math.round(t), 'ms')
-    expect(t).toBeLessThan(300)
+    expect(t).toBeLessThan(300 * SLACK)
   })
 })

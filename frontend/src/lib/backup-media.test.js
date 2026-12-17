@@ -46,7 +46,7 @@ describe('export with photos & videos', () => {
       }
     }
     await expect(exportBackupZip(S, { media })).rejects.toMatchObject({ code: 'too-many' })
-  })
+  }, 30_000) // zips 2,000 entries: a few seconds on Linux CI, more on Windows
 })
 
 describe('import', () => {

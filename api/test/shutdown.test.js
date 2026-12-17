@@ -71,7 +71,7 @@ test('a request that never ends is cut after the grace period', async () => {
   assert.ok(await hung);
 });
 
-test('server.js exits 0 on SIGTERM, with db.json still whole', async () => {
+test('server.js exits 0 on SIGTERM, with db.json still whole', { skip: process.platform === 'win32' && 'Windows has no SIGTERM: child.kill() terminates the process without running its handler' }, async () => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gym-shutdown-'));
   fs.writeFileSync(path.join(dataDir, 'secret'), crypto.randomBytes(32).toString('hex'), { mode: 0o600 });
   const child = spawn(...serverCmd(), {

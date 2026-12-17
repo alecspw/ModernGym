@@ -108,6 +108,9 @@ describe('exerciseVolumeSeries', () => {
   })
 })
 
+// Timing budgets hold exactly on CI; a busy dev machine (Windows, a parallel run) gets PERF_SLACK times them (default 3).
+const SLACK = process.env.CI ? 1 : Number(process.env.PERF_SLACK) || 3
+
 describe('performance', () => {
   it('1,200 workouts: weekly load and ratio under 50 ms', () => {
     const S = stateOf(Array.from({ length: 1200 }, (_, i) => wo(back(Math.floor(i / 1.6)), rows(5, 60 + (i % 30), 8, { rir: i % 5 }))).reverse())
@@ -117,12 +120,12 @@ describe('performance', () => {
     const ms = performance.now() - t0
     expect(r.weeks).toHaveLength(12)
     expect(r.acwr.ratio).not.toBeNull()
-    expect(ms).toBeLessThan(50)
+    expect(ms).toBeLessThan(50 * SLACK)
   })
   it('and cold, still within budget', () => {
     const S = stateOf(Array.from({ length: 1200 }, (_, i) => wo(back(Math.floor(i / 1.6)), rows(5, 60, 8))).reverse())
     const t0 = performance.now()
     trainingLoad(S, TODAY)
-    expect(performance.now() - t0).toBeLessThan(150)
+    expect(performance.now() - t0).toBeLessThan(150 * SLACK)
   })
 })
