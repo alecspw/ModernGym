@@ -181,6 +181,10 @@ final class OpenGymUITests: XCTestCase {
             tap(app.buttons["Choose a different workout"], "Choose a different workout")
             startFullBodyA()
         }
+        // A new profile’s first workout asks once how it should look (components/LayoutPick.jsx); the
+        // sheet covers the sets until one is picked. A retry no longer sees it.
+        let layout = button(startingWith: "One at a time")
+        if layout.waitForExistence(timeout: 5) { layout.tap() }
         shot("2-workout")
         // The first set not yet ticked (Set 1 on a first try, the next one on a retry).
         // Pinned by its label, so the retry tap below can never land on the set after it.
@@ -297,7 +301,16 @@ final class OpenGymUITests: XCTestCase {
     func test1WeighInSheetStaysAboveTheKeyboard() {
         app.launch()
         chooseLocal()
-        tap(app.buttons["Log"].firstMatch, "Log (body weight)")
+        // Home’s Log can sit under the tab bar (a short home with only the welcome card): scroll it up.
+        let log = app.buttons["Log"].firstMatch
+        XCTAssertTrue(log.waitForExistence(timeout: 15), "Log (body weight) did not show up")
+        let window = app.windows.firstMatch
+        for _ in 0..<6 where !log.isHittable {
+            window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+                .press(forDuration: 0.05, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))
+            sleep(1)
+        }
+        tap(log, "Log (body weight)")
         let field = app.textFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 15), "no weight field")
         // The sheet slides in; wait until the field is where a finger can reach it.
