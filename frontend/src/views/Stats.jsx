@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { scrollToTop } from '../lib/scroll-top.js'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
@@ -15,6 +15,13 @@ import { arrange, groupHidden, linkShown, sortSections } from '../lib/page-layou
 import { nameIn } from '../lib/a11y-name.js'
 import { lifetimeTotals, likenessOf } from '../lib/lifetime.js'
 import { LB_KG } from '../lib/units.js'
+import { exerciseVolumeSeries } from '../lib/training-load.ts'
+
+// The analytics cards load with Stats' first scroll to them, not at startup (startup budget).
+const TrainingLoadCard = lazy(() => import('../components/TrainingLoadCard.jsx'))
+const PeriodCompareCard = lazy(() => import('../components/PeriodCompareCard.jsx'))
+const ConsistencyCard = lazy(() => import('../components/ConsistencyCard.jsx'))
+const lazyCard = node => <Suspense fallback={null}>{node}</Suspense>
 import CardioWeekCard from '../components/CardioWeek.jsx'
 import RunRecords from '../components/RunRecords.jsx'
 import HoldRecords, { holdList } from '../components/HoldRecords.jsx'
@@ -898,6 +905,9 @@ export default function Stats() {
     [xw, curEx, curMode, XS.unit],
   )
   const showMax = maxPts.length > 0
+  const volPts = useMemo(() => (curEx ? exerciseVolumeSeries(XS, curEx).map(p => ({ t: p.t, y: p.y, d: p.d })) : []), [XS, curEx])
+  const showVol = volPts.length > 1
+  const volChartPts = useMemo(() => volPts.filter(p => p.t >= exFrom), [volPts, exFrom])
   const maxBest = showMax ? Math.max(...maxPts.map(p => p.y)) : 0
   const maxChartPts = useMemo(() => maxPts.filter(p => p.t >= exFrom), [maxPts, exFrom])
   // Per set (issue #145): one line per set number, to see which set you drop off on — often not
@@ -959,13 +969,14 @@ export default function Stats() {
   const onE1 = showE1 && exMetric === 'e1rm'
   const onEff = showEff && exMetric === 'effort'
   const onMax = showMax && exMetric === 'max'
+  const onVol = showVol && exMetric === 'volume'
   const topPts = exPts.map((p, i) => ({
     t: p.t, y: p.y, d: p.d,
     // 0 RIR (nothing left) is a full dot, 4+ a faint one; unrated sessions keep the plain line.
     m: exRir[i] == null ? null : 1 - Math.min(4, Math.max(0, exRir[i])) / 4,
     note: exRir[i] == null ? undefined : hd + ' ' + fmtNum(toScale(kind, exRir[i]))
   })).filter(inExRange)
-  const chartPts = onSets ? perSetChart.anchors : onRel ? relChartPts : onMax ? maxChartPts : onEff ? effPts : onE1 ? e1ChartPts : topPts
+  const chartPts = onVol ? volChartPts : onSets ? perSetChart.anchors : onRel ? relChartPts : onMax ? maxChartPts : onEff ? effPts : onE1 ? e1ChartPts : topPts
   // A line needs two workouts. A range that holds fewer says so, instead of a lone dot or an empty box.
   const rangeTooShort = exRange !== 0 && chartPts.length < 2
   // The chart menu (stats redesign): the metrics were a segmented control of five or six options
@@ -977,9 +988,10 @@ export default function Stats() {
   if (showE1) exOpts.push({ value: 'e1rm', label: t('Est. 1RM') })
   if (showEff) exOpts.push({ value: 'effort', label: t('Effort') })
   if (showMax) exOpts.push({ value: 'max', label: t('Max reps') })
+  if (showVol) exOpts.push({ value: 'volume', label: t('Session volume') })
   if (relBoth) exOpts.push({ value: 'bw-e1rm', label: t('Bodyweight') + ' · ' + t('Est. 1RM') }, { value: 'bw-top', label: t('Bodyweight') + ' · ' + t('Top set') })
   else if (showRel) exOpts.push({ value: 'bodyweight', label: t('Bodyweight') })
-  const exMetricValue = onRel ? (relBoth ? 'bw-' + relUsed : 'bodyweight') : onMax ? 'max' : onEff ? 'effort' : onE1 ? 'e1rm' : onSets ? 'sets' : 'top'
+  const exMetricValue = onRel ? (relBoth ? 'bw-' + relUsed : 'bodyweight') : onVol ? 'volume' : onMax ? 'max' : onEff ? 'effort' : onE1 ? 'e1rm' : onSets ? 'sets' : 'top'
   // The chart is named for the curve the picker says it is, so the name and the choice cannot drift apart.
   const exChartName = (exOpts.find(o => o.value === exMetricValue) || exOpts[0]).label
   const pickMetric = v => {
@@ -1100,6 +1112,8 @@ export default function Stats() {
             ? <div className="empty small">{t('Fewer than two workouts in this period. Pick a longer one.')}</div>
             : onSets
             ? <LineChart points={perSetChart.anchors} series={perSetChart.series} h={150} unit={perSet.metric === 'reps' ? t('reps') : XS.unit} ariaLabel={exChartName} table />
+            : onVol
+            ? <LineChart points={volChartPts} h={150} unit={XS.unit} ariaLabel={exChartName} table />
             : onRel
             ? <LineChart points={relChartPts} h={150} unit="% BW" ariaLabel={exChartName} table />
             : onMax
@@ -1222,6 +1236,9 @@ export default function Stats() {
         onDay={iso => { const ws = logged.filter(w => workoutDay(w) === iso); if (ws.length === 1) workoutDetailSheet(ws[0]); else if (ws.length || activitiesOn(logS, iso).length) calendarSheet(iso); else dayOverrideSheet(iso) }}
       />
     </div> },
+      { id: 'trainingload', node: workouts.length > 0 && lazyCard(<TrainingLoadCard S={S} />) },
+      { id: 'periodcompare', node: workouts.length > 0 && lazyCard(<PeriodCompareCard S={S} />) },
+      { id: 'consistency', node: workouts.length > 0 && lazyCard(<ConsistencyCard S={S} />) },
       { id: 'recent', node: logged.length > 0 && <div className="stats-recent">
       <div className="row between stats-list-h">
         <h4 className="sec" style={{ margin: 0 }}>{t('Recent workouts')}</h4>

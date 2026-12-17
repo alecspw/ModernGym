@@ -14,6 +14,7 @@
  */
 import { LIB_BY_ID } from './library.js';
 import { muscleLoad } from './context.js';
+import { fitTrend, PRESETS } from './forecast.js';
 
 const DAY = 86400000;
 const iso = ms => new Date(ms).toISOString().slice(0, 10);
@@ -26,6 +27,7 @@ const EPS = 1e-9;
 const MAX_WORKOUTS = 1500; // newest first; a decade of daily logs is still bounded
 export const MAX_PLATEAUS = 5;
 export const MAX_SPLITS = 12;
+export const MAX_FORECASTS = 5;
 
 const isWarm = s => {
   const ph = typeof s?.phase === 'string' ? s.phase.trim().toLowerCase() : '';
@@ -114,6 +116,31 @@ export function plateausOf(S, now) {
     out.push({ id: id.slice(0, 64), name: LIB_BY_ID.get(id)?.n || null, weeks: Math.max(3, Math.floor((t0 - at) / (7 * DAY))), best: r1(Math.abs(bb)) });
   }
   return out.sort((a, b) => b.weeks - a.weeks).slice(0, MAX_PLATEAUS);
+}
+
+/* ---- forecasts (lib/forecast.ts over core/forecast.js): e1RM trend of the most trained lifts ---- */
+// shortcut: Epley like plateausOf, not the profile's formula; a trend in the same formula reads the same.
+export function forecastsOf(S, now) {
+  const today = iso(now), per = new Map();
+  for (const w of recent(S)) {
+    const t = Date.parse(w.d.slice(0, 10) + 'T12:00:00Z');
+    if (!(t <= now + DAY)) continue;
+    for (const en of list(w.entries)) {
+      if (typeof en?.id !== 'string' || isAssistedEntry(en)) continue;
+      const rows = doneRows(en);
+      if (rows.some(s => n(s.sec) > 0 && !(n(s.r) > 0))) continue;
+      const y = Math.max(0, ...rows.filter(s => n(s.r) > 0 && !(n(s.min) > 0)).map(s => e1rm(n(s.w), activationReps(s))));
+      if (y > 0) { if (!per.has(en.id)) per.set(en.id, []); per.get(en.id).push({ t, y }); }
+    }
+  }
+  const out = [];
+  for (const [id, pts] of per) {
+    const fit = fitTrend(pts, { ...PRESETS.e1rm, today });
+    if (!fit) continue;
+    const a = fit.at(0), b = fit.at(28);
+    out.push({ id: id.slice(0, 64), name: LIB_BY_ID.get(id)?.n || null, sessions: fit.n, since: iso(fit.from), e1rm: r1(a.y), in4w: { likely: r1(b.y), lo: r1(b.tlo), hi: r1(b.thi) } });
+  }
+  return out.sort((x, y) => y.sessions - x.sessions).slice(0, MAX_FORECASTS);
 }
 
 /* ---- runs (lib/run-records.ts, cardio-kind.js kindOfName) ---- */
@@ -264,6 +291,7 @@ export function signalsOf(S, now, { vitals = null, records = true, health = fals
   const out = {};
   if (records) {
     const p = plateausOf(S, now); if (p.length) out.plateaus = p;
+    const fc = forecastsOf(S, now); if (fc.length) out.forecasts = fc;
     const f = fatigueOf(S, now); if (f.length) out.fatigue = f;
     const r = runsOf(S, now); if (r) out.runs = r;
     const h = holdsOf(S); if (h.length) out.holds = h;

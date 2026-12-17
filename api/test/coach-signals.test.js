@@ -1,7 +1,7 @@
 /* core/signals.js: readiness, stalls, runs, holds, steps, rep mix; and that a huge history stays small. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { signalsOf, plateausOf, runsOf, holdsOf, readinessOf, repMixOf, gymStepsOf, isRunName } from '../coach/core/signals.js';
+import { signalsOf, plateausOf, forecastsOf, runsOf, holdsOf, readinessOf, repMixOf, gymStepsOf, isRunName } from '../coach/core/signals.js';
 import { build } from '../coach/core/payload.js';
 
 const NOW = Date.parse('2026-11-08T12:00:00Z');
@@ -24,6 +24,16 @@ test('plateaus: a flat bench over 4+ sessions shows, a rising one does not', () 
   const p = plateausOf({ workouts: [...flat, ...rising] }, NOW);
   assert.deepEqual(p.map(x => x.id), [BENCH]);
   assert.ok(p[0].weeks >= 3);
+});
+
+test('forecasts: a rising bench gets a bounded 4-week range, a short history none', () => {
+  const up = [70, 60, 50, 40, 30, 20, 10, 3].map((n, i) => ({ d: day(n), entries: [{ id: BENCH, sets: [set(80 + i * 2.5, 5)] }] }));
+  const few = [20, 10, 3].map((n, i) => ({ d: day(n), entries: [{ id: '0032', sets: [set(60 + i, 5)] }] }));
+  const f = forecastsOf({ workouts: [...up, ...few] }, NOW);
+  assert.deepEqual(f.map(x => x.id), [BENCH]);
+  assert.ok(f[0].in4w.lo <= f[0].in4w.likely && f[0].in4w.likely <= f[0].in4w.hi && f[0].in4w.likely > f[0].e1rm);
+  assert.equal(f[0].since, day(70));
+  assert.deepEqual(signalsOf({ workouts: up }, NOW, { records: true }).forecasts.map(x => x.id), [BENCH]);
 });
 
 test('runs: records, splits and zones from a treadmill session; a walk is not a run', () => {
