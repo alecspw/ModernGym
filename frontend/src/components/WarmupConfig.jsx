@@ -89,11 +89,11 @@ export default function WarmupConfig({ st, ex, c, setC }) {
         : choice === 'count'
           ? st.volumeWarmups === true
             ? isAssisted(cfg)
-              ? t('Added before your work sets. They count in your volume (Settings), but stay out of records and progression. On an assistance machine each one has more help than the work set, stepping down toward it, and you can still change any of them mid-session.')
-              : t('Added before your work sets. They count in your volume (Settings), but stay out of records and progression. Each one closes half the gap to the work weight, never below the bar on a barbell lift, and you can still change any of them mid-session.')
+              ? t('Warm-up sets before your work sets, with more assistance that steps down to the work set. They count toward volume (see Settings) but not records or progression. You can change them mid-workout.')
+              : t('Warm-up sets before your work sets, stepping up to the work weight. They count toward volume (see Settings) but not records or progression. You can change them mid-workout.')
             : isAssisted(cfg)
-              ? t('Added before your work sets and left out of volume, records and progression. On an assistance machine each one has more help than the work set, stepping down toward it, and you can still change any of them mid-session.')
-              : t('Added before your work sets and left out of volume, records and progression. Each one closes half the gap to the work weight, never below the bar on a barbell lift, and you can still change any of them mid-session.')
+              ? t('Warm-up sets before your work sets, with more assistance that steps down to the work set. They don’t count toward volume, records or progression. You can change them mid-workout.')
+              : t('Warm-up sets before your work sets, stepping up to the work weight. They don’t count toward volume, records or progression. You can change them mid-workout.')
           : choice === 'none' || (choice === 'default' && !followsAuto) ? t('Ramp-up sets added before the work sets, so you do not have to add them by hand each session.')
             : t('Built from your work weight when the workout starts.')}
     </div>

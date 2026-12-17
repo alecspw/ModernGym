@@ -268,6 +268,6 @@ export function recordHintText(hint) {
   if (hint.record.includes('weight')) parts.push(t('Heavier than ever. No pressure.'))
   else if (hint.record.includes('reps')) parts.push(t('These reps would be a record'))
   else if (hint.moreReps != null) parts.push(tn('{0} more rep for a record at this weight', '{0} more reps for a record at this weight', hint.moreReps))
-  if (hint.pct != null) parts.push(hint.pct > 100 ? t('Beats your best e1RM') : t('{0}% of your best e1RM', hint.pct))
+  if (hint.pct != null) parts.push(hint.pct > 100 ? t('Beats your best e1RM') : t('{0}% of your best estimated 1RM', hint.pct))
   return parts.length ? parts.join(' · ') : null
 }

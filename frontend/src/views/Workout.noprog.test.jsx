@@ -99,7 +99,7 @@ describe('don’t count this session for progression', () => {
     const menu = openMenu()
     const item = menuItem(menu, 'Don’t count for progression')
     expect(item).toBeTruthy()
-    expect(item.querySelector('.ss').textContent).toBe('This exercise, this session only')
+    expect(item.querySelector('.ss').textContent).toBe('This exercise, this workout only')
     expect(item.querySelector('.menu-on.is-on')).toBeNull()
     act(() => item.click())
 

@@ -60,7 +60,7 @@ describe('records on the set in the workout', () => {
     expect(vibrate).toHaveBeenCalledWith('success')
     expect(vi.mocked(beep).mock.calls.some(c => c[1] === 1760)).toBe(true)
     // The hint moved to the next open set: 70 × 6, under the 8 reps done at 80.
-    expect(container.querySelector('.setrec-hint').textContent).toMatch(/% of your best e1RM/)
+    expect(container.querySelector('.setrec-hint').textContent).toMatch(/% of your best estimated 1RM/)
   })
   it('the switches hide the trophy and the hint, and keep the sound out', () => {
     mount({ liveRecords: false, recordHints: false })

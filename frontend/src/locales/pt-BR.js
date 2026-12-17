@@ -272,7 +272,7 @@ export const PT_BR_OVERRIDES = {
   "Sport": "Esporte",
   "Sport counts for the streak": "Esporte conta para a sequência",
   "Sport outside the gym. It shows in your history and calendar and tires the muscles it used, but adds no sets.": "Esporte fora da academia. Aparece no seu histórico e calendário e cansa os músculos que usou, mas não soma séries.",
-  "Strava, your watch, Runna and friends: their sessions show in your calendar and tire the right muscles. No sets, no volume.": "Strava, seu relógio, Runna e companhia: as sessões deles aparecem no seu calendário e cansam os músculos certos. Sem séries, sem volume.",
+  "Runs and rides from Strava, your watch or Runna show in your calendar and count toward muscle fatigue. They add no sets or volume.": "Corridas e pedaladas do Strava, do seu relógio ou do Runna aparecem no calendário e contam para a fadiga muscular. Elas não somam séries nem volume.",
   "Target {0}": "Meta {0}",
   "This device forgets the link and the numbers it read. Nothing changes in openNutrition; revoke the token there too if you like.": "Este aparelho esquece a conexão e os números que leu. Nada muda no openNutrition; revogue o token lá também, se quiser.",
   "Token ending in {0}": "Token terminado em {0}",
@@ -843,7 +843,7 @@ export const PT_BR_OVERRIDES = {
   "Your squat, bench and deadlift added up.": "Agachamento, supino e levantamento terra somados.",
   "{0} ready in {1} ({2})": "{0} pronto em {1} ({2})",
   "{0}% of your 1RM (RTS chart)": "{0}% do seu 1RM (tabela RTS)",
-  "{0}% of your best e1RM": "{0}% do seu melhor e1RM",
+  "{0}% of your best estimated 1RM": "{0}% do seu melhor 1RM estimado",
   "Underweight": "Abaixo do peso",
   "Healthy range": "Faixa saudável",
   "Overweight": "Sobrepeso",
@@ -1118,7 +1118,7 @@ export const PT_BR_OVERRIDES = {
   'synced with your profile': 'sincronizado com seu perfil',
   'The screen stays on while a workout is running, so you don’t have to unlock your phone between sets.': 'A tela permanece ligada durante o treino, para você não precisar desbloquear o celular entre as séries.',
   'Weigh in before workouts': 'Pesar antes do treino',
-  'Asks for your body weight when a workout starts. Off starts the session straight away.': 'Pede seu peso ao iniciar um treino. Desligado, a sessão começa na hora.',
+  "Asks for your body weight when a workout starts. Off skips the question.": "Pede seu peso corporal ao iniciar um treino. Desligado, pula a pergunta.",
   'No weigh-ins yet. Log your weight to start the curve.': 'Nenhuma pesagem ainda. Registre seu peso para começar a curva.',
   'Music playing on this phone stops during a workout and does not resume by itself.': 'A música que estiver tocando neste celular para durante o treino e não volta sozinha.',
   'The end of a rest rings through silent. Music turns down for it and keeps playing.': 'O fim do descanso toca mesmo no silencioso. A música abaixa por um instante e continua tocando.',
@@ -1229,7 +1229,7 @@ export const PT_BR_OVERRIDES = {
   'Missed reps last time. Same weight again ({0} of {1} to go).': 'Faltaram repetições da última vez. Mesmo peso de novo (faltam {0} de {1}).',
   '{0} sets bring an {1} with them. Switch on Effort per set in Settings to see it.': '{0} séries trazem um {1} junto. Ative “Esforço por série” nas Configurações para ver.',
   'RIR counts the reps you left in the tank; RPE reads the same effort off a 10-point scale, so RPE ≈ 10 − RIR. Pick whichever you already think in.': 'O RIR conta as repetições que ainda ficaram no tanque; o RPE mede o mesmo esforço numa escala de 10, então RPE ≈ 10 − RIR. Escolha a que você já usa de cabeça.',
-  'The highlighted row is where most working sets land. Sets you have already logged keep their own scale, and nothing else reads the value, so progression and estimated 1RM are unaffected.': 'A linha destacada é onde cai a maioria das séries de trabalho. As séries já registradas mantêm a escala delas, e nada mais usa esse valor, então a progressão e o 1RM estimado não mudam.',
+  "The highlighted row is where most work sets land. Changing it doesn’t touch logged sets, progression or your estimated 1RM.": "A linha destacada é onde caem a maioria das séries de trabalho. Mudá-la não mexe nas séries registradas, na progressão nem no seu 1RM estimado.",
   'No weight to enter. Just log the reps.': 'Sem peso para informar. É só registrar as repetições.',
   'Reps climb by one whenever every set was clean. Set a ceiling to add sets instead of reps forever.': 'As repetições aumentam em uma quando todas as séries são concluídas. Defina um limite para adicionar séries em vez de aumentar repetições indefinidamente.',
   '{0} reps in every set! Add a set and go back to {1}.': '{0} repetições em todas as séries! Adicione uma série e volte para {1}.',
@@ -1466,8 +1466,8 @@ export const PT_BR_OVERRIDES = {
 
   // --- workout notes and planned warm-ups ---
   'Most reps in a set per workout': 'Mais reps em uma série por treino',
-  'Added before your work sets and left out of volume, records and progression. Each one closes half the gap to the work weight, never below the bar on a barbell lift, and you can still change any of them mid-session.': 'Entram antes das suas séries de trabalho e ficam de fora do volume, dos recordes e da progressão. Cada uma fecha metade da distância até o peso de trabalho, nunca abaixo da barra vazia em um exercício com barra, e você ainda pode mudar qualquer uma no meio do treino.',
-  'Added before your work sets and left out of volume, records and progression. On an assistance machine each one has more help than the work set, stepping down toward it, and you can still change any of them mid-session.': 'Adicionadas antes das suas séries de trabalho e fora do volume, dos recordes e da progressão. Em uma máquina assistida, cada uma tem mais ajuda do que a série de trabalho e vai diminuindo até ela, e você pode alterar qualquer uma durante o treino.',
+  "Warm-up sets before your work sets, stepping up to the work weight. They don’t count toward volume, records or progression. You can change them mid-workout.": "Séries de aquecimento antes das suas séries de trabalho, subindo até a carga de trabalho. Elas não contam para volume, recordes nem progressão. Você pode alterá-las no meio do treino.",
+  "Warm-up sets before your work sets, with more assistance that steps down to the work set. They don’t count toward volume, records or progression. You can change them mid-workout.": "Séries de aquecimento antes das suas séries de trabalho, com mais assistência que diminui até a série de trabalho. Elas não contam para volume, recordes nem progressão. Você pode alterá-las no meio do treino.",
   'Ramp-up sets added before the work sets, so you do not have to add them by hand each session.': 'Séries de aproximação antes das séries de trabalho, para você não precisar adicioná-las na mão a cada treino.',
   'How it went, what to change. Saved with today’s workout.': 'Como foi, o que mudar. Fica salvo com o treino de hoje.',
   'Brings it up again the next time you train this exercise.': 'Aparece de novo na próxima vez que você treinar este exercício.',
@@ -1822,7 +1822,7 @@ export const PT_BR_OVERRIDES = {
   'The routine’s sets and reps. Your history decides the weight.': 'As séries e repetições da rotina. Seu histórico decide o peso.',
   'Your last session': 'Sua última sessão',
   'The reps you logged last time in that routine, carried over, and any warm-ups you set up yourself. With progression off, the weight too.': 'São mantidas as repetições que você registrou da última vez nessa rotina e os aquecimentos que você mesmo ajustou. Com a progressão desativada, o peso também.',
-  'Your last session of the exercise in the same routine. Heavy day and light day stay apart.': 'Sua última sessão do exercício na mesma rotina. Dia pesado e dia leve ficam separados.',
+  "Your last time doing this exercise in the same routine, so heavy and light days stay apart.": "A última vez que você fez este exercício na mesma rotina, para os dias pesados e leves ficarem separados.",
   'The last time you did the exercise, whichever routine it was in.': 'A última vez que você fez o exercício, em qualquer rotina.',
   'Plan changed, so starting from your new target.': 'O plano mudou, então você começa pela sua nova meta.',
   'First time in this routine, so starting from its own target.': 'Primeira vez nesta rotina, então você começa pela meta dela.',
@@ -2422,7 +2422,7 @@ export const PT_BR_OVERRIDES = {
   'Sharper animations download once per figure. Until they’re here you see the built-in ones, so nothing ever goes blank.': 'As animações mais nítidas são baixadas uma vez por figura. Até lá você vê as incluídas, então nada fica em branco.',
   'Waiting for Wi-Fi': 'Esperando o Wi-Fi',
   // --- background check before the nudge ---
-  'Logged a workout on another device? Before the nudge goes out, the phone checks with your server whenever it lets the app run in the background. Opening the app always catches up.': 'Registrou um treino em outro dispositivo? Antes do aviso, o celular confirma com o seu servidor, sempre que deixar o aplicativo rodar em segundo plano. Abrir o aplicativo sempre deixa tudo em dia.',
+  "Before the nudge goes out, the phone checks your server for workouts logged on other devices. Opening the app always catches up.": "Antes de o lembrete sair, o celular consulta o seu servidor para ver treinos registrados em outros dispositivos. Ao abrir o app, tudo sempre se atualiza.",
   // --- set-specific rest ---
   'No timer': 'Sem temporizador',
   'Warm-ups are light, so they can rest less, or not at all. The last one still gets the full rest before your first work set.': 'O aquecimento é leve, então pode descansar menos ou nada. O último continua tendo o descanso completo antes da sua primeira série de trabalho.',
@@ -2490,7 +2490,7 @@ export const PT_BR_OVERRIDES = {
   'Your bars': 'Suas barras',
   'Set the bar once for every exercise of a type.': 'Defina a barra uma vez para todos os exercícios de um tipo.',
   'Your bar for this type, set in Your bars.': 'Sua barra para este tipo, definida em Suas barras.',
-  'What the bars at your gym weigh. Every exercise with that bar counts plates from it, unless you gave the exercise its own. Logged weights stay totals.': 'O quanto pesam as barras da sua academia. Cada exercício com essa barra conta as anilhas a partir dela, a menos que você tenha dado uma própria a ele. Os pesos registrados continuam sendo totais.',
+  "What the bars at your gym weigh. Plates are counted from this bar unless an exercise has its own. Logged weights stay totals.": "Quanto pesam as barras da sua academia. Os discos são contados a partir desta barra, a menos que um exercício tenha a própria. Os pesos registrados continuam sendo totais.",
   'Most lifts in the library use “{0}”, a few use “{1}”. A short bar for all of them means setting both.': 'A maioria dos exercícios da biblioteca usa “{0}”, alguns usam “{1}”. Para uma barra curta em todos, defina as duas.',
   'Back to the standard bars': 'Voltar às barras padrão',
   'Standard bars. Tap if yours are lighter.': 'Barras padrão. Toque se as suas forem mais leves.',
@@ -2603,8 +2603,8 @@ export const PT_BR_OVERRIDES = {
   "Logged values keep their type. Add a new measurement to use a different type.": "Os valores salvos mantêm seu tipo. Adicione uma nova medida para usar outro tipo.",
   "{0} must be between 0 and 100%.": "{0} deve estar entre 0 e 100%.",
   // --- warm-ups counted in volume (#719) ---
-  "Added before your work sets. They count in your volume (Settings), but stay out of records and progression. Each one closes half the gap to the work weight, never below the bar on a barbell lift, and you can still change any of them mid-session.": "Entram antes das suas séries de trabalho. Contam no seu volume (Ajustes), mas ficam de fora dos recordes e da progressão. Cada uma fecha metade da distância até o peso de trabalho, nunca abaixo da barra vazia em um exercício com barra, e você ainda pode mudar qualquer uma no meio do treino.",
-  "Added before your work sets. They count in your volume (Settings), but stay out of records and progression. On an assistance machine each one has more help than the work set, stepping down toward it, and you can still change any of them mid-session.": "Entram antes das suas séries de trabalho. Contam no seu volume (Ajustes), mas ficam de fora dos recordes e da progressão. Em uma máquina assistida, cada uma tem mais ajuda do que a série de trabalho e vai diminuindo até ela, e você ainda pode mudar qualquer uma no meio do treino.",
+  "Warm-up sets before your work sets, stepping up to the work weight. They count toward volume (see Settings) but not records or progression. You can change them mid-workout.": "Séries de aquecimento antes das suas séries de trabalho, subindo até a carga de trabalho. Elas contam para o volume (veja Ajustes), mas não para recordes nem progressão. Você pode alterá-las no meio do treino.",
+  "Warm-up sets before your work sets, with more assistance that steps down to the work set. They count toward volume (see Settings) but not records or progression. You can change them mid-workout.": "Séries de aquecimento antes das suas séries de trabalho, com mais assistência que diminui até a série de trabalho. Elas contam para o volume (veja Ajustes), mas não para recordes nem progressão. Você pode alterá-las no meio do treino.",
   // --- weigh-in undo (#756) ---
   "Weigh-in deleted": "Pesagem excluída",
   // --- unitless custom measurements, measurements from the body CSV (#718) ---
@@ -4000,7 +4000,7 @@ export const PT_BR_OVERRIDES = {
   "Finish the workout now? Otherwise it ends by itself at {0}.": "Terminar o treino agora? Senão ele termina sozinho às {0}.",
   "Nothing logged for a while. If you’re done, it ends by itself at {0}, saved at your last set.": "Nada anotado faz um tempo. Se já terminou, ele termina sozinho às {0}, salvo na sua última série.",
   "Forgotten workouts": "Treinos esquecidos",
-  "If nobody answers, it finishes by itself and never throws anything away. The end is your last set plus its rest, so the time stays honest. Reopen it from History for a day. Your watch asks too.": "Se ninguém responder, ele termina sozinho e nunca joga nada fora. O fim é sua última série mais o descanso, para o tempo continuar honesto. Dá para reabrir pelo histórico durante um dia. O relógio também pergunta.",
+  "If you don’t answer, the workout ends on its own at your last set plus its rest. Nothing is lost, and you can reopen it from History for a day.": "Se você não responder, o treino termina sozinho na sua última série mais o descanso dela. Nada se perde, e você pode reabri-lo no Histórico por um dia.",
   "Never asks and never ends one by itself.": "Nunca pergunta e nunca termina nada sozinho.",
   "The default. Long enough for a chat at the water fountain.": "O padrão. Dá para um papo no bebedouro.",
   "Asks the moment your phone walks out of your gym, then wraps up.": "Pergunta assim que o celular sai da sua academia e depois fecha.",
@@ -4686,6 +4686,10 @@ export const PT_BR_OVERRIDES = {
   "vs": "vs",
   "{0} weeks in a row.": "{0} semanas seguidas.",
   "{0} hard sets": "{0} séries pesadas",
+  "Haptic feedback": "Retorno tátil",
+  "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Um toque leve quando você marca uma série, liga uma chave ou gira uma roda. Os alertas continuam seguindo “Vibração”.",
+  "Add another routine to this workout": "Adicionar outra rotina a este treino",
+  "This exercise, this workout only": "Este exercício, só neste treino",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

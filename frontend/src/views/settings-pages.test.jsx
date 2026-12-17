@@ -231,7 +231,7 @@ describe('the root', () => {
       input.dispatchEvent(new Event('input', { bubbles: true }))
     })
     type('haptic')
-    expect(titles()).toEqual(['Vibrate'])
+    expect(titles()).toEqual(['Haptic feedback', 'Vibrate'])
     expect(host.querySelector('.lrow .lrow-s').textContent).toBe('Timer alerts')
     act(() => rowTitled('Vibrate').click())
     expect(mocks.navs.at(-1)).toEqual(['/settings/alerts', { state: { find: 'Vibrate' } }])

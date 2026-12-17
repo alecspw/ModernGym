@@ -35,12 +35,12 @@ describe('exercise settings: what the warm-up line says about volume', () => {
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })
 
   it('says warm-ups stay out of volume while the setting is off', () => {
-    expect(open(false).textContent).toContain('left out of volume, records and progression')
+    expect(open(false).textContent).toContain('They don’t count toward volume, records or progression')
   })
 
   it('says they count in volume, but not in records or progression, once it is on', () => {
     const text = open(true).textContent
-    expect(text).not.toContain('left out of volume')
-    expect(text).toContain('They count in your volume (Settings), but stay out of records and progression')
+    expect(text).not.toContain('They don’t count toward volume')
+    expect(text).toContain('They count toward volume (see Settings) but not records or progression')
   })
 })

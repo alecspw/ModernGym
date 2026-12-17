@@ -1462,7 +1462,7 @@ function BarDefaultsSheet({ close }) {
     <GymOfList kind="barDefaults" />
     {switcher}
     <div className="muted small" style={{ marginBottom: 14 }}>
-      {t('What the bars at your gym weigh. Every exercise with that bar counts plates from it, unless you gave the exercise its own. Logged weights stay totals.')}
+      {t('What the bars at your gym weigh. Plates are counted from this bar unless an exercise has its own. Logged weights stay totals.')}
     </div>
     {BAR_TYPES.map(eq => {
       const w = barTypeWeight(st, eq)

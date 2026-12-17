@@ -286,7 +286,7 @@ export default function FocusView({
           onPairNext && { icon: 'link', label: t('Make superset with next'), onClick: onPairNext },
         ] },
         { title: t('This session'), items: [
-          onNoProg && { icon: 'chartLineSlash', label: t('Don’t count for progression'), sub: t('This exercise, this session only'), on: entry.noProg === true, onClick: () => onNoProg(entry.noProg !== true) },
+          onNoProg && { icon: 'chartLineSlash', label: t('Don’t count for progression'), sub: t('This exercise, this workout only'), on: entry.noProg === true, onClick: () => onNoProg(entry.noProg !== true) },
         ] },
       ] },
       { items: [

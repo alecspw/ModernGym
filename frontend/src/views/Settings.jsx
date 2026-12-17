@@ -28,6 +28,7 @@ import NewExDefaultsSheet, { newExLine } from '../components/NewExDefaultsSheet.
 import WarmupRampSheet, { rampLine } from '../components/WarmupRampSheet.jsx'
 import { languageOptions } from '../components/LanguageChip.jsx'
 import { figureOf } from '../lib/exercises.ts'
+import { hapticsSupported } from '../lib/haptics.js'
 import { unlock, chime, playOnSilentSupported, vibrateSupported, appleTouchDevice } from '../lib/sound.js'
 import { REST_SOUND_IDS, restSoundOf } from '../lib/rest-sounds.js'
 import { setSlot, slotChoice, slotSound, toneFor, kindChoice, setKindSound, soundsOf, REST_KINDS } from '../lib/user-sounds.js'
@@ -493,7 +494,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   const canVibrate = vibrateSupported()
   const ctx = {
     user, mobile: MOBILE, offline, android, ios: MOBILE && ios, appIcons: MOBILE && !!platformNow(), demo: DEMO, wakeOK, hasMedia, pwOn, webauthn: webauthnOK(),
-    sound: !!S.sound, playOnSilent: playOnSilentSupported(), canVibrate, vibrate: S.vibrate !== false,
+    sound: !!S.sound, playOnSilent: playOnSilentSupported(), canVibrate, haptics: hapticsSupported(), vibrate: S.vibrate !== false,
     recordHints: recordHintsOn(S), effortScale: effortOf(S) !== 'none',
     profiles: (S.equipProfiles || []).length > 0, nameLang: EXERCISE_NAME_LANGS.includes(baseLang(lang)),
     pushOK: !MOBILE && pushSupported(), reminderOn: !!S.reminder?.on, nudge: !!S.reminder?.nudge,
@@ -787,7 +788,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {/* The quick weigh-in that opens on Start (sheets.jsx startFlow, issue #137); off skips
             straight to the session. Home and Stats still log weight by hand. */}
         {on('body') && <Row icon="scale" iconTint="var(--green)" title={t('Weigh in before workouts')}
-          subtitle={t('Asks for your body weight when a workout starts. Off starts the session straight away.')}>
+          subtitle={t('Asks for your body weight when a workout starts. Off skips the question.')}>
           <Switch checked={S.weighIn !== false} onChange={v => update(s => { s.weighIn = v })} />
         </Row>}
         {/* The daily-form check-in (v1.4.5, lib/daily-form.js): asked once on its own, then this. */}
@@ -873,7 +874,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <SelectRow icon="history" iconTint="var(--indigo)" title={t('Last time means')}
             value={S.lastFrom === 'any' ? 'any' : 'routine'} onChange={v => update(s => { s.lastFrom = v })}
             options={[
-              { value: 'routine', label: t('This routine'), subtitle: t('Your last session of the exercise in the same routine. Heavy day and light day stay apart.') },
+              { value: 'routine', label: t('This routine'), subtitle: t('Your last time doing this exercise in the same routine, so heavy and light days stay apart.') },
               { value: 'any', label: t('Any workout'), subtitle: t('The last time you did the exercise, whichever routine it was in.') },
             ]} />
           <Row icon="timer" iconTint="var(--orange)" title={t('Count on after the rest ends')}
@@ -980,6 +981,12 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             <Row icon="vibrate" iconTint="var(--indigo)" title={t('Vibrate on silent too')}
               subtitle={t('The end of a rest or a hold buzzes like an alarm, even in silent mode.')}>
               <Switch checked={!!S.vibrateOnSilent} onChange={v => update(s => { s.vibrateOnSilent = v })} />
+            </Row>
+          )}
+          {hapticsSupported() && (
+            <Row icon="vibrate" iconTint="var(--indigo)" title={t('Haptic feedback')}
+              subtitle={t('A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.')}>
+              <Switch checked={S.haptics !== false} onChange={v => update(s => { s.haptics = v })} />
             </Row>
           )}
           <Row icon="sun" iconTint="var(--yellow)" title={t('Flash the screen')}>
@@ -1751,7 +1758,7 @@ function effortHelpSheet() {
     </div>
     <div className="dim small" style={{ lineHeight: 1.5, display: 'grid', gap: 8 }}>
       <div>{t('RIR counts the reps you left in the tank; RPE reads the same effort off a 10-point scale, so RPE ≈ 10 − RIR. Pick whichever you already think in.')}</div>
-      <div>{t('The highlighted row is where most working sets land. Sets you have already logged keep their own scale, and nothing else reads the value, so progression and estimated 1RM are unaffected.')}</div>
+      <div>{t('The highlighted row is where most work sets land. Changing it doesn’t touch logged sets, progression or your estimated 1RM.')}</div>
     </div>
     <div style={{ height: 8 }} />
   </>)
@@ -1780,7 +1787,7 @@ function MobileReminderCard({ S, update, toast }) {
   }
   return (
     <Section title={t('Notifications')}
-      footer={S.reminder?.on ? t('Reminds you at this time on days that have a routine planned.') + nudgeNote(S) + (paired && S.reminder?.nudge ? ' ' + t('Logged a workout on another device? Before the nudge goes out, the phone checks with your server whenever it lets the app run in the background. Opening the app always catches up.') : '') : null}>
+      footer={S.reminder?.on ? t('Reminds you at this time on days that have a routine planned.') + nudgeNote(S) + (paired && S.reminder?.nudge ? ' ' + t('Before the nudge goes out, the phone checks your server for workouts logged on other devices. Opening the app always catches up.') : '') : null}>
       <Row icon="calendar" iconTint="var(--orange)" title={t('Workout day reminder')}>
         <Switch checked={!!S.reminder?.on} onChange={toggle} aria-label={t('Workout day reminder')} />
       </Row>
@@ -2342,7 +2349,7 @@ function HealthConnectCard({ S, toast, android, page = false }) {
       {/* Sport (v1.4.5, gm-hooks, lib/activities.js): runs, rides and matches other apps saved,
           as activities in the calendar and the recovery map. openGym's own workouts stay out. */}
       <Row icon="figureRun" iconTint="var(--blue)" title={t('Runs, rides and matches from other apps')}
-        subtitle={t('Strava, your watch, Runna and friends: their sessions show in your calendar and tire the right muscles. No sets, no volume.')}>
+        subtitle={t('Runs and rides from Strava, your watch or Runna show in your calendar and count toward muscle fatigue. They add no sets or volume.')}>
         <Switch checked={!!h.readSport} disabled={busy} onChange={toggleRead('sport')} />
       </Row>
       {/* The Apple Watch's Zones page: max heart rate from the age, a watch setting (show.zones).

@@ -146,7 +146,7 @@ describe.each([['self-hosted (web push)', false], ['mobile (native)', true]])('S
 // A paired phone checks with the server before the nudge (lib/nudge-check.js): the footer says
 // so, and that the phone decides when. A phone kept local has no server to ask.
 describe('Settings — the background check before the nudge (mobile)', () => {
-  const NOTE = 'Logged a workout on another device? Before the nudge goes out, the phone checks with your server whenever it lets the app run in the background.'
+  const NOTE = 'Before the nudge goes out, the phone checks your server for workouts logged on other devices.'
   beforeEach(() => { mocks.MOBILE = true })
 
   it('is said on a paired phone with the nudge on', async () => {
