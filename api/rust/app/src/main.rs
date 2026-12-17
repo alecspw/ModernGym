@@ -112,7 +112,7 @@ async fn signal() {
     let _ = tokio::signal::ctrl_c().await;
 }
 
-/// Core mode: no Node child; the server answers by itself (C1: nothing yet, so every route Node has is a 501).
+/// Core mode: no Node child; the server answers by itself. A route not ported yet is a 501, never proxied.
 async fn run_core(cfg: env::Config) -> Result<u8, String> {
     let rp_id = std::env::var("RP_ID").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| "localhost".into());
     let origin = std::env::var("ORIGIN").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| "http://localhost:8080".into());
@@ -133,11 +133,11 @@ async fn run_core(cfg: env::Config) -> Result<u8, String> {
     if !cfg.test_commit_delay.is_zero() {
         eprintln!("mg-api: MG_TEST_COMMIT_DELAY_MS={}: every state write waits that long (a test setting)", cfg.test_commit_delay.as_millis());
     }
-    let sh = core::Shared::new(cfg);
-    // server.js's boot order: secret, db (loadDb, migration, boot save), vapid.json, the audit log
-    boot_files::init(&sh.cfg.data)?;
+    // boot files first (secret, vapid.json), then the db (load, migration, boot save), then the audit log
+    let files = boot_files::init(&cfg.data)?;
+    let sh = core::Shared::booted(cfg, files);
     db::boot(&sh).await?;
-    audit::init(&sh.cfg.data);
+    audit::boot(&sh);
     let (stop_tx, stop_rx) = tokio::sync::watch::channel(false);
     let (done_tx, mut done_rx) = tokio::sync::mpsc::channel::<()>(1);
     tokio::spawn(serve_core(listener, sh, stop_rx, done_tx));

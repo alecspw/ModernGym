@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { NO_BUILD, IMPLS, bootEnv, API, boot, seen } from './swap-helpers.mjs';
-import { assertMode } from './helpers.mjs';
+import { assertMode, cannotDenyWrites } from './helpers.mjs';
 
 const SECRET = 'a'.repeat(64);
 const tmp = (t, p = 'gym-swapdb-') => {
@@ -114,6 +114,35 @@ for (const impl of ['node', 'core']) {
     const srv = await boot(t, impl, d);
     assert.match(srv.log(), /db\.json: using db\.json\.bak/);
     assert.equal(JSON.parse((await seen(srv, '/api/health')).body).users, 3);
+  });
+
+  test(`${impl}: an empty secret refuses the boot and is not replaced`, { skip: NO_BUILD }, async t => {
+    const d = seed(t);
+    fs.writeFileSync(path.join(d, 'secret'), ' \n');
+    const [cmd, args] = IMPLS[impl];
+    const r = spawnSync(cmd, args, { cwd: API, env: bootEnv(d), encoding: 'utf8', timeout: 20000 });
+    assert.equal(r.status, 1);
+    assert.match(r.stderr + r.stdout, /secret is empty: restore it or delete it/);
+    assert.equal(read(d, 'secret').toString(), ' \n');
+  });
+
+  // The damaged file may be all there is: no copy kept aside, no boot from the .bak.
+  test(`${impl}: an unreadable db.json whose copy cannot be kept aside refuses the boot`, { skip: NO_BUILD || cannotDenyWrites }, async t => {
+    const d = seed(t, '{"users":[', { 'db.json.bak': JSON.stringify({ users: [{ id: 'u_x' }], subs: [], creds: [], invites: [] }) });
+    t.after(() => fs.chmodSync(d, 0o700));
+    fs.chmodSync(d, 0o500);
+    const [cmd, args] = IMPLS[impl];
+    const r = spawnSync(cmd, args, { cwd: API, env: bootEnv(d), encoding: 'utf8', timeout: 20000 });
+    assert.equal(r.status, 1);
+    assert.match(r.stderr + r.stdout, /could not be kept aside/);
+    assert.doesNotMatch(r.stderr + r.stdout, /using db\.json\.bak/);
+  });
+
+  test(`${impl}: audit.log is made 0600`, { skip: NO_BUILD }, async t => {
+    const d = seed(t, DB, { 'audit.log': '' });
+    fs.chmodSync(path.join(d, 'audit.log'), 0o644);
+    await boot(t, impl, d);
+    assertMode(t, path.join(d, 'audit.log'), 0o600);
   });
 }
 

@@ -3,12 +3,12 @@
 //! then the newest `AUDIT_MAX`), applied at boot, hourly, and once the file passes 1.25 times the cap.
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Arc, Mutex};
 
 use axum::http::HeaderMap;
 use serde_json::{Map, Value};
 
-use crate::core::lock;
+use crate::core::{Shared, lock};
 use crate::durable;
 use crate::session::js_trim;
 
@@ -138,25 +138,20 @@ pub struct Audit {
     st: Mutex<State>,
 }
 
-static AUDIT: OnceLock<Audit> = OnceLock::new();
-
-/// The process-wide log; `None` before `init`.
-pub fn get() -> Option<&'static Audit> {
-    AUDIT.get()
-}
-
-/// Boot: read the settings, prune, seed the counters, and prune again every hour (needs a runtime).
-pub fn init(data: &Path) {
-    let a = AUDIT.get_or_init(|| Audit::new(data, Settings::from_env()));
-    if a.cfg.on {
-        a.compact();
-        tokio::spawn(async move {
-            loop {
-                tokio::time::sleep(std::time::Duration::from_secs(3600)).await;
-                let _ = tokio::task::spawn_blocking(|| a.compact()).await;
-            }
-        });
+/// Boot: prune and seed the counters now, and prune again every hour (as `setInterval(compactAudit)`).
+pub fn boot(sh: &Arc<Shared>) {
+    if !sh.audit.cfg.on {
+        return;
     }
+    sh.audit.compact();
+    let sh = sh.clone();
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(std::time::Duration::from_secs(3600)).await;
+            let sh = sh.clone();
+            let _ = tokio::task::spawn_blocking(move || sh.audit.compact()).await;
+        }
+    });
 }
 
 fn slice(s: &str, n: usize) -> Value {
@@ -183,7 +178,7 @@ impl Audit {
         let mut out = rows;
         if self.cfg.days != 0.0 {
             let cut = now_ms() as f64 - self.cfg.days * 86_400_000.0;
-            out.retain(|r| r.get("ts").and_then(Value::as_f64).is_some_and(|ts| ts >= cut));
+            out.retain(|r| ts_number(r.get("ts")) >= cut);
         }
         if self.cfg.max != 0.0 && out.len() as f64 > self.cfg.max {
             // slice(len - max): a fractional start truncates toward zero
@@ -220,50 +215,55 @@ impl Audit {
         if !keep.is_empty() {
             text.push(b'\n');
         }
-        if let Err(e) = durable::write(&self.file, &text, None) {
+        if let Err(e) = durable::write(&self.file, &text, Some(0o600)) {
             eprintln!("audit compact failed {e}");
         }
     }
 
     /// Never fails: a log that cannot be written must not break signing in. `ip` comes from `client_ip`.
+    /// It does file I/O under the audit lock (a leaf lock, 12.7.2): call it from a `spawn_blocking`
+    /// task, and never inside `with_core` or `mutate`.
     pub fn record(&self, e: &Event, ip: Option<String>) {
         if !self.cfg.on {
             return;
         }
-        let mut st = lock(&self.st);
-        st.seq += 1;
-        let mut rec = Map::new();
-        rec.insert("id".into(), st.seq.into());
-        rec.insert("ts".into(), now_ms().into());
-        rec.insert("ev".into(), e.ev.into());
-        rec.insert("ok".into(), Value::Bool(!e.fail));
+        // everything but `id` and `ts` is made before the lock is taken
+        let mut rest = Map::new();
+        rest.insert("ev".into(), e.ev.into());
+        rest.insert("ok".into(), Value::Bool(!e.fail));
         if let Some((id, name)) = e.user {
-            rec.insert("uid".into(), id.into());
-            rec.insert("name".into(), slice(name, 40));
+            rest.insert("uid".into(), id.into());
+            rest.insert("name".into(), slice(name, 40));
         } else {
             if let Some(u) = e.uid.filter(|s| !s.is_empty()) {
-                rec.insert("uid".into(), u.into());
+                rest.insert("uid".into(), u.into());
             }
             if let Some(n) = e.name.filter(|s| !s.is_empty()) {
-                rec.insert("name".into(), slice(n, 40));
+                rest.insert("name".into(), slice(n, 40));
             }
         }
         if let Some((id, name)) = e.target {
-            rec.insert("tgt".into(), id.into());
-            rec.insert("tname".into(), slice(name, 40));
+            rest.insert("tgt".into(), id.into());
+            rest.insert("tname".into(), slice(name, 40));
         }
         if let Some(m) = e.msg.filter(|s| !s.is_empty()) {
-            rec.insert("msg".into(), slice(m, 120));
+            rest.insert("msg".into(), slice(m, 120));
         }
         if let Some(a) = e.act.filter(|s| !s.is_empty()) {
-            rec.insert("act".into(), slice(a, 40));
+            rest.insert("act".into(), slice(a, 40));
         }
         if let Some(ip) = ip {
-            rec.insert("ip".into(), ip.into());
+            rest.insert("ip".into(), ip.into());
         }
+        let mut st = lock(&self.st);
+        st.seq = st.seq.saturating_add(1);
+        let mut rec = Map::new();
+        rec.insert("id".into(), st.seq.into());
+        rec.insert("ts".into(), now_ms().into());
+        rec.extend(rest);
         let mut line = jsjson::to_compact(&Value::Object(rec));
         line.push(b'\n');
-        if let Err(e) = durable::append_line(&self.file, &line) {
+        if let Err(e) = durable::append_line(&self.file, &line, 0o600) {
             eprintln!("audit write failed {e}");
             return;
         }
@@ -272,6 +272,18 @@ impl Audit {
         if self.cfg.max != 0.0 && st.count > self.cfg.max * 1.25 {
             self.compact_locked(&mut st);
         }
+    }
+}
+
+/// `r.ts` as `r.ts >= cut` reads it: Number(), so a string ts counts, null is 0 and a missing one is NaN.
+/// shortcut: an array or object ts is NaN (JS would stringify it first); no code writes one.
+fn ts_number(v: Option<&Value>) -> f64 {
+    match v {
+        Some(Value::Number(n)) => n.as_f64().unwrap_or(f64::NAN),
+        Some(Value::String(s)) => js_number(s),
+        Some(Value::Null) => 0.0,
+        Some(Value::Bool(b)) => f64::from(u8::from(*b)),
+        _ => f64::NAN,
     }
 }
 
@@ -354,6 +366,29 @@ mod tests {
         assert_eq!(ip(IpMode::Full, &[("x-real-ip", "not an ip")]), None);
         assert_eq!(client_ip(IpMode::Full, &headers(&[]), "[::ffff:1.2.3.4]:1".parse().unwrap()).as_deref(), Some("1.2.3.4"));
         assert_eq!(ip(IpMode::Net, &[("x-forwarded-for", "::")]), None, "no groups left");
+    }
+
+    #[test]
+    fn a_raw_marker_at_either_end_of_a_name_does_not_panic() {
+        let d = scratch("audit-mark");
+        let a = Audit::new(&d, cfg(0.0, 0.0, IpMode::Off));
+        let (end, start) = (format!("{}\u{FDD0}", "n".repeat(39)), format!("\u{FDD0}{}", "n".repeat(60)));
+        a.record(&Event { ev: "e", name: Some(&end), msg: Some(&start), ..Default::default() }, None);
+        a.record(&Event { ev: "e", name: Some("\u{FDD0}"), ..Default::default() }, None);
+        assert_eq!(std::fs::read_to_string(d.join("audit.log")).unwrap().lines().count(), 2);
+        std::fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn a_string_ts_counts_like_node_and_a_missing_one_does_not() {
+        let d = scratch("audit-ts");
+        let now = now_ms();
+        let row = |ts: &str| format!("{{\"id\":1,\"ts\":{ts},\"ev\":\"e\"}}\n");
+        std::fs::write(d.join("audit.log"), [row(&format!("\"{now}\"")), row("null"), "{\"id\":2,\"ev\":\"e\"}\n".into()].concat()).unwrap();
+        let a = Audit::new(&d, cfg(0.0, 5.0, IpMode::Off));
+        a.compact();
+        assert_eq!(std::fs::read_to_string(d.join("audit.log")).unwrap(), row(&format!("\"{now}\"")), "null is 0 (old), a missing ts is NaN (dropped)");
+        std::fs::remove_dir_all(d).unwrap();
     }
 
     #[test]

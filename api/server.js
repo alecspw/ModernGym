@@ -159,13 +159,19 @@ fs.mkdirSync(DATA, { recursive: true });
  * reason to refuse to boot. The privilege drop in adapters/spawn.js is the control that does
  * fail closed. */
 const lock = f => { try { fs.chmodSync(path.join(DATA, f), 0o600); } catch { /* not present yet, or host says no */ } };
-['secret', 'db.json', 'coach.json'].forEach(lock);
+['secret', 'db.json', 'coach.json', 'audit.log'].forEach(lock);
 coachConfig.ensureCredentialHome();
 
 /* ---------- secret + db ---------- */
 const secretFile = path.join(DATA, 'secret');
 if (!fs.existsSync(secretFile)) fs.writeFileSync(secretFile, crypto.randomBytes(32).toString('hex'), { mode: 0o600 });
 const SECRET = fs.readFileSync(secretFile, 'utf8').trim();
+// An empty secret signs every session with a key anybody can guess. Never carry on with one, and never
+// replace it here: a person decides whether signing everyone out is what they want.
+if (!SECRET) {
+  console.error(`${secretFile} is empty: restore it or delete it to make a new one (signs everyone out)`);
+  process.exit(1);
+}
 // Integrations (integrations/, docs/INTEGRATIONS.md): off unless INTEGRATIONS names some. Their
 // connections live in DATA_DIR/integrations/, sealed with a key derived from SECRET.
 const integrations = createIntegrations({ dataDir: DATA, secret: SECRET, version: '1' });
@@ -184,7 +190,12 @@ function loadDb() {
   const parse = text => { const v = JSON.parse(text); if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('not an object'); return v; };
   try { return parse(raw); } catch (err) {
     const aside = `${dbFile}.unreadable-${Date.now()}`;
-    try { fs.copyFileSync(dbFile, aside); } catch { /* the original stays where it is anyway */ }
+    // A copy that cannot be kept is no reason to carry on from .bak: the damaged file may be all there is.
+    try { fs.copyFileSync(dbFile, aside); }
+    catch (e) {
+      console.error(`db.json cannot be read (${err.message}) and a copy of it could not be kept aside (${e.message}). Refusing to start.`);
+      process.exit(1);
+    }
     console.error(`db.json cannot be read (${err.message}); kept a copy as ${path.basename(aside)}`);
     try {
       const bak = parse(fs.readFileSync(dbFile + '.bak', 'utf8'));
@@ -1193,7 +1204,7 @@ function compactAudit() {
   const keep = auditKeep(rows);
   auditCount = keep.length;
   if (keep.length === rows.length) return;
-  try { atomicWrite(auditFile, keep.map(r => JSON.stringify(r)).join('\n') + (keep.length ? '\n' : '')); }
+  try { atomicWrite(auditFile, keep.map(r => JSON.stringify(r)).join('\n') + (keep.length ? '\n' : ''), 0o600); }
   catch (e) { console.error('audit compact failed', e.message); }
 }
 
@@ -1212,7 +1223,7 @@ function audit(req, ev, f = {}) {
   if (f.act) rec.act = String(f.act).slice(0, 40);
   const ip = clientIp(req);
   if (ip) rec.ip = ip;
-  try { fs.appendFileSync(auditFile, JSON.stringify(rec) + '\n'); }
+  try { fs.appendFileSync(auditFile, JSON.stringify(rec) + '\n', { mode: 0o600 }); }
   catch (e) { return console.error('audit write failed', e.message); }
   // Amortized: a 5000-event cap rewrites the file once per ~1250 events.
   if (AUDIT_MAX && ++auditCount > AUDIT_MAX * 1.25) compactAudit();

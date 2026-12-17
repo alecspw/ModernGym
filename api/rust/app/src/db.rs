@@ -55,7 +55,11 @@ pub fn load(data: &Path) -> Result<Value, String> {
     };
     let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
     let aside = format!("db.json.unreadable-{ms}");
-    let _ = durable::write(&data.join(&aside), &raw, Some(0o600)); // the original stays where it is anyway
+    // a copy that cannot be kept is no reason to carry on from .bak: the damaged file may be all there is
+    if let Err(e) = durable::write(&data.join(&aside), &raw, Some(0o600)) {
+        eprintln!("db.json cannot be read ({err}) and a copy of it could not be kept aside ({e}). Refusing to start.");
+        return Err("db.json is unreadable and could not be copied aside".into());
+    }
     eprintln!("db.json cannot be read ({err}); kept a copy as {aside}");
     match std::fs::read(data.join("db.json.bak")).map_err(|e| e.to_string()).and_then(|b| parse_object(&b)) {
         Ok(bak) => {

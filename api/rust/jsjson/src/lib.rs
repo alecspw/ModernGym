@@ -267,13 +267,21 @@ pub fn js_len(s: &str) -> usize {
     let mut it = s.chars();
     while let Some(c) = it.next() {
         if c == MARK {
-            it.next();
+            // MARK + its payload is one unit; a MARK with nothing marker-like after it is a literal U+FDD0
+            if it.clone().next().is_some_and(|m| m == MARK || is_payload(m)) {
+                it.next();
+            }
             n += 1;
         } else {
             n += c.len_utf16();
         }
     }
     n
+}
+
+/// The character after a MARK that stands for a lone surrogate (`push_mark`).
+fn is_payload(c: char) -> bool {
+    (PUA0..PUA0 + 0x800).contains(&(c as u32))
 }
 
 /// Bytes Node would put on the wire for this string outside JSON (Buffer.from(s), res.end(s)):
@@ -301,8 +309,17 @@ pub fn js_slice(s: &str, start: usize, end: usize) -> String {
     let mut it = s.chars();
     while let Some(c) = it.next() {
         if c == MARK {
-            let n = it.next().unwrap();
-            units.push(if n == MARK { 0xFDD0 } else { 0xD800 + (n as u32 - PUA0) });
+            match it.clone().next() {
+                Some(MARK) => {
+                    it.next();
+                    units.push(0xFDD0);
+                }
+                Some(n) if is_payload(n) => {
+                    it.next();
+                    units.push(0xD800 + (n as u32 - PUA0));
+                }
+                _ => units.push(0xFDD0), // an unpaired MARK is a literal U+FDD0 (the writer doubles it)
+            }
         } else {
             let mut buf = [0u16; 2];
             units.extend(c.encode_utf16(&mut buf).iter().map(|&u| u as u32));

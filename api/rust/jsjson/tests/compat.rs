@@ -68,3 +68,14 @@ fn lone_surrogates_round_trip() {
     let cut = jsjson::js_slice("Ana 😀", 0, 5);
     assert_eq!(jsjson::to_compact(&json!(cut)), br#""Ana \ud83d""#.to_vec());
 }
+
+#[test]
+fn an_unpaired_marker_is_a_literal_char_for_len_and_slice() {
+    // never produced by the parser (it writes MARK MARK), but a caller may hold any string
+    for s in ["\u{FDD0}", "a\u{FDD0}", "\u{FDD0}a", "\u{FDD0}x\u{FDD0}"] {
+        let n = jsjson::js_len(s);
+        assert_eq!(n, s.chars().count(), "{s:?}");
+        let _ = jsjson::js_slice(s, 0, 40);
+        let _ = jsjson::js_slice(s, 1, 2);
+    }
+}

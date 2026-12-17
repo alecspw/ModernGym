@@ -62,10 +62,16 @@ pub fn sync_file(file: &Path) -> io::Result<()> {
     OpenOptions::new().write(true).open(file)?.sync_all()
 }
 
-/// `appendFileSync` for audit.log: one write, no fsync (parity with Node).
-pub fn append_line(file: &Path, line: &[u8]) -> io::Result<()> {
+/// `appendFileSync` for audit.log: one write, no fsync (parity with Node). `mode` applies when the file is made.
+pub fn append_line(file: &Path, line: &[u8], mode: u32) -> io::Result<()> {
+    let mut o = OpenOptions::new();
+    o.append(true).create(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut o, mode);
+    #[cfg(not(unix))]
+    let _ = mode;
     #[allow(clippy::disallowed_methods)] // the log is append-only; there is nothing to rename
-    let mut f = OpenOptions::new().append(true).create(true).open(file)?;
+    let mut f = o.open(file)?;
     f.write_all(line)
 }
 
@@ -141,8 +147,8 @@ mod tests {
     fn append_and_sync_file() {
         let d = scratch("durable-append");
         let f = d.join("audit.log");
-        append_line(&f, b"a\n").unwrap();
-        append_line(&f, b"b\n").unwrap();
+        append_line(&f, b"a\n", 0o600).unwrap();
+        append_line(&f, b"b\n", 0o600).unwrap();
         assert_eq!(std::fs::read(&f).unwrap(), b"a\nb\n");
         sync_file(&f).unwrap();
         assert!(sync_file(&d.join("missing")).is_err());

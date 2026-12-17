@@ -1,9 +1,8 @@
 //! The two files server.js makes at boot when they are missing: `secret` (the session HMAC key,
 //! 32 random bytes as hex, 0600) and `vapid.json` (a P-256 Web Push key pair, 0600), plus the
 //! best-effort chmod of the files that hold secrets. Read once; kept for the life of the process.
+use std::io::Write;
 use std::path::Path;
-use std::sync::OnceLock;
-
 use base64::Engine;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use p256::elliptic_curve::sec1::ToEncodedPoint;
@@ -12,6 +11,7 @@ use serde_json::{Map, Value};
 use crate::durable;
 use crate::session::js_trim;
 
+#[derive(Default, Debug)]
 pub struct Files {
     /// `fs.readFileSync(secret, 'utf8').trim()`
     pub secret: String,
@@ -21,17 +21,10 @@ pub struct Files {
     pub vapid_private: String,
 }
 
-static FILES: OnceLock<Files> = OnceLock::new();
-
-/// Set by `init` at boot. Panics before it: a request cannot arrive earlier.
-pub fn files() -> &'static Files {
-    FILES.get().expect("boot_files::init has not run")
-}
-
 /// server.js `lock`: 0600 on the files that hold secrets, best effort (a bind mount may say no).
 fn lock_down(data: &Path) {
     #[cfg(unix)]
-    for f in ["secret", "db.json", "coach.json"] {
+    for f in ["secret", "db.json", "coach.json", "audit.log"] {
         use std::os::unix::fs::PermissionsExt;
         let _ = std::fs::set_permissions(data.join(f), std::fs::Permissions::from_mode(0o600));
     }
@@ -59,7 +52,7 @@ fn generate_vapid() -> (String, String) {
 
 /// What `setVapidDetails` checks of a pair, which makes server.js refuse to boot on a bad one.
 fn vapid_valid(public: &str, private: &str) -> bool {
-    let len = |s: &str| URL_SAFE_NO_PAD.decode(s.trim_end_matches('=')).map(|b| b.len()).ok();
+    let len = |s: &str| URL_SAFE_NO_PAD.decode(s).map(|b| b.len()).ok();
     len(public) == Some(65) && len(private) == Some(32)
 }
 
@@ -67,35 +60,56 @@ fn read_vapid(file: &Path) -> Option<Value> {
     jsjson::parse(&std::fs::read(file).ok()?, 100).ok()
 }
 
-pub fn init(data: &Path) -> Result<(), String> {
+/// Make `file` with these bytes unless it exists: `create_new`, flushed, then the directory. `Ok(true)`
+/// when this call made it, `Ok(false)` when it was already there (made by another process in between).
+fn create_new(file: &Path, bytes: &[u8]) -> std::io::Result<bool> {
+    let mut o = std::fs::OpenOptions::new();
+    o.write(true).create_new(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut o, 0o600);
+    #[allow(clippy::disallowed_methods)] // a file that must not replace an existing one: durable::write renames over it
+    let mut f = match o.open(file) {
+        Ok(f) => f,
+        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => return Ok(false),
+        Err(e) => return Err(e),
+    };
+    f.write_all(bytes)?;
+    f.sync_all()?;
+    if let Some(dir) = file.parent() {
+        durable::sync_dir(dir);
+    }
+    Ok(true)
+}
+
+/// Read, or make-then-keep, the two boot files. Any trouble other than "not there" refuses the boot.
+pub fn init(data: &Path) -> Result<Files, String> {
     lock_down(data);
     let secret_file = data.join("secret");
-    if !secret_file.exists() {
+    let there = |f: &Path| f.try_exists().map_err(|e| format!("cannot look for {}: {e}", f.display()));
+    if !there(&secret_file)? {
         let hex: String = random32().iter().map(|b| format!("{b:02x}")).collect();
-        durable::write(&secret_file, hex.as_bytes(), Some(0o600)).map_err(|e| format!("cannot write {}: {e}", secret_file.display()))?;
+        create_new(&secret_file, hex.as_bytes()).map_err(|e| format!("cannot write {}: {e}", secret_file.display()))?;
     }
     let secret = js_trim(&String::from_utf8_lossy(&std::fs::read(&secret_file).map_err(|e| format!("cannot read {}: {e}", secret_file.display()))?)).to_owned();
+    if secret.is_empty() {
+        return Err(format!("{} is empty: restore it or delete it to make a new one (signs everyone out)", secret_file.display()));
+    }
 
     let vapid_file = data.join("vapid.json");
-    let (public, private) = match read_vapid(&vapid_file) {
-        Some(v) => {
-            let s = |k: &str| v.get(k).and_then(Value::as_str).map(str::to_owned);
-            match (s("publicKey"), s("privateKey")) {
-                (Some(a), Some(b)) if vapid_valid(&a, &b) => (a, b),
-                _ => return Err(format!("{} holds keys web push cannot use", vapid_file.display())),
-            }
-        }
-        None => {
-            let (a, b) = generate_vapid();
-            let mut o = Map::new();
-            o.insert("publicKey".into(), a.clone().into());
-            o.insert("privateKey".into(), b.clone().into());
-            durable::write(&vapid_file, &jsjson::to_compact(&Value::Object(o)), Some(0o600)).map_err(|e| format!("cannot write {}: {e}", vapid_file.display()))?;
-            (a, b)
-        }
-    };
-    let f = Files { secret, vapid_public: public, vapid_private: private };
-    FILES.set(f).map_err(|_| "boot_files::init ran twice".to_owned())
+    if !there(&vapid_file)? {
+        let (a, b) = generate_vapid();
+        let mut o = Map::new();
+        o.insert("publicKey".into(), a.into());
+        o.insert("privateKey".into(), b.into());
+        create_new(&vapid_file, &jsjson::to_compact(&Value::Object(o))).map_err(|e| format!("cannot write {}: {e}", vapid_file.display()))?;
+    }
+    let bad = || format!("{} holds keys web push cannot use: restore it or delete it to make new ones (every push subscription stops working)", vapid_file.display());
+    let v = read_vapid(&vapid_file).ok_or_else(bad)?;
+    let s = |k: &str| v.get(k).and_then(Value::as_str).map(str::to_owned);
+    match (s("publicKey"), s("privateKey")) {
+        (Some(a), Some(b)) if vapid_valid(&a, &b) => Ok(Files { secret, vapid_public: a, vapid_private: b }),
+        _ => Err(bad()),
+    }
 }
 
 #[cfg(test)]
@@ -115,13 +129,28 @@ mod tests {
     #[test]
     fn init_makes_the_secret_and_vapid_once_and_keeps_them() {
         let d = scratch("boot-files");
-        // not through `init` (a process-wide OnceLock): its two halves
+        let f = init(&d).unwrap();
+        assert_eq!(f.secret.len(), 64);
+        assert!(f.secret.bytes().all(|c| c.is_ascii_hexdigit()));
+        assert!(vapid_valid(&f.vapid_public, &f.vapid_private));
+        let again = init(&d).unwrap();
+        assert_eq!((again.secret, again.vapid_public), (f.secret, f.vapid_public));
+        std::fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn an_empty_secret_or_unusable_vapid_refuses_and_nothing_is_replaced() {
+        let d = scratch("boot-bad");
+        std::fs::write(d.join("secret"), " \n").unwrap();
+        assert!(init(&d).unwrap_err().contains("is empty"));
+        assert_eq!(std::fs::read(d.join("secret")).unwrap(), b" \n");
+        std::fs::write(d.join("secret"), "s").unwrap();
+        std::fs::write(d.join("vapid.json"), "not json").unwrap();
+        assert!(init(&d).unwrap_err().contains("vapid.json"));
+        assert_eq!(std::fs::read(d.join("vapid.json")).unwrap(), b"not json");
         let (a, b) = generate_vapid();
-        assert_ne!((a.clone(), b.clone()), generate_vapid());
-        std::fs::write(d.join("vapid.json"), jsjson::to_compact(&serde_json::json!({"publicKey": a, "privateKey": b}))).unwrap();
-        let v = read_vapid(&d.join("vapid.json")).unwrap();
-        assert_eq!(v["publicKey"], a.as_str());
-        assert!(read_vapid(&d.join("nope")).is_none());
+        std::fs::write(d.join("vapid.json"), format!(r#"{{"publicKey":"{a}=","privateKey":"{b}"}}"#)).unwrap();
+        assert!(init(&d).is_err(), "padding is not what web-push writes");
         std::fs::remove_dir_all(d).unwrap();
     }
 }

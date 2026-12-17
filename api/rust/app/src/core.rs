@@ -20,6 +20,12 @@ pub struct Shared {
     user_locks: Mutex<HashMap<String, Arc<Mutex<()>>>>,
     /// The last save sequence written to db.json (12.7.3).
     db_save: Mutex<u64>,
+    /// `secret` and `vapid.json`, read once at boot (`booted`).
+    pub files: crate::boot_files::Files,
+    /// audit.log and its counters: a leaf lock, see 12.7.2.
+    pub audit: crate::audit::Audit,
+    /// The health route's writable probe and when it was taken (server.js `dataProbe`).
+    pub health_probe: Mutex<Option<(std::time::Instant, bool)>>,
 }
 
 pub struct Core {
@@ -80,7 +86,13 @@ pub fn safe_key(uid: &str) -> Option<String> {
 
 impl Shared {
     pub fn new(cfg: env::Config) -> Arc<Shared> {
-        Arc::new(Shared { cfg, core: Mutex::new(Core::new()), user_locks: Mutex::new(HashMap::new()), db_save: Mutex::new(0) })
+        Shared::booted(cfg, Default::default())
+    }
+
+    /// The server's `Shared`, with the boot files `boot_files::init` read.
+    pub fn booted(cfg: env::Config, files: crate::boot_files::Files) -> Arc<Shared> {
+        let audit = crate::audit::Audit::new(&cfg.data, crate::audit::Settings::from_env());
+        Arc::new(Shared { cfg, core: Mutex::new(Core::new()), user_locks: Mutex::new(HashMap::new()), db_save: Mutex::new(0), files, audit, health_probe: Mutex::new(None) })
     }
 
     /// The lock of one profile's files (`state-<key>.json`, `uploads/<key>/`, `watch-<key>.json`).
