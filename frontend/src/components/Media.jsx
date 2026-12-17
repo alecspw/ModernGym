@@ -12,6 +12,13 @@ import { useAnimSources } from './Animations.jsx'
 import { OwnMediaFlip } from './OwnExerciseMedia.jsx'
 import { exMediaOf } from '../lib/ex-media.js'
 import { reducedMotion } from '../lib/display-prefs.js'
+import { BUILTIN_PX } from '../lib/anim-quality.js'
+
+// Where the build has only the 180 px files (the web and the PWA), a picture is shown close to its
+// own size, centred on the white card, instead of stretched to the card's full height: blown up to
+// 320 px it looked soft. Builds that ship bigger files (BUILTIN_PX above 180) keep the full size.
+export const NATURAL_MAX_PX = 240
+export const showsNatural = (builtinPx = BUILTIN_PX) => builtinPx <= 180
 
 // Your own photo or video on this built-in exercise (lib/ex-media.js), or null. The raw entry is
 // selected, then read, so the store hands back the same value until it changes.
@@ -121,20 +128,23 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
   }
   // The still sits behind the animation as a background, so a clip or GIF still loading shows the
   // picture instead of a grey box (not a video poster: Android's WebView stalls on that, see below).
+  const natural = showsNatural() && !compact && !mini
+  const fit = natural ? { maxHeight: NATURAL_MAX_PX } : undefined
   const behind = showGif && !hidden ? { backgroundImage: `url("${imgSrc(ex, body)}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center' } : undefined
   return (
-    <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} onClick={onTap}>
+    <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} onClick={onTap}
+      data-natural={natural ? '' : undefined}>
       {failed === 'all'
         ? <div className="exmedia-x"><Icon name="dumbbell" /></div>
         : hasClip
           // No poster: Android's WebView went back to it at every loop and stalled there (the
           // still below stands in while the clip loads, so nothing is lost without it).
           ? <video ref={videoRef} className="catvid" src={clipSrc} autoPlay={playing} muted loop playsInline disablePictureInPicture
-              aria-label={exerciseNameFor(ex)} onError={onError} style={behind} />
+              aria-label={exerciseNameFor(ex)} onError={onError} style={{ ...behind, ...fit }} />
           : showGif && clip
             // the phone app is still reading the clip into memory: the still holds its place
-            ? <img decoding="async" draggable={false} src={imgSrc(ex, body)} alt={exerciseNameFor(ex)} />
-          : <img decoding="async" draggable={false} src={showGif ? gif : imgSrc(ex, body)} alt={exerciseNameFor(ex)} onError={onError} style={showGif ? behind : undefined} />}
+            ? <img decoding="async" draggable={false} src={imgSrc(ex, body)} alt={exerciseNameFor(ex)} style={fit} />
+          : <img decoding="async" draggable={false} src={showGif ? gif : imgSrc(ex, body)} alt={exerciseNameFor(ex)} onError={onError} style={showGif ? { ...behind, ...fit } : fit} />}
       {minimizable && (
         // "Barbell Curl: Minimize" for a screen reader: the workout's header has a Minimize of its
         // own, and a superset or a list view has one of these per exercise (P4).
