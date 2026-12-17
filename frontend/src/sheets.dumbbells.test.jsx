@@ -20,7 +20,7 @@ function mountTopSheet() {
 }
 const S = () => useStore.getState().S
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent.trim().startsWith(text))
-const chips = host => [...host.querySelectorAll('.chip')].map(c => c.textContent.trim())
+const chips = host => [...host.querySelectorAll('.chip:not([aria-pressed])')].map(c => c.textContent.trim())
 
 describe('dumbbell inventory sheet', () => {
   beforeEach(() => {
@@ -35,12 +35,16 @@ describe('dumbbell inventory sheet', () => {
     act(() => dumbbellInventorySheet())
     const host = mountTopSheet()
     expect(host.textContent).toContain('No list yet')
-    act(() => button(host, 'Fill in 2 to 50 kg, every 2').click())
-    expect(S().dumbbells.kg.weights).toHaveLength(25)
+    act(() => button(host, 'Commercial gym').click())
+    expect(S().dumbbells.kg.weights).toHaveLength(20)
     expect(S().dumbbells.kg._ts).toEqual(expect.any(Number))
-    expect(chips(host)[0]).toBe('2')
-    act(() => host.querySelector('[aria-label="Remove 2 kg"]').click())
-    expect(S().dumbbells.kg.weights[0]).toBe(4)
+    expect(button(host, 'Commercial gym').getAttribute('aria-pressed')).toBe('true')
+    expect(chips(host)[0]).toBe('2.5')
+    act(() => host.querySelector('[aria-label="Remove 2.5 kg"]').click())
+    expect(S().dumbbells.kg.weights[0]).toBe(5)
+    expect(button(host, 'Commercial gym').getAttribute('aria-pressed')).toBe('false')
+    act(() => button(host, 'Adjustable pair').click())
+    expect(S().dumbbells.kg.weights.at(-1)).toBe(24)
     act(() => button(host, 'Clear the list').click())
     expect(S().dumbbells.kg.weights).toEqual([])
   })
@@ -57,7 +61,7 @@ describe('dumbbell inventory sheet', () => {
     expect(S().dumbbells.none).toEqual({ on: true, _ts: expect.any(Number) })
     // Nothing to list while you own none; the list itself stays.
     expect(chips(host)).toHaveLength(0)
-    expect(button(host, 'Fill in')).toBeUndefined()
+    expect(button(host, 'Commercial gym')).toBeUndefined()
     expect(S().dumbbells.kg.weights).toEqual([10, 12])
     act(() => sw().click())
     expect(S().dumbbells.none.on).toBe(false)
@@ -83,7 +87,7 @@ describe('dumbbell inventory sheet', () => {
     useStore.setState(s => ({ S: { ...s.S, unit: 'lb' } }))
     act(() => dumbbellInventorySheet())
     const host = mountTopSheet()
-    act(() => button(host, 'Fill in 5 to 100 lb, every 5').click())
+    act(() => button(host, 'Commercial gym').click())
     expect(S().dumbbells.lb.weights.slice(0, 3)).toEqual([5, 10, 15])
   })
 })
