@@ -90,6 +90,7 @@ import { aliasMatches, choiceOpts, combineNames, rememberPicks } from './lib/imp
 import ImportChoices, { freshChoices, choicesChanged } from './components/ImportChoices.jsx'
 import { reviewItems } from './lib/import-review.js'
 const ImportReview = lazy(() => import('./components/ImportReview.jsx'))
+const ForecastBlock = lazy(() => import('./components/ForecastBlock.jsx'))
 import { buildPlanBundle, buildProgrammeBundle, parsePlan, mergePlan } from './lib/plan-share.js'
 import PrintPlanSheet from './components/PrintPlanSheet.jsx'
 import { estimate1RM, best1RM, is1RMRecord, REP_CAP, formulaOf, FORMULA_NAMES } from './lib/onerm.ts'
@@ -1833,6 +1834,7 @@ function ExerciseHistory({ exId }) {
       <Icon name="trophy" style={{ fontSize: 14, color: 'var(--gold-ink)' }} />
       {t('Best:')} <b className="accent">{onRel ? fmtNum(relBest) + ' % BW' : fmtNum(onE1 ? e1Best : h.best) + ' ' + (onE1 ? st.unit : unit)}</b>
     </div>
+    {h.metric === 'weight' && <Suspense fallback={null}><ForecastBlock S={st} exId={exId} /></Suspense>}
     {onRel && <div className="small dim">{relTop ? t('Heaviest set as a share of body weight, per workout') : t('Estimated 1RM as a share of body weight, per workout')}</div>}
     {repTable.length > 0 && <RepRecords rows={repTable} unit={st.unit} assisted={isAssisted(exId)} />}
     <FormVideosSection exId={exId} />

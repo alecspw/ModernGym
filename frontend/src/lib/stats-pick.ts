@@ -13,10 +13,12 @@ export interface StatsPick {
   basis: 'e1rm' | 'top'
   /** Days back for the chart, 0 for All. */
   range: number
+  /** Draw the forecast and its band on the e1RM chart. */
+  forecast: boolean
 }
 
 const RANGES = [0, 30, 90, 365]
-const DEFAULTS: StatsPick = { id: null, metric: 'top', basis: 'e1rm', range: 0 }
+const DEFAULTS: StatsPick = { id: null, metric: 'top', basis: 'e1rm', range: 0, forecast: true }
 
 export const useStatsPick = create<StatsPick & {
   pick: (patch: Partial<StatsPick>) => void
@@ -28,6 +30,7 @@ export const useStatsPick = create<StatsPick & {
     metric: typeof patch.metric === 'string' && patch.metric ? patch.metric : s.metric,
     basis: patch.basis === 'e1rm' || patch.basis === 'top' ? patch.basis : s.basis,
     range: typeof patch.range === 'number' && RANGES.includes(patch.range) ? patch.range : s.range,
+    forecast: typeof patch.forecast === 'boolean' ? patch.forecast : s.forecast,
   })),
   reset: () => set({ ...DEFAULTS }),
 }))

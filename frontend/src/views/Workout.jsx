@@ -105,6 +105,7 @@ import { cues } from '../lib/spoken-cues.js'
 import { recordBaseline, entryRecords, recordHint, liveRecordsOn, recordHintsOn, recordSoundOn } from '../lib/set-records.js'
 import RestCard from '../components/RestCard.jsx'
 import { RecordMark, RecordHintLine } from '../components/SetRecord.jsx'
+import PrChance from '../components/PrChance.jsx'
 import { setNoteOf } from '../lib/set-notes.js'
 import { SET_TAGS, setTagOf, setTagName, withSetTag } from '../lib/set-tags.js'
 import { isOn } from '../lib/modules.js'
@@ -424,6 +425,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   const recordLine = i => <>
     {recs?.[i]?.length > 0 && <RecordMark kinds={recs[i]} assisted={recBase.assisted} />}
     {hint && hintAt === i && <RecordHintLine hint={hint} assisted={recBase.assisted} />}
+    {hintAt === i && <PrChance S={S} exId={entry.id} />}
   </>
   const bestKept = (H.exWeights[entry.id] || {}).w || 0
   const best = cardio ? 0

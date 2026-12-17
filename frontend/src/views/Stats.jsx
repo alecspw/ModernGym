@@ -54,7 +54,9 @@ import { fatigueStateOf, fatigueRecoveryMs, fmtRecoveryIn, recoveryEtas, fmtReco
 import { e1rmSeries, best1RM, formulaOf, e1rmSpread } from '../lib/onerm.ts'
 import { currentDbLoad, workoutAs } from '../lib/dumbbells.ts'
 import { maxRepsSeries } from '../lib/pyramid.js'
-import { projectGoal } from '../lib/lift-goals.js'
+import { e1rmForecast, e1rmPoints, goalTarget, goalWindow, goalDates, isForecast, bodyweightTrend, weekProjection } from '../lib/forecast.ts'
+import { windowOf, curveOf, PRESETS } from '../../../api/coach/core/forecast.js'
+import { hiddenText, rangeText, basedOn, goalLine, AHEAD_WEEKS } from '../lib/forecast-view.js'
 import LiftGoalSheet from '../components/LiftGoalSheet.jsx'
 import { useUI } from '../store/useUI.js'
 import { weighInAt } from '../lib/bodyweight.js'
@@ -275,6 +277,9 @@ function MusclesCard({ S, planFocus = false }) {
   const hasPlan = Object.values(plan).some(v => v > 0)
   const weeks = weekly ? 1 : weeksIn(win, inWin, now)
   const tickOn = !planned && weekly && weekOffset === 0 && hasPlan
+  // Where each muscle lands this week if the plan's remaining days are trained (lib/forecast.ts weekProjection).
+  const proj = useMemo(() => (tickOn ? weekProjection(S, todayISO()) : null), [S, tickOn])
+  const projOut = (proj || []).filter(r => r.projectedStatus !== 'in').slice(0, 3)
   const rowOf = m => ({ m, v: round1(planned ? plan[m] : (done[m] || 0) / weeks), range: targetOf(S, m), plan: tickOn ? round1(plan[m]) : null })
   // The ten main muscles (they have a target range), most sets first, and any other muscle that got
   // or is planned sets after them. Five rows until Show more; a muscle not trained and not on a row
@@ -342,6 +347,8 @@ function MusclesCard({ S, planFocus = false }) {
         ? <div className="muted small">{planned ? t('No muscle volume planned.') : t('No workouts in this period yet.')}</div>
         : <>
           <div className="sbar-list">{rows.map(barRow)}</div>
+          {!sel && projOut.length > 0 && <div className="small dim mus-proj" data-week-projection>
+            {t('If you follow your plan: {0} by the end of the week', projOut.map(r => t(MUSCLE_NAME[r.slug]) + ' ' + t('{0} sets', fmtNum(r.projected)) + ' (' + r.lo + '–' + r.hi + ')').join(' · '))}</div>}
           {selFind && <div className="sbar-find">{findExercises(sel)}</div>}
           {!sel && all.length > MUSCLE_ROWS && <Button className="weekly-volume-toggle" trailingIcon={more ? 'chevronUp' : 'chevronDown'} aria-expanded={more} aria-label={nameIn(t('Muscles'), t(more ? 'Show less' : 'Show more'))}
             onClick={() => setMore(v => !v)}>{t(more ? 'Show less' : 'Show more')}</Button>}
@@ -682,6 +689,12 @@ export default function Stats() {
 
   const bwPts = S.bodyweight.filter(b => range === 0 || weighInAt(b) > now - range * 86400000)
     .map(b => ({ t: weighInAt(b), y: b.w, d: b.d }))
+  // Body weight trend and forecast (lib/forecast.ts): the same 21 days as the weekly rate, nothing below 8 weigh-ins.
+  const bwFc = useMemo(() => (S.bodyweight.length ? bodyweightTrend(S, todayISO()) : null), [S.bodyweight, S.targetW]) // eslint-disable-line react-hooks/exhaustive-deps
+  const bwFit = bwFc && isForecast(bwFc.forecast) ? bwFc.forecast : null
+  const bwCurve = useMemo(() => (bwFit ? curveOf(bwFit.fit, todayISO(), 56, 7) : []), [bwFit])
+  const bwForecast = useMemo(() => bwCurve.map(p => ({ t: p.t, y: p.y })), [bwCurve])
+  const bwBand = useMemo(() => bwCurve.map(p => ({ t: p.t, lo: p.lo, hi: p.hi })), [bwCurve])
   const bw30 = S.bodyweight.filter(b => weighInAt(b) > now - 30 * 86400000)
   const bwDelta30 = bw30.length > 1 ? bw30[bw30.length - 1].w - bw30[0].w : null
   const workouts = S.workouts
@@ -706,7 +719,13 @@ export default function Stats() {
     }, 0) : 0
     return { mode, entries: sameMode, rows: sameMode.flatMap(item => item.rows), best }
   }
-  const entryOf = id => workouts.flatMap(w => w.entries).find(e => e.id === id)
+  // The first entry of each exercise, once per history (it was a walk of every entry per custom exercise).
+  const entryById = useMemo(() => {
+    const m = new Map()
+    for (const w of S.workouts) for (const e of w.entries) if (!m.has(e.id)) m.set(e.id, e)
+    return m
+  }, [S.workouts])
+  const entryOf = id => entryById.get(id)
   const listOf = value => Array.isArray(value) ? value : value == null || value === '' ? [] : [value]
   const firstAvailable = (...values) => {
     for (const value of values) {
@@ -761,9 +780,14 @@ export default function Stats() {
     }
     return { mx: 0, unit: S.unit }
   }
-  const exHist = [...new Set(workouts.flatMap(w => w.entries.map(e => e.id)))].filter(id => EXIDX[id] || nameOf(id) !== id)
-  const exCurrent = Object.fromEntries(exHist.map(id => [id, currentOf(id)]))
-  exHist.sort((a, b) => exCurrent[b].mx - exCurrent[a].mx || nameOf(a).localeCompare(nameOf(b)))
+  // The picker's list and each lift's current figure walk the history backwards per exercise: worked out
+  // once per state (and language), not on every tap on this screen.
+  const { exHist, exCurrent } = useMemo(() => {
+    const hist = [...new Set(workouts.flatMap(w => w.entries.map(e => e.id)))].filter(id => EXIDX[id] || nameOf(id) !== id)
+    const current = Object.fromEntries(hist.map(id => [id, currentOf(id)]))
+    hist.sort((a, b) => current[b].mx - current[a].mx || nameOf(a).localeCompare(nameOf(b)))
+    return { exHist: hist, exCurrent: current }
+  }, [S, getLang()]) // eslint-disable-line react-hooks/exhaustive-deps
   // Your key lifts (lib/key-lifts.ts) lead the list and the card opens on the first of them;
   // without any it opens on the heaviest, as it always did.
   const keyLifts = keyLiftsOf(S).filter(id => exHist.includes(id))
@@ -844,7 +868,22 @@ export default function Stats() {
   // An estimated-1RM goal for this exercise (lib/lift-goals.js), in the exercise's unit like the chart.
   const goalStored = Number(S.liftGoals?.[curEx]?.w)
   const e1Goal = goalStored > 0 ? shownWeight(S, curEx, goalStored) : null
-  const e1Proj = e1Goal ? projectGoal(e1Pts, e1Goal, todayISO()) : null
+  const todayIso = todayISO()
+  // The forecast of the estimated 1RM (lib/forecast.ts): nothing below its minimum data, then why.
+  const e1Fc = useMemo(() => {
+    if (!(curEx && curMode === 'reps' && e1Pts.length)) return null
+    const f = e1rmForecast(XS, curEx, todayIso)
+    return isForecast(f) ? f : { hidden: hiddenText(f.hidden, { have: windowOf(e1rmPoints(XS, curEx), todayIso, PRESETS.e1rm).length }) }
+  }, [XS, curEx, curMode, e1Pts, todayIso])
+  const e1Fit = e1Fc && isForecast(e1Fc) ? e1Fc : null
+  const showFc = useStatsPick(s => s.forecast)
+  const e1Reached = e1Goal != null && e1Pts.some(p => p.y >= e1Goal)
+  const e1Target = e1Fit ? (e1Goal || goalTarget({ unit: XS.unit }, curEx, e1Fit.best)) : null
+  const e1Win = useMemo(() => (e1Fit && !e1Reached ? goalWindow(e1Fit.fit, e1Target) : null), [e1Fit, e1Target, e1Reached])
+  const e1Next = !e1Goal && e1Fit && !e1Reached ? goalLine(fmtNum(e1Target) + ' ' + XS.unit, e1Win, goalDates(e1Win, todayIso), true) : null
+  const e1Curve = useMemo(() => (e1Fit ? curveOf(e1Fit.fit, todayIso) : []), [e1Fit, todayIso])
+  const e1Forecast = useMemo(() => e1Curve.map(p => ({ t: p.t, y: p.y })), [e1Curve])
+  const e1Band = useMemo(() => e1Curve.map(p => ({ t: p.t, lo: p.lo, hi: p.hi })), [e1Curve])
   const openGoal = () => useUI.getState().openSheet(close => <LiftGoalSheet exId={curEx} name={exLabel(curEx)} best={e1Best?.est} close={close} />)
   // Effort on this exercise, per session. It rides on the top-set curve as well as having a
   // curve of its own, because the two only mean something together: the same weight moved
@@ -1017,7 +1056,14 @@ export default function Stats() {
       </div>
       <Segmented className="seg-range" of={t('Body weight')} value={range} onChange={setRange}
         options={rangeOptions()} />
-      <div className="chart"><LineChart points={bwPts} h={160} unit={S.unit} goal={S.targetW} ariaLabel={t('Body weight')} table /></div>
+      <div className="chart"><LineChart points={bwPts} h={160} unit={S.unit} goal={S.targetW} ariaLabel={t('Body weight')} table
+        {...(bwFit ? { forecast: bwForecast, band: bwBand, today: bwCurve[0].t } : {})} /></div>
+      {bwFc && (bwFit ? <div className="small dim ex-note" data-bw-forecast>
+        {t('Body weight trend')} <b>{fmtNum(Math.round(bwFc.line[bwFc.line.length - 1].y * 10) / 10)} {S.unit}</b>
+        {' · '}{t('Likely {0} in {1} weeks', rangeText(bwFit.fit.at(56).lo, bwFit.fit.at(56).hi, S.unit, 1), 8)}
+        {bwFc.goal && <><br />{goalLine(fmtNum(bwFc.goal.target) + ' ' + S.unit, bwFc.goal.window, bwFc.goal.dates)}</>}
+        <br />{basedOn(bwFit.n, bwFit.since, 'weighins')}
+      </div> : <div className="small dim ex-note">{hiddenText(bwFc.forecast.hidden)}</div>)}
       {/* the weekly rate and, with one set, how it sits in its corridor (#759) */}
       {S.bodyweight.length > 0 && <WeightRate S={S} />}
       {/* every weigh-in, week by week with its average (Discord 'Weight') */}
@@ -1060,7 +1106,8 @@ export default function Stats() {
             ? <LineChart points={maxChartPts} h={150} unit={t('reps')} ariaLabel={exChartName} table />
             : onEff
             ? <LineChart points={effPts} h={150} unit={hd} color="var(--gold-ink)" invert={kind === 'rir'} yHint={{ hi: t('Harder') }} tickPrefix={hd + ' '} ariaLabel={exChartName} table />
-            : <LineChart points={chartPts} h={150} unit={exUnit} goal={onE1 ? e1Goal : null} ariaLabel={exChartName} table />}
+            : <LineChart points={chartPts} h={150} unit={exUnit} goal={onE1 ? e1Goal : null} ariaLabel={exChartName} table
+              {...(onE1 && e1Fit && showFc ? { forecast: e1Forecast, band: e1Band, today: e1Curve[0].t } : {})} />}
         </div>
         {exLegend && <ChartLegend className="ex-legend" items={perSetChart.ns.map(n => ({ key: n, mark: 'dot', color: SET_COLORS[n - 1], label: t('Set {0}', n) }))} />}
         <div className="small ex-cap">
@@ -1084,8 +1131,18 @@ export default function Stats() {
           {perSet.hidden > 0 && t('Only the first {0} sets are drawn.', perSet.ns.length)}
         </div>}
         {onE1 && <div className="row between small ex-note">
-          <span className="dim">{!e1Goal ? null : e1Proj?.reached ? t('Goal {0} · reached', fmtNum(e1Goal) + ' ' + XS.unit) : e1Proj ? t('Goal {0} · on pace for {1}', fmtNum(e1Goal) + ' ' + XS.unit, fmtDate(e1Proj.date, true)) : t('Goal {0} · not at this rate', fmtNum(e1Goal) + ' ' + XS.unit)}</span>
-          <Button size="sm" icon="target" onClick={openGoal}>{e1Goal ? t('Goal') : t('Set a goal')}</Button>
+          <span className="dim">{!e1Goal ? null : e1Reached ? t('Goal {0} · reached', fmtNum(e1Goal) + ' ' + XS.unit)
+            : e1Fit ? goalLine(fmtNum(e1Goal) + ' ' + XS.unit, e1Win, goalDates(e1Win, todayIso)) : e1Fc?.hidden}</span>
+          <span className="row" style={{ gap: 4 }}>
+            {e1Fit && <Button size="sm" variant="ghost" aria-pressed={showFc} onClick={() => pickEx({ forecast: !showFc })}>{showFc ? t('Hide forecast') : t('Show forecast')}</Button>}
+            <Button size="sm" icon="target" onClick={openGoal}>{e1Goal ? t('Goal') : t('Set a goal')}</Button>
+          </span>
+        </div>}
+        {onE1 && e1Next && <div className="small dim ex-note">{e1Next}</div>}
+        {onE1 && e1Fc && !e1Fit && !e1Goal && <div className="small dim ex-note">{e1Fc.hidden}</div>}
+        {onE1 && e1Fit && <div className="small dim ex-note" data-e1-forecast>
+          {t('e1RM {0}, likely {1} in {2} weeks', fmtNum(Math.round(e1Fit.fit.at(0).y)) + ' ' + XS.unit, rangeText(e1Fit.fit.at(AHEAD_WEEKS * 7).lo, e1Fit.fit.at(AHEAD_WEEKS * 7).hi, XS.unit), AHEAD_WEEKS)}
+          {' · '}{basedOn(e1Fit.n, e1Fit.since)}
         </div>}
         {onE1 && <div className="small dim ex-note">
           {t('Best estimate from {0} on {1}. An estimate, not a tested max.', isoRun(fmtNum(e1Best.w) + ' ' + XS.unit + ' × ' + e1Best.r), fmtDate(e1Best.d, true))}
@@ -1155,7 +1212,7 @@ export default function Stats() {
       { id: 'dailyform', node: on('health') && <DailyFormCard S={S} /> },
       // Cardio minutes a week, with a goal if you set one (D#84).
       { id: 'cardio', node: workouts.length > 0 && <CardioWeekCard S={S} /> },
-      { id: 'runrecords', node: workouts.length > 0 && runRecs && <RunRecords records={runRecs} unit={distUnitOf(S)} /> },
+      { id: 'runrecords', node: workouts.length > 0 && runRecs && <RunRecords records={runRecs} unit={distUnitOf(S)} S={S} /> },
       { id: 'activity', node: <div className="card">
       <h2>{t('Activity (last 12 months)')}</h2>
       <Heatmap
