@@ -6476,8 +6476,8 @@ export default {
   "{0} of {1} records": "{0} of {1} records",
   "{0} of {1} weeks": "{0} of {1} weeks",
   "{0} of {1} workouts": "{0} of {1} workouts",
-  "{0} record": "{0} record",
-  "{0} records": "{0} records",
-  "+{0} rep": "+{0} rep",
-  "+{0} reps": "+{0} reps",
+  "{0} record": "{0} rekordas",
+  "{0} records": { one: "{0} rekordas", few: "{0} rekordai", many: "{0} rekordo", other: "{0} rekordų" },
+  "+{0} rep": "+{0} pakartojimas",
+  "+{0} reps": { one: "+{0} pakartojimas", few: "+{0} pakartojimai", many: "+{0} pakartojimo", other: "+{0} pakartojimų" },
 }
