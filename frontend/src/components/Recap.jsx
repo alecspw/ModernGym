@@ -1,7 +1,8 @@
 // "Your week" / "Your month" (lib/recap.js): the Home card, and the sheet behind it with the
 // numbers, Share as image (components/ShareCard.jsx) and Save as PDF (the performance report for
 // that stretch, lib/report-print.js).
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { useCountUp } from '../lib/use-count-up.js'
 import { warmPrint, withPrint } from '../lib/report-print-lazy.js'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -21,12 +22,19 @@ const datesOf = r => fmtDateRange(r.from, r.to, true)
 
 /** The four headline tiles, translated, for the sheet and the picture. */
 function tilesOf(r, unit) {
+  const num = fmtNum, vol = v => fmtVol(v, unit)
   return [
-    { label: tn('workout', 'workouts', r.workouts), value: fmtNum(r.workouts) },
-    { label: t('Volume'), value: fmtVol(r.volume, unit) },
-    { label: tn('new best', 'new bests', r.prs), value: fmtNum(r.prs) },
-    { label: tn('week in a row', 'weeks in a row', r.streak), value: fmtNum(r.streak) },
-  ]
+    { label: tn('workout', 'workouts', r.workouts), n: r.workouts, fmt: num },
+    { label: t('Volume'), n: r.volume, fmt: vol },
+    { label: tn('new best', 'new bests', r.prs), n: r.prs, fmt: num },
+    { label: tn('week in a row', 'weeks in a row', r.streak), n: r.streak, fmt: num },
+  ].map(x => ({ ...x, value: x.fmt(x.n) }))
+}
+/** A tile number that counts up when the sheet opens (lib/use-count-up.js). */
+function CountUp({ n, fmt, children }) {
+  const ref = useRef(null)
+  useCountUp(ref, n, fmt)
+  return <span ref={ref}>{children}</span>
 }
 const topOf = r => (r.top ? t('Most work: {0}, {1} sets', t(r.top.name), fmtNum(r.top.sets)) : null)
 
@@ -63,7 +71,7 @@ function RecapSheet({ period, close }) {
     <div className="lbl2">{datesOf(r)}</div>
     <h3 style={{ marginTop: 2 }}>{titleOf(r)}</h3>
     <div className="recap-tiles">
-      {tiles.map(tile => <div key={tile.label} className="recap-tile"><div className="recap-v">{tile.value}</div><div className="small muted">{tile.label}</div></div>)}
+      {tiles.map(tile => <div key={tile.label} className="recap-tile"><div className="recap-v"><CountUp n={tile.n} fmt={tile.fmt}>{tile.value}</CountUp></div><div className="small muted">{tile.label}</div></div>)}
     </div>
     {r.top && <div className="small muted recap-most"><Icon name="figureStrength" /><span>{topOf(r)}</span></div>}
     {/* The month as stories (v1.4.5, lib/month-story.js), on the year's engine. */}

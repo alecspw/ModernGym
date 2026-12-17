@@ -286,7 +286,7 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
           </g>
         }) : <>
           {!fc && !bd && <polygon points={`${P.l},${H - P.b} ${poly} ${X(last.t).toFixed(1)},${H - P.b}`} fill={`url(#${gid})`} />}
-          <polyline points={poly} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          <polyline className="cline" pathLength="1" points={poly} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
           {fc && <polyline className="cfc" points={[last, ...fc].map(p => X(p.t).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ')}
             fill="none" stroke={color} strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />}
           {marked && pts.map((p, i) => (p.m == null ? null :
