@@ -37,7 +37,7 @@ export function workoutText(w, { unit, nameOf, speedUnit, warmups = false, state
     // The unit goes next to each weight, so a pasted "60×8" is not left guessing which is which:
     // the exercise's own when it is pinned to one (#657), else the profile's.
     const wUnit = state ? exUnitOf(state, entry.id) : unit
-    return [exerciseNameClass(EXIDX[entry.id]) ? capWords(name) : name, sets.map(s => setLabel(entry.id, s, entry.target, speedUnit, wUnit)).join(', '), ...(entry.note ? [entry.note] : [])]
+    return [exerciseNameClass(EXIDX[entry.id]) ? capWords(name) : name, sets.map(s => (s.side === 'L' || s.side === 'R' ? t(s.side) + ' ' : '') + setLabel(entry.id, s, entry.target, speedUnit, wUnit)).join(', '), ...(entry.note ? [entry.note] : [])]
   }
   // Grouped the way the detail sheet groups it (sessionSections): per routine first, so a
   // superset is only ever paired inside one routine's section, in the order the sheet lists them.

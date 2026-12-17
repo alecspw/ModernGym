@@ -155,3 +155,13 @@ describe('workoutText exercise names per language', () => {
     expect(nameLine()).toBe('Barbell Bench Press')
   })
 })
+
+describe('workoutText hold sides (#2105)', () => {
+  it('says which side a timed hold was', () => {
+    const mk = side => ({ id: 'w', d: '2026-09-03', start: 0, end: 1, entries: [{ id: '0715', target: { mode: 'time' }, sets: [{ sec: 39, side, done: true }] }] })
+    const [l, r] = ['L', 'R'].map(x => workoutText(mk(x), { nameOf: e => e.id }))
+    expect(l).not.toBe(r)
+    expect(l).toContain('L 0:39')
+    expect(r).toContain('R 0:39')
+  })
+})
