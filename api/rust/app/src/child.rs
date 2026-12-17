@@ -28,7 +28,18 @@ pub struct Booted {
 /// Starts `node server.js` and waits for its boot line (printed once the socket is bound).
 /// Anything it prints before that goes straight to our stdout. Err: it exited first.
 pub async fn spawn(cfg: &Config, secret: &str) -> Result<Booted, String> {
-    let mut child = Command::new(&cfg.node)
+    let mut cmd = Command::new(&cfg.node);
+    // Linux: if we are SIGKILLed (the api tests do), the kernel kills node too, so no orphan
+    // keeps the port and the output pipe open.
+    #[cfg(target_os = "linux")]
+    // SAFETY: prctl is async-signal-safe and takes no pointers.
+    unsafe {
+        cmd.pre_exec(|| {
+            libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGKILL);
+            Ok(())
+        });
+    }
+    let mut child = cmd
         .arg(cfg.dir.join("server.js"))
         .env("PORT", "0")
         .env("LISTEN_HOST", "127.0.0.1")
