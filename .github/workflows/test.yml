@@ -303,6 +303,11 @@ jobs:
         run: |
           command -v cargo-deny >/dev/null || cargo install --locked cargo-deny
           command -v rust-anything >/dev/null || cargo install --locked rust-anything
+      # A change to a parity original (api/sync-stamps.js) after its Rust twin was recorded fails here:
+      # re-record and re-diff it (api/rust/sync-stamps-rs/README.md; HANDOFF-rust-plan.md section 7).
+      - name: rust-anything map --check
+        working-directory: api
+        run: rust-anything map --check
       # No `cargo fmt --check`: the tree is not rustfmt-formatted.
       - name: cargo test
         working-directory: api/rust/app

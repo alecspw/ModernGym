@@ -1,0 +1,10 @@
+target/
+*.node
+pkg/
+.rust-anything/
+*.so
+*.pyd
+__pycache__/
+fixtures/
+fixtures/
+gen/record-inputs.jsonl

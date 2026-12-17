@@ -1,0 +1,72 @@
+{
+  "unit": "sync-stamps.js",
+  "files": 1,
+  "fingerprint": "305bf5d26621ea18",
+  "file_sha256": {
+    "sync-stamps.js": "4abae874c179bfe3d05a7b4a13ae006ac2d4f5d5a89b25a7334d207dfd7e45ba"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": "UTC",
+    "pinned": true
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 3102,
+  "cases_hash": "670c6f2b81e9b0dd",
+  "coverage": {
+    "lines": 614,
+    "reached": 606,
+    "files": [
+      {
+        "file": "sync-stamps.js",
+        "lines": 614,
+        "reached": 606,
+        "missed": "63-65, 442-446"
+      }
+    ]
+  },
+  "generated": 3102,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "sync-stamps.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "it-IT"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/sync-stamps-rs",
+      "--pin-clock",
+      "--from-tests",
+      "--inputs",
+      "rust/sync-stamps-rs/gen/record-inputs.jsonl",
+      "--",
+      "node",
+      "--test",
+      "test/sync-stamps.test.js"
+    ],
+    "cwd": "../.."
+  }
+}

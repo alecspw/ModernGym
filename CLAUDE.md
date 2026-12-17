@@ -147,7 +147,7 @@ and per field, so the newest edit of each wins and deletions stay deleted.
 ### Code that exists twice on purpose
 
 The API image cannot import the frontend, so some rules are hand-copied. Change both sides
-together: `lib/sync-merge.js` and `api/sync-stamps.js` (parity test), `lib/glyphs.js` and
+together: `lib/sync-merge.js`, `api/sync-stamps.js` and its Rust twin `api/rust/sync-stamps-rs` (parity test; the Rust copy is checked on 1,000 seeded fixtures, `api/rust/sync-stamps-rs/gen/gen.mjs`, and CI fails when `sync-stamps.js` changed without re-recording it), `lib/glyphs.js` and
 `api/coach/core/glyphs.js` (parity test), `lib/nudge.js` and `api/nudge.js`, `lib/queue.js` and
 `api/queue.js` (mirrored test cases only, nothing compares the code), and the workout card's
 button moves in `android/.../WorkoutCard.java` and `LiveActivityTick` in
