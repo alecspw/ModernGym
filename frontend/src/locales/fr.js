@@ -6503,4 +6503,12 @@ export default {
   "Target date": "Date cible",
   "by {0}": "d’ici {0}",
   "{0} since set": "{0} depuis la fixation",
+  "Take about 10% off for a week, then build back up": "Allège d'environ 10% pendant une semaine, puis remonte",
+  "Change the rep range": "Changer la plage de répétitions",
+  "Swap to a variation for a few weeks": "Passe à une variante pendant quelques semaines",
+  "Or: {0}": "Ou : {0}",
+  "Hide {0} until it improves": "Masquer {0} jusqu'à ce qu'il progresse",
+  "Hide until it improves": "Masquer jusqu'à progression",
+  "Plateau": "Plateau",
+  "My {0} has not improved for {1} weeks. What should I change?": "Mon {0} ne progresse plus depuis {1} semaines. Que devrais-je changer ?",
 }

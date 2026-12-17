@@ -37,6 +37,7 @@ import WeightRate from '../components/WeightRate.jsx'
 import { programmeChip } from '../lib/programmes.js'
 import { WrappedHomeCard } from '../components/WrappedEntry.jsx'
 import { DeloadCard } from '../components/DeloadCard.jsx'
+import { PlateauHomeLine } from '../components/PlateauCard.jsx'
 import ReadinessCard from '../components/ReadinessCard.jsx'
 import RecoveryHint from '../components/RecoveryHint.jsx'
 import { FastingLine } from '../components/SisterApps.jsx'
@@ -359,6 +360,8 @@ export default function Home() {
           the most room this week, one tap from the Stats card. */}
       {/* Straight to Stats → Lifts, where the card is, not to the top of Overview (P5 deep link). */}
       {S.homeMuscleSets === true && <WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} />}
+      {/* The longest stalled lift in one calm line, one tap from its sheet (lib/plateau.js). */}
+      <PlateauHomeLine S={S} />
     </div>
       // Motivation off: no streak card, but the weekly sets line it carried keeps a card of its own.
       : S.homeMuscleSets === true && <div className="card wsets-solo"><WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} /></div> },

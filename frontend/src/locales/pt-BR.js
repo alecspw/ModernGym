@@ -4740,6 +4740,15 @@ export const PT_BR_OVERRIDES = {
   "Target date": "Data alvo",
   "by {0}": "até {0}",
   "{0} since set": "{0} desde que foi definida",
+  "Take about 10% off for a week, then build back up": "Tire cerca de 10% por uma semana e depois volte a subir",
+  "Change the rep range": "Mude a faixa de repetições",
+  "Swap to a variation for a few weeks": "Troque para uma variação por algumas semanas",
+  "Or: {0}": "Ou: {0}",
+  "Ask the Coach": "Perguntar ao coach",
+  "Hide {0} until it improves": "Ocultar {0} até melhorar",
+  "Hide until it improves": "Ocultar até melhorar",
+  "Plateau": "Estagnação",
+  "My {0} has not improved for {1} weeks. What should I change?": "Meu {0} não melhora há {1} semanas. O que devo mudar?",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }
