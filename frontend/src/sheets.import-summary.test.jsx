@@ -73,7 +73,7 @@ describe('the import summary’s counts', () => {
   it('counts one workout and one rated set in the singular', async () => {
     await summaryFor(['Date,Workout Name,Exercise Name,Set Order,Weight,Reps,Seconds,RPE', '2026-01-02 10:00:00,Push,Bench Press (Barbell),1,60,5,0,8'].join('\n'))
     expect(lines().join(' ')).toMatch(/\b1 set brings an RPE with it\./)
-    const importBtn = [...host.querySelectorAll('button')].find(b => b.textContent === 'Import')
+    const importBtn = [...host.querySelectorAll('button')].find(b => /^Import( \d+ workouts?)?$/.test(b.textContent))
     act(() => importBtn.click())
     expect(useUI.getState().toastMsg).toBe('1 workout imported')
   })
@@ -107,7 +107,7 @@ describe('the import summary with routines', () => {
     expect(host.querySelector('h3').textContent).toBe('Import from Liftosaur')
     expect(host.textContent).toContain('Routines')
     expect(host.textContent).toContain('Liftoscript progressions come along as notes on the exercises.')
-    const importBtn = [...host.querySelectorAll('button')].find(b => b.textContent === 'Import')
+    const importBtn = [...host.querySelectorAll('button')].find(b => /^Import( \d+ workouts?)?$/.test(b.textContent))
     act(() => importBtn.click())
     expect(useUI.getState().toastMsg).toBe('1 workout imported · 2 routines imported')
     const S = useStore.getState().S

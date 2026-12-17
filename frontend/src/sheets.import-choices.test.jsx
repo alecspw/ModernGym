@@ -46,7 +46,7 @@ describe('the import summary’s choices', () => {
     act(() => btn('Import Grip Crusher Thing').click())
     expect(tile('Sets')).toBe('2')
     expect(tile('Added as your own')).toBe('0')
-    act(() => btn('Import').click())
+    act(() => [...host.querySelectorAll('button')].find(b => /^Import( \d+ workouts?)?$/.test(b.textContent.trim())).click())
     const S = useStore.getState().S
     expect(S.customEx).toEqual([])
     expect(S.workouts.flatMap(w => w.entries.map(e => e.id))).toEqual([matchExercise('Bench Press (Barbell)'), matchExercise('Squat (Barbell)')])

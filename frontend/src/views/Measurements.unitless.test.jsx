@@ -92,6 +92,6 @@ describe('importing our own body CSV', () => {
     act(() => button(host, 'Import').click())
     expect(useStore.getState().S.measurements.map(e => e.d)).toEqual(['2026-10-01', '2026-10-02'])
     expect(useStore.getState().S.customMeasurements).toEqual([expect.objectContaining({ name: 'Visceral fat', unit: 'none' })])
-    expect(useUI.getState().toast).toHaveBeenCalledWith('2 measurement check-ins imported')
+    expect(useUI.getState().toast).toHaveBeenCalledWith('2 measurement check-ins imported', expect.objectContaining({ action: 'Undo' }))
   })
 })
