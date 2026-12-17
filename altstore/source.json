@@ -1,0 +1,52 @@
+{
+  "name": "ModernGym",
+  "apps": [
+    {
+      "name": "ModernGym",
+      "bundleIdentifier": "ch.opengym.app",
+      "developerName": "alecspw",
+      "localizedDescription": "A self-hosted gym tracker for iPhone. ModernGym is a fork of openGym and is not affiliated with Apple.",
+      "iconURL": "https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/frontend/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
+      "category": "lifestyle",
+      "screenshots": [
+        "https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/assets/screenshots/home-dark.png",
+        "https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/assets/screenshots/workout-dark.png",
+        "https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/assets/screenshots/stats-dark.png",
+        "https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/assets/screenshots/plan-routines-dark.png",
+        "https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/assets/screenshots/exercise-3d-dark.png"
+      ],
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "90",
+          "date": "2026-12-17T00:00:00Z",
+          "downloadURL": "https://github.com/alecspw/ModernGym/releases/download/moderngym-v1.1.0/ModernGym-full.ipa",
+          "size": 221836787,
+          "minOSVersion": "15.5"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access",
+          "com.apple.developer.nfc.readersession.formats",
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Used to reach your own ModernGym server or AI model on your home network, when you connect one.",
+          "NSCameraUsageDescription": "Used to scan your gym membership QR code, to take progress photos and photos or videos of exercises you add yourself, and to film a set so you can check your form.",
+          "NSPhotoLibraryAddUsageDescription": "Used to save the pictures you make in ModernGym, like your workout card or a progress comparison, to Photos. ModernGym can only add pictures, never see your library.",
+          "NSMicrophoneUsageDescription": "Used to record the sound of a video you take of an exercise you add yourself or of a set you film, and the voice clips you record for the rest timer.",
+          "NSHealthShareUsageDescription": "Used to show your heart rate while you train, measured by your Apple Watch or by AirPods that track it, and, when you switch it on, to add the heart rate your watch saved, weigh-ins and the body fat and lean body mass from other apps to your log, to show your sleep, resting heart rate, heart rate variability and steps on this phone next to your training, to show the runs, rides and matches other apps saved in your calendar and recovery, to take the calories a watch measured during a workout you logged on the phone, and to use your birth date for your Apple Watch’s heart-rate zones.",
+          "NSHealthUpdateUsageDescription": "Used to save your finished workouts (with the heart rate measured during them and an estimate of the calories they burned) and weigh-ins to Apple Health, when you switch it on.",
+          "NSLocationWhenInUseUsageDescription": "Used to put a gym on the map where you are standing, for the gym reminder. Your location stays on this iPhone.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Lets the gym reminder notice when you arrive at a gym you added, even with ModernGym closed. iOS only watches those places, and your location never leaves this iPhone.",
+          "NSBluetoothAlwaysUsageDescription": "Used to talk to the Garmin watch you picked for ModernGym, so your workout shows on your wrist and the sets you log there land on your iPhone.",
+          "NSBluetoothPeripheralUsageDescription": "Used to talk to the Garmin watch you picked for ModernGym, so your workout shows on your wrist and the sets you log there land on your iPhone.",
+          "NSFaceIDUsageDescription": "Used to make sure it’s really you before your account is deleted."
+        }
+      }
+    }
+  ]
+}

@@ -136,12 +136,12 @@ To switch back, run `docker compose up -d --build` without the second file. Noth
 ## Running on iPhone
 
 - **As a web app (PWA):** open your server in Safari, tap Share, then Add to Home Screen. This needs no Apple developer account.
-- **Sideload the native app:** build it in Xcode and install it on your own device, or use AltStore to install and refresh the build. A free Apple ID works with a 7-day signing limit. See [docs/APP_STORES.md](docs/APP_STORES.md) for the build steps.
+- **Sideload the native app:** build it in Xcode and install it on your own device, or use AltStore Classic (not AltStore PAL) to install and refresh the build. A free Apple ID works with a 7-day signing limit. See [docs/APP_STORES.md](docs/APP_STORES.md) for the build steps.
 - **App Store and Google Play:** not possible for this fork. The store exception in [NOTICE.md](NOTICE.md) covers only builds published by the upstream copyright holder, not forks.
 
 ## Install on iPhone (from Windows)
 
-No Mac needed. Open the repo's Actions tab, then iOS, then the latest run, and download the `ModernGym-ipa` artifact. It holds `ModernGym-full.ipa` (app, Apple Watch app and widgets) and `ModernGym-phone-only.ipa` (the app alone). Try the full one first, and follow [docs/INSTALL-IPHONE.md](docs/INSTALL-IPHONE.md) to install it with AltStore.
+No Mac needed. Open the repo's Actions tab, then iOS, then the latest run, and download the `ModernGym-ipa` artifact. It holds `ModernGym-full.ipa` (app, Apple Watch app and widgets) and `ModernGym-phone-only.ipa` (the app alone). Try the full one first, and follow [docs/INSTALL-IPHONE.md](docs/INSTALL-IPHONE.md) to install it with AltStore Classic. In AltStore you can also add the source `https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/altstore/source.json` and install from there.
 
 ## Development
 
