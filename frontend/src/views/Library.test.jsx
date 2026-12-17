@@ -275,3 +275,21 @@ describe('Library filters, several picks', () => {
     expect(clears()).toEqual(['Clear: cable'])
   })
 })
+
+describe('group by body part', () => {
+  it('splits the list into body part sections, in order, and follows the body part chip', () => {
+    mocks.S.libraryGroup = true
+    const host = render()
+    const heads = () => [...host.querySelectorAll('.lib-group-h')].map(h => h.firstChild.textContent)
+    expect(heads()[0]).toBe('Chest')
+    expect(host.querySelectorAll('.lib-group .item').length).toBe(40)
+    const waist = [...host.querySelectorAll('.lib-filters .chip')].find(c => c.textContent === 'Waist')
+    act(() => { waist.click() })
+    expect(heads()).toEqual(['Core'])
+  })
+  it('stays one flat list when off', () => {
+    const host = render()
+    expect(host.querySelector('.lib-group')).toBeNull()
+    expect(host.querySelectorAll('.item').length).toBe(40)
+  })
+})

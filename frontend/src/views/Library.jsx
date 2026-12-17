@@ -25,6 +25,8 @@ import { useAutoMore } from '../lib/use-auto-more.js'
 import { isFav, sortFavouritesFirst, sortYoursFirst, usageOf } from '../lib/favourites.js'
 import { libraryOn } from '../lib/shared-api.js'
 import { isOn } from '../lib/modules.js'
+import { groupByBodyPart } from '../lib/body-part-groups.js'
+import './Library.css'
 
 // Rows far from the screen skip layout and paint (the list pages in as it is scrolled, so it can grow
 // long); the size is remembered once a row has been seen, so the scrollbar and scroll restoration hold.
@@ -95,6 +97,14 @@ export default function Library() {
   const similar = q.trim() && qLate === q && f.length <= shown
     ? similarExercises(allExercises(S).filter(e => (!bp || e.bp === bp) && (!profile || showAll || exAvailable(S, e))), q, f, f.length ? 12 : 30)
     : []
+  // Body part sections (⋯ → Group by body part), over the same searched and filtered list. Paged
+  // like the flat list: the first `shown` exercises in section order, so a long list stays light.
+  const grouped = !!S.libraryGroup
+  let left = shown
+  const sections = grouped ? groupByBodyPart(f).map(g => {
+    const items = g.items.slice(0, Math.max(0, left)); left -= items.length
+    return { ...g, items, total: g.items.length }
+  }).filter(g => g.items.length) : null
   const row = e => {
     const best = bestWeightFor(S, e.id)
     // The row is not a button: its name is, stretched over the row (.tap-main), with Add to my plan
@@ -121,6 +131,7 @@ export default function Library() {
           onClick={() => customExSheet(null, ex => exerciseDetailSheet(ex), q.trim())}><Icon name="plus" /></button>
         <button type="button" className="iconbtn lib-more" aria-label={t('More')} aria-haspopup="dialog" onClick={() => menuSheet({
           items: [
+            { icon: 'list', label: grouped ? t('Show as one list') : t('Group by body part'), onClick: () => { useStore.getState().update(s => { s.libraryGroup = !grouped }); setShown(40) } },
             { icon: 'figureStrength', label: t('By muscle'), onClick: () => nav('/muscles') },
             { icon: 'stairs', label: t('Ladders'), onClick: laddersSheet },
             ...(community ? [{ icon: 'globe', label: t('Community'), onClick: () => nav('/community') }] : []),
@@ -159,8 +170,12 @@ export default function Library() {
       {BODYPARTS.map(b => <button key={b} className={'chip' + (bp === b ? ' on ichip' : '')} aria-pressed={bp === b}
         onClick={() => { setBp(bp === b ? '' : b); setShown(40) }}>{capFirst(t(b))}{bp === b && <Icon name="xmark" />}</button>)}
     </div>
+    {sections && sections.map(g => <section key={g.group} className="lib-group" aria-label={capFirst(t(g.group))}>
+      <h4 className="sec lib-group-h">{capFirst(t(g.group))}<span className="lib-group-n">{fmtNum(g.total)}</span></h4>
+      <div className={'list lib-group-list' + (S.exerciseView === 'cards' ? ' ex-grid' : '')}>{g.items.map(row)}</div>
+    </section>)}
     <div className={'list' + (S.exerciseView === 'cards' ? ' ex-grid' : '')}>
-      {f.slice(0, shown).map(row)}
+      {!sections && f.slice(0, shown).map(row)}
       {f.length === 0 && !similar.length && <div className="empty"><div className="ico"><Icon name="magnifier" /></div>{t('No match')}</div>}
       {f.length <= shown && <GymHiddenLine count={gymHidden} profile={profile} onShowAll={() => setShowAll(true)} />}
       {similar.length > 0 && <h4 className="sec similar-label">{f.length ? t('Similar exercises') : t('No exact match. These come close:')}</h4>}

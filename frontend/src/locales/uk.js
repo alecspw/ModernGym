@@ -6481,4 +6481,7 @@ export default {
   "{0} records": { one: "{0} рекорд", few: "{0} рекорди", many: "{0} рекордів", other: "{0} рекорду" },
   "+{0} rep": "+{0} повторення",
   "+{0} reps": { one: "+{0} повторення", few: "+{0} повторення", many: "+{0} повторень", other: "+{0} повторення" },
+  "Group by body part": "Group by body part",
+  "Show as one list": "Show as one list",
+  "Cardio and other": "Cardio and other",
 }
