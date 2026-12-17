@@ -1,7 +1,7 @@
 import { laddersSheet } from '../components/Ladders.jsx'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useUI } from '../store/useUI.js'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { searchWithBrands } from '../lib/brand-search.js'
 import { EXDB, BODYPARTS, allExercises, byCategories, byEquipment, togglePick, warmSearch, similarExercises } from '../lib/exercises.ts'
@@ -35,6 +35,7 @@ const OFFSCREEN_CARD = { contentVisibility: 'auto', containIntrinsicSize: 'auto 
 
 export default function Library() {
   const nav = useNavigate()
+  const loc = useLocation()
   const S = useStore(s => s.S)
   // The server's community library (views/Community.jsx), where it has one.
   const community = useStore(s => libraryOn(s.config, s.user)) && isOn(S, 'community')
@@ -42,7 +43,8 @@ export default function Library() {
   const [bp, setBp] = useState('')
   // Several picks each (Discord): cables or dumbbells, strength or stretching.
   const [eq, setEq] = useState([])
-  const [cat, setCat] = useState([])
+  // Home's rest-day suggestion arrives with the kinds to show: navigate('/library', { state: { cat } }).
+  const [cat, setCat] = useState(() => (Array.isArray(loc.state?.cat) ? loc.state.cat : []))
   const [showAll, setShowAll] = useState(false)   // ignore the active equipment profile for this session
   const [shown, setShown] = useState(40)
   const bpStrip = useRef(null)

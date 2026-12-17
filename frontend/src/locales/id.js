@@ -6316,4 +6316,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Pintasan Siri: “Catat lagi set terakhirku” (iOS 17+)",
   "Removed: seasonal and holiday themes": "Dihapus: tema musiman dan hari raya",
   "App": "Aplikasi",
+  "Do a mobility session?": "Lakukan sesi mobilitas?",
 };

@@ -6351,4 +6351,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri kısayolu: “Son setimi tekrar kaydet” (iOS 17+)",
   "Removed: seasonal and holiday themes": "Kaldırıldı: mevsimlik ve bayram temaları",
   "App": "Uygulama",
+  "Do a mobility session?": "Bir mobilite seansı yapmak ister misin?",
 }

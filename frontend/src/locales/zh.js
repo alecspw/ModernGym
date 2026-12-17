@@ -6351,4 +6351,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri 快捷指令：“再记录一次我的上一组”（iOS 17+）",
   "Removed: seasonal and holiday themes": "已移除：季节和节日主题",
   "App": "应用",
+  "Do a mobility session?": "要做一次灵活性训练吗？",
 }

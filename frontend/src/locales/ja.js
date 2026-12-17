@@ -6283,4 +6283,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri ショートカット：「直前のセットをもう一度記録」（iOS 17以降）",
   "Removed: seasonal and holiday themes": "削除：季節・祝日テーマ",
   "App": "アプリ",
+  "Do a mobility session?": "モビリティのセッションをしませんか？",
 }

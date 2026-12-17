@@ -6351,4 +6351,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri शॉर्टकट: “मेरा आख़िरी सेट फिर से लॉग करो” (iOS 17+)",
   "Removed: seasonal and holiday themes": "हटाया गया: मौसमी और त्योहार की थीम",
   "App": "ऐप",
+  "Do a mobility session?": "मोबिलिटी सत्र करें?",
 }

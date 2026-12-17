@@ -6348,4 +6348,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Команда Siri: «Записати останній підхід ще раз» (iOS 17+)",
   "Removed: seasonal and holiday themes": "Вилучено: сезонні та святкові теми",
   "App": "Застосунок",
+  "Do a mobility session?": "Зробити заняття на рухливість?",
 }

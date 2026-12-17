@@ -6406,4 +6406,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "اختصار Siri: «سجّل مجموعتي الأخيرة مرة أخرى» (iOS 17+)",
   "Removed: seasonal and holiday themes": "أُزيلت: السمات الموسمية وسمات الأعياد",
   "App": "التطبيق",
+  "Do a mobility session?": "هل تريد جلسة مرونة؟",
 }

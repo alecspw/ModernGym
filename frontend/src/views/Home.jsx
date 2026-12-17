@@ -91,6 +91,7 @@ export default function Home() {
   const doneToday = (todayRoutines.every(r => coveredToday(r.id)) && loggedToday.at(-1)) || null
   // An activity logged today (#1942) is today's entry when no workout or plan is: not "Rest day".
   const todayAct = !S.active && !doneToday && !routine ? activitiesOn(S, todayISO())[0] : null
+  const restDay = !S.active && !doneToday && !routine && !todayAct
   const strip = []
   for (let i = 0; i < 7; i++) {
     const d = new Date(wkStart); d.setDate(wkStart.getDate() + i)
@@ -255,6 +256,8 @@ export default function Home() {
           way in, "Choose a different workout" on the weigh-in sheet, does not exist when the
           weigh-in is switched off. This is that door, and it starts nothing on its own. */}
       {!S.active && <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>
+        {/* A rest day with nothing logged: a gentle suggestion, into the Library's stretching and mobility exercises. */}
+        {restDay && <Button size="sm" variant="tinted" icon="sparkles" onClick={() => nav('/library', { state: { cat: ['stretching', 'mobility'] } })}>{t('Do a mobility session?')}</Button>}
         <Button size="sm" variant="ghost" className="dim" icon="swap" onClick={startPickerSheet}>
           {t('Choose a different workout')}
         </Button>

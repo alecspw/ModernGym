@@ -6291,4 +6291,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri-genvej: “Log mit sidste sæt igen” (iOS 17+)",
   "Removed: seasonal and holiday themes": "Fjernet: sæson- og helligdagstemaer",
   "App": "App",
+  "Do a mobility session?": "Skal du lave en mobilitetssession?",
 }

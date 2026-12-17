@@ -6317,4 +6317,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Zkratka Siri: „Zapsat znovu moji poslední sérii“ (iOS 17+)",
   "Removed: seasonal and holiday themes": "Odstraněno: sezónní a sváteční motivy",
   "App": "Aplikace",
+  "Do a mobility session?": "Dáte si mobilitní trénink?",
 }

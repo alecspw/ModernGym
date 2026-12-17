@@ -6317,4 +6317,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Phím tắt Siri: “Ghi lại hiệp cuối của tôi” (iOS 17+)",
   "Removed: seasonal and holiday themes": "Đã xóa: giao diện theo mùa và ngày lễ",
   "App": "Ứng dụng",
+  "Do a mobility session?": "Tập một buổi vận động linh hoạt?",
 };

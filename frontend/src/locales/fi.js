@@ -6258,4 +6258,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "Siri-oikotie: ”Kirjaa viimeinen sarjani uudelleen” (iOS 17+)",
   "Removed: seasonal and holiday themes": "Poistettu: kausi- ja juhlateemat",
   "App": "Sovellus",
+  "Do a mobility session?": "Tehdäänkö liikkuvuusharjoitus?",
 }

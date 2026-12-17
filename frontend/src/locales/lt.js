@@ -6347,4 +6347,5 @@ export default {
   "Siri shortcut: “Log my last set again” (iOS 17+)": "„Siri“ nuoroda: „Dar kartą įrašyti mano paskutinę seriją“ (iOS 17+)",
   "Removed: seasonal and holiday themes": "Pašalinta: sezono ir švenčių temos",
   "App": "Programėlė",
+  "Do a mobility session?": "Atlikti mobilumo treniruotę?",
 }
