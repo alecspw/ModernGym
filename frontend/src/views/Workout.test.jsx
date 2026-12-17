@@ -3570,7 +3570,7 @@ describe('set-row column header', () => {
       sets: [{ w: 60, r: 5, done: false, type: 'dropset', drops: [{ w: 50, r: 5 }, { w: 40, r: 5 }] }, { w: 60, r: 5, done: false, type: 'restpause', clusters: [{ r: 2, restSec: 15 }] }],
     })])
     const panes = [...container.querySelectorAll('.swpane button')].map(b => [b.getAttribute('aria-label'), b.textContent.trim()])
-    expect(panes).toEqual([['Set 1: Copy set', 'Copy set'], ['Set 1: Delete', 'Delete'], ['Set 2: Copy set', 'Copy set'], ['Set 2: Delete', 'Delete']])
+    expect(panes).toEqual([['Set 1: Copy set', 'Copy set'], ['Set 1: Delete', 'Delete'], ['Set 1: Drop 1: Delete', 'Delete'], ['Set 1: Drop 2: Delete', 'Delete'], ['Set 2: Copy set', 'Copy set'], ['Set 2: Delete', 'Delete']])
     const subs = [...container.querySelectorAll('.subrow button, .subrow input')].map(el => el.getAttribute('aria-label'))
     expect(repeated(subs)).toEqual([])
     expect(subs).toEqual(expect.arrayContaining(['Set 1: Drop 1: Reps', 'Set 1: Drop 2: Reps: Increase', 'Set 1: Drop 2: Remove', 'Set 2: Burst 1: Remove']))

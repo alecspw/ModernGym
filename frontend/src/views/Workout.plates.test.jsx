@@ -144,7 +144,7 @@ describe('plate line under set rows', () => {
     ])
     // The drop's line follows its sub-row, not the main row.
     const sub = container.querySelector('.subrow')
-    expect(sub.nextElementSibling.classList.contains('plateline')).toBe(true)
+    expect((sub.closest('.swrow') || sub).nextElementSibling.classList.contains('plateline')).toBe(true)
   })
 
   it('a single stack the inventory cannot make says how much is short', () => {

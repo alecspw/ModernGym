@@ -43,6 +43,14 @@
 .wk-prev{font:inherit;font-size:var(--fs-caption);color:var(--label-2);background:none;border:0;padding:0;min-height:44px;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wk-prev:disabled{cursor:default}
 .setrow.done .wk-prev{opacity:.6}
+/* a drop set's chain ("80 kg×8 → 60×8 → 45×6") wraps in the same column instead of being cut */
+.wk-prev.chain{white-space:normal;font-size:var(--fs-caption2);line-height:1.2;overflow-wrap:anywhere}
+/* a drop under its set: "↳" and the same big boxes as the row above */
+.wk-sets .subrow.drop{gap:8px;padding-block:2px;padding-inline:12px 0}
+.wk-sets .subrow.drop .subn{width:24px;font-size:var(--fs-body);text-align:center}
+.wk-sets .subrow.drop .stp.plain{flex:1;min-width:0;min-height:44px;border-radius:12px}
+.wk-sets .subrow.drop .stp.plain .num{font-size:var(--fs-headline);font-weight:600;min-height:44px}
+.wk-sets .subrow.drop .iconbtn{width:32px;height:32px}
 @media (max-width:340px){.wk-prev,.wk-prev-sp{display:none}}
 .wk-sets .setrow:not(.eff3):not(.timed) .stp{min-height:48px;border-radius:12px}
 .wk-sets .setrow:not(.eff3):not(.timed) .stp .num{font-size:var(--fs-title3);font-weight:600;min-height:48px}

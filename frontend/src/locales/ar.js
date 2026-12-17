@@ -6425,4 +6425,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "هذا يُعيد {0}. التعديلات والحذف الأحدث في ملفك الشخصي تبقى كما هي.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "لا شيء جديد لإعادته، إعدادات فقط. التعديلات والحذف الأحدث في ملفك الشخصي تبقى كما هي.",
   "Saved on this device. It goes to your profile when you’re back online.": "حُفظ على هذا الجهاز. سيُرسل إلى ملفك الشخصي عند عودتك للاتصال.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "تمت إزالة دروب {0}.",
 }

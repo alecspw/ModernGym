@@ -6335,4 +6335,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Ini mengembalikan {0}. Suntingan dan penghapusan yang lebih baru di profilmu tetap seperti adanya.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Tidak ada yang baru untuk dikembalikan, hanya pengaturan. Suntingan dan penghapusan yang lebih baru di profilmu tetap seperti adanya.",
   "Saved on this device. It goes to your profile when you’re back online.": "Tersimpan di perangkat ini. Akan masuk ke profilmu saat kamu kembali online.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Drop {0} dihapus.",
 };

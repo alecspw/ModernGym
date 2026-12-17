@@ -6399,4 +6399,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Això recupera {0}. Les edicions i eliminacions més recents del teu perfil es queden com estan.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Res de nou per recuperar, només ajustos. Les edicions i eliminacions més recents del teu perfil es queden com estan.",
   "Saved on this device. It goes to your profile when you’re back online.": "Desat en aquest dispositiu. Passa al teu perfil quan tornis a tenir connexió.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Descendent {0} eliminat.",
 }

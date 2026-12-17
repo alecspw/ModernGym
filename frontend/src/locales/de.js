@@ -6390,4 +6390,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Das holt {0} zurück. Neuere Änderungen und Löschungen in deinem Profil bleiben, wie sie sind.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Nichts Neues zurückzuholen, nur Einstellungen. Neuere Änderungen und Löschungen in deinem Profil bleiben, wie sie sind.",
   "Saved on this device. It goes to your profile when you’re back online.": "Auf diesem Gerät gespeichert. Es geht an dein Profil, sobald du wieder online bist.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Drop {0} entfernt.",
 }

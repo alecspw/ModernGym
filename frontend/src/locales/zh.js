@@ -6370,4 +6370,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "这会带回{0}。你个人资料中较新的编辑和删除保持不变。",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "没有需要带回的新内容，只有设置。你个人资料中较新的编辑和删除保持不变。",
   "Saved on this device. It goes to your profile when you’re back online.": "已保存在此设备上。恢复联网后会同步到你的个人资料。",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "已移除递减 {0}。",
 }

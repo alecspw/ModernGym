@@ -6381,4 +6381,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "การทำเช่นนี้จะนำ {0} กลับมา การแก้ไขและการลบที่ใหม่กว่าในโปรไฟล์ของคุณจะคงเดิม",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "ไม่มีอะไรใหม่ให้นำกลับมา มีเพียงการตั้งค่า การแก้ไขและการลบที่ใหม่กว่าในโปรไฟล์ของคุณจะคงเดิม",
   "Saved on this device. It goes to your profile when you’re back online.": "บันทึกบนอุปกรณ์นี้แล้ว จะส่งไปยังโปรไฟล์ของคุณเมื่อคุณกลับมาออนไลน์",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "ลบดรอป {0} แล้ว",
 }

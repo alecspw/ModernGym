@@ -6277,4 +6277,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Tämä tuo takaisin: {0}. Profiilisi uudemmat muokkaukset ja poistot pysyvät ennallaan.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Ei mitään uutta tuotavaa, vain asetuksia. Profiilisi uudemmat muokkaukset ja poistot pysyvät ennallaan.",
   "Saved on this device. It goes to your profile when you’re back online.": "Tallennettu tälle laitteelle. Se siirtyy profiiliisi, kun olet taas verkossa.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Pudotus {0} poistettu.",
 }

@@ -212,3 +212,14 @@ describe('workouts deleted in openGym, for the watch\'s own copies in Apple Heal
     expect(healthDeleted).toHaveBeenCalledWith(['opengym-w-b'])
   })
 })
+
+describe('a drop set reaches the watch as its main set only', () => {
+  it('the drops stay on the phone', () => {
+    const st = S()
+    const plain = buildSnapshot(st).active.entries[0].sets[1]
+    st.active.entries[0].sets[1] = { w: 80, r: 6, done: false, type: 'dropset', drops: [{ w: 60, r: 6 }, { w: 45, r: 5 }] }
+    const dropped = buildSnapshot(st).active.entries[0].sets[1]
+    expect(dropped).toEqual(plain)
+    expect(JSON.stringify(dropped)).not.toContain('drops')
+  })
+})

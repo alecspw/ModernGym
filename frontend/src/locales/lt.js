@@ -6366,4 +6366,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Tai grąžina {0}. Naujesni profilio pakeitimai ir ištrynimai lieka kaip yra.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Nėra ko grąžinti, tik nustatymai. Naujesni profilio pakeitimai ir ištrynimai lieka kaip yra.",
   "Saved on this device. It goes to your profile when you’re back online.": "Išsaugota šiame įrenginyje. Į profilį pateks, kai vėl būsite prisijungę.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Mažinamo svorio serija {0} pašalinta.",
 }

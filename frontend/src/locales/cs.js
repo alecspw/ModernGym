@@ -6336,4 +6336,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Tohle vrátí {0}. Novější úpravy a smazání v tvém profilu zůstanou, jak jsou.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Nic nového k vrácení, jen nastavení. Novější úpravy a smazání v tvém profilu zůstanou, jak jsou.",
   "Saved on this device. It goes to your profile when you’re back online.": "Uloženo v tomto zařízení. Do profilu se odešle, až budeš zase online.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Drop {0} odstraněn.",
 }

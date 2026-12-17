@@ -6370,4 +6370,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "{0}을(를) 되돌립니다. 프로필의 더 새로운 수정과 삭제는 그대로 유지됩니다.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "되돌릴 새 항목은 없고 설정만 있습니다. 프로필의 더 새로운 수정과 삭제는 그대로 유지됩니다.",
   "Saved on this device. It goes to your profile when you’re back online.": "이 기기에 저장했습니다. 다시 온라인이 되면 프로필로 전송됩니다.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "드롭 {0} 삭제됨.",
 }

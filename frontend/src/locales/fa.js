@@ -6336,4 +6336,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "این کار {0} را برمی‌گرداند. ویرایش‌ها و حذف‌های جدیدتر در نمایه‌تان همان‌طور می‌مانند.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "چیز تازه‌ای برای بازگرداندن نیست، فقط تنظیمات. ویرایش‌ها و حذف‌های جدیدتر در نمایه‌تان همان‌طور می‌مانند.",
   "Saved on this device. It goes to your profile when you’re back online.": "روی این دستگاه ذخیره شد. وقتی دوباره آنلاین شدید به نمایه‌تان می‌رود.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "دراپ {0} حذف شد.",
 }

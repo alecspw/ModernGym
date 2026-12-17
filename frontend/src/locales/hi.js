@@ -6370,4 +6370,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "इससे {0} वापस आता है। आपकी प्रोफ़ाइल के नए बदलाव और हटाए गए आइटम जैसे हैं वैसे रहते हैं।",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "वापस लाने के लिए कुछ नया नहीं, केवल सेटिंग्स हैं। आपकी प्रोफ़ाइल के नए बदलाव और हटाए गए आइटम जैसे हैं वैसे रहते हैं।",
   "Saved on this device. It goes to your profile when you’re back online.": "इस डिवाइस पर सहेजा गया। ऑनलाइन लौटने पर यह आपकी प्रोफ़ाइल में चला जाएगा।",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "ड्रॉप {0} हटाया गया।",
 }

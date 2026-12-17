@@ -6449,4 +6449,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "এটি {0} ফিরিয়ে আনে। আপনার প্রোফাইলের নতুন সম্পাদনা ও মুছে ফেলা যেমন আছে তেমনই থাকে।",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "ফিরিয়ে আনার মতো নতুন কিছু নেই, শুধু সেটিংস। আপনার প্রোফাইলের নতুন সম্পাদনা ও মুছে ফেলা যেমন আছে তেমনই থাকে।",
   "Saved on this device. It goes to your profile when you’re back online.": "এই ডিভাইসে সংরক্ষিত হয়েছে। অনলাইনে ফিরলে এটি আপনার প্রোফাইলে যাবে।",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "ড্রপ {0} সরানো হয়েছে।",
 }

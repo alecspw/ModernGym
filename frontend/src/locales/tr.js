@@ -6370,4 +6370,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Bu, {0} geri getirir. Profilindeki daha yeni düzenlemeler ve silmeler olduğu gibi kalır.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Geri getirilecek yeni bir şey yok, yalnızca ayarlar. Profilindeki daha yeni düzenlemeler ve silmeler olduğu gibi kalır.",
   "Saved on this device. It goes to your profile when you’re back online.": "Bu cihaza kaydedildi. Tekrar çevrimiçi olduğunda profiline gider.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Düşüş {0} kaldırıldı.",
 }

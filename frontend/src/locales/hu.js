@@ -6373,4 +6373,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Ez visszahozza: {0}. A profilod újabb szerkesztései és törlései változatlanok maradnak.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Nincs mit visszahozni, csak beállítások. A profilod újabb szerkesztései és törlései változatlanok maradnak.",
   "Saved on this device. It goes to your profile when you’re back online.": "Elmentve ezen az eszközön. Átkerül a profilodba, amint újra online vagy.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Drop {0} eltávolítva.",
 }

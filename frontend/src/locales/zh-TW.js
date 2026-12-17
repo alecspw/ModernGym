@@ -6363,4 +6363,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "這會帶回{0}。你個人檔案中較新的編輯和刪除維持不變。",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "沒有需要帶回的新內容，只有設定。你個人檔案中較新的編輯和刪除維持不變。",
   "Saved on this device. It goes to your profile when you’re back online.": "已儲存在此裝置上。恢復連線後會同步到你的個人檔案。",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "已移除遞減 {0}。",
 }

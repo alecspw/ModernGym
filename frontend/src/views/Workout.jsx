@@ -23,14 +23,15 @@ import { clampIncline, inclineFrom, INCLINE_STEP, clampLevel, levelFrom, cardioC
 import { beep, vibrate, unlock, prepareAudio } from '../lib/sound.js'
 import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { nameIn, said } from '../lib/a11y-name.js'
+import { dropChainText, dropsSnapshot, restoreDrops } from '../lib/drops.js'
 import { api, beacon } from '../lib/api.js'
 import { pyramidRestFor, maxRecordAt, isPyramid, pyramidLabel } from '../lib/pyramid.js'
 import { failureSuffix } from '../lib/failure-selection.ts'
 import { explainPlan } from '../lib/progression-explain.js'
 import { progressionWhySheet } from '../components/ProgressionWhySheet.jsx'
 import { adaptedRestFor } from '../lib/adaptive-rest.js'
-import { insertionIndexAfterCurrentUnit, nextUnfinishedUnit, setProgressHighWater, supersetFlowStep, supersetGapRest, restAfterSet, restOnRecheck, recheckRestShape, restSecFor, warmupRestSecFor, sideRestFor, ownSetRest, ownExerciseRest, stepUnitIndex, advanceAfterTimedRest, transitionRestFor, restKindAfter } from '../lib/supersetFlow.js'
 import { defaultRestFor } from '../lib/rest-preset.js'
+import { insertionIndexAfterCurrentUnit, nextUnfinishedUnit, setProgressHighWater, supersetFlowStep, supersetGapRest, restAfterSet, restOnRecheck, recheckRestShape, restSecFor, warmupRestSecFor, sideRestFor, ownSetRest, ownExerciseRest, stepUnitIndex, advanceAfterTimedRest, transitionRestFor, restKindAfter } from '../lib/supersetFlow.js'
 import Media from '../components/Media.jsx'
 import WorkoutScrollAnchor from '../components/WorkoutScrollAnchor.jsx'
 import WorkoutChips from '../components/WorkoutChips.jsx'
@@ -348,6 +349,18 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   // Drop/burst edits accept an optional `side` ('L'|'R'): present for a per-side row (edits that
   // one limb's drop/burst), absent for a straight row (edits the row's own).
   const removeDrop = (i, di) => mutSet(i, row => isSideSet(row) ? removeSideDropAt(row, di) : removeDropAt(row, di))
+  // A swiped (or ✕-tapped) drop goes with an Undo on the toast; the snapshot puts the drops back
+  // on the same row only while it still holds the exercise it was taken from.
+  const removeDropUndoable = (i, di) => {
+    const snap = dropsSnapshot(entry.sets[i])
+    const left = dropsOf(isSideSet(entry.sets[i]) ? entry.sets[i].sides.L : entry.sets[i]).length - 1
+    removeDrop(i, di)
+    useUI.getState().toast(t('Drop {0} gone.', di + 1), { action: t('Undo'), onAction: () => update(s => {
+      const e = s.active?.entries?.[entryIdx]
+      const row = e?.id === entry.id && e.sets[i]
+      if (row && dropsOf(isSideSet(row) ? row.sides.L : row).length === left) e.sets[i] = restoreDrops(row, snap)
+    }, true) })
+  }
   const removeCluster = (i, ci) => mutSet(i, row => {
     if (isSideSet(row)) return removeSideClusterAt(row, ci)
     const removed = clustersOf(row)[ci]?.r || 0
@@ -950,20 +963,35 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
       <Check checked={sd.done} label={doneSay(s, i, side)} onChange={() => onToggleSide(i, side)} />
     </div>
   }
+  // One drop under its set: "↳", the weight and reps in the same big boxes as the main row, the
+  // ✕ for keyboards and screen readers, and a swipe (delete only) with the Undo above. Per-side
+  // rows pass the limb.
+  const dropSub = (s, i, d, di, side, col1, col2) => {
+    const sd = side ? s.sides?.[side] || {} : s
+    const name = t('Drop {0}', di + 1)
+    // The ± steppers are on when Settings asks for them (workoutControls); else big boxes like the main row.
+    const box = (value, dec, f, col) => wc.steppers
+      ? miniStepper(value, f === 'w' ? loadStep : 1, dec, v => setDropField(i, di, f, v, side), f === 'w', x => subSay(s, i, name, nameIn(col?.hd, x), side))
+      : <div className="stp plain" role="group" aria-label={subSay(s, i, name, nameIn(col?.hd), side)}>
+        <span className="val"><NumberField decimal={dec} value={value ?? ''} aria-label={subSay(s, i, name, nameIn(col?.hd), side)}
+          onChange={v => setDropField(i, di, f, v, side)} /></span>
+      </div>
+    const row = <div className={'subrow drop' + (sd.done ? ' done' : '')}>
+      <span className="subn" aria-hidden={wc.steppers ? undefined : 'true'}>{wc.steppers ? name : '↳'}</span>
+      {box(d.w, true, 'w', col1)}
+      {box(d.r, false, 'r', col2)}
+      <button className="iconbtn" aria-label={subSay(s, i, name, t('Remove'), side)} onClick={() => removeDropUndoable(i, di)}><Icon name="xmark" /></button>
+    </div>
+    return swipeOn ? <SwipeRow key={'d' + di} canDelete deleteName={subSay(s, i, name, t('Delete'), side)} onDelete={() => removeDropUndoable(i, di)}
+      closeKey={[dropsOf(sd).length, sd.done ? 1 : 0, i].join('|')}>{row}</SwipeRow> : <Fragment key={'d' + di}>{row}</Fragment>
+  }
   // A side's own drop-set/rest-pause sub-rows (issue #60): the intensifier is logged per limb, so
   // the drops and bursts hang under that side's row, each editable, exactly like a straight set's
   // do under its row. Reads the side object, not the aggregate.
   const sideExtras = (s, i, side) => {
     const sd = (s.sides && s.sides[side]) || {}
     return <>
-      {dropsOf(sd).map((d, di) => (
-        <div className={'subrow' + (sd.done ? ' done' : '')} key={'d' + di}>
-          <span className="subn">{t('Drop {0}', di + 1)}</span>
-          {miniStepper(d.w, loadStep, true, v => setDropField(i, di, 'w', v, side), true, x => subSay(s, i, t('Drop {0}', di + 1), nameIn(col1.hd, x), side))}
-          {miniStepper(d.r, 1, false, v => setDropField(i, di, 'r', v, side), false, x => subSay(s, i, t('Drop {0}', di + 1), nameIn(col2?.hd, x), side))}
-          <button className="iconbtn" aria-label={subSay(s, i, t('Drop {0}', di + 1), t('Remove'), side)} onClick={() => removeDrop(i, di)}><Icon name="xmark" /></button>
-        </div>
-      ))}
+      {dropsOf(sd).map((d, di) => dropSub(s, i, d, di, side, col1, col2))}
       {clustersOf(sd).map((c, ci) => (
         <div className={'subrow' + (sd.done ? ' done' : '')} key={'c' + ci}>
           <span className="subn">{isClusterSet(s) ? t('Mini-set {0}', ci + 1) : t('Burst {0}', ci + 1)}</span>
@@ -1006,8 +1034,8 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   }
   const prevCell = (s, i) => {
     const p = prevFor(s, i)
-    const text = p ? (p.w > 0 ? fmtNum(p.w) + ' ' + S.unit + ' × ' + fmtNum(p.r) : fmtNum(p.r)) : '-'
-    return <button type="button" className="wk-prev" disabled={!p} aria-label={inSet(s, i, t('Previous') + ': ' + text)}
+    const text = p ? (dropsOf(p).length ? dropChainText(p, S.unit) : p.w > 0 ? fmtNum(p.w) + ' ' + S.unit + ' × ' + fmtNum(p.r) : fmtNum(p.r)) : '-'
+    return <button type="button" className={'wk-prev' + (p && dropsOf(p).length ? ' chain' : '')} disabled={!p} aria-label={inSet(s, i, t('Previous') + ': ' + text)}
       onClick={() => { onField(i, 'w', p.w); onField(i, 'r', p.r) }}>{text}</button>
   }
   const tagMark = s => { const tag = setTagOf(s); return tag ? <span className="settag" style={{ '--tag': tag.color }} aria-hidden="true">{tag.shape}</span> : null }
@@ -1215,14 +1243,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
               A planned exercise arrives with these already filled in (applyIntensifierPlan);
               every value here is just as editable as the main row's own weight/reps. */}
           {!warm && mode === 'reps' && <>
-            {dropsOf(s).map((d, di) => (
-              <div className={'subrow' + (s.done ? ' done' : '')} key={'d' + di}>
-                <span className="subn">{t('Drop {0}', di + 1)}</span>
-                {miniStepper(d.w, loadStep, true, v => setDropField(i, di, 'w', v), true, x => subSay(s, i, t('Drop {0}', di + 1), nameIn(col1.hd, x)))}
-                {miniStepper(d.r, 1, false, v => setDropField(i, di, 'r', v), false, x => subSay(s, i, t('Drop {0}', di + 1), nameIn(col2?.hd, x)))}
-                <button className="iconbtn" aria-label={subSay(s, i, t('Drop {0}', di + 1), t('Remove'))} onClick={() => removeDrop(i, di)}><Icon name="xmark" /></button>
-              </div>
-            )).flatMap((el, di) => [el, <Fragment key={'dl' + di}>{loadLine(i + ':d' + di)}</Fragment>])}
+            {dropsOf(s).map((d, di) => dropSub(s, i, d, di, undefined, col1, col2)).flatMap((el, di) => [el, <Fragment key={'dl' + di}>{loadLine(i + ':d' + di)}</Fragment>])}
             {clustersOf(s).map((c, ci) => (
               <div className={'subrow' + (s.done ? ' done' : '')} key={'c' + ci}>
                 <span className="subn">{isClusterSet(s) ? t('Mini-set {0}', ci + 1) : t('Burst {0}', ci + 1)}</span>
@@ -1231,9 +1252,9 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
                 <button className="iconbtn" aria-label={subSay(s, i, isClusterSet(s) ? t('Mini-set {0}', ci + 1) : t('Burst {0}', ci + 1), t('Remove'))} onClick={() => removeCluster(i, ci)}><Icon name="xmark" /></button>
               </div>
             ))}
-            {wc.setShortcuts && <div className="setextra">
+            {(wc.setShortcuts || isDropSet(s)) && <div className="setextra">
               {!isRestPauseSet(s) && <button className="chip add" aria-label={inSet(s, i, t('+ Drop'))} onClick={() => addDropRow(i)}><Icon name="arrowDown" />{t('+ Drop')}</button>}
-              {!isDropSet(s) && <button className="chip add" aria-label={inSet(s, i, isClusterSet(s) ? t('+ Mini-set') : t('+ Burst'))} onClick={() => addBurstRow(i)}><Icon name="bolt" />{isClusterSet(s) ? t('+ Mini-set') : t('+ Burst')}</button>}
+              {wc.setShortcuts && !isDropSet(s) && <button className="chip add" aria-label={inSet(s, i, isClusterSet(s) ? t('+ Mini-set') : t('+ Burst'))} onClick={() => addBurstRow(i)}><Icon name="bolt" />{isClusterSet(s) ? t('+ Mini-set') : t('+ Burst')}</button>}
             </div>}
           </>}
         </div>

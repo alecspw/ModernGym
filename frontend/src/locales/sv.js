@@ -6417,4 +6417,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Detta tar tillbaka {0}. Nyare ändringar och borttagningar i din profil står kvar som de är.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Inget nytt att ta tillbaka, bara inställningar. Nyare ändringar och borttagningar i din profil står kvar som de är.",
   "Saved on this device. It goes to your profile when you’re back online.": "Sparat på den här enheten. Det går till din profil när du är online igen.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Drop {0} borttagen.",
 }

@@ -6277,4 +6277,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "זה מחזיר {0}. עריכות ומחיקות חדשות יותר בפרופיל שלך נשארות כפי שהן.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "אין מה להחזיר, רק הגדרות. עריכות ומחיקות חדשות יותר בפרופיל שלך נשארות כפי שהן.",
   "Saved on this device. It goes to your profile when you’re back online.": "נשמר במכשיר הזה. יישלח לפרופיל שלך כשתחזור לאינטרנט.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "הורדה {0} הוסרה.",
 }

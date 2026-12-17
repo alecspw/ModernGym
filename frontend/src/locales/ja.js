@@ -6302,4 +6302,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "{0}を戻します。プロフィール上の新しい編集と削除はそのまま残ります。",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "戻す新しい内容はなく、設定のみです。プロフィール上の新しい編集と削除はそのまま残ります。",
   "Saved on this device. It goes to your profile when you’re back online.": "この端末に保存しました。オンラインに戻るとプロフィールに送られます。",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "ドロップ{0}を削除しました。",
 }

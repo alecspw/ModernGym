@@ -6336,4 +6336,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Thao tác này khôi phục {0}. Các chỉnh sửa và xóa mới hơn trên hồ sơ của bạn được giữ nguyên.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Không có gì mới để khôi phục, chỉ có cài đặt. Các chỉnh sửa và xóa mới hơn trên hồ sơ của bạn được giữ nguyên.",
   "Saved on this device. It goes to your profile when you’re back online.": "Đã lưu trên thiết bị này. Sẽ được gửi vào hồ sơ của bạn khi bạn có mạng lại.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Đã xóa lượt giảm tạ {0}.",
 };

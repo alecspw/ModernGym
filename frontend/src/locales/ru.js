@@ -6372,4 +6372,6 @@ export default {
   "This brings back {0}. Newer edits and deletions on your profile stay as they are.": "Это вернёт {0}. Более новые правки и удаления в вашем профиле останутся как есть.",
   "Nothing new to bring back, only settings. Newer edits and deletions on your profile stay as they are.": "Нечего возвращать, только настройки. Более новые правки и удаления в вашем профиле останутся как есть.",
   "Saved on this device. It goes to your profile when you’re back online.": "Сохранено на этом устройстве. Уйдёт в профиль, когда вы снова будете онлайн.",
+  // --- Drop sets in the set table ---
+  "Drop {0} gone.": "Дроп {0} удалён.",
 }
