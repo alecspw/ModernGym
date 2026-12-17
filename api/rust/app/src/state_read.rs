@@ -1,0 +1,103 @@
+//! `{rev, wid}` of a profile's `state-<uid>.json`, as `GET /api/data/rev` answers it. The state is
+//! parsed once per change of the file (stamp: inode, mtime, size) and only the finished response
+//! body is cached, so a poll on an unchanged multi-megabyte document is one stat.
+use std::collections::HashMap;
+use std::io::ErrorKind;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+
+use serde_json::{Map, Value};
+
+use crate::db_mirror::{FILE_DEPTH, Stamp, read_stamped, stamp, truthy};
+use crate::jsjson;
+
+/// As many profiles as Node's own stat cache holds.
+const MAX: usize = 64;
+
+pub struct States {
+    dir: PathBuf,
+    cache: Mutex<HashMap<String, (Stamp, Arc<[u8]>)>>,
+}
+
+/// server.js `stateFile`: the uid with everything outside [a-zA-Z0-9_-] dropped.
+fn file_name(uid: &str) -> String {
+    let clean: String = uid.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-').collect();
+    format!("state-{clean}.json")
+}
+
+/// `JSON.stringify({ rev: doc?._rev || 0, ...(doc?._wid ? { wid: doc._wid } : {}) })`.
+pub fn rev_body(doc: &Value) -> Vec<u8> {
+    let get = |k: &str| doc.as_object().and_then(|m| m.get(k)).filter(|v| truthy(v));
+    let mut out = Map::new();
+    out.insert("rev".into(), get("_rev").cloned().unwrap_or(Value::from(0)));
+    if let Some(w) = get("_wid") {
+        out.insert("wid".into(), w.clone());
+    }
+    jsjson::to_compact(&Value::Object(out))
+}
+
+impl States {
+    pub fn new(data: &Path) -> States {
+        States { dir: data.to_path_buf(), cache: Mutex::new(HashMap::new()) }
+    }
+
+    /// The response body, or `Err` for anything Node should decide (unreadable, unparseable, too deep).
+    pub fn rev(&self, uid: &str) -> Result<Arc<[u8]>, String> {
+        let name = file_name(uid);
+        let path = self.dir.join(&name);
+        let now = match std::fs::metadata(&path) {
+            Ok(m) => stamp(&m).map_err(|e| format!("{name}: {e}"))?,
+            // readStateCached: no file is a profile with no state yet
+            Err(e) if e.kind() == ErrorKind::NotFound => {
+                self.cache.lock().unwrap().remove(uid);
+                return Ok(rev_body(&Value::Null).into());
+            }
+            Err(e) => return Err(format!("{name}: {e}")),
+        };
+        if let Some((st, body)) = self.cache.lock().unwrap().get(uid)
+            && *st == now
+            && st.settled()
+        {
+            return Ok(body.clone());
+        }
+        let (bytes, st) = read_stamped(&path).map_err(|e| format!("{name}: {e}"))?;
+        let doc = jsjson::parse(&bytes, FILE_DEPTH).map_err(|e| format!("{name}: {e:?}"))?;
+        let body: Arc<[u8]> = rev_body(&doc).into();
+        let mut c = self.cache.lock().unwrap();
+        if c.len() >= MAX && !c.contains_key(uid) {
+            // shortcut: arbitrary eviction, not LRU; at most 64 profiles are polled at once, only a bigger instance feels it
+            if let Some(k) = c.keys().next().cloned() {
+                c.remove(&k);
+            }
+        }
+        c.insert(uid.to_owned(), (st, body.clone()));
+        Ok(body)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn body(s: &str) -> String {
+        String::from_utf8(rev_body(&jsjson::parse(s.as_bytes(), 100).unwrap())).unwrap()
+    }
+
+    #[test]
+    fn matches_the_js_expression() {
+        assert_eq!(body(r#"{"_rev":7,"_wid":"ab","x":1}"#), r#"{"rev":7,"wid":"ab"}"#);
+        assert_eq!(body(r#"{"_wid":"ab"}"#), r#"{"rev":0,"wid":"ab"}"#);
+        assert_eq!(body(r#"{"_rev":0,"_wid":""}"#), r#"{"rev":0}"#);
+        assert_eq!(body(r#"{"_rev":null,"_wid":false}"#), r#"{"rev":0}"#);
+        assert_eq!(body(r#"{"_rev":"5","_wid":["a"]}"#), r#"{"rev":"5","wid":["a"]}"#);
+        assert_eq!(body(r#"{"_rev":1.5e0,"_wid":{"b":1,"1":2}}"#), r#"{"rev":1.5,"wid":{"1":2,"b":1}}"#);
+        for s in ["null", "[1]", "5", "\"x\"", "true"] {
+            assert_eq!(body(s), r#"{"rev":0}"#, "{s}");
+        }
+    }
+
+    #[test]
+    fn uid_is_sanitised_like_server_js() {
+        assert_eq!(file_name("u_1-A"), "state-u_1-A.json");
+        assert_eq!(file_name("../x"), "state-x.json");
+    }
+}

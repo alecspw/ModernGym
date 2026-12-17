@@ -1,10 +1,23 @@
 mod child;
+mod db_mirror;
 mod env;
+#[allow(dead_code)] // the JSON layer arrives whole (plan 9a); later WPs use the rest
+mod jsjson;
 mod proxy;
-mod units;
+mod routes;
+mod session;
+mod state_read;
 
 use std::net::SocketAddr;
 use std::process::ExitCode;
+use std::time::Duration;
+
+use axum::Router;
+use axum::extract::ConnectInfo;
+use axum::Extension;
+use hyper::server::conn::http1;
+use hyper_util::rt::{TokioIo, TokioTimer};
+use hyper_util::service::TowerToHyperService;
 
 use socket2::{Domain, Socket, Type};
 use tokio::net::TcpListener;
@@ -45,10 +58,9 @@ async fn run() -> Result<u8, String> {
     let listener = bind(cfg.port).map_err(|e| format!("cannot listen on port {}: {e}", cfg.port))?;
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
     let line = child::rewrite_boot(&booted.line, port).map(|(_, l)| l).unwrap_or(booted.line.clone());
-    let app = units::router().with_state(proxy::Front::new(booted.port, &secret));
-    tokio::spawn(async move {
-        let _ = axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await;
-    });
+    let local = routes::Local::new(&cfg.data, cfg.secure);
+    let app = routes::router().with_state(proxy::Front::new(booted.port, &secret, local));
+    tokio::spawn(serve(listener, app));
     println!("{line}");
     tokio::spawn(child::pump(booted.rest));
     let status = tokio::select! {
@@ -83,5 +95,35 @@ fn main() -> ExitCode {
             eprintln!("mg-api: {e}");
             ExitCode::from(1)
         }
+    }
+}
+
+/// Node's `server.headersTimeout`: a client that has not finished its request head in this long is cut.
+const HEADER_TIMEOUT: Duration = Duration::from_secs(60);
+
+fn header_timeout() -> Duration {
+    // MG_HEADER_TIMEOUT_MS: the tests shorten it, as they do BODY_TIMEOUT_MS on the Node side
+    std::env::var("MG_HEADER_TIMEOUT_MS").ok().and_then(|v| v.parse().ok()).map_or(HEADER_TIMEOUT, Duration::from_millis)
+}
+
+/// An accept loop of our own (not `axum::serve`) for the one knob it lacks: hyper's header read timeout.
+async fn serve(listener: TcpListener, app: Router) {
+    let timeout = header_timeout();
+    loop {
+        let Ok((stream, peer)) = listener.accept().await else {
+            // EMFILE and friends: back off instead of spinning
+            tokio::time::sleep(Duration::from_millis(50)).await;
+            continue;
+        };
+        let _ = stream.set_nodelay(true); // as Node's http server does
+        let app = app.clone().layer(Extension(ConnectInfo(peer)));
+        tokio::spawn(async move {
+            let _ = http1::Builder::new()
+                .timer(TokioTimer::new())
+                .header_read_timeout(timeout)
+                .serve_connection(TokioIo::new(stream), TowerToHyperService::new(app))
+                .with_upgrades()
+                .await;
+        });
     }
 }

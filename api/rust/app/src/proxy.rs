@@ -18,16 +18,17 @@ pub struct Front {
     client: Client<HttpConnector, Body>,
     port: u16,
     secret: Arc<str>,
+    pub local: Arc<crate::routes::Local>,
 }
 
 impl Front {
-    pub fn new(port: u16, secret: &str) -> Front {
+    pub fn new(port: u16, secret: &str, local: crate::routes::Local) -> Front {
         let client = Client::builder(TokioExecutor::new())
             // Node closes an idle keep-alive socket after 5 s; recycle ours first so a request
             // never lands on a socket that is just being closed.
             .pool_idle_timeout(Duration::from_secs(4))
             .build(HttpConnector::new());
-        Front { client, port, secret: secret.into() }
+        Front { client, port, secret: secret.into(), local: Arc::new(local) }
     }
 }
 

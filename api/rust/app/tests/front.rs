@@ -6,9 +6,9 @@ use std::process::{Child, Command, Stdio};
 const STUB: &str = r#"
 import http from 'node:http';
 const s = http.createServer((req, res) => {
-  let n = 0;
-  req.on('data', d => { n += d.length; });
-  req.on('end', () => res.end(JSON.stringify({ front: req.headers['x-mg-front'], peer: req.headers['x-mg-peer'], uid: req.headers['x-mg-uid'] || null, host: req.headers.host, n, env: process.env.MG_FRONT, lh: process.env.LISTEN_HOST, port0: process.env.PORT })));
+  if (req.url === '/stall') { req.socket.destroy(); return; }
+  let n = 0;  req.on('data', d => { n += d.length; });
+  req.on('end', () => res.end(JSON.stringify({ front: req.headers['x-mg-front'], peer: req.headers['x-mg-peer'], uid: req.headers['x-mg-uid'] || null, host: req.headers.host, n, rport: req.socket.remotePort, env: process.env.MG_FRONT, lh: process.env.LISTEN_HOST, port0: process.env.PORT })));
 });
 s.listen(0, () => {
   console.log('gym-api on :' + s.address().port + ' (rpID=x, origin=y)');
@@ -109,4 +109,69 @@ fn sigterm_is_forwarded_and_its_exit_code_returned() {
 fn child_exiting_zero_gives_zero() {
     let (mut run, _) = start("exit0", &[("STUB_EXIT", "0")]);
     assert_eq!(run.child.wait().unwrap().code(), Some(0));
+}
+
+/// One response off a keep-alive connection: status line, then a Content-Length body.
+fn read_response(r: &mut BufReader<TcpStream>) -> (String, String) {
+    let mut status = String::new();
+    r.read_line(&mut status).unwrap();
+    let mut len = 0;
+    loop {
+        let mut l = String::new();
+        r.read_line(&mut l).unwrap();
+        if l == "\r\n" {
+            break;
+        }
+        if let Some(v) = l.to_ascii_lowercase().strip_prefix("content-length:") {
+            len = v.trim().parse().unwrap();
+        }
+    }
+    let mut body = vec![0; len];
+    r.read_exact(&mut body).unwrap();
+    (status, String::from_utf8(body).unwrap())
+}
+
+#[test]
+fn a_client_that_never_finishes_its_headers_is_dropped() {
+    let (run, _) = start("slowloris", &[("MG_HEADER_TIMEOUT_MS", "400")]);
+    let mut s = TcpStream::connect(("127.0.0.1", run.port)).unwrap();
+    s.set_read_timeout(Some(std::time::Duration::from_secs(10))).unwrap();
+    s.write_all(b"GET /x HTTP/1.1\r\nHost: h\r\nX-Slow: ").unwrap();
+    let t = std::time::Instant::now();
+    let mut buf = [0u8; 64];
+    // closed by the server: EOF or a reset; a read timeout (WouldBlock/TimedOut) would mean it was kept
+    match s.read(&mut buf) {
+        Ok(0) => {}
+        Err(e) if matches!(e.kind(), std::io::ErrorKind::ConnectionReset | std::io::ErrorKind::ConnectionAborted) => {}
+        other => panic!("expected the connection to be dropped, got {other:?}"),
+    }
+    assert!(t.elapsed() < std::time::Duration::from_secs(5), "{:?}", t.elapsed());
+    // a whole request is still answered
+    assert!(get(run.port, "").contains(r#""n":0"#));
+}
+
+#[test]
+fn a_socket_node_destroys_is_a_502_and_is_not_reused() {
+    let (run, _) = start("stalled", &[]);
+    let s = TcpStream::connect(("127.0.0.1", run.port)).unwrap();
+    s.set_read_timeout(Some(std::time::Duration::from_secs(10))).unwrap();
+    let mut w = s.try_clone().unwrap();
+    let mut r = BufReader::new(s);
+    let mut ask = |path: &str| {
+        write!(w, "GET {path} HTTP/1.1\r\nHost: h\r\n\r\n").unwrap();
+        read_response(&mut r)
+    };
+    let rport = |b: &str| b.split(r#""rport":"#).nth(1).unwrap().split(',').next().unwrap().to_owned();
+    let (st, b) = ask("/x");
+    assert!(st.contains("200"), "{st}");
+    let first = rport(&b);
+    // control: a healthy upstream connection is reused
+    assert_eq!(rport(&ask("/x").1), first);
+    let (st, b) = ask("/stall");
+    assert!(st.contains("502"), "{st}");
+    assert!(b.contains(r#""code":"bad_gateway""#), "{b}");
+    // the next request goes out on a new upstream connection, not the destroyed one
+    let (st, b) = ask("/x");
+    assert!(st.contains("200"), "{st} {b}");
+    assert_ne!(rport(&b), first);
 }
