@@ -6,8 +6,52 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.0.0 (2026-12-17)
+
+**ModernGym 1.0, the first release.** ModernGym is a fork of openGym (AGPL), based on openGym 1.4.7. Version numbers start again at 1.0.0; the history below this entry is openGym's own.
+
+**Design**
+- A new look in the style of Lyfta: calmer spacing, a lime brand colour, a workout screen with a summary card, a PREVIOUS column and a set type sheet, and a routine preview with folders.
+- Simpler sign-in and first run: one welcome screen with one main action, other ways to sign in tucked behind it, then two short setup steps (units, equipment, starter plan) with sensible defaults for your language.
+- The exercise page switches between Demo, 3D and Muscles. Small animations are now the default.
+- The app, the watch apps and the server say ModernGym everywhere. The seasonal themes are gone.
+
+**Workout**
+- Undo for deletes, and an easy way to cancel a workout you started by accident.
+- Hold timer with a big ring and spoken or beeped 3-2-1, 10 s and 5 s cues, also on a locked phone. Stopwatch and countdown timer.
+- Stats show running and hold records, with splits and heart rate zones on the finish summary.
+- Suggested swaps when a machine is busy.
+
+**New features**
+- 3D movement figure for each exercise, on the phone and on the Apple Watch.
+- Lyfta import, with your routines rebuilt from the imported workouts.
+- Treadmill and indoor run segments (speed and incline), with a live screen, count-in cues, pace, splits and records, and a Live Activity on the lock screen.
+- Readiness on Home (push, normal or go easy) from sleep, resting heart rate, HRV and your check-in.
+- Plateau detector in Stats, with a hint before the workout.
+- Warm up first: a 5 to 8 minute mobility warm-up built from today's muscles, offered before the workout and never counted as working volume.
+- Machine settings per exercise and gym: seat height, pin, handle and a note, shown when the exercise starts.
+- Home screen widgets for readiness and plateaus.
+- Scheduled backups with a "back up now" button.
+- Assisted machines with a weight stack, a rest timer setting to stop the overtime counter, and webhook events for rest started and finished.
+- Sideloadable iPhone builds with AltStore, no Mac needed: see docs/INSTALL-IPHONE.md.
+
+**Coach**
+- The AI coach now sees summaries of your readiness, plateaus, runs, holds, rep ranges, gym steps and fatigue, so it can suggest a deload when you are tired and stuck, or plan a treadmill session.
+
+**Speed**
+- A set tick takes 103 ms instead of 256 ms, and Stats opens in 179 ms instead of about 1.85 s on a long history (4x slower CPU).
+- Home appears at once while it refreshes, long lists skip off-screen rows, the next exercise's media loads during a workout, the 3D figure pauses when hidden, and the web image is precompressed.
+
+**Fixes from upstream**
+- Fixes merged from openGym: Coach week changes that move several days (#2069), plain http for .internal and .home.arpa servers (#2079), a nameless schedule action in a Coach answer (#2077), a Cloudflare Access false alarm (#2078), the share image footer (#2087), the rest alert after a phase change, and plan weights after a top set (#1964).
+
+**Count-in before holds** (from openGym)
 - Holds: set how long the get-ready before a timed hold lasts, in Settings → Workout → Count-in before holds (none, 3, 5, 10 or 15 seconds, 3 as before). An exercise can have its own in its settings, next to "Holds start by themselves". It counts in before holds that start by themselves, and the lock screen alerts follow the new length.
 - Holds: "Count-in also when starting by hand" (off by default). With it on, the play button on a hold counts in first, then starts the hold, so there is time to get onto the fingerboard. Go now skips it, Cancel drops it, and it does not switch on holds that start by themselves. The watch apps keep their own 3 seconds for now.
+
+**Under the hood**
+- A CI interaction speed test (4x CPU slowdown) with budgets for set tick, Stats and Library search.
+- Locale packs for all 29 languages carry every new string; the repo has new screenshots, templates and docs.
 
 ## v1.4.7 (2026-12-13)
 
