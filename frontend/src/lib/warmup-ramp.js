@@ -246,3 +246,14 @@ export const sameOwnRows = (a, b) => JSON.stringify((a || []).map(cleanOwnRow)) 
 /** A block as one short line: "Bar × 10 · 40% × 5 · 60% × 3". `bar` is the translated word. */
 export const rowLoadLabel = (r, bar = 'Bar', unit = '') => (r.wb ? bar : r.wk > 0 ? r.wk + (unit ? ' ' + unit : '') : r.wp === 0 ? '0' : r.wp + '%')
 export const ownRowsLine = (rows, bar = 'Bar', unit = '') => (rows || []).map(r => isoRun(rowLoadLabel(r, bar, unit) + ' × ' + r.r)).join(' · ')
+
+/** The folded warm-up group of a live exercise (Workout.jsx): how many warm-up rows it has, how
+ *  many are ticked, and the ramp as "weight × reps" rungs (a side set reads its left side). */
+export function warmupGroupOf(sets) {
+  const warm = (sets || []).filter(isWarmupRow)
+  const rungs = warm.map(s => {
+    const src = s.L || s
+    return { w: Number(src.w) || 0, r: Number(src.r) || 0 }
+  })
+  return { count: warm.length, done: warm.filter(s => s.done).length, rungs }
+}
