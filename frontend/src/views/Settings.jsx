@@ -1332,8 +1332,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
               accessory="chevron"
               onClick={() => (updateInfo?.hasUpdate ? onUpdateRowClick() : checkNow())} />
           : <Row icon="download" iconTint="var(--green)" title={t('Get the Android app')}
-              subtitle={t('Download the APK from opengym.ch')} accessory="chevron"
-              onClick={() => window.open('https://opengym.ch/#download', '_blank', 'noopener')} />}
+              subtitle={t('Download the APK from GitHub')} accessory="chevron"
+              onClick={() => window.open(SOURCE_URL + '/releases', '_blank', 'noopener')} />}
       </Section>
       {/* The notes the app showed once after this update (components/WhatsNew.jsx), to read again. */}
       <Section>
@@ -1375,7 +1375,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           Google Play build shows only its rating link: Play's payments policy wants Play billing for anything paid
           inside an app, donations to a project that isn't a registered charity included, so the
           coffee links stay on the APK, the iPhone and the web (docs/APP_STORES.md). */}
-      <Section title={t('Support openGym')} footer={play ? undefined : t('openGym is free: no ads, no subscriptions, no tracking. A coffee keeps it that way.')}>
+      <Section title={play ? t('Support openGym') : t('Support the creator of {0}', UPSTREAM)} footer={play ? undefined : t('These links go to the original {0} author, whose work this app builds on. They don’t fund this app.', UPSTREAM)}>
         {play && <Row icon="star" iconTint="var(--orange)" title={t('Rate openGym on Google Play')} accessory="chevron"
           onClick={() => window.open('https://play.google.com/store/apps/details?id=ch.duartesantos.opengym', '_blank', 'noopener')} />}
         {!play && <>
@@ -1401,7 +1401,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       <div className="dim small sp-version">
         {BRAND} v{__APP_VERSION__} · based on <a href={UPSTREAM_URL} target="_blank" rel="noopener"><span>{UPSTREAM}</span></a> · {t('free & open source (AGPL v3)')}<br />
         <a href={SOURCE_URL} target="_blank" rel="noopener"><span>{t('Source code')}</span></a><br />
-        <a href="#" onClick={e => { e.preventDefault(); openWhatsDifferent() }}><span>What's different</span></a><br />
+        <a href="#" onClick={e => { e.preventDefault(); openWhatsDifferent() }}><span>{t('What’s different')}</span></a><br />
         {/* Attribution the media licence asks for word for word (agreement §8c), so it is not translated.
             The spans keep each link's words above its neighbours' 44 px tap targets (index.css). */}
         Exercise media © Aliaksandr Makatserchyk, <a href="https://gymvisual.com/" target="_blank" rel="noopener"><span>Gym visual</span></a>, gymvisual.com.

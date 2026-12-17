@@ -6265,4 +6265,8 @@ export default {
   "Skip warm-up": "ウォームアップをスキップ",
   "Left side": "左側",
   "Right side": "右側",
+  "Support the creator of {0}": "{0} の作者を応援",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "これらのリンクは、このアプリの土台となった {0} の元の作者に届きます。このアプリの資金にはなりません。",
+  "Download the APK from GitHub": "GitHub から APK をダウンロード",
+  "What’s different": "違いについて",
 }

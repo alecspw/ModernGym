@@ -6299,4 +6299,8 @@ export default {
   "Skip warm-up": "Přeskočit rozcvičku",
   "Left side": "Levá strana",
   "Right side": "Pravá strana",
+  "Support the creator of {0}": "Podpořte autora {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Tyto odkazy vedou k původnímu autorovi {0}, na jehož práci tato aplikace staví. Tuto aplikaci nefinancují.",
+  "Download the APK from GitHub": "Stáhnout APK z GitHubu",
+  "What’s different": "Co je jinak",
 }

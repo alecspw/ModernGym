@@ -6240,4 +6240,8 @@ export default {
   "Skip warm-up": "דלג על החימום",
   "Left side": "צד שמאל",
   "Right side": "צד ימין",
+  "Support the creator of {0}": "תמכו ביוצר של {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "הקישורים האלה מובילים למחבר המקורי של {0}, שעל עבודתו האפליקציה הזו בנויה. הם לא מממנים את האפליקציה הזו.",
+  "Download the APK from GitHub": "הורידו את ה-APK מ-GitHub",
+  "What’s different": "מה שונה",
 }

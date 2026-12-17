@@ -6335,4 +6335,8 @@ export default {
   "Skip warm-up": "Пропустить разминку",
   "Left side": "Левая сторона",
   "Right side": "Правая сторона",
+  "Support the creator of {0}": "Поддержать автора {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Эти ссылки ведут к первоначальному автору {0}, на чьей работе построено это приложение. Они не финансируют это приложение.",
+  "Download the APK from GitHub": "Скачать APK с GitHub",
+  "What’s different": "Что отличается",
 }

@@ -6336,4 +6336,8 @@ export default {
   "Skip warm-up": "Bemelegítés kihagyása",
   "Left side": "Bal oldal",
   "Right side": "Jobb oldal",
+  "Support the creator of {0}": "Támogasd a(z) {0} készítőjét",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Ezek a linkek a(z) {0} eredeti szerzőjéhez vezetnek, akinek a munkájára ez az app épül. Nem ezt az appot finanszírozzák.",
+  "Download the APK from GitHub": "APK letöltése a GitHubról",
+  "What’s different": "Mi más",
 }

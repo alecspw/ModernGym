@@ -6362,4 +6362,8 @@ export default {
   "Skip warm-up": "Omet l’escalfament",
   "Left side": "Costat esquerre",
   "Right side": "Costat dret",
+  "Support the creator of {0}": "Dona suport al creador de {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Aquests enllaços porten a l’autor original de {0}, la feina del qual és la base d’aquesta app. No financen aquesta app.",
+  "Download the APK from GitHub": "Baixa l’APK de GitHub",
+  "What’s different": "Què és diferent",
 }

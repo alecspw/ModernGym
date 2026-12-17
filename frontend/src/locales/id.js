@@ -6298,4 +6298,8 @@ export default {
   "Skip warm-up": "Lewati pemanasan",
   "Left side": "Sisi kiri",
   "Right side": "Sisi kanan",
+  "Support the creator of {0}": "Dukung pembuat {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Tautan ini mengarah ke penulis asli {0}, yang karyanya menjadi dasar aplikasi ini. Tautan ini tidak mendanai aplikasi ini.",
+  "Download the APK from GitHub": "Unduh APK dari GitHub",
+  "What’s different": "Apa yang berbeda",
 };

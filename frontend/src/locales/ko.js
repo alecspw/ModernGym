@@ -6333,4 +6333,8 @@ export default {
   "Skip warm-up": "워밍업 건너뛰기",
   "Left side": "왼쪽",
   "Right side": "오른쪽",
+  "Support the creator of {0}": "{0} 제작자 후원하기",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "이 링크는 이 앱의 바탕이 된 {0}의 원작자에게 갑니다. 이 앱을 후원하는 것은 아닙니다.",
+  "Download the APK from GitHub": "GitHub에서 APK 받기",
+  "What’s different": "무엇이 다른가요",
 }

@@ -6333,4 +6333,8 @@ export default {
   "Skip warm-up": "Isınmayı atla",
   "Left side": "Sol taraf",
   "Right side": "Sağ taraf",
+  "Support the creator of {0}": "{0} geliştiricisini destekle",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Bu bağlantılar, bu uygulamanın temelini oluşturan {0} projesinin asıl yazarına gider. Bu uygulamayı fonlamaz.",
+  "Download the APK from GitHub": "APK’yı GitHub’dan indir",
+  "What’s different": "Neler farklı",
 }

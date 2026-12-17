@@ -6412,4 +6412,8 @@ export default {
   "Skip warm-up": "ওয়ার্ম-আপ বাদ দিন",
   "Left side": "বাম দিক",
   "Right side": "ডান দিক",
+  "Support the creator of {0}": "{0}-এর নির্মাতাকে সমর্থন করুন",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "এই লিংকগুলো {0}-এর মূল লেখকের কাছে যায়, যাঁর কাজের ওপর এই অ্যাপ তৈরি। এগুলো এই অ্যাপের খরচ চালায় না।",
+  "Download the APK from GitHub": "GitHub থেকে APK ডাউনলোড করুন",
+  "What’s different": "কী আলাদা",
 }

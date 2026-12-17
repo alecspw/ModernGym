@@ -6273,4 +6273,8 @@ export default {
   "Skip warm-up": "Spring opvarmning over",
   "Left side": "Venstre side",
   "Right side": "Højre side",
+  "Support the creator of {0}": "Støt skaberen af {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Disse links går til den oprindelige forfatter af {0}, hvis arbejde denne app bygger på. De finansierer ikke denne app.",
+  "Download the APK from GitHub": "Hent APK fra GitHub",
+  "What’s different": "Hvad er anderledes",
 }

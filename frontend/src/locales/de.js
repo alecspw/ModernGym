@@ -6353,4 +6353,8 @@ export default {
   "Skip warm-up": "Aufwärmen überspringen",
   "Left side": "Linke Seite",
   "Right side": "Rechte Seite",
+  "Support the creator of {0}": "Den Schöpfer von {0} unterstützen",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Diese Links führen zum ursprünglichen Autor von {0}, auf dessen Arbeit diese App aufbaut. Sie finanzieren diese App nicht.",
+  "Download the APK from GitHub": "APK von GitHub laden",
+  "What’s different": "Was anders ist",
 }

@@ -6333,4 +6333,8 @@ export default {
   "Skip warm-up": "跳过热身",
   "Left side": "左侧",
   "Right side": "右侧",
+  "Support the creator of {0}": "支持 {0} 的作者",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "这些链接会前往 {0} 的原作者，本应用建立在其作品之上。它们不会资助本应用。",
+  "Download the APK from GitHub": "从 GitHub 下载 APK",
+  "What’s different": "有何不同",
 }

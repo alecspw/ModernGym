@@ -6388,4 +6388,8 @@ export default {
   "Skip warm-up": "تخطَّ الإحماء",
   "Left side": "الجانب الأيسر",
   "Right side": "الجانب الأيمن",
+  "Support the creator of {0}": "ادعم صاحب {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "تذهب هذه الروابط إلى المؤلف الأصلي لـ {0}، الذي يستند هذا التطبيق إلى عمله. لا تموّل هذا التطبيق.",
+  "Download the APK from GitHub": "نزّل ملف APK من GitHub",
+  "What’s different": "ما الذي يختلف",
 }

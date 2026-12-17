@@ -6333,4 +6333,8 @@ export default {
   "Skip warm-up": "वार्म-अप छोड़ें",
   "Left side": "बायाँ तरफ़",
   "Right side": "दायाँ तरफ़",
+  "Support the creator of {0}": "{0} के निर्माता का समर्थन करें",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "ये लिंक {0} के मूल लेखक तक जाते हैं, जिनके काम पर यह ऐप बना है। ये इस ऐप को फंड नहीं करते।",
+  "Download the APK from GitHub": "GitHub से APK डाउनलोड करें",
+  "What’s different": "क्या अलग है",
 }

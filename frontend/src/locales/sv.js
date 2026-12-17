@@ -6380,4 +6380,8 @@ export default {
   "Skip warm-up": "Hoppa över uppvärmning",
   "Left side": "Vänster sida",
   "Right side": "Höger sida",
+  "Support the creator of {0}": "Stöd skaparen av {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Dessa länkar går till den ursprungliga upphovspersonen till {0}, vars arbete den här appen bygger på. De finansierar inte den här appen.",
+  "Download the APK from GitHub": "Hämta APK från GitHub",
+  "What’s different": "Vad som är annorlunda",
 }

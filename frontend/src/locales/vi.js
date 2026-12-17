@@ -6299,4 +6299,8 @@ export default {
   "Skip warm-up": "Bỏ qua khởi động",
   "Left side": "Bên trái",
   "Right side": "Bên phải",
+  "Support the creator of {0}": "Ủng hộ tác giả của {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Các liên kết này dẫn đến tác giả gốc của {0}, người mà công sức của họ là nền tảng cho ứng dụng này. Chúng không tài trợ cho ứng dụng này.",
+  "Download the APK from GitHub": "Tải APK từ GitHub",
+  "What’s different": "Điểm khác biệt",
 };

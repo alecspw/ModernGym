@@ -6344,4 +6344,8 @@ export default {
   "Skip warm-up": "ข้ามการวอร์มอัพ",
   "Left side": "ด้านซ้าย",
   "Right side": "ด้านขวา",
+  "Support the creator of {0}": "สนับสนุนผู้สร้าง {0}",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "ลิงก์เหล่านี้ไปที่ผู้เขียนต้นฉบับของ {0} ซึ่งแอปนี้สร้างต่อยอดจากงานของเขา ลิงก์เหล่านี้ไม่ได้ระดมทุนให้แอปนี้",
+  "Download the APK from GitHub": "ดาวน์โหลด APK จาก GitHub",
+  "What’s different": "มีอะไรต่างออกไป",
 }

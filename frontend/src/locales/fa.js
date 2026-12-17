@@ -6299,4 +6299,8 @@ export default {
   "Skip warm-up": "رد کردن گرم‌کردن",
   "Left side": "سمت چپ",
   "Right side": "سمت راست",
+  "Support the creator of {0}": "از سازندهٔ {0} حمایت کنید",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "این پیوندها به نویسندهٔ اصلی {0} می‌روند که این برنامه بر کار او بنا شده است. این‌ها هزینهٔ این برنامه را تأمین نمی‌کنند.",
+  "Download the APK from GitHub": "APK را از GitHub دانلود کنید",
+  "What’s different": "چه چیزی فرق دارد",
 }

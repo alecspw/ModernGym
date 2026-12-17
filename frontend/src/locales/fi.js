@@ -6240,4 +6240,8 @@ export default {
   "Skip warm-up": "Ohita lämmittely",
   "Left side": "Vasen puoli",
   "Right side": "Oikea puoli",
+  "Support the creator of {0}": "Tue {0}:n tekijää",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Nämä linkit vievät {0}:n alkuperäiselle tekijälle, jonka työhön tämä sovellus perustuu. Ne eivät rahoita tätä sovellusta.",
+  "Download the APK from GitHub": "Lataa APK GitHubista",
+  "What’s different": "Mikä on erilaista",
 }

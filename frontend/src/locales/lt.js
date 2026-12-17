@@ -6329,4 +6329,8 @@ export default {
   "Skip warm-up": "Praleisti apšilimą",
   "Left side": "Kairė pusė",
   "Right side": "Dešinė pusė",
+  "Support the creator of {0}": "Paremkite {0} kūrėją",
+  "These links go to the original {0} author, whose work this app builds on. They don’t fund this app.": "Šios nuorodos veda pas originalų {0} autorių, kurio darbu remiasi ši programa. Jos nefinansuoja šios programos.",
+  "Download the APK from GitHub": "Atsisiųsti APK iš GitHub",
+  "What’s different": "Kuo skiriasi",
 }
