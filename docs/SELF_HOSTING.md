@@ -565,7 +565,9 @@ ignore it.
 
 **Other knobs.** `OIDC_TOKEN_AUTH=post` sends the client secret in the form instead of as Basic
 auth, for providers that want `client_secret_post`. `SESSION_SAMESITE=strict` keeps the session
-cookie off every request another site starts (the default `lax` is what older installs had).
+cookie off every request another site starts (the default `lax` is what older installs had). Linking and
+confirming with OIDC still work under `strict`: the callback is tied to the browser by the flow cookie and
+to the profile by its session version, so it does not need the session cookie.
 
 **What is checked.** The authorization code flow with PKCE (S256), a fresh `state` and `nonce`
 for each sign-in and a 10-minute cookie that ties the callback to the browser that started it. The
