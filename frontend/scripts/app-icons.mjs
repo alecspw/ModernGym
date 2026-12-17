@@ -39,12 +39,23 @@ export const IOS_SIZE = 1024
  * every icon. rx rounds the corners (0 when the rect has none). */
 export function glyph(svg = readFileSync(join(ROOT, 'resources/icon.svg'), 'utf8')) {
   const g = svg.match(/<g[^>]*>([\s\S]*?)<\/g>/)?.[1] || ''
-  return [...g.matchAll(/<rect\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"(?:\s+rx="(\d+)")?/g)]
-    .map(m => [...m.slice(1, 5).map(Number), Number(m[5] || 0)])
+  return [...g.matchAll(/<rect\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"(?:\s+rx="(\d+)")?|<polygon\s+points="([\d ,]+)"/g)]
+    .map(m => m[6] ? { p: m[6].trim().split(/\s+/).map(xy => xy.split(',').map(Number)) } : [...m.slice(1, 5).map(Number), Number(m[5] || 0)])
 }
 
 /** Where a rect covers the line y, as [from, to], or null: rounded corners narrow it near the ends. */
-function spanAt([rx0, ry, rw, rh, r], y) {
+function spanAt(shape, y) {
+  // A convex polygon (a slanted limb): where its edges cross the line.
+  if (shape.p) {
+    const xs = []
+    const pts = shape.p
+    for (let i = 0; i < pts.length; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length]
+      if ((y >= y1 && y < y2) || (y >= y2 && y < y1)) xs.push(x1 + (y - y1) * (x2 - x1) / (y2 - y1))
+    }
+    return xs.length < 2 ? null : [Math.min(...xs), Math.max(...xs)]
+  }
+  const [rx0, ry, rw, rh, r] = shape
   if (y < ry || y >= ry + rh) return null
   const d = y < ry + r ? ry + r - y : y > ry + rh - r ? y - (ry + rh - r) : 0
   const cut = d ? r - Math.sqrt(Math.max(0, r * r - d * d)) : 0
@@ -53,8 +64,71 @@ function spanAt([rx0, ry, rw, rh, r], y) {
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
 
+/** A non-interlaced 8 bit RGB or RGBA PNG as { w, h, ch, px } (rows unfiltered). */
+export function decodePng(buf) {
+  const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20), ch = buf[25] === 6 ? 4 : 3
+  const parts = []
+  for (let o = 8; o < buf.length;) {
+    const len = buf.readUInt32BE(o), type = buf.toString('ascii', o + 4, o + 8)
+    if (type === 'IDAT') parts.push(buf.subarray(o + 8, o + 8 + len))
+    o += 12 + len
+  }
+  const raw = inflateSync(Buffer.concat(parts)), row = w * ch, px = Buffer.alloc(h * row)
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (row + 1)], src = y * (row + 1) + 1, dst = y * row
+    for (let x = 0; x < row; x++) {
+      const a = x >= ch ? px[dst + x - ch] : 0, b = y ? px[dst - row + x] : 0, c = x >= ch && y ? px[dst - row + x - ch] : 0
+      let v = raw[src + x]
+      if (f === 1) v += a
+      else if (f === 2) v += b
+      else if (f === 3) v += (a + b) >> 1
+      else if (f === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c }
+      px[dst + x] = v & 255
+    }
+  }
+  return { w, h, ch, px }
+}
+
+/** The photo icon (a render of the 3D figure, resources/<photo>) averaged down to size x size RGB. */
+const photoCache = new Map()
+function photoAt(file, size) {
+  const key = file + size
+  if (photoCache.has(key)) return photoCache.get(key)
+  const src = decodePng(readFileSync(join(ROOT, file)))
+  const out = Buffer.alloc(size * size * 3), k = src.w / size
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const x0 = x * k, x1 = (x + 1) * k, y0 = y * k, y1 = (y + 1) * k
+    const acc = [0, 0, 0]; let n = 0
+    for (let sy = Math.floor(y0); sy < Math.min(src.h, Math.ceil(y1)); sy++) for (let sx = Math.floor(x0); sx < Math.min(src.w, Math.ceil(x1)); sx++) {
+      const wgt = (Math.min(x1, sx + 1) - Math.max(x0, sx)) * (Math.min(y1, sy + 1) - Math.max(y0, sy))
+      const i = (sy * src.w + sx) * src.ch
+      acc[0] += src.px[i] * wgt; acc[1] += src.px[i + 1] * wgt; acc[2] += src.px[i + 2] * wgt; n += wgt
+    }
+    out.set(acc.map(c => Math.round(c / n)), (y * size + x) * 3)
+  }
+  photoCache.set(key, out)
+  return out
+}
+
+/** Coverage of pixel (x, y) by a size-wide rounded square of corner radius r (or a circle), 0..1. */
+function cover(x, y, size, r) {
+  const cx = Math.min(Math.max(x + 0.5, r), size - r), cy = Math.min(Math.max(y + 0.5, r), size - r)
+  const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy)
+  return Math.max(0, Math.min(1, r - d + 0.5))
+}
+
 /** One icon `size` px square: the background, the glyph on it, optionally cut to a circle. */
 export function draw(v, size, { round = false, rects = glyph() } = {}) {
+  if (v.photo && rects.length) {
+    const ph = photoAt(v.photo, size)
+    if (!round) return png(size, size, ph, 3)
+    const out = Buffer.alloc(size * size * 4)
+    for (let i = 0; i < size * size; i++) {
+      out.set(ph.subarray(i * 3, i * 3 + 3), i * 4)
+      out[i * 4 + 3] = Math.round(255 * cover(i % size, Math.floor(i / size), size, size / 2))
+    }
+    return png(size, size, out, 4)
+  }
   const k = size <= 256 ? 8 : 4
   const bg = rgb(v.bg), fg = rgb(v.fg)
   const ch = round ? 4 : 3
@@ -121,7 +195,7 @@ const svgOf = (v, rects) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024
   <!-- ModernGym app icon "${v.id}", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
   <rect width="512" height="512" fill="${v.bg}"/>
   <g fill="${v.fg}">
-${rects.map(([x, y, w, h, r]) => `    <rect x="${x}" y="${y}" width="${w}" height="${h}"${r ? ` rx="${r}"` : ''}/>`).join('\n')}
+${rects.map(sh => sh.p ? `    <polygon points="${sh.p.map(xy => xy.join(',')).join(' ')}"/>` : `    <rect x="${sh[0]}" y="${sh[1]}" width="${sh[2]}" height="${sh[3]}"${sh[4] ? ` rx="${sh[4]}"` : ''}/>`).join('\n')}
   </g>
 </svg>
 `
@@ -160,19 +234,30 @@ export const monochrome = rects => `<?xml version="1.0" encoding="utf-8"?>
 `
 
 // One rect as path data, its corners as quarter arcs when it is rounded.
-function rectPath([x, y, w, h, r]) {
+function rectPath(shape) {
+  if (shape.p) return `M${shape.p.map(xy => xy.join(',')).join('L')}z`
+  const [x, y, w, h, r] = shape
   if (!r) return `M${x},${y}h${w}v${h}h${-w}z`
   const a = (dx, dy) => `a${r},${r} 0 0 1 ${dx},${dy}`
   return `M${x + r},${y}h${w - 2 * r}${a(r, r)}v${h - 2 * r}${a(-r, r)}h${-(w - 2 * r)}${a(-r, -r)}v${-(h - 2 * r)}${a(r, -r)}z`
 }
 
 /** A w x h opaque screen of colour bg with the glyph in fg, `glyphPx` across, centred: a splash. */
-export function drawSplash(w, h, bg, fg, glyphPx, rects = glyph()) {
-  const icon = drawRaw({ bg, fg }, glyphPx, rects)
+export function drawSplash(w, h, bg, fg, glyphPx, rects = glyph(), photo = null) {
   const out = Buffer.alloc(w * h * 3)
   const b = rgb(bg)
   for (let i = 0; i < w * h; i++) out.set(b, i * 3)
   const ox = Math.round((w - glyphPx) / 2), oy = Math.round((h - glyphPx) / 2)
+  if (photo) {
+    // The photo icon as a rounded tile, blended into the screen at its corners.
+    const ph = photoAt(photo, glyphPx), r = glyphPx * 0.225
+    for (let y = 0; y < glyphPx; y++) for (let x = 0; x < glyphPx; x++) {
+      const a = cover(x, y, glyphPx, r), i = (y * glyphPx + x) * 3, o = ((oy + y) * w + ox + x) * 3
+      for (let c = 0; c < 3; c++) out[o + c] = Math.round(ph[i + c] * a + b[c] * (1 - a))
+    }
+    return png(w, h, out, 3)
+  }
+  const icon = drawRaw({ bg, fg }, glyphPx, rects)
   for (let y = 0; y < glyphPx; y++) icon.copy(out, ((oy + y) * w + ox) * 3, y * glyphPx * 3, (y + 1) * glyphPx * 3)
   return png(w, h, out, 3)
 }
@@ -237,7 +322,7 @@ function splashes(rects) {
     const p = join(ROOT, rel)
     if (!existsSync(p)) return
     const { width, height } = pngInfo(readFileSync(p))
-    out.push([rel, () => drawSplash(width, height, dark ? SPLASH.dark : SPLASH.light, SPLASH.glyph, Math.round(Math.min(width, height) / 2.5), rects)])
+    out.push([rel, () => drawSplash(width, height, dark ? SPLASH.dark : SPLASH.light, SPLASH.glyph, Math.round(Math.min(width, height) / 2.5), rects, APP_ICON_VARIANTS[0].photo)])
   }
   const res = join(ROOT, RES)
   for (const d of readdirSync(res).filter(d => d.startsWith('drawable')).sort()) add(`${RES}/${d}/splash.png`, d.includes('night'))

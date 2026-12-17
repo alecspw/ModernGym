@@ -5,8 +5,10 @@
 // `name` is the English key the row passes to t(). `ios` is the AppIcon set in the asset catalog
 // (null: the primary icon) and `android` the activity-alias in AndroidManifest.xml. `art` is a
 // hand-made SVG the script renders instead of the glyph; `bg`/`fg` are then just its main colours.
+// `photo` (frontend/resources/) is a square render of the 3D figure drawn instead of the glyph; the
+// themed (monochrome) Android icon still uses the glyph, since only its shape counts.
 export const APP_ICON_VARIANTS = [
-  { id: 'default', name: 'Original', bg: '#0c0e12', fg: '#a3e635', ios: null, android: 'IconDefault' },
+  { id: 'default', name: 'Original', bg: '#eef3fb', fg: '#a3e635', photo: 'resources/icon-3d.png', ios: null, android: 'IconDefault' },
   { id: 'light', name: 'Light', bg: '#ffffff', fg: '#65a30d', ios: 'AppIcon-Light', android: 'IconLight' },
   { id: 'mono', name: 'Mono', bg: '#0c0e12', fg: '#f2f2f7', ios: 'AppIcon-Mono', android: 'IconMono' },
   { id: 'neon', name: 'Green', bg: '#a3e635', fg: '#0c0e12', ios: 'AppIcon-Neon', android: 'IconNeon' },

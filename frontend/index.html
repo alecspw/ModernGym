@@ -78,54 +78,29 @@
 </head>
 <body>
 <!-- The boot screen: painted with the HTML, before any script runs, so the gap between the
-     native splash and the first real screen is the logo loading its plates instead of a black
-     page. Same dark and lime as the native splash. lib/boot.js takes it away the moment the
+     native splash and the first real screen is the app icon instead of a black page. Same dark
+     screen and icon as the native splash. lib/boot.js takes it away the moment the
      app can draw, so it never adds a wait. -->
 <style>
   #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12}
-  #boot svg{width:96px;height:auto;overflow:visible}
-  #boot rect,#boot ellipse{transform-box:fill-box;transform-origin:center}
-  #boot .bar{animation:boot-bar .32s cubic-bezier(.3,.7,.4,1) both}
-  #boot .pl{animation:boot-plate .28s cubic-bezier(.3,.7,.4,1.3) both}
-  #boot .pr{animation:boot-plate-r .28s cubic-bezier(.3,.7,.4,1.3) both}
-  #boot .in{animation-delay:.22s}
-  #boot .outer{animation-delay:.36s}
-  #boot .db{animation:boot-rep 1.25s ease-in-out .75s infinite}
-  #boot ellipse{fill:#a3e635;opacity:.12;animation:boot-shadow 1.25s ease-in-out .75s infinite}
-  @keyframes boot-bar{from{transform:scaleX(0)}}
-  @keyframes boot-plate{from{transform:translateX(-40px);opacity:0}}
-  @keyframes boot-plate-r{from{transform:translateX(40px);opacity:0}}
-  @keyframes boot-rep{50%{transform:translateY(-14px)}}
-  @keyframes boot-shadow{50%{transform:scaleX(.94);opacity:.08}}
+  #boot svg{width:112px;height:112px;overflow:visible}
+  #boot .tile{transform-box:fill-box;transform-origin:center;animation:boot-in .36s cubic-bezier(.3,.7,.4,1.2) both,boot-rep 1.6s ease-in-out .5s infinite}
+  @keyframes boot-in{from{transform:scale(.86);opacity:0}}
+  @keyframes boot-rep{50%{transform:translateY(-4px)}}
   #boot.fail{place-items:center;padding:24px}
   #boot.fail div{max-width:340px;font:15px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#e6e8ec;text-align:center}
   #boot.fail .h{font-size:19px;font-weight:600;margin:0 0 8px}
   #boot.fail code{display:block;margin:14px 0 18px;padding:10px;border-radius:10px;background:#1a1d24;color:#a9b0bc;font-size:12px;text-align:left;word-break:break-word;-webkit-user-select:text;user-select:text}
   #boot.fail button{font:inherit;font-weight:600;color:#0c0e12;background:#a3e635;border:0;border-radius:12px;min-height:44px;padding:0 28px}
   @media (prefers-reduced-motion:reduce){
-    #boot .bar,#boot .pl,#boot .pr,#boot ellipse{animation:none}
-    #boot .db{animation:boot-breathe 1.6s ease-in-out infinite}
+    #boot .tile{animation:boot-breathe 1.6s ease-in-out infinite}
     @keyframes boot-breathe{50%{opacity:.55}}
   }
 </style>
 <div id="boot" aria-hidden="true">
-  <svg viewBox="92 88 328 340">
-    <ellipse cx="256" cy="420" rx="90" ry="7"/>
-    <g fill="#a3e635">
-      <g class="db">
-        <rect class="bar" x="100" y="132" width="312" height="16" rx="8"/>
-        <rect class="pl in" x="154" y="108" width="22" height="66" rx="10"/>
-        <rect class="pr in" x="338" y="108" width="22" height="66" rx="10"/>
-        <rect class="pl outer" x="118" y="96" width="32" height="90" rx="10"/>
-        <rect class="pr outer" x="362" y="96" width="32" height="90" rx="10"/>
-        <rect x="188" y="140" width="24" height="110" rx="12"/>
-        <rect x="300" y="140" width="24" height="110" rx="12"/>
-      </g>
-      <rect x="228" y="160" width="56" height="56" rx="28"/>
-      <rect x="200" y="226" width="112" height="110" rx="28"/>
-      <rect x="216" y="320" width="34" height="96" rx="17"/>
-      <rect x="262" y="320" width="34" height="96" rx="17"/>
-    </g>
+  <svg viewBox="0 0 112 112">
+    <clipPath id="boot-clip"><rect width="112" height="112" rx="25"/></clipPath>
+    <image class="tile" href="icon-512.png" width="112" height="112" clip-path="url(#boot-clip)"/>
   </svg>
 </div>
 <div id="root"></div>
