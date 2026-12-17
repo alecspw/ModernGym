@@ -120,7 +120,8 @@ export function sessionPrs(H: State, entries: Entry[] | null | undefined, { form
   const prs: string[] = []
   const e1prs: ({ id: string } & OneRmRecord)[] = []
   ;(entries || []).forEach(e => {
-    const loads = (e.sets || []).filter(s => s.done && !isWarmupRow(s)).map(s => s.w).filter((w): w is number => w! > 0)
+    // A done side counts even when its parent row is not done, as Exercise History reads it (#2103).
+    const loads = (e.sets || []).filter(s => !isWarmupRow(s)).flatMap(s => (isSideSet(s) ? [s.sides.L, s.sides.R].filter(x => x?.done).map(x => x!.w ?? s.w) : s.done ? [s.w] : [])).filter((w): w is number => w! > 0)
     const mx = loads.length ? loads.reduce((a, b) => betterWeight(e.id, a, b)) : 0
     if (isWeightPr(H, e.id, mx, entryDbLoad(e))) prs.push(e.id)
     const rec = formula ? is1RMRecord(H, e.id, e, formula) : is1RMRecord(H, e.id, e)
