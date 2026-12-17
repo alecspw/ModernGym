@@ -6434,7 +6434,7 @@ export default {
   "e1RM {0}, likely {1} in {2} weeks": "e1RM {0}, tikriausiai {1} per {2} sav.",
   "vs": "prieš",
   "{0} weeks in a row.": "{0} savaičių iš eilės.",
-  "{0} hard sets": "{0} sunkių serijų",
+  "{0} hard sets": { "one": "{0} sunki serija", "few": "{0} sunkios serijos", "many": "{0} sunkios serijos", "other": "{0} sunkių serijų" },
   "Haptic feedback": "Lytėjimo atsakas",
   "A light tap when you tick a set, flip a switch or turn a wheel. Alerts still follow Vibrate.": "Lengvas bakstelėjimas, kai pažymi seriją, perjungi jungiklį ar pasuki ratuką. Įspėjimai ir toliau seka „Vibracija“.",
 }

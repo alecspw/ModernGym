@@ -373,8 +373,8 @@ describe('LineChart table view', () => {
     act(() => root.render(<LineChart points={pts} unit="kg" ariaLabel="Body weight" table />))
     const btn = () => container.querySelector('.chart-tbl-btn')
     expect(btn().textContent).toBe('Show as table')
-    act(() => btn().click())
-    await vi.waitFor(() => expect(container.querySelectorAll('tbody tr').length).toBe(2))
+    await act(async () => { btn().click(); await import('./ChartTable.jsx') })   // lazy chunk resolves inside act, so React flushes it
+    expect(container.querySelectorAll('tbody tr').length).toBe(2)
     expect(container.querySelectorAll('tbody tr').length).toBe(2)
     expect(container.querySelector('svg')).toBeNull()
     expect(btn().textContent).toBe('Show as chart')
