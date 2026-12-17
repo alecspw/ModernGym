@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { scrollToTop } from '../lib/scroll-top.js'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
@@ -17,11 +17,9 @@ import { lifetimeTotals, likenessOf } from '../lib/lifetime.js'
 import { LB_KG } from '../lib/units.js'
 import { exerciseVolumeSeries } from '../lib/training-load.ts'
 
-// The analytics cards load with Stats' first scroll to them, not at startup (startup budget).
-const TrainingLoadCard = lazy(() => import('../components/TrainingLoadCard.jsx'))
-const PeriodCompareCard = lazy(() => import('../components/PeriodCompareCard.jsx'))
-const ConsistencyCard = lazy(() => import('../components/ConsistencyCard.jsx'))
-const lazyCard = node => <Suspense fallback={null}>{node}</Suspense>
+import TrainingLoadCard from '../components/TrainingLoadCard.jsx'
+import PeriodCompareCard from '../components/PeriodCompareCard.jsx'
+import ConsistencyCard from '../components/ConsistencyCard.jsx'
 import CardioWeekCard from '../components/CardioWeek.jsx'
 import RunRecords from '../components/RunRecords.jsx'
 import HoldRecords, { holdList } from '../components/HoldRecords.jsx'
@@ -1236,9 +1234,9 @@ export default function Stats() {
         onDay={iso => { const ws = logged.filter(w => workoutDay(w) === iso); if (ws.length === 1) workoutDetailSheet(ws[0]); else if (ws.length || activitiesOn(logS, iso).length) calendarSheet(iso); else dayOverrideSheet(iso) }}
       />
     </div> },
-      { id: 'trainingload', node: workouts.length > 0 && lazyCard(<TrainingLoadCard S={S} />) },
-      { id: 'periodcompare', node: workouts.length > 0 && lazyCard(<PeriodCompareCard S={S} />) },
-      { id: 'consistency', node: workouts.length > 0 && lazyCard(<ConsistencyCard S={S} />) },
+      { id: 'trainingload', node: workouts.length > 0 && <TrainingLoadCard S={S} effort={effortOn} /> },
+      { id: 'periodcompare', node: workouts.length > 0 && <PeriodCompareCard S={S} /> },
+      { id: 'consistency', node: workouts.length > 0 && <ConsistencyCard S={S} /> },
       { id: 'recent', node: logged.length > 0 && <div className="stats-recent">
       <div className="row between stats-list-h">
         <h4 className="sec" style={{ margin: 0 }}>{t('Recent workouts')}</h4>

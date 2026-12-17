@@ -19,7 +19,7 @@ const WHY = {
   sparse: 'Needs a few more training days in the last 4 weeks.',
 }
 
-export default function TrainingLoadCard({ S, today = todayISO() }) {
+export default function TrainingLoadCard({ S, today = todayISO(), effort = true }) {
   const [metric, setMetric] = useState('vol')
   const [sel, setSel] = useState(null)
   const [asTable, setAsTable] = useState(false)
@@ -58,6 +58,6 @@ export default function TrainingLoadCard({ S, today = todayISO() }) {
       ...(hasDeload ? [{ key: 'd', mark: 'fill', color: 'var(--label-3)', label: t('Deload week') }] : []),
     ]} />}
     {any && <button type="button" className="btn sm ghost dim" aria-pressed={asTable} onClick={() => setAsTable(v => !v)}>{asTable ? t('Show as chart') : t('Show as table')}</button>}
-    <div className="small dim" style={{ marginTop: 6 }}>{t('Hard sets are sets at RIR 3 or harder, or not rated.')}</div>
+    {effort && <div className="small dim" style={{ marginTop: 6 }}>{t('Hard sets are sets at RIR 3 or harder, or not rated.')}</div>}
   </div>
 }
