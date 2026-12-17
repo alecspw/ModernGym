@@ -60,6 +60,7 @@ impl From<BodyError> for HttpError {
 #[derive(Clone, Copy)]
 pub struct BodyDeadline(pub Instant);
 
+/// server.js `Math.max(50, +(BODY_TIMEOUT_MS || 300000) || 300000)`; read once at boot (`Config`).
 pub fn body_timeout() -> Duration {
     let ms = std::env::var("BODY_TIMEOUT_MS").ok().and_then(|v| v.parse::<f64>().ok()).filter(|v| *v != 0.0 && v.is_finite()).unwrap_or(300_000.0);
     Duration::from_millis(ms.max(50.0) as u64)
@@ -96,7 +97,7 @@ pub fn answer(e: &HttpError) -> Option<Response> {
 fn gunzip(raw: &[u8]) -> Result<Vec<u8>, HttpError> {
     let mut out = Vec::new();
     // stop inflating at the cap: a few KB that unzip past it cost 5 MiB at most
-    match flate2::read::GzDecoder::new(raw).take(MAX_BODY as u64 + 1).read_to_end(&mut out) {
+    match flate2::read::MultiGzDecoder::new(raw).take(MAX_BODY as u64 + 1).read_to_end(&mut out) {
         Ok(_) if out.len() > MAX_BODY => Err(HttpError::new(413, "body too large")),
         Ok(_) => Ok(out),
         Err(_) => Err(HttpError::new(400, "invalid gzip")),
@@ -230,6 +231,9 @@ mod tests {
         // gzip only on a route that asks; elsewhere the header is ignored and the bytes are not JSON
         assert_eq!(status(read(req(j, Some("gzip"), gz(b"{\"a\":1}")), false).await.unwrap_err()), (400, "invalid json".into()));
         assert_eq!(read(req(j, Some("GZIP"), gz(b"{\"a\":1}")), true).await.unwrap()["a"], 1);
+        // Node inflates every gzip member: two members are one body
+        let two = [gz(b"{\"a\":"), gz(b"1}")].concat();
+        assert_eq!(read(req(j, Some("gzip"), two), true).await.unwrap()["a"], 1);
         assert_eq!(status(read(req(j, Some("br"), b"{}".to_vec()), true).await.unwrap_err()), (415, "content-encoding must be gzip or none".into()));
         assert!(read(req(j, Some("identity"), b"{}".to_vec()), true).await.is_ok());
         assert_eq!(status(read(req(j, Some("gzip"), b"not gzip".to_vec()), true).await.unwrap_err()), (400, "invalid gzip".into()));

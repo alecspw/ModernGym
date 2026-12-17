@@ -71,7 +71,10 @@ test('core boots by itself: the boot line, no node child, nothing in DATA_DIR to
   const nope = await seen(srv, '/api/nope');
   assert.equal(nope.status, 404);
   assert.equal(nope.body, '{"error":"not found"}');
-  for (const target of ['//x', '/api/%2e%2e/data', '/api/data/../health']) {
+  // The path routed on has to be the path that was sent (dot segments, encoded dots, a backslash).
+  // A request line hyper itself cannot parse never gets this far: it answers its own empty 400 (or 431
+  // for a head that is too large), exactly as in P1 mode.
+  for (const target of ['//x', '/api/%2e%2e/data', '/api/data/../health', '/a/../api/data', '/api/media/..\\data']) {
     const r = await raw(srv, target);
     assert.deepEqual([target, r.status, r.body], [target, 400, '{"error":"bad request"}']);
   }
@@ -80,6 +83,41 @@ test('core boots by itself: the boot line, no node child, nothing in DATA_DIR to
   assert.deepEqual(listing(dataDir), before, 'DATA_DIR is exactly as it was: no file created, none touched');
   assert.ok(!fs.existsSync(path.join(fake, 'RAN')), 'server.js was never started');
   assert.deepEqual(children(srv.child.pid), []);
+});
+
+test('MG_CORE other than empty, 0 or 1 is refused; 0 and empty leave P1 mode', { skip: NO_BUILD }, async t => {
+  const [cmd, args] = IMPLS.rust;
+  for (const v of ['2', 'true', 'yes', ' 1']) {
+    const r = spawnSync(cmd, args, { env: bootEnv(tmp(t, 'gym-core-mgcore-'), { MG_CORE: v }), encoding: 'utf8', timeout: 20000 });
+    assert.equal(r.status, 1, v + r.stdout + r.stderr);
+    assert.match(r.stderr, /MG_CORE must be empty, 0 or 1/);
+    assert.equal(r.stdout, '');
+  }
+  for (const v of ['', '0']) {
+    const srv = await boot(t, 'rust', tmp(t, 'gym-core-mgcore0-'), { MG_CORE: v });
+    assert.equal((await seen(srv, '/api/health')).status, 200, 'still P1: Node answers');
+  }
+});
+
+test('MG_TEST_COMMIT_DELAY_MS is capped at a second and announces itself', { skip: NO_BUILD }, async t => {
+  const srv = await boot(t, 'core', tmp(t, 'gym-core-delay-'), { MG_TEST_COMMIT_DELAY_MS: '999999' });
+  assert.match(srv.log(), /MG_TEST_COMMIT_DELAY_MS=1000: every state write waits/);
+  const quiet = await boot(t, 'core', tmp(t, 'gym-core-nodelay-'));
+  assert.ok(!/COMMIT_DELAY/.test(quiet.log()));
+});
+
+// SIGTERM is a hard kill on Windows, so the graceful stop is checked on Linux and macOS (CI)
+test('SIGTERM stops core cleanly: an idle keep-alive connection does not hold it, exit 0', { skip: NO_BUILD || (process.platform === 'win32' && 'no SIGTERM on Windows') }, async t => {
+  const srv = await boot(t, 'core', tmp(t, 'gym-core-term-'));
+  const agent = new http.Agent({ keepAlive: true });
+  t.after(() => agent.destroy());
+  await new Promise((resolve, reject) => http.get({ host: '127.0.0.1', port: srv.port, path: '/api/nope', agent }, res => { res.resume(); res.on('end', resolve); }).on('error', reject));
+  const exited = new Promise(r => srv.child.once('exit', (code, signal) => r({ code, signal })));
+  const t0 = Date.now();
+  srv.child.kill('SIGTERM');
+  assert.deepEqual(await exited, { code: 0, signal: null });
+  assert.ok(Date.now() - t0 < 4000, 'did not wait out the grace period for an idle socket');
+  assert.match(srv.log(), /gym-api stopped/);
 });
 
 test('MG_CORE=1 does the same as --core', { skip: NO_BUILD }, async t => {

@@ -17,4 +17,13 @@ disallowed-methods = [
     { path = "std::fs::write", reason = "use durable::write" },
     { path = "std::fs::rename", reason = "use durable::write" },
     { path = "std::fs::OpenOptions::open", reason = "use durable.rs" },
+    { path = "std::fs::File::create", reason = "use durable::write" },
+    { path = "std::fs::File::create_new", reason = "use durable::write" },
+    { path = "std::fs::copy", reason = "use durable::write" },
+    { path = "std::fs::hard_link", reason = "use durable::write" },
+]
+
+# RUSTSEC-2023-0071 stays ignored in deny.toml only because rsa is verify-only: no private key type.
+disallowed-types = [
+    { path = "rsa::RsaPrivateKey", reason = "rsa is for verifying WebAuthn RS256 signatures only (deny.toml RUSTSEC-2023-0071)" },
 ]

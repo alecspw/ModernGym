@@ -3,9 +3,10 @@
 //! Lock order, and nothing else keeps this deadlock free: `user_lock` -> `core` -> `db_save`.
 //! Never take a user lock while holding `core`, never take `core` while holding `db_save`. Every
 //! lock is a `std::sync::Mutex` and none is held across an `.await`; whoever holds `user_lock` or
-//! `db_save` runs inside `spawn_blocking`. A poisoned mutex is a bug: `.lock().unwrap()`.
+//! `db_save` runs inside `spawn_blocking`. A poisoned mutex is a bug that must not leave a server that
+//! answers 500 forever: `lock` aborts the process, and the supervisor restarts it.
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, MutexGuard};
 
 use serde_json::Value;
 
@@ -38,6 +39,15 @@ pub struct Core {
 
 #[derive(Debug)]
 pub struct SaveError(pub std::io::Error);
+
+/// Every lock in core mode is taken through this. A poisoned mutex means a panic left shared state
+/// half changed: carrying on would 500 every request from now on, so log it and abort.
+pub fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(|_| {
+        eprintln!("mg-api: core lock poisoned");
+        std::process::abort()
+    })
+}
 
 impl std::fmt::Display for SaveError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -79,12 +89,12 @@ impl Shared {
     /// 100 bytes each and never removed; upgrade if an instance ever has millions.
     pub fn user_lock(&self, key: &str) -> Arc<Mutex<()>> {
         let key = safe_key(key).expect("user_lock: an empty key");
-        self.user_locks.lock().unwrap().entry(key).or_default().clone()
+        lock(&self.user_locks).entry(key).or_default().clone()
     }
 
     /// In-memory change with no save (Node code paths that never call saveDb).
     pub fn with_core<R>(&self, f: impl FnOnce(&mut Core) -> R) -> R {
-        f(&mut self.core.lock().unwrap())
+        f(&mut lock(&self.core))
     }
 
     /// Node's "change db, then saveDb()". Returns after db.json is durable (or the save failed).
@@ -99,7 +109,7 @@ impl Shared {
     fn mutate_blocking<R>(&self, f: impl FnOnce(&mut Core) -> R) -> (R, Result<(), SaveError>) {
         // 1. the change and its snapshot under one `core` lock: snapshot n holds every change up to n
         let (r, seq, text) = {
-            let mut c = self.core.lock().unwrap();
+            let mut c = lock(&self.core);
             let r = f(&mut c);
             c.save_seq += 1;
             (r, c.save_seq, jsjson::to_pretty(&c.db))
@@ -111,7 +121,7 @@ impl Shared {
     /// Step 2 of 12.7.3. `last` moves only after a successful write, under `db_save`, so "skip"
     /// means a newer snapshot that already holds this change is on disk.
     fn save_snapshot(&self, seq: u64, text: &[u8]) -> Result<(), SaveError> {
-        let mut last = self.db_save.lock().unwrap();
+        let mut last = lock(&self.db_save);
         if seq <= *last {
             return Ok(());
         }
@@ -212,7 +222,7 @@ mod tests {
         std::fs::create_dir(d.join("db.json")).unwrap();
         let (_, first) = sh.mutate_blocking(|c| c.db = json!({"a": 1}));
         assert!(first.is_err());
-        assert_eq!(*sh.db_save.lock().unwrap(), 0, "a failed save must not move `last`");
+        assert_eq!(*lock(&sh.db_save), 0, "a failed save must not move `last`");
         std::fs::remove_dir(d.join("db.json")).unwrap();
         let (_, second) = sh.mutate_blocking(|c| c.db["b"] = json!(2));
         second.unwrap();

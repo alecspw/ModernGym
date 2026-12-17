@@ -19,6 +19,8 @@ pub struct Config {
     /// taking the user lock and reading, so the race tests bite every time. Node ignores it.
     #[allow(dead_code)] // read by C3's with_state
     pub test_commit_delay: Duration,
+    /// BODY_TIMEOUT_MS, read once at boot: how long a request has to deliver its whole body.
+    pub body_timeout: Duration,
 }
 
 /// The image that still has what `--core` leaves out.
@@ -69,12 +71,21 @@ impl Config {
         let data = PathBuf::from(non_empty("DATA_DIR").unwrap_or_else(|| "/data".into()));
         let origin = non_empty("ORIGIN").unwrap_or_else(|| "http://localhost:8080".into());
         let secure = origin.get(..6).is_some_and(|p| p.eq_ignore_ascii_case("https:"));
-        let core = std::env::args().any(|a| a == "--core") || std::env::var("MG_CORE").is_ok_and(|v| v == "1");
+        let core_env = match std::env::var("MG_CORE") {
+            Err(std::env::VarError::NotPresent) => false,
+            Ok(v) if v.is_empty() || v == "0" => false,
+            Ok(v) if v == "1" => true,
+            Ok(v) => return Err(format!("MG_CORE must be empty, 0 or 1, not {v:?}")),
+            Err(_) => return Err("MG_CORE must be empty, 0 or 1".into()),
+        };
+        let core = std::env::args().any(|a| a == "--core") || core_env;
         if core && let Some(var) = refused_in_core() {
             return Err(format!("--core does not support {var}: the core image has no such feature yet. Use the Node image, {NODE_IMAGE}, for it"));
         }
-        let test_commit_delay = Duration::from_millis(non_empty("MG_TEST_COMMIT_DELAY_MS").and_then(|v| v.parse().ok()).unwrap_or(0));
-        Ok(Config { port, dir, node, data, secure, core, test_commit_delay })
+        // capped at a second: a typo must not turn every state write into a stall
+        let test_commit_delay = Duration::from_millis(non_empty("MG_TEST_COMMIT_DELAY_MS").and_then(|v| v.parse::<u64>().ok()).unwrap_or(0).min(1000));
+        let body_timeout = crate::body::body_timeout();
+        Ok(Config { port, dir, node, data, secure, core, test_commit_delay, body_timeout })
     }
 }
 
@@ -82,7 +93,7 @@ impl Config {
 impl Config {
     /// A core config over one directory, for the unit tests.
     pub fn for_data(data: &std::path::Path) -> Config {
-        Config { port: 0, dir: PathBuf::new(), node: "node".into(), data: data.to_path_buf(), secure: false, core: true, test_commit_delay: Duration::ZERO }
+        Config { port: 0, dir: PathBuf::new(), node: "node".into(), data: data.to_path_buf(), secure: false, core: true, test_commit_delay: Duration::ZERO, body_timeout: Duration::from_secs(300) }
     }
 }
 

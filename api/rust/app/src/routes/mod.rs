@@ -240,12 +240,17 @@ fn calendar_token(p: &str) -> Option<&str> {
 
 /// server.js :3760-3840, in its order. A route the table lacks is 501 when Node has it, 404 when not.
 pub async fn core_dispatch(sh: Arc<Shared>, peer: SocketAddr, req: hyper::Request<hyper::body::Incoming>) -> Result<Response, Cut> {
-    let mut req: Request = req.map(Body::new);
-    // 1. the body deadline
-    req.extensions_mut().insert(BodyDeadline(tokio::time::Instant::now() + body::body_timeout()));
+    let req = prepare(req.map(Body::new), sh.cfg.body_timeout);
     // 2. the CORS echo goes on every answer
     let origin = req.headers().get(ORIGIN).filter(|o| !o.is_empty()).cloned();
     Ok(echo_origin(route(sh, peer, req).await?, origin))
+}
+
+/// Trust boundary T2 (as in P1): a client never sets an `X-MG-*` header. Then step 1, the body deadline.
+fn prepare(mut req: Request, timeout: std::time::Duration) -> Request {
+    crate::proxy::strip_mg(req.headers_mut());
+    req.extensions_mut().insert(BodyDeadline(tokio::time::Instant::now() + timeout));
+    req
 }
 
 fn echo_origin(mut r: Response, origin: Option<HeaderValue>) -> Response {
@@ -328,6 +333,14 @@ mod core_tests {
         assert_eq!(calendar_token(&format!("/api/calendar/{t}.ics")), Some(t.as_str()));
         assert_eq!(calendar_token(&format!("/api/calendar/{t}x.ics")), None);
         assert_eq!(calendar_token("/api/calendar/ogt_short.ics"), None);
+    }
+
+    #[test]
+    fn inbound_x_mg_headers_are_stripped_before_routing() {
+        let r = Request::builder().header("X-MG-Uid", "u1").header("x-mg-front", "s").header("x-keep", "1").body(Body::empty()).unwrap();
+        let r = prepare(r, std::time::Duration::from_secs(1));
+        assert!(r.headers().keys().all(|k| !k.as_str().starts_with("x-mg-")));
+        assert!(r.headers().contains_key("x-keep") && r.extensions().get::<BodyDeadline>().is_some());
     }
 
     #[test]

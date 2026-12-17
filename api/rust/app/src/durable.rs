@@ -23,16 +23,17 @@ pub fn write(file: &Path, bytes: &[u8], mode: Option<u32>) -> io::Result<()> {
     }
     #[allow(clippy::disallowed_methods)] // durable.rs is the one place that opens files for writing
     let mut f = o.open(&tmp)?;
-    f.write_all(bytes)?;
-    f.sync_all()?;
-    drop(f);
-    // a host filesystem that refuses chmod is not an error (durable.js)
+    // on the open handle, before any byte goes in (a leftover .tmp keeps its old mode otherwise); a host
+    // filesystem that refuses chmod is not an error (durable.js)
     #[cfg(unix)]
     if let Some(m) = mode {
-        let _ = std::fs::set_permissions(&tmp, std::os::unix::fs::PermissionsExt::from_mode(m));
+        let _ = f.set_permissions(std::os::unix::fs::PermissionsExt::from_mode(m));
     }
     #[cfg(not(unix))]
     let _ = mode;
+    f.write_all(bytes)?;
+    f.sync_all()?;
+    drop(f);
     #[allow(clippy::disallowed_methods)] // the rename half of the durable write
     std::fs::rename(&tmp, file)?;
     if let Some(dir) = file.parent() {

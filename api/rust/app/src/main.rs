@@ -130,12 +130,30 @@ async fn run_core(cfg: env::Config) -> Result<u8, String> {
     }
     .map_err(|e| format!("cannot listen on port {}: {e}", cfg.port))?;
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
+    if !cfg.test_commit_delay.is_zero() {
+        eprintln!("mg-api: MG_TEST_COMMIT_DELAY_MS={}: every state write waits that long (a test setting)", cfg.test_commit_delay.as_millis());
+    }
     let sh = core::Shared::new(cfg);
-    tokio::spawn(serve_core(listener, sh));
+    let (stop_tx, stop_rx) = tokio::sync::watch::channel(false);
+    let (done_tx, mut done_rx) = tokio::sync::mpsc::channel::<()>(1);
+    tokio::spawn(serve_core(listener, sh, stop_rx, done_tx));
     println!("gym-api on :{port} (rpID={rp_id}, origin={origin})");
     signal().await;
+    // shutdown.js: stop taking connections, let the requests in flight finish, close idle keep-alive
+    // sockets at once; what is still open after the grace period, or at a second signal, is cut.
+    println!("gym-api: stopping, finishing the requests in flight");
+    let _ = stop_tx.send(true);
+    tokio::select! {
+        _ = done_rx.recv() => {}
+        () = tokio::time::sleep(CORE_GRACE) => {}
+        () = signal() => {}
+    }
+    println!("gym-api stopped");
     Ok(0)
 }
+
+/// shutdown.js `graceMs`.
+const CORE_GRACE: Duration = Duration::from_secs(5);
 
 async fn run() -> Result<u8, String> {
     let cfg = env::Config::from_env()?;
@@ -219,18 +237,33 @@ async fn serve(listener: TcpListener, app: Router) {
 
 /// The same accept loop for core mode: one hyper service of our own, so a `Cut` drops the connection
 /// the way Node's `socket.destroy()` does.
-async fn serve_core(listener: TcpListener, sh: std::sync::Arc<core::Shared>) {
+/// Every connection holds a clone of `done`; it closes once the accept loop and all of them are gone.
+async fn serve_core(listener: TcpListener, sh: std::sync::Arc<core::Shared>, mut stop: tokio::sync::watch::Receiver<bool>, done: tokio::sync::mpsc::Sender<()>) {
     let timeout = header_timeout();
     loop {
-        let Ok((stream, peer)) = listener.accept().await else {
+        let accepted = tokio::select! {
+            a = listener.accept() => a,
+            _ = stop.changed() => return, // the listener is dropped: no new connections
+        };
+        let Ok((stream, peer)) = accepted else {
             tokio::time::sleep(Duration::from_millis(50)).await;
             continue;
         };
         let _ = stream.set_nodelay(true);
-        let sh = sh.clone();
+        let (sh, mut stop, done) = (sh.clone(), stop.clone(), done.clone());
         tokio::spawn(async move {
             let svc = hyper::service::service_fn(move |req| routes::core_dispatch(sh.clone(), peer, req));
-            let _ = http1::Builder::new().timer(TokioTimer::new()).header_read_timeout(timeout).serve_connection(TokioIo::new(stream), svc).await;
+            let conn = http1::Builder::new().timer(TokioTimer::new()).header_read_timeout(timeout).serve_connection(TokioIo::new(stream), svc);
+            tokio::pin!(conn);
+            tokio::select! {
+                _ = conn.as_mut() => {}
+                _ = stop.changed() => {
+                    // idle keep-alive closes now, a request in flight finishes first
+                    conn.as_mut().graceful_shutdown();
+                    let _ = conn.await;
+                }
+            }
+            drop(done);
         });
     }
 }

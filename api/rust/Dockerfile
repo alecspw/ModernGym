@@ -8,7 +8,6 @@ RUN apk add --no-cache musl-dev
 # The tree keeps its shape (/src/rust/app, /src/rust/jsjson, ...), because the app has path
 # dependencies on the crates beside it and embeds api/openapi.yaml (include_str!, routes/mod.rs).
 WORKDIR /src/rust/app
-COPY openapi.yaml /src/openapi.yaml
 COPY rust/jsjson /src/rust/jsjson
 COPY rust/sync-stamps-rs /src/rust/sync-stamps-rs
 COPY rust/queue-rs /src/rust/queue-rs
@@ -16,6 +15,7 @@ COPY rust/nudge-rs /src/rust/nudge-rs
 # Dependencies first, so source edits do not recompile them.
 COPY rust/app/Cargo.toml rust/app/Cargo.lock ./
 RUN mkdir src && echo 'fn main() {}' > src/main.rs && cargo build --release --locked; rm -rf src target/release/mg-api target/release/deps/mg_api*
+COPY openapi.yaml /src/openapi.yaml
 COPY rust/app/src ./src
 # COPY keeps the sources' old mtimes, which cargo (1.100 keeps its outputs under target/release/build/)
 # would judge older than the stub build above and so ship the stub: touch them first.
