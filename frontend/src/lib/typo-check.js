@@ -12,6 +12,7 @@ export function bestsFor(workouts, exId) {
   for (const wk of workouts || []) for (const e of wk.entries || []) {
     if (e.id !== exId) continue
     for (const s of e.sets || []) for (const x of rowsOf(s)) {
+      if (x?.done !== true) continue // an unchecked row is not something you lifted (#2101)
       w = Math.max(w, Number(x?.w) || 0)
       r = Math.max(r, Number(x?.r) || 0)
     }

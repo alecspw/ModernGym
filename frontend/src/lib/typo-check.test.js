@@ -9,7 +9,7 @@ describe('typo check', () => {
     const workouts = [
       W('a', [{ w: 30, r: 8, done: true }, { w: 25, r: 12, done: true }]),
       W('b', [{ w: 200, r: 50, done: true }]),
-      W('a', [makeSideSet({ w: 32, r: 20 })]),
+      W('a', [{ ...makeSideSet({ w: 32, r: 20 }), sides: { L: { w: 32, r: 10, done: true }, R: { w: 32, r: 10, done: true } } }]),
     ]
     expect(bestsFor(workouts, 'a')).toEqual({ w: 32, r: 12 })
     expect(bestsFor([], 'a')).toEqual({ w: 0, r: 0 })
@@ -50,5 +50,12 @@ describe('typo check', () => {
     expect(oddValues({ w: 90, r: 8 }, { w: 30, r: 8 }, { assisted: true })).toEqual([])
     expect(oddValues({ w: 1, r: 8 }, { w: 30, r: 8 }, { assisted: true, last: { w: 30, r: 8 } })).toEqual([])
     expect(oddValues({ w: 500, r: 500 }, { w: 0, r: 0 })).toEqual([])
+  })
+})
+
+describe('typo check, unchecked rows (#2101)', () => {
+  it('ignores unchecked rows in the best', () => {
+    const ws = [W('a', [{ w: 40, r: 7, done: true }, { w: 40, r: 12, done: false }])]
+    expect(bestsFor(ws, 'a').r).toBe(7)
   })
 })
