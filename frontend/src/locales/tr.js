@@ -6537,4 +6537,9 @@ export default {
   "Hide until it improves": "Hide until it improves",
   "Plateau": "Plateau",
   "My {0} has not improved for {1} weeks. What should I change?": "My {0} has not improved for {1} weeks. What should I change?",
+  "Start from a preset": "Start from a preset",
+  "Home set": "Home set",
+  "Bumper plates": "Bumper plates",
+  "Adjustable pair": "Adjustable pair",
+  "Home pair": "Home pair",
 }

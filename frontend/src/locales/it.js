@@ -6547,4 +6547,9 @@ export default {
   "Hide until it improves": "Nascondi finché non migliora",
   "Plateau": "Plateau",
   "My {0} has not improved for {1} weeks. What should I change?": "Il mio {0} non migliora da {1} settimane. Cosa dovrei cambiare?",
+  "Start from a preset": "Parti da un set predefinito",
+  "Home set": "Set da casa",
+  "Bumper plates": "Dischi bumper",
+  "Adjustable pair": "Coppia regolabile",
+  "Home pair": "Coppia da casa",
 }
