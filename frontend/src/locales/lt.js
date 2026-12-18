@@ -6610,4 +6610,9 @@ export default {
   "Log sets and effort only": "Žymėti tik serijas ir pastangas",
   "No reps column. Rate each set by how much you had left.": "Be pakartojimų stulpelio. Įvertinkite kiekvieną seriją pagal tai, kiek liko jėgų.",
   "For work you do by feel rather than by count.": "Darbui pagal pojūtį, o ne skaičių.",
+  "How does it feel right now?": "Kaip jis jaučiasi dabar?",
+  "Still tired": "Dar pavargęs",
+  "Learned: this muscle recovers faster than average.": "Išmokta: šis raumuo atsigauna greičiau nei vidutiniškai.",
+  "Learned: this muscle recovers slower than average.": "Išmokta: šis raumuo atsigauna lėčiau nei vidutiniškai.",
+  "Learned: this muscle recovers about as fast as average.": "Išmokta: šis raumuo atsigauna maždaug vidutiniu greičiu.",
 }

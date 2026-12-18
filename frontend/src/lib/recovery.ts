@@ -480,9 +480,10 @@ function fatigueStimuli(workouts: Workout[] | null | undefined, current: number,
 
 const MUSCLES_BY_SLUG = Object.fromEntries(MUSCLES.map(slug => [slug, true]))
 
-function fatigueValue(events: FatigueEvent[], now: number, slug: string): number {
+function fatigueValue(events: FatigueEvent[], now: number, slug: string, own?: number): number {
   if (!events.length) return 0
-  const halfLife = fatigueHalfLifeOf(slug)
+  // A muscle's own half-life, learned from how it felt (lib/recovery-learn.js, upstream #1857).
+  const halfLife = own! > 0 ? own! : fatigueHalfLifeOf(slug)
   events.sort((a, b) => a.timestamp - b.timestamp)
 
   let value = 0
@@ -527,7 +528,8 @@ export function fatigueOf(workouts: Workout[] | null | undefined, now: Millis, o
   const result = emptyMuscleMap(0)
   if (!Number.isFinite(current)) return result
   const byMuscle = fatigueStimuli(workouts, current, opts)
-  for (const slug of MUSCLES) result[slug] = fatigueValue(byMuscle[slug]!, current, slug)
+  const own = opts.halfLives && typeof opts.halfLives === 'object' ? opts.halfLives as Record<string, number> : null
+  for (const slug of MUSCLES) result[slug] = fatigueValue(byMuscle[slug]!, current, slug, own?.[slug])
   return result
 }
 

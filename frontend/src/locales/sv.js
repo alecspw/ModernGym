@@ -6661,4 +6661,9 @@ export default {
   "Log sets and effort only": "Logga bara set och ansträngning",
   "No reps column. Rate each set by how much you had left.": "Ingen kolumn för reps. Betygsätt varje set efter hur mycket du hade kvar.",
   "For work you do by feel rather than by count.": "För träning efter känsla snarare än antal.",
+  "How does it feel right now?": "Hur känns den just nu?",
+  "Still tired": "Fortfarande trött",
+  "Learned: this muscle recovers faster than average.": "Inlärt: den här muskeln återhämtar sig snabbare än genomsnittet.",
+  "Learned: this muscle recovers slower than average.": "Inlärt: den här muskeln återhämtar sig långsammare än genomsnittet.",
+  "Learned: this muscle recovers about as fast as average.": "Inlärt: den här muskeln återhämtar sig ungefär som genomsnittet.",
 }

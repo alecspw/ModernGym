@@ -9,6 +9,7 @@ import { effectiveRoutines, lastBW } from './history.ts'
 import { activityStimuli } from './activities.js'
 import { readForm, formScore } from './daily-form.js'
 import { isOn } from './modules.js'
+import { personalHalfLives } from './recovery-learn.js'
 
 export const readinessTitle = l => (l === 'push' ? t('Ready to push') : l === 'easy' ? t('Go easy today') : t('Normal day'))
 export const readinessHint = l => (l === 'push' ? t('Good day to push a little') : l === 'easy' ? t('Consider a lighter session or swap') : t('Keep today’s weights'))
@@ -34,7 +35,7 @@ export function readinessToday (S, days, today, now = Date.now()) {
   const bodyweightKg = bw && bw.w > 0 ? (S.unit === 'lb' ? bw.w * LB_TO_KG : bw.w) : undefined
   const routines = effectiveRoutines(S, today).filter(x => (x?.ex || []).length)
   const load = routines.length ? plannedFatigue(
-    fatigueOf(S.workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now) }),
+    fatigueOf(S.workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now), halfLives: personalHalfLives(S) }),
     loadOfRoutine({ ex: routines.flatMap(x => x.ex || []) })) : null
   return readiness(days, { today, load, check: formScore(readForm(S.dayForm?.[today])) })
 }

@@ -5180,3 +5180,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .hrc-line{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
 .hrc-peak{fill:none;stroke:var(--red);stroke-width:1;stroke-dasharray:2 3;opacity:.55}
 .hrc-dot{fill:var(--red)}
+.rec-feel{margin-top:12px}
+.rec-feel-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rec-feel-own{margin-top:8px}
+.linklike{background:none;border:0;padding:0;color:var(--acc);font:inherit;cursor:pointer}

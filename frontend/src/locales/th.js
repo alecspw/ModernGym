@@ -6625,4 +6625,9 @@ export default {
   "Log sets and effort only": "บันทึกแค่เซ็ตและความหนัก",
   "No reps column. Rate each set by how much you had left.": "ไม่มีช่องจำนวนครั้ง ให้คะแนนแต่ละเซ็ตตามแรงที่เหลือ",
   "For work you do by feel rather than by count.": "สำหรับท่าที่ทำตามความรู้สึก ไม่ใช่นับครั้ง",
+  "How does it feel right now?": "ตอนนี้รู้สึกอย่างไร",
+  "Still tired": "ยังล้าอยู่",
+  "Learned: this muscle recovers faster than average.": "เรียนรู้แล้ว: กล้ามเนื้อนี้ฟื้นตัวเร็วกว่าค่าเฉลี่ย",
+  "Learned: this muscle recovers slower than average.": "เรียนรู้แล้ว: กล้ามเนื้อนี้ฟื้นตัวช้ากว่าค่าเฉลี่ย",
+  "Learned: this muscle recovers about as fast as average.": "เรียนรู้แล้ว: กล้ามเนื้อนี้ฟื้นตัวพอ ๆ กับค่าเฉลี่ย",
 }

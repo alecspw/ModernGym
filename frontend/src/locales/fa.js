@@ -6580,4 +6580,9 @@ export default {
   "Log sets and effort only": "فقط ست و میزان تلاش ثبت شود",
   "No reps column. Rate each set by how much you had left.": "بدون ستون تکرار. هر ست را با این بسنجید که چقدر توان باقی مانده بود.",
   "For work you do by feel rather than by count.": "برای تمرین‌هایی که با حس انجام می‌دهید، نه با شمارش.",
+  "How does it feel right now?": "الان چه حسی دارد؟",
+  "Still tired": "هنوز خسته",
+  "Learned: this muscle recovers faster than average.": "آموخته شد: این عضله سریع‌تر از میانگین ریکاوری می‌کند.",
+  "Learned: this muscle recovers slower than average.": "آموخته شد: این عضله کندتر از میانگین ریکاوری می‌کند.",
+  "Learned: this muscle recovers about as fast as average.": "آموخته شد: این عضله تقریباً با سرعت میانگین ریکاوری می‌کند.",
 }

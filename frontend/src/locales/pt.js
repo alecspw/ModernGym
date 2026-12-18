@@ -6614,4 +6614,9 @@ export default {
   "Log sets and effort only": "Registar só séries e esforço",
   "No reps column. Rate each set by how much you had left.": "Sem coluna de repetições. Avalie cada série pelo que ainda tinha.",
   "For work you do by feel rather than by count.": "Para trabalho feito pela sensação e não pela contagem.",
+  "How does it feel right now?": "Como o sente agora?",
+  "Still tired": "Ainda cansado",
+  "Learned: this muscle recovers faster than average.": "Aprendido: este músculo recupera mais depressa do que a média.",
+  "Learned: this muscle recovers slower than average.": "Aprendido: este músculo recupera mais devagar do que a média.",
+  "Learned: this muscle recovers about as fast as average.": "Aprendido: este músculo recupera mais ou menos ao ritmo médio.",
 }

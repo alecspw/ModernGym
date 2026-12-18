@@ -84,6 +84,8 @@ import { isOn } from '../lib/modules.js'
 import { activityStimuli, activitiesOn } from '../lib/activities.js'
 import { isoRun } from '../lib/bidi.js'
 import './Stats.css'
+import { personalHalfLives } from '../lib/recovery-learn.js'
+import RecoveryFeel from '../components/RecoveryFeel.jsx'
 
 // Set 1 to 5 on the per-set chart — system colours, so each line keeps its hue in dark mode.
 const SET_COLORS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)']
@@ -247,7 +249,7 @@ function MusclesCard({ S, planFocus = false }) {
   const workouts = S.workouts
   const bodyweightKg = useMemo(() => profileBodyweightKg(S), [S.bodyweight, S.unit])
   // Runs and matches (lib/activities.js) load the muscles they use, next to the workouts.
-  const fatigue = useMemo(() => fatigueOf(workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now) }), [workouts, now, bodyweightKg, S.unit, S.activities, S.activityRecovery]) // eslint-disable-line react-hooks/exhaustive-deps
+  const fatigue = useMemo(() => fatigueOf(workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now), halfLives: personalHalfLives(S) }), [workouts, now, bodyweightKg, S.unit, S.activities, S.activityRecovery, S.recoveryFeel]) // eslint-disable-line react-hooks/exhaustive-deps
   const strength = useMemo(() => strengthOf(workouts, now, { bodyweightKg, unit: S.unit }), [workouts, now, bodyweightKg, S.unit])
   const muscleExercises = useMemo(() => (sel ? strengthExerciseRowsForMuscle(S, now, sel) : []), [S, now, sel, lang])
   const lastTrained = useMemo(() => latestMuscleTraining(workouts), [workouts])
@@ -263,8 +265,8 @@ function MusclesCard({ S, planFocus = false }) {
   const findExercises = m => <button type="button" className="mchip mfind" data-find-exercises={m}
     aria-label={t('Exercises for {0}', t(MUSCLE_NAME[m]))} onClick={() => openMuscle(m)}>{t('Exercises')}<Icon name="chevronRight" /></button>
   const selFatigue = sel ? (fatigue[sel] || 0) : 0
-  const selRecovery = sel ? fatigueRecoveryMs(selFatigue, sel) : { toRecoveringMs: null, toReadyMs: null }
-  const etas = useMemo(() => recoveryEtas(fatigue, now), [fatigue, now])
+  const selRecovery = sel ? fatigueRecoveryMs(selFatigue, sel, personalHalfLives(S)[sel]) : { toRecoveringMs: null, toReadyMs: null }
+  const etas = useMemo(() => recoveryEtas(fatigue, now, personalHalfLives(S)), [fatigue, now, S.recoveryFeel]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const ws = weekStartOf(S)
   const currentWeek = weekKey(todayISO(), ws)
@@ -413,6 +415,7 @@ function MusclesCard({ S, planFocus = false }) {
         <FatigueBar value={selFatigue} />
         {selRecovery.toRecoveringMs != null && <div className="small dim" style={{ marginTop: 6 }}>{t('Recovering {0}', fmtRecoveryIn(selRecovery.toRecoveringMs))}</div>}
         {selRecovery.toReadyMs != null && <div className="small dim">{t('Ready {0}', fmtRecoveryIn(selRecovery.toReadyMs))} ({fmtReadyAt(now + selRecovery.toReadyMs, now)})</div>}
+        <RecoveryFeel slug={sel} opts={{ bodyweightKg, unit: S.unit, activities: activityStimuli(S, now) }} />
       </div>}
     </> : <>
       <BodyMap className="tappable hm-strength" load={strength} thresholds={STRENGTH_LEVELS} body={S.body} selected={sel} onMuscle={toggleSel} />

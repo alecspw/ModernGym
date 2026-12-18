@@ -6617,4 +6617,9 @@ export default {
   "Log sets and effort only": "Csak sorozatok és erőfeszítés",
   "No reps column. Rate each set by how much you had left.": "Nincs ismétlésoszlop. Minden sorozatot aszerint értékelj, mennyi maradt benned.",
   "For work you do by feel rather than by count.": "Érzésre végzett munkához, nem számolásra.",
+  "How does it feel right now?": "Milyennek érzed most?",
+  "Still tired": "Még fáradt",
+  "Learned: this muscle recovers faster than average.": "Tanult: ez az izom az átlagnál gyorsabban regenerálódik.",
+  "Learned: this muscle recovers slower than average.": "Tanult: ez az izom az átlagnál lassabban regenerálódik.",
+  "Learned: this muscle recovers about as fast as average.": "Tanult: ez az izom nagyjából átlagos ütemben regenerálódik.",
 }

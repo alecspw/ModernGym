@@ -6614,4 +6614,9 @@ export default {
   "Log sets and effort only": "只记录组数与强度",
   "No reps column. Rate each set by how much you had left.": "没有次数栏。按剩余力气为每组评分。",
   "For work you do by feel rather than by count.": "适合凭感觉而非计数的训练。",
+  "How does it feel right now?": "现在感觉如何？",
+  "Still tired": "还很疲劳",
+  "Learned: this muscle recovers faster than average.": "已学习：这块肌肉恢复得比平均快。",
+  "Learned: this muscle recovers slower than average.": "已学习：这块肌肉恢复得比平均慢。",
+  "Learned: this muscle recovers about as fast as average.": "已学习：这块肌肉恢复速度大约是平均。",
 }

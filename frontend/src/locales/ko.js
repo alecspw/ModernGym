@@ -6614,4 +6614,9 @@ export default {
   "Log sets and effort only": "세트와 강도만 기록",
   "No reps column. Rate each set by how much you had left.": "반복 수 칸이 없어요. 각 세트를 남은 힘으로 평가하세요.",
   "For work you do by feel rather than by count.": "횟수가 아니라 느낌으로 하는 운동에.",
+  "How does it feel right now?": "지금 느낌은 어떤가요?",
+  "Still tired": "아직 피곤함",
+  "Learned: this muscle recovers faster than average.": "학습됨: 이 근육은 평균보다 빨리 회복돼요.",
+  "Learned: this muscle recovers slower than average.": "학습됨: 이 근육은 평균보다 천천히 회복돼요.",
+  "Learned: this muscle recovers about as fast as average.": "학습됨: 이 근육은 평균과 비슷하게 회복돼요.",
 }

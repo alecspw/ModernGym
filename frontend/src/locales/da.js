@@ -6554,4 +6554,9 @@ export default {
   "Log sets and effort only": "Log kun sæt og indsats",
   "No reps column. Rate each set by how much you had left.": "Ingen kolonne til reps. Vurder hvert sæt efter, hvor meget du havde tilbage.",
   "For work you do by feel rather than by count.": "Til træning efter følelse frem for antal.",
+  "How does it feel right now?": "Hvordan føles den lige nu?",
+  "Still tired": "Stadig træt",
+  "Learned: this muscle recovers faster than average.": "Lært: denne muskel restituerer hurtigere end gennemsnittet.",
+  "Learned: this muscle recovers slower than average.": "Lært: denne muskel restituerer langsommere end gennemsnittet.",
+  "Learned: this muscle recovers about as fast as average.": "Lært: denne muskel restituerer omtrent som gennemsnittet.",
 }

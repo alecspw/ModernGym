@@ -6546,4 +6546,9 @@ export default {
   "Log sets and effort only": "セット数と強度だけ記録",
   "No reps column. Rate each set by how much you had left.": "回数の欄はありません。各セットを余力で評価します。",
   "For work you do by feel rather than by count.": "回数ではなく感覚で行う種目に。",
+  "How does it feel right now?": "今の感覚は？",
+  "Still tired": "まだ疲れている",
+  "Learned: this muscle recovers faster than average.": "学習済み：この筋肉は平均より早く回復します。",
+  "Learned: this muscle recovers slower than average.": "学習済み：この筋肉は平均よりゆっくり回復します。",
+  "Learned: this muscle recovers about as fast as average.": "学習済み：この筋肉はほぼ平均的な速さで回復します。",
 }

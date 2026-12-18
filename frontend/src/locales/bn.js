@@ -6693,4 +6693,9 @@ export default {
   "Log sets and effort only": "শুধু সেট আর পরিশ্রম লগ করুন",
   "No reps column. Rate each set by how much you had left.": "রেপসের কলাম নেই। প্রতিটি সেট কতটা বাকি ছিল তা দিয়ে রেট করুন।",
   "For work you do by feel rather than by count.": "যে কাজ গুনে নয়, অনুভূতিতে করেন তার জন্য।",
+  "How does it feel right now?": "এখন কেমন লাগছে?",
+  "Still tired": "এখনও ক্লান্ত",
+  "Learned: this muscle recovers faster than average.": "শিখেছি: এই পেশি গড়ের চেয়ে দ্রুত সেরে ওঠে।",
+  "Learned: this muscle recovers slower than average.": "শিখেছি: এই পেশি গড়ের চেয়ে ধীরে সেরে ওঠে।",
+  "Learned: this muscle recovers about as fast as average.": "শিখেছি: এই পেশি প্রায় গড় গতিতে সেরে ওঠে।",
 }

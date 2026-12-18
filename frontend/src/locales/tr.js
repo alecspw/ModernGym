@@ -6614,4 +6614,9 @@ export default {
   "Log sets and effort only": "Yalnızca set ve efor kaydet",
   "No reps column. Rate each set by how much you had left.": "Tekrar sütunu yok. Her seti ne kadar gücün kaldığına göre puanla.",
   "For work you do by feel rather than by count.": "Sayarak değil hissederek yaptığın çalışmalar için.",
+  "How does it feel right now?": "Şu an nasıl hissediyor?",
+  "Still tired": "Hâlâ yorgun",
+  "Learned: this muscle recovers faster than average.": "Öğrenildi: bu kas ortalamadan hızlı toparlanıyor.",
+  "Learned: this muscle recovers slower than average.": "Öğrenildi: bu kas ortalamadan yavaş toparlanıyor.",
+  "Learned: this muscle recovers about as fast as average.": "Öğrenildi: bu kas aşağı yukarı ortalama hızda toparlanıyor.",
 }

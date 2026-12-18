@@ -6521,4 +6521,9 @@ export default {
   "Log sets and effort only": "רישום סטים ומאמץ בלבד",
   "No reps column. Rate each set by how much you had left.": "בלי עמודת חזרות. דרגו כל סט לפי כמה נשאר לכם.",
   "For work you do by feel rather than by count.": "לעבודה לפי תחושה ולא לפי ספירה.",
+  "How does it feel right now?": "איך הוא מרגיש עכשיו?",
+  "Still tired": "עדיין עייף",
+  "Learned: this muscle recovers faster than average.": "למדנו: השריר הזה מתאושש מהר מהממוצע.",
+  "Learned: this muscle recovers slower than average.": "למדנו: השריר הזה מתאושש לאט מהממוצע.",
+  "Learned: this muscle recovers about as fast as average.": "למדנו: השריר הזה מתאושש בערך בקצב הממוצע.",
 }

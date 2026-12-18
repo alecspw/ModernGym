@@ -6669,4 +6669,9 @@ export default {
   "Log sets and effort only": "تسجيل المجموعات والجهد فقط",
   "No reps column. Rate each set by how much you had left.": "بلا عمود للتكرارات. قيّم كل مجموعة بما تبقى لديك.",
   "For work you do by feel rather than by count.": "للتمارين التي تؤديها بالإحساس لا بالعدّ.",
+  "How does it feel right now?": "كيف تشعر بها الآن؟",
+  "Still tired": "ما زالت متعبة",
+  "Learned: this muscle recovers faster than average.": "تعلّمنا: هذه العضلة تتعافى أسرع من المتوسط.",
+  "Learned: this muscle recovers slower than average.": "تعلّمنا: هذه العضلة تتعافى أبطأ من المتوسط.",
+  "Learned: this muscle recovers about as fast as average.": "تعلّمنا: هذه العضلة تتعافى بسرعة قريبة من المتوسط.",
 }

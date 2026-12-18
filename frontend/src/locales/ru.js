@@ -6616,4 +6616,9 @@ export default {
   "Log sets and effort only": "Записывать только подходы и усилие",
   "No reps column. Rate each set by how much you had left.": "Без столбца повторений. Оценивайте каждый подход по запасу.",
   "For work you do by feel rather than by count.": "Для работы по ощущениям, а не по счёту.",
+  "How does it feel right now?": "Как ощущается сейчас?",
+  "Still tired": "Ещё устала",
+  "Learned: this muscle recovers faster than average.": "Изучено: эта мышца восстанавливается быстрее среднего.",
+  "Learned: this muscle recovers slower than average.": "Изучено: эта мышца восстанавливается медленнее среднего.",
+  "Learned: this muscle recovers about as fast as average.": "Изучено: эта мышца восстанавливается примерно со средней скоростью.",
 }

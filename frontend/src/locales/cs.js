@@ -6580,4 +6580,9 @@ export default {
   "Log sets and effort only": "Zapisovat jen série a úsilí",
   "No reps column. Rate each set by how much you had left.": "Bez sloupce opakování. Každou sérii ohodnoť podle toho, kolik ti zbývalo.",
   "For work you do by feel rather than by count.": "Pro cvičení podle pocitu, ne podle počtu.",
+  "How does it feel right now?": "Jak ho teď cítíš?",
+  "Still tired": "Pořád unavený",
+  "Learned: this muscle recovers faster than average.": "Naučeno: tento sval regeneruje rychleji než průměr.",
+  "Learned: this muscle recovers slower than average.": "Naučeno: tento sval regeneruje pomaleji než průměr.",
+  "Learned: this muscle recovers about as fast as average.": "Naučeno: tento sval regeneruje zhruba průměrně rychle.",
 }

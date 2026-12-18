@@ -6611,4 +6611,9 @@ export default {
   "Log sets and effort only": "Записувати лише підходи й зусилля",
   "No reps column. Rate each set by how much you had left.": "Без стовпця повторів. Оцінюйте кожен підхід за запасом сил.",
   "For work you do by feel rather than by count.": "Для роботи на відчуття, а не на рахунок.",
+  "How does it feel right now?": "Як відчувається зараз?",
+  "Still tired": "Ще втомлений",
+  "Learned: this muscle recovers faster than average.": "Вивчено: цей м’яз відновлюється швидше за середнє.",
+  "Learned: this muscle recovers slower than average.": "Вивчено: цей м’яз відновлюється повільніше за середнє.",
+  "Learned: this muscle recovers about as fast as average.": "Вивчено: цей м’яз відновлюється приблизно із середньою швидкістю.",
 }

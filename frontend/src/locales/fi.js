@@ -6521,4 +6521,9 @@ export default {
   "Log sets and effort only": "Kirjaa vain sarjat ja rasitus",
   "No reps column. Rate each set by how much you had left.": "Ei toistosaraketta. Arvioi jokainen sarja sen mukaan, paljonko jäi varaa.",
   "For work you do by feel rather than by count.": "Tekemiseen tuntuman mukaan, ei laskien.",
+  "How does it feel right now?": "Miltä se tuntuu nyt?",
+  "Still tired": "Vielä väsynyt",
+  "Learned: this muscle recovers faster than average.": "Opittu: tämä lihas palautuu keskimääräistä nopeammin.",
+  "Learned: this muscle recovers slower than average.": "Opittu: tämä lihas palautuu keskimääräistä hitaammin.",
+  "Learned: this muscle recovers about as fast as average.": "Opittu: tämä lihas palautuu suunnilleen keskimääräisesti.",
 }

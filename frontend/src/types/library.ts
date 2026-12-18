@@ -203,6 +203,8 @@ export interface FatigueOpts {
   bodyweightUnit?: string
   /** Sport outside the gym (lib/activities.js activityStimuli): hard-set equivalents per muscle. */
   activities?: ({ timestamp?: unknown; sets?: Record<string, number> } | null | undefined)[]
+  /** A muscle's own fatigue half-life in ms (lib/recovery-learn.js), in place of the default. */
+  halfLives?: Record<string, number> | null
   [key: string]: unknown
 }
 /** One session's stimulus on one muscle (lib/recovery.ts). */

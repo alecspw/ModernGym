@@ -32,10 +32,11 @@ export const FATIGUE_RECOVERING_BELOW = 0.5
  * @param {string} slug Drawable muscle slug (owns the half-life).
  * @returns {{toRecoveringMs: number|null, toReadyMs: number|null}} Null where already below the band.
  */
-export function fatigueRecoveryMs(value, slug) {
+export function fatigueRecoveryMs(value, slug, own) {
   const v = Number(value)
   if (!Number.isFinite(v) || v <= FATIGUE_READY_BELOW) return { toRecoveringMs: null, toReadyMs: null }
-  const halfLife = fatigueHalfLifeOf(slug)
+  // `own`: the muscle's learned half-life (lib/recovery-learn.js), when it has one.
+  const halfLife = own > 0 ? own : fatigueHalfLifeOf(slug)
   if (!(halfLife > 0)) return { toRecoveringMs: null, toReadyMs: null }
   const v0 = -Math.log(1 - Math.min(v, 1 - 1e-9))
   const msFor = target => {
@@ -68,12 +69,13 @@ export function fmtRecoveryIn(ms) {
  *
  * @param {Record<string, number>} fatigue Fatigue values by muscle slug.
  * @param {number} now Current time in milliseconds.
+ * @param {Record<string, number>} [halfLives] Learned half-lives by muscle (lib/recovery-learn.js).
  * @returns {Array<{slug: string, ms: number, at: number, state: string}>}
  */
-export function recoveryEtas(fatigue, now) {
+export function recoveryEtas(fatigue, now, halfLives) {
   const out = []
   for (const [slug, value] of Object.entries(fatigue || {})) {
-    const { toReadyMs } = fatigueRecoveryMs(value, slug)
+    const { toReadyMs } = fatigueRecoveryMs(value, slug, halfLives?.[slug])
     if (toReadyMs == null || !(toReadyMs > 0)) continue
     out.push({ slug, ms: toReadyMs, at: now + toReadyMs, state: fatigueStateOf(value) })
   }

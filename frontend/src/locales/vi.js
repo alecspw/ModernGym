@@ -6580,4 +6580,9 @@ export default {
   "Log sets and effort only": "Chỉ ghi hiệp và mức gắng sức",
   "No reps column. Rate each set by how much you had left.": "Không có cột số lần. Chấm mỗi hiệp theo sức còn lại.",
   "For work you do by feel rather than by count.": "Cho bài tập làm theo cảm giác thay vì đếm.",
+  "How does it feel right now?": "Bây giờ cảm thấy thế nào?",
+  "Still tired": "Vẫn còn mỏi",
+  "Learned: this muscle recovers faster than average.": "Đã học: nhóm cơ này hồi phục nhanh hơn trung bình.",
+  "Learned: this muscle recovers slower than average.": "Đã học: nhóm cơ này hồi phục chậm hơn trung bình.",
+  "Learned: this muscle recovers about as fast as average.": "Đã học: nhóm cơ này hồi phục gần bằng mức trung bình.",
 };

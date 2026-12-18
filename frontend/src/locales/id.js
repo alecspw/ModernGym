@@ -6579,4 +6579,9 @@ export default {
   "Log sets and effort only": "Catat set dan usaha saja",
   "No reps column. Rate each set by how much you had left.": "Tanpa kolom repetisi. Nilai tiap set dari sisa tenaga.",
   "For work you do by feel rather than by count.": "Untuk latihan yang dilakukan berdasarkan rasa, bukan hitungan.",
+  "How does it feel right now?": "Bagaimana rasanya sekarang?",
+  "Still tired": "Masih lelah",
+  "Learned: this muscle recovers faster than average.": "Dipelajari: otot ini pulih lebih cepat dari rata-rata.",
+  "Learned: this muscle recovers slower than average.": "Dipelajari: otot ini pulih lebih lambat dari rata-rata.",
+  "Learned: this muscle recovers about as fast as average.": "Dipelajari: otot ini pulih kira-kira secepat rata-rata.",
 };

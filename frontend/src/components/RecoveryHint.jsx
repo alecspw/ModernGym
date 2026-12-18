@@ -14,6 +14,7 @@ import { activityStimuli } from '../lib/activities.js'
 import { isOn } from '../lib/modules.js'
 import { effectiveRoutines } from '../lib/history.ts'
 import { overAndTired, fatigueWarningText } from '../lib/fatigue-warning.js'
+import { personalHalfLives } from '../lib/recovery-learn.js'
 
 // The recovery hint on Home (lib/recovery-hint.js): one short, kind line about what has rested
 // and what is still recovering. Put away for the day with the ×, off in Settings → Look & Home.
@@ -26,7 +27,7 @@ export default function RecoveryHint({ S }) {
     const now = Date.now()
     const bw = lastBW(S)
     const bodyweightKg = bw && bw.w > 0 ? (S.unit === 'lb' ? bw.w * LB_TO_KG : bw.w) : undefined
-    const h = recoveryHint(S, { now, today, fatigue: fatigueOf(S.workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now) }) })
+    const h = recoveryHint(S, { now, today, fatigue: fatigueOf(S.workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now), halfLives: personalHalfLives(S) }) })
     if (h || S.active || !isOn(S, 'health')) return h
     // Nothing else to say: warn when today's plan loads a muscle that is over target and still tired.
     const over = overAndTired(S, effectiveRoutines(S, today).flatMap(r => r.ex || []), { now, today })
