@@ -6549,4 +6549,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "/ {0}",
+  "Ahead of plan": "Planın önünde",
+  "Behind plan": "Planın gerisinde",
+  "Plan for today ≈{0}": "Bugünkü plan ≈{0}",
+  "Remaining": "Kalan",
+  "Required pace": "Gereken tempo",
+  "{0} / wk": "{0} / hf",
+  "Goal deadline": "Hedef tarihi",
 }

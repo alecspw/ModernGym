@@ -6569,4 +6569,12 @@ export default {
   "Bumper plates": "Bumper-Scheiben",
   "Adjustable pair": "Verstellbares Paar",
   "Home pair": "Paar für zu Hause",
+  "of {0}": "von {0}",
+  "Ahead of plan": "Vor dem Plan",
+  "Behind plan": "Hinter dem Plan",
+  "Plan for today ≈{0}": "Plan für heute ≈{0}",
+  "Remaining": "Verbleibend",
+  "Required pace": "Nötiges Tempo",
+  "{0} / wk": "{0} / Wo.",
+  "Goal deadline": "Zieldatum",
 }

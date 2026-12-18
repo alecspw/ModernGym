@@ -6549,4 +6549,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "{0} में से",
+  "Ahead of plan": "योजना से आगे",
+  "Behind plan": "योजना से पीछे",
+  "Plan for today ≈{0}": "आज की योजना ≈{0}",
+  "Remaining": "शेष",
+  "Required pace": "ज़रूरी रफ़्तार",
+  "{0} / wk": "{0} / सप्ताह",
+  "Goal deadline": "लक्ष्य की समय-सीमा",
 }

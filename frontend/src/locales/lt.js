@@ -6545,4 +6545,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "iš {0}",
+  "Ahead of plan": "Lenkiate planą",
+  "Behind plan": "Atsiliekate nuo plano",
+  "Plan for today ≈{0}": "Šiandienos planas ≈{0}",
+  "Remaining": "Liko",
+  "Required pace": "Reikalingas tempas",
+  "{0} / wk": "{0} / sav.",
+  "Goal deadline": "Tikslo terminas",
 }

@@ -6549,4 +6549,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "/ {0}",
+  "Ahead of plan": "계획보다 앞섬",
+  "Behind plan": "계획보다 뒤처짐",
+  "Plan for today ≈{0}": "오늘 계획 ≈{0}",
+  "Remaining": "남은 양",
+  "Required pace": "필요한 속도",
+  "{0} / wk": "{0} / 주",
+  "Goal deadline": "목표 기한",
 }

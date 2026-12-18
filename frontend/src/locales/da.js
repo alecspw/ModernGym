@@ -6489,4 +6489,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "af {0}",
+  "Ahead of plan": "Foran planen",
+  "Behind plan": "Bagud i forhold til planen",
+  "Plan for today ≈{0}": "Plan for i dag ≈{0}",
+  "Remaining": "Tilbage",
+  "Required pace": "Nødvendigt tempo",
+  "{0} / wk": "{0} / uge",
+  "Goal deadline": "Måldato",
 }

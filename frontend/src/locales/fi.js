@@ -6456,4 +6456,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "/ {0}",
+  "Ahead of plan": "Suunnitelmaa edellä",
+  "Behind plan": "Suunnitelmasta jäljessä",
+  "Plan for today ≈{0}": "Suunnitelma tänään ≈{0}",
+  "Remaining": "Jäljellä",
+  "Required pace": "Tarvittava tahti",
+  "{0} / wk": "{0} / vk",
+  "Goal deadline": "Tavoitepäivä",
 }

@@ -6456,4 +6456,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "מתוך {0}",
+  "Ahead of plan": "לפני התוכנית",
+  "Behind plan": "מאחורי התוכנית",
+  "Plan for today ≈{0}": "התוכנית להיום ≈{0}",
+  "Remaining": "נותר",
+  "Required pace": "קצב נדרש",
+  "{0} / wk": "{0} / שבוע",
+  "Goal deadline": "מועד היעד",
 }

@@ -6481,4 +6481,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "/ {0}",
+  "Ahead of plan": "計画より先行",
+  "Behind plan": "計画より遅れ",
+  "Plan for today ≈{0}": "今日の計画 ≈{0}",
+  "Remaining": "残り",
+  "Required pace": "必要なペース",
+  "{0} / wk": "{0} / 週",
+  "Goal deadline": "目標期限",
 }

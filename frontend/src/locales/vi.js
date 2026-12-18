@@ -6515,4 +6515,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "trên {0}",
+  "Ahead of plan": "Vượt kế hoạch",
+  "Behind plan": "Chậm hơn kế hoạch",
+  "Plan for today ≈{0}": "Kế hoạch hôm nay ≈{0}",
+  "Remaining": "Còn lại",
+  "Required pace": "Nhịp cần thiết",
+  "{0} / wk": "{0} / tuần",
+  "Goal deadline": "Hạn mục tiêu",
 };

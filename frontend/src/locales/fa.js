@@ -6515,4 +6515,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "از {0}",
+  "Ahead of plan": "جلوتر از برنامه",
+  "Behind plan": "عقب‌تر از برنامه",
+  "Plan for today ≈{0}": "برنامهٔ امروز ≈{0}",
+  "Remaining": "باقی‌مانده",
+  "Required pace": "سرعت لازم",
+  "{0} / wk": "{0} / هفته",
+  "Goal deadline": "مهلت هدف",
 }

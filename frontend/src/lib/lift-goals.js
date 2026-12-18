@@ -59,3 +59,23 @@ export function goalStatus({ series, target, from, setAt, by, today }) {
   }
   return { current, start, gain: current - start, pct, reached, pace, projected }
 }
+
+const WEEK = 7 * DAY
+/**
+ * The goal's plan, as Repio draws it: a straight line from the estimate when the goal was set
+ * (`start` at `setAt`, ms) to `target` on `by` (YYYY-MM-DD). Where that line is `today`
+ * (`planToday`), how far `current` is ahead of it (`ahead`, negative when behind), what is left
+ * (`remaining`) and the weekly gain that still gets there in time (`perWeek`, never below the
+ * remaining spread over at least one week). Null without a deadline, a start or a set date.
+ */
+export function goalPlan({ start, target, current, setAt, by, today }) {
+  const goal = Number(target), s = Number(start), c = Number(current)
+  if (current == null || !(goal > 0) || !(s > 0) || !Number.isFinite(c) || !Number.isFinite(setAt) || !by) return null
+  const end = Date.parse(by + 'T12:00:00Z'), now = Date.parse(today + 'T12:00:00Z')
+  if (!Number.isFinite(end) || !Number.isFinite(now) || end <= setAt) return null
+  const f = Math.min(1, Math.max(0, (now - setAt) / (end - setAt)))
+  const planToday = s + (goal - s) * f
+  const remaining = Math.max(0, goal - c)
+  const weeksLeft = Math.max(1, (end - now) / WEEK)
+  return { planToday, ahead: c - planToday, remaining, perWeek: remaining / weeksLeft, planPct: goal > s ? f : 1 }
+}

@@ -6628,4 +6628,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "{0}-এর মধ্যে",
+  "Ahead of plan": "পরিকল্পনার চেয়ে এগিয়ে",
+  "Behind plan": "পরিকল্পনার চেয়ে পিছিয়ে",
+  "Plan for today ≈{0}": "আজকের পরিকল্পনা ≈{0}",
+  "Remaining": "বাকি",
+  "Required pace": "প্রয়োজনীয় গতি",
+  "{0} / wk": "{0} / সপ্তাহ",
+  "Goal deadline": "লক্ষ্যের শেষ তারিখ",
 }

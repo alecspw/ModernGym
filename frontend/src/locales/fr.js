@@ -6549,4 +6549,12 @@ export default {
   "Bumper plates": "Disques bumper",
   "Adjustable pair": "Paire réglable",
   "Home pair": "Paire maison",
+  "of {0}": "sur {0}",
+  "Ahead of plan": "En avance sur le plan",
+  "Behind plan": "En retard sur le plan",
+  "Plan for today ≈{0}": "Plan pour aujourd’hui ≈{0}",
+  "Remaining": "Reste",
+  "Required pace": "Rythme nécessaire",
+  "{0} / wk": "{0} / sem.",
+  "Goal deadline": "Échéance",
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { projectGoal, goalStatus } from './lift-goals.js'
+import { projectGoal, goalStatus, goalPlan } from './lift-goals.js'
 
 const today = '2026-12-01'
 const T = Date.parse(today + 'T12:00:00Z'), DAY = 86400000
@@ -60,5 +60,39 @@ describe('goalStatus', () => {
     expect(goalStatus({ series: series(8, 100, 1), target: 105, from: 100, today })).toMatchObject({ reached: true, pct: 1 })
     expect(goalStatus({ series: [], target: 105, from: 100, today })).toMatchObject({ current: null, pct: 0 })
     expect(goalStatus({ series: [], target: 0, today })).toBeNull()
+  })
+})
+
+describe('goalPlan', () => {
+  const setAt = Date.parse('2026-10-22T12:00:00Z')
+  const base = { start: 187, target: 222.5, setAt, by: '2026-11-22' }
+  it('draws a straight line from the start to the goal on the deadline', () => {
+    const p = goalPlan({ ...base, current: 217.8, today: '2026-10-28' })
+    expect(p.planToday).toBeCloseTo(187 + 35.5 * 6 / 31, 5)
+    expect(p.ahead).toBeGreaterThan(0)
+    expect(p.remaining).toBeCloseTo(4.7, 5)
+    expect(p.perWeek).toBeCloseTo(4.7 / (25 / 7), 5)
+  })
+  it('says behind when the estimate is under the line', () => {
+    expect(goalPlan({ ...base, current: 188, today: '2026-11-15' }).ahead).toBeLessThan(0)
+  })
+  it('asks for the rest within a week once the deadline is near or past', () => {
+    const p = goalPlan({ ...base, current: 200, today: '2026-11-30' })
+    expect(p.planToday).toBe(222.5)
+    expect(p.perWeek).toBeCloseTo(22.5, 5)
+  })
+  it('has nothing left once reached', () => {
+    expect(goalPlan({ ...base, current: 230, today: '2026-11-01' }).remaining).toBe(0)
+  })
+  it('is null without a deadline, a start or a set date', () => {
+    expect(goalPlan({ ...base, by: null, current: 200, today: '2026-11-01' })).toBe(null)
+    expect(goalPlan({ ...base, start: null, current: 200, today: '2026-11-01' })).toBe(null)
+    expect(goalPlan({ ...base, setAt: undefined, current: 200, today: '2026-11-01' })).toBe(null)
+  })
+})
+
+describe('goalPlan without an estimate', () => {
+  it('is null rather than reading a missing estimate as zero', () => {
+    expect(goalPlan({ start: 80, target: 100, current: null, setAt: Date.parse('2026-10-01T12:00:00Z'), by: '2026-12-01', today: '2026-11-01' })).toBe(null)
   })
 })

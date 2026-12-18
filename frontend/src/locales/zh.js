@@ -6549,4 +6549,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "/ {0}",
+  "Ahead of plan": "领先计划",
+  "Behind plan": "落后计划",
+  "Plan for today ≈{0}": "今日计划 ≈{0}",
+  "Remaining": "剩余",
+  "Required pace": "所需进度",
+  "{0} / wk": "{0} / 周",
+  "Goal deadline": "目标期限",
 }

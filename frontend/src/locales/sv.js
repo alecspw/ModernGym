@@ -6596,4 +6596,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "av {0}",
+  "Ahead of plan": "Före planen",
+  "Behind plan": "Efter planen",
+  "Plan for today ≈{0}": "Plan för i dag ≈{0}",
+  "Remaining": "Kvar",
+  "Required pace": "Nödvändigt tempo",
+  "{0} / wk": "{0} / v.",
+  "Goal deadline": "Måldatum",
 }

@@ -6604,4 +6604,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "من {0}",
+  "Ahead of plan": "متقدم عن الخطة",
+  "Behind plan": "متأخر عن الخطة",
+  "Plan for today ≈{0}": "خطة اليوم ≈{0}",
+  "Remaining": "المتبقي",
+  "Required pace": "الوتيرة المطلوبة",
+  "{0} / wk": "{0} / أسبوع",
+  "Goal deadline": "الموعد النهائي",
 }

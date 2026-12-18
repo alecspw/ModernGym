@@ -8,3 +8,20 @@
 .lift-goal-bar { display: block; height: 6px; border-radius: 3px; background: rgba(127, 127, 127, 0.18); overflow: hidden; }
 .lift-goal-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.3s ease; }
 @media (prefers-reduced-motion: reduce) { .lift-goal-bar i { transition: none; } }
+/* Repio's goal card: a big figure "of" the goal and the percent, a pill saying ahead of or behind
+   the plan, the bar with a mark where the plan is today, and three figures under it. */
+.lift-goal { gap: 8px; padding: 14px 0; }
+.lift-goal-big b { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.lift-goal-of { color: var(--label-2); font-size: 1.0625rem; font-weight: 500; }
+.lift-goal-pct { font-size: 1.75rem; font-weight: 700; color: var(--acc-ink); font-variant-numeric: tabular-nums; }
+.lift-goal-pill { align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: var(--fs-footnote); font-weight: 600; }
+.lift-goal-pill.on { background: rgba(52, 199, 89, 0.16); color: var(--green-ink, var(--acc-ink)); }
+.lift-goal-pill.off { background: rgba(255, 149, 0, 0.16); color: var(--orange); }
+.lift-goal-bar { position: relative; height: 12px; border-radius: 999px; overflow: visible; }
+.lift-goal-bar i { border-radius: 999px; background: repeating-linear-gradient(135deg, var(--acc) 0 6px, rgba(163, 230, 53, 0.7) 6px 12px); }
+.lift-goal-plan { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-inline-start: -1px; background: var(--label); border-radius: 1px; }
+.lift-goal-plan-l { align-self: center; }
+.lift-goal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 10px; border-top: 1px solid var(--sep-op); }
+.lift-goal-stats > span { display: flex; flex-direction: column; gap: 2px; }
+.lift-goal-stats > span:last-child { text-align: end; }
+.lift-goal-stats b { font-size: var(--fs-body); font-variant-numeric: tabular-nums; }

@@ -6578,4 +6578,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "de {0}",
+  "Ahead of plan": "Per davant del pla",
+  "Behind plan": "Per darrere del pla",
+  "Plan for today ≈{0}": "Pla per avui ≈{0}",
+  "Remaining": "Falta",
+  "Required pace": "Ritme necessari",
+  "{0} / wk": "{0} / setm.",
+  "Goal deadline": "Data límit",
 }

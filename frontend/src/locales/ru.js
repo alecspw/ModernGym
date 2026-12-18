@@ -6551,4 +6551,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "из {0}",
+  "Ahead of plan": "Опережаете план",
+  "Behind plan": "Отстаёте от плана",
+  "Plan for today ≈{0}": "План на сегодня ≈{0}",
+  "Remaining": "Осталось",
+  "Required pace": "Нужный темп",
+  "{0} / wk": "{0} / нед.",
+  "Goal deadline": "Срок цели",
 }

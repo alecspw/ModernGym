@@ -6552,4 +6552,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "/ {0}",
+  "Ahead of plan": "A terv előtt",
+  "Behind plan": "A terv mögött",
+  "Plan for today ≈{0}": "Mai terv ≈{0}",
+  "Remaining": "Hátra van",
+  "Required pace": "Szükséges tempó",
+  "{0} / wk": "{0} / hét",
+  "Goal deadline": "Határidő",
 }

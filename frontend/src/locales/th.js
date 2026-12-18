@@ -6560,4 +6560,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "จาก {0}",
+  "Ahead of plan": "เร็วกว่าแผน",
+  "Behind plan": "ช้ากว่าแผน",
+  "Plan for today ≈{0}": "แผนวันนี้ ≈{0}",
+  "Remaining": "คงเหลือ",
+  "Required pace": "อัตราที่ต้องการ",
+  "{0} / wk": "{0} / สัปดาห์",
+  "Goal deadline": "กำหนดเป้าหมาย",
 }

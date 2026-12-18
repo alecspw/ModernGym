@@ -6515,4 +6515,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "z {0}",
+  "Ahead of plan": "Před plánem",
+  "Behind plan": "Za plánem",
+  "Plan for today ≈{0}": "Plán na dnes ≈{0}",
+  "Remaining": "Zbývá",
+  "Required pace": "Potřebné tempo",
+  "{0} / wk": "{0} / týd.",
+  "Goal deadline": "Termín cíle",
 }

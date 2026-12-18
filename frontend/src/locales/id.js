@@ -6514,4 +6514,12 @@ export default {
   "Bumper plates": "Bumper plates",
   "Adjustable pair": "Adjustable pair",
   "Home pair": "Home pair",
+  "of {0}": "dari {0}",
+  "Ahead of plan": "Lebih cepat dari rencana",
+  "Behind plan": "Tertinggal dari rencana",
+  "Plan for today ≈{0}": "Rencana hari ini ≈{0}",
+  "Remaining": "Sisa",
+  "Required pace": "Laju yang dibutuhkan",
+  "{0} / wk": "{0} / mgg",
+  "Goal deadline": "Tenggat target",
 };
