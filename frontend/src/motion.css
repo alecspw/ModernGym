@@ -85,3 +85,24 @@
 
 /* Chips, segments and rows answer the press with the same curve everywhere. */
 .chip,.seg button{transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease),transform var(--fast) var(--ease)}
+
+/* ------------------------------------------------- the rest of the app moves -- */
+/* Bars grow up from the axis, left to right; heatmap cells and list rows fade in after them. */
+@keyframes lg-grow{from{scale:1 0}}
+.cbars-col>span{transform-origin:50% 100%;animation:lg-grow 620ms var(--ease) both}
+.cbars-col:nth-child(n+4)>span{animation-delay:40ms}
+.cbars-col:nth-child(n+7)>span{animation-delay:80ms}
+.cbars-col:nth-child(n+10)>span{animation-delay:120ms}
+.fold.open>.fold-b{animation:lg-rise 320ms var(--ease) both}
+.list>*{animation:lg-rise 360ms var(--ease) both}
+.list>:nth-child(2){animation-delay:25ms}.list>:nth-child(3){animation-delay:50ms}
+.list>:nth-child(4){animation-delay:75ms}.list>:nth-child(n+5){animation-delay:100ms}
+/* Every tappable thing answers the finger on touch-down, the way iOS does: buttons and icons
+   shrink a touch, rows and cards dim a touch, then spring back. */
+:is(.btn,.iconbtn,.chip,.wchip,.tab-pill,.chk,[role="tab"],[role="radio"]){transition:scale var(--fast) var(--ease),background-color var(--fast) var(--ease),color var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
+:is(.btn,.chip,.wchip,[role="radio"]):active:not(:disabled){scale:var(--press-scale)}
+:is(.iconbtn,.chk):active:not(:disabled){scale:var(--press-scale-sm)}
+:is(.card.tappable,.tap-host,.lrow.tap):active{scale:var(--press-scale-card);transition:scale var(--fast) var(--ease)}
+/* A primary button arrives with a small pop; a chosen option settles with a spring. */
+.btn.primary{animation:lg-pop 300ms var(--ease) both}
+@supports (animation-timing-function:linear(0,1)){[role="radio"][aria-checked="true"],.chip.on{animation:lg-pop 360ms var(--spring) both}}
