@@ -6658,4 +6658,7 @@ export default {
   "Say each phase": "Säg varje fas",
   "Down, Hold, Up, in the app’s voice": "Ner, håll, upp, med appens röst",
   "Tone volume (%)": "Tonvolym (%)",
+  "Log sets and effort only": "Logga bara set och ansträngning",
+  "No reps column. Rate each set by how much you had left.": "Ingen kolumn för reps. Betygsätt varje set efter hur mycket du hade kvar.",
+  "For work you do by feel rather than by count.": "För träning efter känsla snarare än antal.",
 }

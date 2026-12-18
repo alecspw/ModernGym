@@ -6666,4 +6666,7 @@ export default {
   "Say each phase": "انطق كل مرحلة",
   "Down, Hold, Up, in the app’s voice": "انزل، اثبت، اصعد، بصوت التطبيق",
   "Tone volume (%)": "مستوى صوت النغمة (%)",
+  "Log sets and effort only": "تسجيل المجموعات والجهد فقط",
+  "No reps column. Rate each set by how much you had left.": "بلا عمود للتكرارات. قيّم كل مجموعة بما تبقى لديك.",
+  "For work you do by feel rather than by count.": "للتمارين التي تؤديها بالإحساس لا بالعدّ.",
 }

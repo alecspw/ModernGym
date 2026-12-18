@@ -6577,4 +6577,7 @@ export default {
   "Say each phase": "Hlásit každou fázi",
   "Down, Hold, Up, in the app’s voice": "Dolů, výdrž, nahoru, hlasem aplikace",
   "Tone volume (%)": "Hlasitost tónu (%)",
+  "Log sets and effort only": "Zapisovat jen série a úsilí",
+  "No reps column. Rate each set by how much you had left.": "Bez sloupce opakování. Každou sérii ohodnoť podle toho, kolik ti zbývalo.",
+  "For work you do by feel rather than by count.": "Pro cvičení podle pocitu, ne podle počtu.",
 }

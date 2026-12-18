@@ -6622,4 +6622,7 @@ export default {
   "Say each phase": "พูดทุกช่วง",
   "Down, Hold, Up, in the app’s voice": "ลง ค้าง ขึ้น ด้วยเสียงของแอป",
   "Tone volume (%)": "ระดับเสียงสัญญาณ (%)",
+  "Log sets and effort only": "บันทึกแค่เซ็ตและความหนัก",
+  "No reps column. Rate each set by how much you had left.": "ไม่มีช่องจำนวนครั้ง ให้คะแนนแต่ละเซ็ตตามแรงที่เหลือ",
+  "For work you do by feel rather than by count.": "สำหรับท่าที่ทำตามความรู้สึก ไม่ใช่นับครั้ง",
 }

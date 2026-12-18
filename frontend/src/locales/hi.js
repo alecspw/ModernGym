@@ -6611,4 +6611,7 @@ export default {
   "Say each phase": "हर चरण बोलें",
   "Down, Hold, Up, in the app’s voice": "नीचे, रुकें, ऊपर, ऐप की आवाज़ में",
   "Tone volume (%)": "टोन की आवाज़ (%)",
+  "Log sets and effort only": "सिर्फ़ सेट और मेहनत दर्ज करें",
+  "No reps column. Rate each set by how much you had left.": "रेप्स का कॉलम नहीं। हर सेट को इस पर रेट करें कि कितना बाकी था।",
+  "For work you do by feel rather than by count.": "उस काम के लिए जो गिनती से नहीं, अहसास से करते हैं।",
 }

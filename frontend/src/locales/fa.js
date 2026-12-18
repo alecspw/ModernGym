@@ -6577,4 +6577,7 @@ export default {
   "Say each phase": "گفتن هر مرحله",
   "Down, Hold, Up, in the app’s voice": "پایین، نگه دار، بالا، با صدای برنامه",
   "Tone volume (%)": "بلندی صدای بوق (%)",
+  "Log sets and effort only": "فقط ست و میزان تلاش ثبت شود",
+  "No reps column. Rate each set by how much you had left.": "بدون ستون تکرار. هر ست را با این بسنجید که چقدر توان باقی مانده بود.",
+  "For work you do by feel rather than by count.": "برای تمرین‌هایی که با حس انجام می‌دهید، نه با شمارش.",
 }

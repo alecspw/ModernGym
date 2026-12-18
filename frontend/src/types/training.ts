@@ -98,6 +98,8 @@ export interface ExerciseCfg {
   /** Sets taken to failure: 'all' or 1-based set numbers. */
   failureSets?: unknown
   bodyweight?: unknown
+  /** Logged as sets and effort only, no reps column (upstream #1922, lib/history/effort.ts isEffortOnly). */
+  effortOnly?: boolean
   side?: unknown
   /** How it is logged: 'reps', 'time', 'cardio' or 'distance' (lib/history/modes.ts modeOf). */
   mode?: string

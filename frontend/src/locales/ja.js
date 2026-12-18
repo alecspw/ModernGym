@@ -6543,4 +6543,7 @@ export default {
   "Say each phase": "各フェーズを読み上げ",
   "Down, Hold, Up, in the app’s voice": "下げて、キープ、上げて をアプリの音声で",
   "Tone volume (%)": "トーンの音量（%）",
+  "Log sets and effort only": "セット数と強度だけ記録",
+  "No reps column. Rate each set by how much you had left.": "回数の欄はありません。各セットを余力で評価します。",
+  "For work you do by feel rather than by count.": "回数ではなく感覚で行う種目に。",
 }

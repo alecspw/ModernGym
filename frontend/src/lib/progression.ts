@@ -617,6 +617,9 @@ export function nextPrescription(S: State, cfg: ExerciseCfg, routine?: Routine |
     ? (cfg.inc! > 0 ? cfg.inc! : DEFAULT_SEC_INCREMENT)
     : weightIncrement(cfg, unit)
   if (policy === 'off') return { policy, kind: 'off' }
+  // Sets and effort only (upstream #1922, lib/history/effort.ts): no reps were counted, so no rule
+  // can judge the session by them. The weight stays where you set it, by feel.
+  if (mode === 'reps' && cfg?.effortOnly === true) return { policy, kind: 'off' }
   // An assistance machine progresses downwards: the stack carries part of your weight, so the
   // reward for a clean session is less help, and a stall means taking more (issue #232). Only
   // the direction changes — the step, the grid and the stall counting are the same.

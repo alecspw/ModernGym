@@ -6621,4 +6621,7 @@ export default {
   "Say each phase": "Annuncia ogni fase",
   "Down, Hold, Up, in the app’s voice": "Giù, tieni, su, con la voce dell’app",
   "Tone volume (%)": "Volume del tono (%)",
+  "Log sets and effort only": "Registra solo serie e sforzo",
+  "No reps column. Rate each set by how much you had left.": "Niente colonna ripetizioni. Valuta ogni serie da quanto ti restava.",
+  "For work you do by feel rather than by count.": "Per il lavoro a sensazione invece che a numero.",
 }

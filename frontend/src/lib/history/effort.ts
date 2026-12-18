@@ -46,6 +46,16 @@ export const effortOf = (S: Partial<State> | null | undefined): string => {
   const e = S && S.effort
   return e === 'none' || EFFORT[e!] ? e! : (S && S.showRir ? 'rir' : 'none')
 }
+// An exercise logged as sets and effort only (upstream #1922, its settings' "Log sets and effort
+// only", cfg.effortOnly): no reps column, and the effort column always there, on the profile's
+// scale or RIR when the profile rates none, whether or not the Effort module is on.
+export const isEffortOnly = (cfg: { effortOnly?: boolean; mode?: string } | null | undefined): boolean =>
+  cfg?.effortOnly === true && (cfg.mode == null || cfg.mode === 'reps')
+export const effortKindFor = (S: Partial<State> | null | undefined, cfg: { effortOnly?: boolean; mode?: string } | null | undefined): string => {
+  if (!isEffortOnly(cfg)) return effortOf(S)
+  const e = S?.effort
+  return e && e !== 'none' && EFFORT[e] ? e : 'rir'
+}
 // Settings → Workout → Rate warm-ups too (#1374). On unless switched off: off leaves warm-up rows
 // without an effort cell, so the column asks only about the sets that count.
 export const warmupEffortOn = (S: Partial<State> | null | undefined): boolean => S?.warmupEffort !== false

@@ -6614,4 +6614,7 @@ export default {
   "Say each phase": "Minden fázis bemondása",
   "Down, Hold, Up, in the app’s voice": "Le, tartás, fel, az app hangján",
   "Tone volume (%)": "Hangjelzés hangereje (%)",
+  "Log sets and effort only": "Csak sorozatok és erőfeszítés",
+  "No reps column. Rate each set by how much you had left.": "Nincs ismétlésoszlop. Minden sorozatot aszerint értékelj, mennyi maradt benned.",
+  "For work you do by feel rather than by count.": "Érzésre végzett munkához, nem számolásra.",
 }

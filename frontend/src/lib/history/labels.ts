@@ -6,6 +6,7 @@ import { fmtDist, fmtPace } from '../distance.js'
 import { setBandsOf, bandText } from '../bands.js'
 import { hasIncline, hasLevel } from '../incline.js'
 import { isFailureSet, isSideSet, isWarmupRow, dropsOf, clustersOf } from '../workout-model.ts'
+import { isEffortOnly } from './effort.ts'
 import { backoffStepOf, backoffWeights, backoffPctOf, backoffPctAt, backoffRepsOf } from '../backoff.js'
 import { dbLoadOf, bellsIn } from '../dumbbells.ts'
 // i18n-core, not i18n: this file is imported by mcp/, which is plain Node with no Vite and no
@@ -70,6 +71,11 @@ function setLabelText(id: string | undefined, s: SetRow, cfg?: ExerciseCfg | nul
   // A carry or a sled (Reddit, #1011): the distance, then the load, "40 m · 32".
   if (mode === 'distance') return fmtMetres(s.m) + (s.w! > 0 ? ` · ${amount(s.w!)}` : '') + fail
   const bw = isBw(c)
+  // Sets and effort only (upstream #1922): no reps were counted, so none are shown, just the load
+  // ("60", "+10", or "Bodyweight"); the effort rating follows it as on any set (effortTail).
+  if (mode === 'reps' && isEffortOnly(c) && !isSideSet(s) && !dropsOf(s).length) {
+    return (bw ? (s.w! > 0 ? `+${amount(s.w!)}` : t('Bodyweight')) : amount(s.w || 0)) + fail
+  }
   // A dumbbell weight that says what it means (lib/dumbbells.js, issue #474) says it here too:
   // "20 each × 8" is one 20 in each hand, "40 total × 8" both together. Spaced like the "+10 × 12"
   // of added weight, since the number is no longer the whole load on its own. As entered, and a

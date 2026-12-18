@@ -6576,4 +6576,7 @@ export default {
   "Say each phase": "Ucapkan tiap fase",
   "Down, Hold, Up, in the app’s voice": "Turun, tahan, naik, dengan suara aplikasi",
   "Tone volume (%)": "Volume nada (%)",
+  "Log sets and effort only": "Catat set dan usaha saja",
+  "No reps column. Rate each set by how much you had left.": "Tanpa kolom repetisi. Nilai tiap set dari sisa tenaga.",
+  "For work you do by feel rather than by count.": "Untuk latihan yang dilakukan berdasarkan rasa, bukan hitungan.",
 };

@@ -6613,4 +6613,7 @@ export default {
   "Say each phase": "Проговаривать фазы",
   "Down, Hold, Up, in the app’s voice": "Вниз, держи, вверх голосом приложения",
   "Tone volume (%)": "Громкость сигнала (%)",
+  "Log sets and effort only": "Записывать только подходы и усилие",
+  "No reps column. Rate each set by how much you had left.": "Без столбца повторений. Оценивайте каждый подход по запасу.",
+  "For work you do by feel rather than by count.": "Для работы по ощущениям, а не по счёту.",
 }

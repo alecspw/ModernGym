@@ -6611,4 +6611,7 @@ export default {
   "Say each phase": "Annoncer chaque phase",
   "Down, Hold, Up, in the app’s voice": "Descends, tiens, monte, avec la voix de l’app",
   "Tone volume (%)": "Volume du bip (%)",
+  "Log sets and effort only": "Noter seulement séries et effort",
+  "No reps column. Rate each set by how much you had left.": "Pas de colonne de répétitions. Notez chaque série selon ce qu’il vous restait.",
+  "For work you do by feel rather than by count.": "Pour le travail fait au ressenti plutôt qu’au compte.",
 }

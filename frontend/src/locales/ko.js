@@ -6611,4 +6611,7 @@ export default {
   "Say each phase": "단계마다 말하기",
   "Down, Hold, Up, in the app’s voice": "내려, 버텨, 올려를 앱 음성으로",
   "Tone volume (%)": "신호음 볼륨(%)",
+  "Log sets and effort only": "세트와 강도만 기록",
+  "No reps column. Rate each set by how much you had left.": "반복 수 칸이 없어요. 각 세트를 남은 힘으로 평가하세요.",
+  "For work you do by feel rather than by count.": "횟수가 아니라 느낌으로 하는 운동에.",
 }

@@ -906,6 +906,11 @@ export default function ExConfig({ ex, existing, onSave, onDelete, onReplace, cl
             : next
         })} />
       </Row>}
+      {/* Sets and effort only (upstream #1922): no reps column, an effort rating on every set. */}
+      {mode === 'reps' && <Row icon="gauge" iconTint="var(--purple)" title={t('Log sets and effort only')}
+        subtitle={c.effortOnly ? t('No reps column. Rate each set by how much you had left.') : t('For work you do by feel rather than by count.')}>
+        <Switch checked={c.effortOnly === true} onChange={v => setC(x => ({ ...x, effortOnly: v || undefined }))} />
+      </Row>}
       {/* Resistance bands (Reddit): chips under every set, and the bands each set starts with. */}
       {mode === 'reps' && <Row icon="kettlebell" iconTint="var(--pink)" title={t('Log with bands')}
         subtitle={bandsOn ? t('Each set gets band chips. Pick the ones it starts with below.') : t('Pick the band colour per set, "15 × Red".')}>

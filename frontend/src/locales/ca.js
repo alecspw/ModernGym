@@ -6640,4 +6640,7 @@ export default {
   "Say each phase": "Digues cada fase",
   "Down, Hold, Up, in the app’s voice": "Baixa, aguanta, puja, amb la veu de l’app",
   "Tone volume (%)": "Volum del to (%)",
+  "Log sets and effort only": "Registra només sèries i esforç",
+  "No reps column. Rate each set by how much you had left.": "Sense columna de repeticions. Valora cada sèrie pel que et quedava.",
+  "For work you do by feel rather than by count.": "Per a la feina que fas per sensació, no per recompte.",
 }

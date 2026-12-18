@@ -6608,4 +6608,7 @@ export default {
   "Say each phase": "Проговорювати фази",
   "Down, Hold, Up, in the app’s voice": "Вниз, тримай, вгору голосом застосунку",
   "Tone volume (%)": "Гучність сигналу (%)",
+  "Log sets and effort only": "Записувати лише підходи й зусилля",
+  "No reps column. Rate each set by how much you had left.": "Без стовпця повторів. Оцінюйте кожен підхід за запасом сил.",
+  "For work you do by feel rather than by count.": "Для роботи на відчуття, а не на рахунок.",
 }

@@ -6611,4 +6611,7 @@ export default {
   "Say each phase": "Her evreyi söyle",
   "Down, Hold, Up, in the app’s voice": "İndir, tut, kaldır, uygulamanın sesiyle",
   "Tone volume (%)": "Ton sesi (%)",
+  "Log sets and effort only": "Yalnızca set ve efor kaydet",
+  "No reps column. Rate each set by how much you had left.": "Tekrar sütunu yok. Her seti ne kadar gücün kaldığına göre puanla.",
+  "For work you do by feel rather than by count.": "Sayarak değil hissederek yaptığın çalışmalar için.",
 }

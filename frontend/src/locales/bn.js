@@ -6690,4 +6690,7 @@ export default {
   "Say each phase": "প্রতিটি ধাপ বলুন",
   "Down, Hold, Up, in the app’s voice": "নিচে, ধরে রাখুন, উপরে, অ্যাপের কণ্ঠে",
   "Tone volume (%)": "টোনের ভলিউম (%)",
+  "Log sets and effort only": "শুধু সেট আর পরিশ্রম লগ করুন",
+  "No reps column. Rate each set by how much you had left.": "রেপসের কলাম নেই। প্রতিটি সেট কতটা বাকি ছিল তা দিয়ে রেট করুন।",
+  "For work you do by feel rather than by count.": "যে কাজ গুনে নয়, অনুভূতিতে করেন তার জন্য।",
 }

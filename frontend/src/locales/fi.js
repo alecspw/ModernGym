@@ -6518,4 +6518,7 @@ export default {
   "Say each phase": "Sano jokainen vaihe",
   "Down, Hold, Up, in the app’s voice": "Alas, pidä, ylös, sovelluksen äänellä",
   "Tone volume (%)": "Äänimerkin voimakkuus (%)",
+  "Log sets and effort only": "Kirjaa vain sarjat ja rasitus",
+  "No reps column. Rate each set by how much you had left.": "Ei toistosaraketta. Arvioi jokainen sarja sen mukaan, paljonko jäi varaa.",
+  "For work you do by feel rather than by count.": "Tekemiseen tuntuman mukaan, ei laskien.",
 }

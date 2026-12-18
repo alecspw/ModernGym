@@ -2,7 +2,7 @@
 // Split by concern into lib/history/ when it moved to TypeScript; this file keeps every name it
 // always exported, so its importers did not change. New code can import the module directly.
 export { modeOf, isTimed, isBw, isPerSide, sideReps, repStep, setsFromRows, fmtMetres, fmtSec } from './history/modes.ts'
-export { EFFORT, stepEffort, capEffort, effortOf, warmupEffortOn } from './history/effort.ts'
+export { EFFORT, stepEffort, capEffort, effortOf, effortKindFor, isEffortOnly, warmupEffortOn } from './history/effort.ts'
 export { setLabel, setsRepsOf, exLine, entryPlan, holdTail, burstRepsOf } from './history/labels.ts'
 export { defaultConfig, lastLoggedShape, pickedExerciseConfig, NEW_EX_DEFAULTS, newExDefaultsOf } from './history/new-exercise.ts'
 export { cleanupSg, pairAdjacent, unpairSuperset, supersetUnits, sessionSections, moveSupersetUnit, moveRoutineEntry, unitOf } from './history/supersets.ts'

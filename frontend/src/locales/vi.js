@@ -6577,4 +6577,7 @@ export default {
   "Say each phase": "Đọc từng pha",
   "Down, Hold, Up, in the app’s voice": "Xuống, giữ, lên, bằng giọng của ứng dụng",
   "Tone volume (%)": "Âm lượng tín hiệu (%)",
+  "Log sets and effort only": "Chỉ ghi hiệp và mức gắng sức",
+  "No reps column. Rate each set by how much you had left.": "Không có cột số lần. Chấm mỗi hiệp theo sức còn lại.",
+  "For work you do by feel rather than by count.": "Cho bài tập làm theo cảm giác thay vì đếm.",
 };

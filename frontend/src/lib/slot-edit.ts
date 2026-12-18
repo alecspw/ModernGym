@@ -10,7 +10,7 @@ export const EDITOR_KEYS: readonly string[] = [
   // what is planned
   'sets', 'reps', 'repsMin', 'repsMax', 'setsMax', 'sec', 'm', 'min', 'speed', 'incline', 'level',
   'weight', 'mode', 'bodyweight', 'side', 'dbLoad', 'bands', 'tempo', 'repHold',
-  'pyramid', 'pyramidRest', 'pyramidWeight', 'pyramidDraft', 'intensifier', 'backoff', 'lastToFailure',
+  'pyramid', 'pyramidRest', 'pyramidWeight', 'pyramidDraft', 'intensifier', 'backoff', 'lastToFailure', 'effortOnly',
   // progression
   'prog', 'inc', 'deloadFactor', 'restMin',
   // training max, % back-off and sets to failure (engine port, 1.4.7)

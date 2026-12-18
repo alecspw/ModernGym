@@ -6604,4 +6604,7 @@ export default {
   "Say each phase": "說出每個階段",
   "Down, Hold, Up, in the app’s voice": "用 App 的語音說「下、停、上」",
   "Tone volume (%)": "提示音音量（%）",
+  "Log sets and effort only": "只記錄組數與強度",
+  "No reps column. Rate each set by how much you had left.": "沒有次數欄位。依剩餘力氣為每組評分。",
+  "For work you do by feel rather than by count.": "適合憑感覺而非計數的訓練。",
 }

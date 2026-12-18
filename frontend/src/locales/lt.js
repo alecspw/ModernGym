@@ -6607,4 +6607,7 @@ export default {
   "Say each phase": "Sakyti kiekvieną fazę",
   "Down, Hold, Up, in the app’s voice": "Žemyn, laikyk, aukštyn programėlės balsu",
   "Tone volume (%)": "Signalo garsumas (%)",
+  "Log sets and effort only": "Žymėti tik serijas ir pastangas",
+  "No reps column. Rate each set by how much you had left.": "Be pakartojimų stulpelio. Įvertinkite kiekvieną seriją pagal tai, kiek liko jėgų.",
+  "For work you do by feel rather than by count.": "Darbui pagal pojūtį, o ne skaičių.",
 }

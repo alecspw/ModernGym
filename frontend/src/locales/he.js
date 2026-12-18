@@ -6518,4 +6518,7 @@ export default {
   "Say each phase": "הקראת כל שלב",
   "Down, Hold, Up, in the app’s voice": "למטה, החזק, למעלה, בקול של האפליקציה",
   "Tone volume (%)": "עוצמת הצליל (%)",
+  "Log sets and effort only": "רישום סטים ומאמץ בלבד",
+  "No reps column. Rate each set by how much you had left.": "בלי עמודת חזרות. דרגו כל סט לפי כמה נשאר לכם.",
+  "For work you do by feel rather than by count.": "לעבודה לפי תחושה ולא לפי ספירה.",
 }
