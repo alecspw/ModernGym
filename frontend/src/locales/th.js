@@ -6605,4 +6605,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "ค้างได้ทุกเซ็ต น้ำหนักเท่าเดิม ครั้งนี้ {0} วินาที",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "สั้นไป {0} ครั้งติดกัน ลดลงเป็น {1} {2} ที่ {3} วินาที",
   "Came up short last time. Same weight and time again.": "ครั้งที่แล้วยังไม่ถึง น้ำหนักและเวลาเท่าเดิมอีกครั้ง",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "อัตราการเต้นของหัวใจระหว่างออกกำลังกาย: {0} ถึง {1} bpm สูงสุด {2}",
 }

@@ -6623,4 +6623,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Has aguantat totes les sèries. Mateix pes, {0} s aquesta vegada.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} sessions curtes seguides. Baixa a {1} {2} amb {3} s.",
   "Came up short last time. Same weight and time again.": "La darrera vegada no hi vas arribar. Mateix pes i temps.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Freqüència cardíaca durant l’entrenament: de {0} a {1} ppm, màxim {2}.",
 }

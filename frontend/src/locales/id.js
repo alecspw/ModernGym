@@ -6559,4 +6559,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Semua set tertahan. Beban sama, {0} dtk kali ini.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} sesi kurang berturut-turut. Turunkan ke {1} {2} di {3} dtk.",
   "Came up short last time. Same weight and time again.": "Terakhir kali kurang. Beban dan waktu yang sama lagi.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Detak jantung selama latihan: {0} sampai {1} bpm, puncak {2}.",
 };

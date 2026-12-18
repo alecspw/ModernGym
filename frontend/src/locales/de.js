@@ -6614,4 +6614,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Jeder Satz gehalten. Gleiches Gewicht, diesmal {0} s.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} kurze Einheiten in Folge. Zurück auf {1} {2} bei {3} s.",
   "Came up short last time. Same weight and time again.": "Letztes Mal zu kurz. Gleiches Gewicht und gleiche Zeit.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Puls im Training: {0} bis {1} bpm, Spitze {2}.",
 }

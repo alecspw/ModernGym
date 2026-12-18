@@ -6594,4 +6594,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Her seti tuttun. Aynı ağırlık, bu kez {0} sn.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "Üst üste {0} kısa seans. {3} sn ile {1} {2}’ya in.",
   "Came up short last time. Same weight and time again.": "Geçen sefer yetmedi. Aynı ağırlık ve süre.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Antrenman boyunca nabız: {0} ile {1} bpm arası, en yüksek {2}.",
 }

@@ -6501,4 +6501,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Pidit joka sarjan. Sama paino, nyt {0} s.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} lyhyttä kertaa peräkkäin. Kevennä {1} {2}:oon ja {3} s.",
   "Came up short last time. Same weight and time again.": "Viimeksi jäi vajaaksi. Sama paino ja aika uudelleen.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Syke treenin aikana: {0}–{1} lyöntiä/min, huippu {2}.",
 }

@@ -6673,4 +6673,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "প্রতিটি সেট ধরে রেখেছেন। একই ওজন, এবার {0} সে।",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "টানা {0}টি সেশন কম হয়েছে। {1} {2}-এ {3} সে দিয়ে কমিয়ে নিন।",
   "Came up short last time. Same weight and time again.": "গতবার কম হয়েছিল। আবার একই ওজন আর সময়।",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "ওয়ার্কআউটে হৃৎস্পন্দন: {0} থেকে {1} bpm, সর্বোচ্চ {2}।",
 }

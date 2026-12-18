@@ -6560,4 +6560,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Giữ được mọi hiệp. Mức tạ cũ, lần này {0} giây.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "Thiếu {0} buổi liên tiếp. Giảm về {1} {2} với {3} giây.",
   "Came up short last time. Same weight and time again.": "Lần trước chưa đủ. Lại mức tạ và thời gian cũ.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Nhịp tim trong buổi tập: từ {0} đến {1} bpm, cao nhất {2}.",
 };

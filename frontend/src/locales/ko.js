@@ -6594,4 +6594,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "모든 세트를 버텼어요. 같은 무게로 이번엔 {0}초.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0}번 연속 모자랐어요. {1} {2}, {3}초로 낮춰요.",
   "Came up short last time. Same weight and time again.": "지난번엔 모자랐어요. 같은 무게와 시간으로 다시.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "운동 중 심박수: {0}~{1} bpm, 최고 {2}.",
 }

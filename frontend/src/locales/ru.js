@@ -6596,4 +6596,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Все подходы удержаны. Тот же вес, на этот раз {0} с.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} коротких тренировки подряд. Снизьте до {1} {2} при {3} с.",
   "Came up short last time. Same weight and time again.": "В прошлый раз не дотянули. Тот же вес и время.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Пульс за тренировку: от {0} до {1} уд/мин, пик {2}.",
 }

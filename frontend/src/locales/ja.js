@@ -6526,4 +6526,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "全セットキープ。同じ重量で今回は{0}秒。",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0}回続けて届きませんでした。{1} {2}・{3}秒に下げましょう。",
   "Came up short last time. Same weight and time again.": "前回は届きませんでした。同じ重量と時間でもう一度。",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "ワークアウト中の心拍数：{0}〜{1} bpm、最大 {2}。",
 }

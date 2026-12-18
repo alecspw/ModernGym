@@ -6649,4 +6649,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "ثبتّ في كل مجموعة. الوزن نفسه، {0} ث هذه المرة.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} جلسات قصيرة متتالية. خفّف إلى {1} {2} عند {3} ث.",
   "Came up short last time. Same weight and time again.": "لم تكمل في المرة الماضية. الوزن والوقت نفسهما مجددًا.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "معدل القلب خلال التمرين: من {0} إلى {1} نبضة/د، والذروة {2}.",
 }

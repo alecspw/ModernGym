@@ -6590,4 +6590,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Išlaikėte visas serijas. Tas pats svoris, šįkart {0} s.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} trumpos treniruotės iš eilės. Sumažinkite iki {1} {2} ir {3} s.",
   "Came up short last time. Same weight and time again.": "Praėjusį kartą pritrūko. Tas pats svoris ir laikas.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Pulsas treniruotės metu: nuo {0} iki {1} k./min, didžiausias {2}.",
 }

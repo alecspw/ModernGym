@@ -6594,4 +6594,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "हर सेट होल्ड किया। वही वज़न, इस बार {0} से।",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "लगातार {0} छोटे सेशन। {3} से पर {1} {2} तक घटाएँ।",
   "Came up short last time. Same weight and time again.": "पिछली बार कम रह गया। फिर वही वज़न और समय।",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "वर्कआउट के दौरान हृदय गति: {0} से {1} bpm, अधिकतम {2}।",
 }

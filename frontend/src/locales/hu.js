@@ -6597,4 +6597,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Minden sorozat megvolt. Ugyanaz a súly, most {0} mp.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} rövid edzés egymás után. Vissza {1} {2}-ra {3} mp-cel.",
   "Came up short last time. Same weight and time again.": "Legutóbb nem jött össze. Ugyanaz a súly és idő.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Pulzus az edzés alatt: {0}–{1} bpm, csúcs {2}.",
 }

@@ -6591,4 +6591,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Усі підходи утримано. Та сама вага, цього разу {0} с.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} коротких тренування поспіль. Зменште до {1} {2} при {3} с.",
   "Came up short last time. Same weight and time again.": "Минулого разу не вистачило. Та сама вага й час.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Пульс за тренування: від {0} до {1} уд/хв, пік {2}.",
 }

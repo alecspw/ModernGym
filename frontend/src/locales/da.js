@@ -6534,4 +6534,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Holdt i hvert sæt. Samme vægt, {0} s denne gang.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} korte sessioner i træk. Gå ned til {1} {2} ved {3} s.",
   "Came up short last time. Same weight and time again.": "Det slog ikke til sidst. Samme vægt og tid igen.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Puls gennem træningen: {0} til {1} bpm, top {2}.",
 }

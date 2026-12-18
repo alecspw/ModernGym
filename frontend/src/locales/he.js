@@ -6501,4 +6501,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "החזקת בכל סט. אותו משקל, הפעם {0} שנ׳.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} אימונים קצרים ברצף. רדו ל-{1} {2} עם {3} שנ׳.",
   "Came up short last time. Same weight and time again.": "בפעם הקודמת לא הגעת. שוב אותו משקל ואותו זמן.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "דופק לאורך האימון: {0} עד {1} פעימות לדקה, שיא {2}.",
 }

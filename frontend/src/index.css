@@ -5173,3 +5173,10 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .wsets-add{margin-top:14px}
 .wsets-add .chips{display:flex;flex-wrap:wrap;gap:8px}
 .wsets-add .chip{display:inline-flex;flex-direction:row;align-items:center;gap:4px}
+.hr-chart{margin:0 0 14px;padding:10px 12px 6px;border-radius:14px;background:var(--fill-3, rgba(127,127,127,.08))}
+.hr-chart svg{display:block;margin-top:4px}
+.hrc-grid{stroke:var(--sep);stroke-width:.6}
+.hrc-tick{font-size:9px;fill:var(--label-3, currentColor);opacity:.8}
+.hrc-line{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.hrc-peak{fill:none;stroke:var(--red);stroke-width:1;stroke-dasharray:2 3;opacity:.55}
+.hrc-dot{fill:var(--red)}

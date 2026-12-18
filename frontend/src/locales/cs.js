@@ -6560,4 +6560,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "Výdrž ve všech sériích. Stejná váha, tentokrát {0} s.",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} krátkých tréninků za sebou. Uber na {1} {2} při {3} s.",
   "Came up short last time. Same weight and time again.": "Minule to nevyšlo. Stejná váha i čas.",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "Tep během tréninku: {0} až {1} tepů/min, vrchol {2}.",
 }

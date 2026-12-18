@@ -39,6 +39,7 @@ import { editCompletedSession } from './lib/session-edit.js'
 import { stampWorkout } from './lib/sync-merge.ts'
 import { withUndo, takeOut, restoreKept } from './lib/undo.js'
 import { hrLabel } from './lib/heart-rate.js'
+import HrChart from './components/HrChart.jsx'
 import { workoutText } from './lib/workout-text.js'
 import { copyText } from './lib/clipboard.js'
 import { toast, menuSheet, confirmSheet, exerciseDetailSheet, exerciseHistorySheet, workoutDateSheet, workoutDurationSheet, ShareWorkout, shareWorkoutSheet, saveFitFile, repeatWorkout, stepsOf, AutoEndedNote } from './sheets.jsx'
@@ -245,6 +246,7 @@ export default function WorkoutDetail({ w, close, again }) {
     <CircuitResults w={w} />
     {MOBILE && stepsOf(w) > 0 && <div className="small muted" style={{ marginBottom: 8 }} data-fin-steps>{t('Steps')}: {fmtNum(stepsOf(w))}</div>}
     <WorkoutExtras w={w} st={st} />
+    <HrChart w={w} />
     {grouped ? groups.map(g => {
       const r = g.rid ? st.routines.find(x => x.id === g.rid) : null
       const items = g.items.map(i => w.entries[i])

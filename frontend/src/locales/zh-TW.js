@@ -6587,4 +6587,5 @@ export default {
   "Held every set. Same weight, {0}s this time.": "每組都撐住了。同樣重量，這次 {0} 秒。",
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "連續 {0} 次不足。降到 {1} {2}、{3} 秒。",
   "Came up short last time. Same weight and time again.": "上次差一點。同樣的重量和時間再來一次。",
+  "Heart rate over the workout: {0} to {1} bpm, peak {2}.": "訓練中的心率：{0} 至 {1} bpm，最高 {2}。",
 }
