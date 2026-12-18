@@ -6631,4 +6631,9 @@ export default {
   "Up {0} bpm by the last sets": "ارتفع {0} نبضة/د في آخر المجموعات",
   "Down {0} bpm by the last sets": "انخفض {0} نبضة/د في آخر المجموعات",
   "Steady from the first set to the last": "ثابت من أول مجموعة إلى آخرها",
+  "First time doing this workout": "أول مرة تؤدي هذا التمرين",
+  "Same volume as last time": "الحجم نفسه كالمرة الماضية",
+  "Volume down {0}% on last time": "الحجم أقل بـ{0}% من المرة الماضية",
+  "Volume up {0}% on last time": "الحجم أعلى بـ{0}% من المرة الماضية",
+  "{0} has stalled": "{0} توقف عن التقدم",
 }

@@ -6576,4 +6576,9 @@ export default {
   "Up {0} bpm by the last sets": "마지막 세트에서 {0}bpm 높아요",
   "Down {0} bpm by the last sets": "마지막 세트에서 {0}bpm 낮아요",
   "Steady from the first set to the last": "첫 세트부터 마지막까지 안정적이에요",
+  "First time doing this workout": "이 운동은 처음이에요",
+  "Same volume as last time": "지난번과 같은 볼륨",
+  "Volume down {0}% on last time": "지난번보다 볼륨 {0}% 감소",
+  "Volume up {0}% on last time": "지난번보다 볼륨 {0}% 증가",
+  "{0} has stalled": "{0} 정체 중",
 }

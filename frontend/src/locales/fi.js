@@ -6483,4 +6483,9 @@ export default {
   "Up {0} bpm by the last sets": "{0} lyöntiä/min ylempänä viimeisissä sarjoissa",
   "Down {0} bpm by the last sets": "{0} lyöntiä/min alempana viimeisissä sarjoissa",
   "Steady from the first set to the last": "Tasainen ensimmäisestä sarjasta viimeiseen",
+  "First time doing this workout": "Ensimmäinen kerta tätä treeniä",
+  "Same volume as last time": "Sama volyymi kuin viime kerralla",
+  "Volume down {0}% on last time": "Volyymi {0} % alempi kuin viime kerralla",
+  "Volume up {0}% on last time": "Volyymi {0} % suurempi kuin viime kerralla",
+  "{0} has stalled": "{0} on jumissa",
 }

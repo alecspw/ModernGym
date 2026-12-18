@@ -6596,4 +6596,9 @@ export default {
   "Up {0} bpm by the last sets": "{0} S/min höher in den letzten Sätzen",
   "Down {0} bpm by the last sets": "{0} S/min niedriger in den letzten Sätzen",
   "Steady from the first set to the last": "Gleichmäßig vom ersten bis zum letzten Satz",
+  "First time doing this workout": "Zum ersten Mal dieses Training",
+  "Same volume as last time": "Gleiches Volumen wie beim letzten Mal",
+  "Volume down {0}% on last time": "Volumen {0} % unter dem letzten Mal",
+  "Volume up {0}% on last time": "Volumen {0} % über dem letzten Mal",
+  "{0} has stalled": "{0} stagniert",
 }

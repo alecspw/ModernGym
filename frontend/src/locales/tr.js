@@ -6576,4 +6576,9 @@ export default {
   "Up {0} bpm by the last sets": "Son setlerde {0} bpm daha yüksek",
   "Down {0} bpm by the last sets": "Son setlerde {0} bpm daha düşük",
   "Steady from the first set to the last": "İlk setten sonuncuya kadar sabit",
+  "First time doing this workout": "Bu antrenman ilk kez",
+  "Same volume as last time": "Geçen seferle aynı hacim",
+  "Volume down {0}% on last time": "Hacim geçen seferden %{0} düşük",
+  "Volume up {0}% on last time": "Hacim geçen seferden %{0} yüksek",
+  "{0} has stalled": "{0} durakladı",
 }

@@ -6483,4 +6483,9 @@ export default {
   "Up {0} bpm by the last sets": "{0} פעימות יותר בסטים האחרונים",
   "Down {0} bpm by the last sets": "{0} פעימות פחות בסטים האחרונים",
   "Steady from the first set to the last": "יציב מהסט הראשון עד האחרון",
+  "First time doing this workout": "פעם ראשונה באימון הזה",
+  "Same volume as last time": "אותו נפח כמו בפעם הקודמת",
+  "Volume down {0}% on last time": "נפח נמוך ב-{0}% מהפעם הקודמת",
+  "Volume up {0}% on last time": "נפח גבוה ב-{0}% מהפעם הקודמת",
+  "{0} has stalled": "{0} נתקע",
 }

@@ -6655,4 +6655,9 @@ export default {
   "Up {0} bpm by the last sets": "শেষ সেটগুলোয় {0} bpm বেশি",
   "Down {0} bpm by the last sets": "শেষ সেটগুলোয় {0} bpm কম",
   "Steady from the first set to the last": "প্রথম সেট থেকে শেষ পর্যন্ত স্থির",
+  "First time doing this workout": "এই ওয়ার্কআউট প্রথমবার",
+  "Same volume as last time": "গতবারের মতোই ভলিউম",
+  "Volume down {0}% on last time": "গতবারের চেয়ে ভলিউম {0}% কম",
+  "Volume up {0}% on last time": "গতবারের চেয়ে ভলিউম {0}% বেশি",
+  "{0} has stalled": "{0} আটকে গেছে",
 }

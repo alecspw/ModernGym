@@ -102,6 +102,7 @@ import { useSheetKeyboard, tappable } from './lib/use-sheet-keyboard.js'
 import { isFav, toggleFav } from './lib/favourites.js'
 import { buildSessionEntries, buildPlannedEntry, buildSessionEntry, plannedConfigOf, startsFromLast } from './lib/session-start.js'
 import { finishCompare, finishCardio } from './lib/finish-compare.js'
+import { workoutInsight } from './lib/workout-insight.js'
 import { joinSessionNoProg } from './lib/session-noprog.js'
 import { buildCombinedEntries, deriveSessionName } from './lib/session-merge.js'
 import { leadEntries } from './lib/leftovers.js'
@@ -3231,6 +3232,18 @@ function UpdateRoutine({ offers }) {
   </div>
 }
 
+// The takeaway in one line (lib/workout-insight.js): volume against the last time this routine
+// was done, a first time, and a lift of it that has stalled.
+function FinishInsight({ w, st }) {
+  const ins = useMemo(() => workoutInsight(st, w), [w, st.workouts])
+  const parts = []
+  if (ins.first) parts.push(t('First time doing this workout'))
+  else if (ins.vol) parts.push(ins.vol.pct > 0 ? t('Volume up {0}% on last time', ins.vol.pct) : ins.vol.pct < 0 ? t('Volume down {0}% on last time', -ins.vol.pct) : t('Same volume as last time'))
+  if (ins.stalled) parts.push(t('{0} has stalled', EXIDX[ins.stalled] ? exerciseNameFor(EXIDX[ins.stalled]) : ins.stalled))
+  if (!parts.length) return null
+  return <p className="fin-insight" data-fin-insight>{parts.join(' · ')}</p>
+}
+
 export const stepsOf = w => (Array.isArray(w?.steps?.n) ? w.steps.n : []).reduce((a, v) => a + (Number(v) || 0), 0)
 function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close }) {
   const st = useStore(s => s.S)
@@ -3246,6 +3259,7 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
     <div className="fin-x"><button type="button" className="iconbtn" aria-label={t('Close')} onClick={() => closeThenNav(close, '/home')}><Icon name="xmark" /></button></div>
     <div style={{ fontSize: '2.75rem', display: 'flex', justifyContent: 'center', color: 'var(--acc-ink)', position: 'relative' }}><Icon name="trophy" /></div>
     <h3 style={{ margin: '8px 0' }}>{t('Workout complete')}</h3>
+    <FinishInsight w={live} st={st} />
     <AutoEndedNote w={w} />
     <div className="tiles fin" style={{ textAlign: 'start' }}>
       <div className="tile"><div className="l">{t('Duration')}</div><div className="v v-sm">{fmtDur(w.end - w.start)}</div></div>

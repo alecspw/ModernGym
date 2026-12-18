@@ -6541,4 +6541,9 @@ export default {
   "Up {0} bpm by the last sets": "Naik {0} bpm di set terakhir",
   "Down {0} bpm by the last sets": "Turun {0} bpm di set terakhir",
   "Steady from the first set to the last": "Stabil dari set pertama sampai terakhir",
+  "First time doing this workout": "Pertama kali latihan ini",
+  "Same volume as last time": "Volume sama seperti terakhir kali",
+  "Volume down {0}% on last time": "Volume turun {0}% dari terakhir kali",
+  "Volume up {0}% on last time": "Volume naik {0}% dari terakhir kali",
+  "{0} has stalled": "{0} sedang stagnan",
 };

@@ -6579,4 +6579,9 @@ export default {
   "Up {0} bpm by the last sets": "Az utolsó sorozatokra {0} ütés/perccel magasabb",
   "Down {0} bpm by the last sets": "Az utolsó sorozatokra {0} ütés/perccel alacsonyabb",
   "Steady from the first set to the last": "Egyenletes az első sorozattól az utolsóig",
+  "First time doing this workout": "Először csinálod ezt az edzést",
+  "Same volume as last time": "Ugyanakkora volumen, mint legutóbb",
+  "Volume down {0}% on last time": "A volumen {0}%-kal kisebb, mint legutóbb",
+  "Volume up {0}% on last time": "A volumen {0}%-kal nagyobb, mint legutóbb",
+  "{0} has stalled": "{0} megrekedt",
 }

@@ -6569,4 +6569,9 @@ export default {
   "Up {0} bpm by the last sets": "最後幾組高了 {0} bpm",
   "Down {0} bpm by the last sets": "最後幾組低了 {0} bpm",
   "Steady from the first set to the last": "從第一組到最後一組都很平穩",
+  "First time doing this workout": "第一次做這個訓練",
+  "Same volume as last time": "訓練量與上次相同",
+  "Volume down {0}% on last time": "訓練量比上次少 {0}%",
+  "Volume up {0}% on last time": "訓練量比上次多 {0}%",
+  "{0} has stalled": "{0} 停滯了",
 }

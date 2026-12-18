@@ -6623,4 +6623,9 @@ export default {
   "Up {0} bpm by the last sets": "{0} slag/min högre i de sista seten",
   "Down {0} bpm by the last sets": "{0} slag/min lägre i de sista seten",
   "Steady from the first set to the last": "Jämn från första setet till sista",
+  "First time doing this workout": "Första gången med det här passet",
+  "Same volume as last time": "Samma volym som förra gången",
+  "Volume down {0}% on last time": "Volymen {0} % lägre än förra gången",
+  "Volume up {0}% on last time": "Volymen {0} % högre än förra gången",
+  "{0} has stalled": "{0} har stannat av",
 }

@@ -6508,4 +6508,9 @@ export default {
   "Up {0} bpm by the last sets": "最後のセットで{0} bpm上昇",
   "Down {0} bpm by the last sets": "最後のセットで{0} bpm低下",
   "Steady from the first set to the last": "最初のセットから最後まで安定",
+  "First time doing this workout": "このワークアウトは初めて",
+  "Same volume as last time": "前回と同じボリューム",
+  "Volume down {0}% on last time": "ボリュームは前回より{0}%減",
+  "Volume up {0}% on last time": "ボリュームは前回より{0}%増",
+  "{0} has stalled": "{0}は停滞中",
 }

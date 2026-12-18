@@ -6572,4 +6572,9 @@ export default {
   "Up {0} bpm by the last sets": "Paskutinėse serijose {0} k./min daugiau",
   "Down {0} bpm by the last sets": "Paskutinėse serijose {0} k./min mažiau",
   "Steady from the first set to the last": "Stabilus nuo pirmos serijos iki paskutinės",
+  "First time doing this workout": "Pirmą kartą ši treniruotė",
+  "Same volume as last time": "Tokia pat apimtis kaip praėjusį kartą",
+  "Volume down {0}% on last time": "Apimtis {0} % mažesnė nei praėjusį kartą",
+  "Volume up {0}% on last time": "Apimtis {0} % didesnė nei praėjusį kartą",
+  "{0} has stalled": "{0} sustojo",
 }

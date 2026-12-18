@@ -6573,4 +6573,9 @@ export default {
   "Up {0} bpm by the last sets": "На {0} уд/хв вище в останніх підходах",
   "Down {0} bpm by the last sets": "На {0} уд/хв нижче в останніх підходах",
   "Steady from the first set to the last": "Рівний від першого підходу до останнього",
+  "First time doing this workout": "Це тренування вперше",
+  "Same volume as last time": "Той самий обсяг, що й минулого разу",
+  "Volume down {0}% on last time": "Обсяг на {0}% нижчий, ніж минулого разу",
+  "Volume up {0}% on last time": "Обсяг на {0}% вищий, ніж минулого разу",
+  "{0} has stalled": "{0} стоїть на місці",
 }

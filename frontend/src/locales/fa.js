@@ -6542,4 +6542,9 @@ export default {
   "Up {0} bpm by the last sets": "{0} ضربه بالاتر در ست‌های آخر",
   "Down {0} bpm by the last sets": "{0} ضربه پایین‌تر در ست‌های آخر",
   "Steady from the first set to the last": "از ست اول تا آخر ثابت",
+  "First time doing this workout": "اولین بار این تمرین",
+  "Same volume as last time": "حجم مثل دفعهٔ قبل",
+  "Volume down {0}% on last time": "حجم {0}٪ کمتر از دفعهٔ قبل",
+  "Volume up {0}% on last time": "حجم {0}٪ بیشتر از دفعهٔ قبل",
+  "{0} has stalled": "{0} متوقف شده است",
 }

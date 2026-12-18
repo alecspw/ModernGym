@@ -6542,4 +6542,9 @@ export default {
   "Up {0} bpm by the last sets": "Cao hơn {0} bpm ở các hiệp cuối",
   "Down {0} bpm by the last sets": "Thấp hơn {0} bpm ở các hiệp cuối",
   "Steady from the first set to the last": "Ổn định từ hiệp đầu đến hiệp cuối",
+  "First time doing this workout": "Lần đầu tập buổi này",
+  "Same volume as last time": "Khối lượng như lần trước",
+  "Volume down {0}% on last time": "Khối lượng giảm {0}% so với lần trước",
+  "Volume up {0}% on last time": "Khối lượng tăng {0}% so với lần trước",
+  "{0} has stalled": "{0} đang chững lại",
 };

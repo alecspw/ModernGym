@@ -6542,4 +6542,9 @@ export default {
   "Up {0} bpm by the last sets": "O {0} tepů/min výš v posledních sériích",
   "Down {0} bpm by the last sets": "O {0} tepů/min níž v posledních sériích",
   "Steady from the first set to the last": "Stálá od první série po poslední",
+  "First time doing this workout": "Tento trénink poprvé",
+  "Same volume as last time": "Stejný objem jako minule",
+  "Volume down {0}% on last time": "Objem o {0} % nižší než minule",
+  "Volume up {0}% on last time": "Objem o {0} % vyšší než minule",
+  "{0} has stalled": "{0} stagnuje",
 }

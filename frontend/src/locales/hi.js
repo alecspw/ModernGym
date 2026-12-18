@@ -6576,4 +6576,9 @@ export default {
   "Up {0} bpm by the last sets": "आख़िरी सेट तक {0} bpm ऊपर",
   "Down {0} bpm by the last sets": "आख़िरी सेट तक {0} bpm नीचे",
   "Steady from the first set to the last": "पहले सेट से आख़िरी तक स्थिर",
+  "First time doing this workout": "यह वर्कआउट पहली बार",
+  "Same volume as last time": "पिछली बार जितना ही वॉल्यूम",
+  "Volume down {0}% on last time": "पिछली बार से {0}% कम वॉल्यूम",
+  "Volume up {0}% on last time": "पिछली बार से {0}% ज़्यादा वॉल्यूम",
+  "{0} has stalled": "{0} अटक गया है",
 }

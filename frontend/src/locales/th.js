@@ -6587,4 +6587,9 @@ export default {
   "Up {0} bpm by the last sets": "สูงขึ้น {0} bpm ในเซ็ตท้าย ๆ",
   "Down {0} bpm by the last sets": "ต่ำลง {0} bpm ในเซ็ตท้าย ๆ",
   "Steady from the first set to the last": "คงที่ตั้งแต่เซ็ตแรกถึงเซ็ตสุดท้าย",
+  "First time doing this workout": "ครั้งแรกกับเวิร์กเอาต์นี้",
+  "Same volume as last time": "วอลุ่มเท่ากับครั้งก่อน",
+  "Volume down {0}% on last time": "วอลุ่มลดลง {0}% จากครั้งก่อน",
+  "Volume up {0}% on last time": "วอลุ่มเพิ่มขึ้น {0}% จากครั้งก่อน",
+  "{0} has stalled": "{0} ไม่ขยับ",
 }
