@@ -23,16 +23,16 @@
   --surface-raised:#2c2c2e;
 }
 :root[data-look="modern"][data-theme="light"]{
-  --bg:#f2f3f7;
+  --bg:#eef1f6;
   --bg-el:#f7f8fa;
   --surface:#fff;
   --surface-2:#f2f2f7;
   --surface-3:#e5e5ea;
   --surface-raised:#fff;
   --m-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
-  --scrim-strong:rgba(242,243,247,.6);
-  --scrim-soft:rgba(242,243,247,.5);
-  --bar-solid:rgba(242,243,247,.92);
+  --scrim-strong:rgba(238,241,246,.6);
+  --scrim-soft:rgba(238,241,246,.5);
+  --bar-solid:rgba(238,241,246,.92);
 }
 /* Green words and symbols on the light page: the deeper ink (#3f6212), 6.4:1 on the page, 7.1:1 on a
    card and 6.4:1 on a tinted button; the base #4a7a0e fell to 4.1:1 on a grey tile. Filled green keeps
@@ -258,3 +258,112 @@
 @media (prefers-contrast:more){
   :root[data-look="modern"] .card,:root[data-look="modern"] .list,:root[data-look="modern"] .kpis{box-shadow:none;border:1px solid var(--sep)}
 }
+
+/* =============================================================================================
+   Workout screen, Modern look: white grouped cards on the pale page, big rounded number pills,
+   one green "done" pill per set, orange for rest, one blue Finish. Colours are scoped to the
+   workout (.whdr / .wk-sets / .workout-list) so the rest of the app keeps its own accent.
+   Ink values are picked for WCAG AA: blue #0062cc on white 5.9:1 (white on it 5.9:1), orange ink
+   #b04f00 on its pale tint 4.9:1, white on the orange fill #c25400 4.6:1, green ink #1b6b33 7:1.
+   ============================================================================================= */
+:root[data-look="modern"]{
+  --mw-blue:#0a84ff;--mw-blue-fill:#0071e3;--mw-blue-ink:#4da3ff;--mw-blue-soft:rgba(10,132,255,.16);
+  --mw-green:#30d158;--mw-green-ink:#4cd964;--mw-green-soft:rgba(48,209,88,.16);
+  --mw-orange:#ff9f0a;--mw-orange-fill:#c25400;--mw-orange-ink:#ffb340;--mw-orange-soft:rgba(255,159,10,.16);
+  --mw-indigo:#5e5ce6;--mw-lav:rgba(94,92,230,.22);--mw-lav-ink:#a5a4ff;
+  --mw-pill:#2c2c2e;--mw-ease:cubic-bezier(.23,1,.32,1);
+}
+:root[data-look="modern"][data-theme="light"]{
+  --mw-blue-fill:#0062cc;--mw-blue-ink:#0062cc;--mw-blue-soft:#e3eefc;
+  --mw-green:#34c759;--mw-green-ink:#1b6b33;--mw-green-soft:#e2f6e7;
+  --mw-orange:#ff9500;--mw-orange-ink:#b04f00;--mw-orange-soft:#fff1e0;
+  --mw-indigo:#5856d6;--mw-lav:#ecebfb;--mw-lav-ink:#4442b5;
+  --mw-pill:#f0f2f6;
+}
+
+/* Header: round icon buttons, title on its own line */
+:root[data-look="modern"] .whdr-bar .iconbtn{width:44px;height:44px;border-radius:50%;background:var(--surface);box-shadow:var(--m-shadow);color:var(--label)}
+:root[data-look="modern"] .whdr-acts{background:none;box-shadow:none;gap:8px}
+:root[data-look="modern"] .whdr-title{font-size:1.375rem;font-weight:700;letter-spacing:-.02em}
+
+/* Finish: one solid blue pill with a flag in front */
+:root[data-look="modern"] .whdr-finish.btn.primary{background:var(--mw-blue-fill);color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600;box-shadow:none}
+:root[data-look="modern"] .whdr-finish.btn.primary::before{content:"";width:16px;height:16px;margin-inline-end:6px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4m0 0h11l-2 4 2 4H5'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4m0 0h11l-2 4 2 4H5'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Three stat tiles: tiny grey label on top, tabular value below */
+:root[data-look="modern"] .wk-sum.card{grid-template-columns:repeat(3,minmax(0,1fr))}
+:root[data-look="modern"] .wk-sum>div{background:var(--surface);border-radius:14px;padding:10px 12px;box-shadow:var(--m-shadow);min-height:60px}
+:root[data-look="modern"] .wk-sum>div>span{font-size:.75rem;font-weight:500;color:var(--label-2)}
+:root[data-look="modern"] .wk-sum b{font-family:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.02em;font-size:1.125rem;color:var(--label)}
+:root[data-look="modern"] .wk-sum .wk-dur b{color:var(--mw-green-ink)}
+:root[data-look="modern"] .wk-sum :is(.wk-rest,[data-stat="rest"]) b{color:var(--mw-orange-ink)}
+
+/* Exercise cards */
+:root[data-look="modern"] .wk-exn,:root[data-look="modern"] .wk-exname{font-size:1.0625rem;font-weight:700;letter-spacing:-.015em}
+:root[data-look="modern"] .card.wk-sets{border-radius:16px;padding:12px 12px 14px;background:var(--surface);box-shadow:var(--m-shadow)}
+:root[data-look="modern"] .wl-unit{border-radius:16px;background:var(--surface);box-shadow:var(--m-shadow)}
+:root[data-look="modern"] .wl-unit .tag.acc{background:var(--mw-blue-soft);color:var(--mw-blue-ink);border-radius:999px;font-weight:600}
+
+/* Set table */
+:root[data-look="modern"] .sethead{font-size:.75rem;font-weight:500;color:var(--label-2)}
+:root[data-look="modern"] .setrow{gap:8px;padding:5px 0}
+:root[data-look="modern"] .setrow+.setrow::before{display:none}
+:root[data-look="modern"] .setrow .n,:root[data-look="modern"] .setrow-side>.n{width:28px;height:28px;border-radius:8px;background:var(--mw-pill);color:var(--label-2);font-weight:600;font-variant-numeric:tabular-nums}
+:root[data-look="modern"] .setrow .stp,:root[data-look="modern"] .setrow .effcell{background:var(--mw-pill);border-radius:12px;min-height:44px}
+:root[data-look="modern"] .setrow .stp .num{font-weight:600;font-variant-numeric:tabular-nums;font-size:1.0625rem}
+:root[data-look="modern"] .sethead .ck-sp{width:52px}
+:root[data-look="modern"] .setrow .chk{width:52px;height:40px;border-radius:12px;background:var(--mw-green);box-shadow:none;color:#fff;
+  transition:background .16s var(--mw-ease),transform .16s var(--mw-ease)}
+:root[data-look="modern"] .setrow .chk::after{content:"";position:absolute;width:14px;height:14px;background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12-7.5z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12-7.5z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat}
+:root[data-look="modern"] .setrow .chk.on{background:var(--mw-green-soft);color:var(--mw-green-ink)}
+:root[data-look="modern"] .setrow .chk.on::after{display:none}
+:root[data-look="modern"] .setrow .chk:active{transform:scale(.94)}
+:root[data-look="modern"] .setrow.done .stp .num{color:var(--label-2)}
+:root[data-look="modern"] :is(.setrow,.subrow).cur .chk,:root[data-look="modern"] .setrow .chk.running{background:var(--mw-blue-fill);color:#fff;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+/* Add set: pale blue full-width; Add exercise: white card */
+:root[data-look="modern"] .wk-addset,:root[data-look="modern"] .wk-sets .btn.tinted{width:100%;min-height:44px;border-radius:12px;background:var(--mw-blue-soft);color:var(--mw-blue-ink);font-weight:600;box-shadow:none}
+:root[data-look="modern"] .wk-add .btn,:root[data-look="modern"] .btn.wk-add{background:var(--surface);color:var(--label);box-shadow:var(--m-shadow);border-radius:16px;min-height:52px}
+
+/* Rest: pale orange row, orange countdown, solid orange Skip */
+:root[data-look="modern"] .restcard{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:14px;background:var(--mw-orange-soft)}
+:root[data-look="modern"] .restcard .rc-dial{width:auto;aspect-ratio:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;color:var(--mw-orange-ink)}
+:root[data-look="modern"] .restcard .rc-dial svg{width:20px;height:20px}
+:root[data-look="modern"] .restcard .rc-track{stroke:color-mix(in srgb,var(--mw-orange) 30%,transparent);stroke-width:14}
+:root[data-look="modern"] .restcard .rc-arc{stroke:var(--mw-orange);stroke-width:14}
+:root[data-look="modern"] .restcard .rc-t{position:static;font-size:1.0625rem;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--mw-orange-ink)}
+:root[data-look="modern"] .restcard .rc-next{display:none}
+:root[data-look="modern"] .restcard .rc-acts{flex-wrap:nowrap}
+:root[data-look="modern"] .restcard .rc-acts .btn{min-height:36px;border-radius:999px;background:var(--surface);color:var(--label);box-shadow:none}
+:root[data-look="modern"] .restcard .rc-acts .btn.primary{background:var(--mw-orange-fill);color:#fff}
+
+/* Supersets: thin indigo bracket, lavender A1/A2 tags */
+:root[data-look="modern"] .ss-card{box-shadow:var(--m-shadow),inset 3px 0 0 var(--mw-indigo);border-radius:16px}
+:root[data-look="modern"] .ss-pos{background:var(--mw-lav);color:var(--mw-lav-ink);border-radius:6px}
+:root[data-look="modern"] .ss-label{color:var(--mw-lav-ink)}
+
+/* Context menus: frosted white glass, 44 px rows, red for destructive */
+:root[data-look="modern"] .cxp-menu{border-radius:14px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 40px rgba(16,24,40,.18)}
+:root[data-look="modern"]:not([data-theme="light"]) .cxp-menu{background:rgba(44,44,46,.82)}
+:root[data-look="modern"] .cxp-act{min-height:44px;font-size:1rem}
+:root[data-look="modern"] .cxp-act.danger{color:#d70015}
+:root[data-look="modern"]:not([data-theme="light"]) .cxp-act.danger{color:#ff6961}
+
+/* Snappy motion, and the quieter variants people ask for */
+:root[data-look="modern"] :is(.wk-addset,.whdr-finish,.whdr-bar .iconbtn,.restcard .btn){transition:transform .15s var(--mw-ease),opacity .15s var(--mw-ease)}
+:root[data-look="modern"] :is(.wk-addset,.whdr-finish,.whdr-bar .iconbtn,.restcard .btn):active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){
+  :root[data-look="modern"] :is(.setrow .chk,.wk-addset,.whdr-finish,.whdr-bar .iconbtn,.restcard .btn){transition:none}
+  :root[data-look="modern"] :is(.setrow .chk,.wk-addset,.whdr-finish,.whdr-bar .iconbtn,.restcard .btn):active{transform:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root[data-look="modern"] .cxp-menu{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+:root[data-look="modern"] .setrow .chk:not(.on)>svg{display:none}
+:root[data-look="modern"] .whdr-finish.btn.primary::before{flex:none;display:block;position:static;inset:auto;transform:none}
+:root[data-look="modern"] .wk-end2>.btn.primary{background:var(--surface);color:var(--label);box-shadow:var(--m-shadow);border-radius:16px;min-height:52px}
+:root[data-look="modern"] .setrow .effcell :is(button,select,.eff-b){background:transparent;color:var(--label-2);box-shadow:none}
