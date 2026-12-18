@@ -6560,4 +6560,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Jūsų pirmoji serija buvo {0}. Pasirinkite šį ar ankstesnį laiką.",
   "Start time changed": "Pradžios laikas pakeistas",
   "Start now": "Pradėti dabar",
+  "Reps is the total: {0} in the first set, then the bursts.": "Kartojimai yra suma: {0} pirmoje serijoje, tada pliūpsniai.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Kartojimai yra suma su pliūpsniais, todėl pirmai serijai lieka tik {0}. Pridėkite pirmą seriją.",
 }

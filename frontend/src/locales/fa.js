@@ -6530,4 +6530,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "اولین ستت ساعت {0} بود. همان زمان یا زودتر را انتخاب کن.",
   "Start time changed": "زمان شروع تغییر کرد",
   "Start now": "همین حالا شروع کن",
+  "Reps is the total: {0} in the first set, then the bursts.": "تکرارها مجموع است: {0} در ست اول، سپس انفجارها.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "تکرارها مجموع همراه با انفجارهاست، پس فقط {0} برای ست اول می‌ماند. ست اول را به آن اضافه کنید.",
 }

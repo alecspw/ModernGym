@@ -6557,4 +6557,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "你的第一組在 {0}。請選擇這個時間或更早。",
   "Start time changed": "開始時間已變更",
   "Start now": "現在開始",
+  "Reps is the total: {0} in the first set, then the bursts.": "次數是總數：第一組 {0} 次，接著是短休息衝刺。",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "次數是含衝刺的總數，所以第一組只剩 {0} 次。請把第一組加進去。",
 }

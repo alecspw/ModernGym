@@ -6471,4 +6471,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Ensimmäinen sarjasi oli klo {0}. Valitse se tai aiempi aika.",
   "Start time changed": "Aloitusaika muutettu",
   "Start now": "Aloita nyt",
+  "Reps is the total: {0} in the first set, then the bursts.": "Toistot ovat yhteensä: {0} ensimmäisessä sarjassa, sitten purskeet.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Toistot ovat yhteensä purskeineen, joten ensimmäiselle sarjalle jää vain {0}. Lisää ensimmäinen sarja siihen.",
 }

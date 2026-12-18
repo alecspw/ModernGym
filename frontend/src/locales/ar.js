@@ -6619,4 +6619,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "كانت مجموعتك الأولى عند {0}. اختر هذا الوقت أو قبله.",
   "Start time changed": "تم تغيير وقت البدء",
   "Start now": "ابدأ الآن",
+  "Reps is the total: {0} in the first set, then the bursts.": "التكرارات هي المجموع: {0} في المجموعة الأولى، ثم الدفعات.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "التكرارات هي المجموع مع الدفعات، لذا يبقى {0} فقط للمجموعة الأولى. أضف المجموعة الأولى إليه.",
 }

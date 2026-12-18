@@ -6471,4 +6471,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "הסט הראשון שלך היה ב-{0}. בחר את השעה הזו או מוקדם יותר.",
   "Start time changed": "שעת ההתחלה שונתה",
   "Start now": "התחל עכשיו",
+  "Reps is the total: {0} in the first set, then the bursts.": "החזרות הן הסך הכול: {0} בסט הראשון, ואז הפרצים.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "החזרות הן הסך הכול כולל הפרצים, אז נשארו רק {0} לסט הראשון. הוסיפו אליו את הסט הראשון.",
 }

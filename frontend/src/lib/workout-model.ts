@@ -466,3 +466,19 @@ export function modeForEntry(entry: unknown, fallback: unknown = null): SetMode 
   if (targetMode) return targetMode
   return fallback == null ? modeForSet(source, target) : normalizeMode(fallback)
 }
+
+/**
+ * The reps of the set in front of a rest-pause row's bursts (the activation set): the row's `r`
+ * is the total, bursts included, so it is that total less the bursts. Null when the row is not a
+ * rest-pause set with bursts (cluster sets have no activation set). `low` flags a total that
+ * leaves the activation set smaller than the biggest burst, which almost always means the total
+ * was typed as the activation reps (upstream issue #2129).
+ */
+export function activationOf(set: unknown): { reps: number, low: boolean } | null {
+  const row = objectOf(set) as SetRow & { cluster?: boolean }
+  if (row.cluster === true) return null
+  const parts = clustersOf(row).map(c => Number(c?.r) || 0)
+  if (!parts.length) return null
+  const reps = (Number(row.r) || 0) - parts.reduce((a, b) => a + b, 0)
+  return { reps, low: reps < Math.max(1, ...parts) }
+}

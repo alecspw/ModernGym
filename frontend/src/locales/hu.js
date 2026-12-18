@@ -6567,4 +6567,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Az első sorozatod {0}-kor volt. Ezt vagy egy korábbi időpontot válassz.",
   "Start time changed": "Kezdés ideje módosítva",
   "Start now": "Kezdés most",
+  "Reps is the total: {0} in the first set, then the bursts.": "Az ismétlés az összes: {0} az első sorozatban, utána a löketek.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Az ismétlés az összes a lökettel együtt, így az első sorozatra csak {0} marad. Add hozzá az első sorozatot.",
 }

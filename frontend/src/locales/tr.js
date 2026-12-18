@@ -6564,4 +6564,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "İlk setin {0} saatindeydi. O saati ya da daha öncesini seç.",
   "Start time changed": "Başlangıç saati değiştirildi",
   "Start now": "Şimdi başla",
+  "Reps is the total: {0} in the first set, then the bursts.": "Tekrar toplamdır: ilk sette {0}, ardından patlamalar.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Tekrar, patlamalar dahil toplamdır; bu yüzden ilk sete yalnızca {0} kalıyor. İlk seti de ekleyin.",
 }

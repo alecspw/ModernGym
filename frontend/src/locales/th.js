@@ -6575,4 +6575,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "เซ็ตแรกของคุณอยู่ที่ {0} เลือกเวลานั้นหรือก่อนหน้า",
   "Start time changed": "เปลี่ยนเวลาเริ่มแล้ว",
   "Start now": "เริ่มเลย",
+  "Reps is the total: {0} in the first set, then the bursts.": "จำนวนครั้งคือยอดรวม: {0} ในเซ็ตแรก แล้วตามด้วยเบิร์สต์",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "จำนวนครั้งคือยอดรวมรวมเบิร์สต์ จึงเหลือเพียง {0} สำหรับเซ็ตแรก บวกเซ็ตแรกเข้าไปด้วย",
 }

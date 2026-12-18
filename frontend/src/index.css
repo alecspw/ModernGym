@@ -2223,6 +2223,8 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
    fields of a per-side drop collapsed to 0 px (QA C3). The label starts under the badge instead. */
 .setrow-side .side-rows .subrow{padding-inline-start:0}
 .subrow .subn{font-size:var(--fs-caption2);color:var(--label-3);flex:none;width:46px}
+.act-note{padding-inline:32px 0;padding-block:2px 4px;line-height:1.35;font-size:13px}
+.act-note.warn{color:var(--orange,#ff9500);font-weight:600}
 /* the number outranks the buttons here as in the row above: room for "227.5" (a drop's weight)
    or "100" (the second mini is always reps) at 13 px, and the buttons shrink to 16 px first */
 .subrow .stp.mini{flex:1;--num:38px;min-width:calc(var(--num) + 32px)}

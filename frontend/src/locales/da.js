@@ -6504,4 +6504,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Dit første sæt var kl. {0}. Vælg det eller tidligere.",
   "Start time changed": "Starttidspunkt ændret",
   "Start now": "Start nu",
+  "Reps is the total: {0} in the first set, then the bursts.": "Gentagelser er det samlede antal: {0} i første sæt, derefter pustene.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Gentagelser er det samlede antal inklusive pust, så der er kun {0} tilbage til første sæt. Læg første sæt til.",
 }

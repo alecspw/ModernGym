@@ -6529,4 +6529,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Set pertamamu pukul {0}. Pilih waktu itu atau lebih awal.",
   "Start time changed": "Waktu mulai diubah",
   "Start now": "Mulai sekarang",
+  "Reps is the total: {0} in the first set, then the bursts.": "Repetisi adalah totalnya: {0} di set pertama, lalu burst.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Repetisi adalah total termasuk burst, jadi hanya {0} tersisa untuk set pertama. Tambahkan set pertama ke dalamnya.",
 };

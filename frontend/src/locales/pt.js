@@ -6564,4 +6564,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "A tua primeira série foi às {0}. Escolhe essa hora ou uma anterior.",
   "Start time changed": "Hora de início alterada",
   "Start now": "Começar agora",
+  "Reps is the total: {0} in the first set, then the bursts.": "As repetições são o total: {0} na primeira série, depois as rajadas.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "As repetições são o total com as rajadas, por isso só restam {0} para a primeira série. Junta-lhe a primeira série.",
 }

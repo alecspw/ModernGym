@@ -6611,4 +6611,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Ditt första set var {0}. Välj den tiden eller tidigare.",
   "Start time changed": "Starttid ändrad",
   "Start now": "Starta nu",
+  "Reps is the total: {0} in the first set, then the bursts.": "Reps är totalen: {0} i första setet, sedan stötarna.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Reps är totalen inklusive stötar, så bara {0} blir kvar till första setet. Lägg till första setet.",
 }

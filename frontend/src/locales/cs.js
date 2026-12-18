@@ -6530,4 +6530,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Tvoje první série byla v {0}. Vyber tento čas nebo dřívější.",
   "Start time changed": "Čas začátku změněn",
   "Start now": "Začít teď",
+  "Reps is the total: {0} in the first set, then the bursts.": "Opakování jsou celkem: {0} v první sérii, pak dávky.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Opakování jsou celkem i s dávkami, takže na první sérii zbývá jen {0}. Přičtěte k nim první sérii.",
 }

@@ -6584,4 +6584,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Dein erster Satz war um {0}. Wähl diese Zeit oder früher.",
   "Start time changed": "Startzeit geändert",
   "Start now": "Jetzt starten",
+  "Reps is the total: {0} in the first set, then the bursts.": "Wdh. ist die Summe: {0} im ersten Satz, dann die Nachschläge.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Wdh. ist die Summe samt Nachschlägen, für den ersten Satz bleiben also nur {0}. Zähl den ersten Satz dazu.",
 }

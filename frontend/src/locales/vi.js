@@ -6530,4 +6530,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Hiệp đầu tiên của bạn lúc {0}. Hãy chọn thời điểm đó hoặc sớm hơn.",
   "Start time changed": "Đã đổi thời gian bắt đầu",
   "Start now": "Bắt đầu ngay",
+  "Reps is the total: {0} in the first set, then the bursts.": "Số lần là tổng: {0} ở hiệp đầu, rồi các lượt dồn.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Số lần là tổng gồm cả các lượt dồn, nên chỉ còn {0} cho hiệp đầu. Hãy cộng thêm hiệp đầu.",
 };

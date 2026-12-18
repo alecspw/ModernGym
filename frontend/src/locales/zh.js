@@ -6564,4 +6564,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "你的第一组在 {0}。请选择这个时间或更早。",
   "Start time changed": "开始时间已更改",
   "Start now": "现在开始",
+  "Reps is the total: {0} in the first set, then the bursts.": "次数是总数：第一组 {0} 次，然后是短休冲刺。",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "次数是含冲刺的总数，所以第一组只剩 {0} 次。请把第一组加进去。",
 }

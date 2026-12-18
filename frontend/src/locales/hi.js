@@ -6564,4 +6564,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "आपका पहला सेट {0} पर था। वह समय या उससे पहले का चुनें।",
   "Start time changed": "शुरू होने का समय बदला गया",
   "Start now": "अभी शुरू करें",
+  "Reps is the total: {0} in the first set, then the bursts.": "रेप्स कुल हैं: पहले सेट में {0}, फिर बर्स्ट।",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "रेप्स बर्स्ट समेत कुल हैं, इसलिए पहले सेट के लिए सिर्फ़ {0} बचे। इसमें पहला सेट जोड़ें।",
 }

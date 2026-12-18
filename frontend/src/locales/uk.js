@@ -6561,4 +6561,6 @@ export default {
   "Your first set was at {0}. Pick that or earlier.": "Ваш перший підхід був о {0}. Виберіть цей час або раніше.",
   "Start time changed": "Час початку змінено",
   "Start now": "Почати зараз",
+  "Reps is the total: {0} in the first set, then the bursts.": "Повтори — це сума: {0} у першому підході, далі добивки.",
+  "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Повтори рахуються разом із добивками, тож на перший підхід лишається лише {0}. Додайте до них перший підхід.",
 }
