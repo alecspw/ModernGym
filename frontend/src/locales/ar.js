@@ -6687,4 +6687,7 @@ export default {
   "Measure bar speed": "قياس سرعة البار",
   "Best rep {0} m/s": "أفضل تكرار {0} م/ث",
   "Phone on the bar": "الهاتف على البار",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "تمرين أساسي واحد يوميًا على موجات 5 ثم 3 ثم 5/3/1، مع أسبوع تخفيف. أربعة أيام.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "تمرين ثقيل وتمرين حجم وتمرين مساعد كل يوم. أربعة أيام.",
 }

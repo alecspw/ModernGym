@@ -6652,4 +6652,7 @@ export default {
   "Measure bar speed": "Hantelgeschwindigkeit messen",
   "Best rep {0} m/s": "Beste Wdh. {0} m/s",
   "Phone on the bar": "Telefon an der Stange",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Eine Hauptübung pro Tag in Wellen aus 5ern, 3ern und 5/3/1, mit Deload-Woche. Vier Tage.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Jeden Tag eine schwere Übung, eine Volumenübung und eine Zusatzübung. Vier Tage.",
 }

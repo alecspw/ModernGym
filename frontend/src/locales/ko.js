@@ -6632,4 +6632,7 @@ export default {
   "Measure bar speed": "바 속도 측정",
   "Best rep {0} m/s": "최고 반복 {0} m/s",
   "Phone on the bar": "바에 휴대폰",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "하루 한 가지 주 운동을 5, 3, 5/3/1 파동으로, 디로드 주 포함. 주 4일.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "매일 고중량 운동, 볼륨 운동, 보조 운동 하나씩. 주 4일.",
 }

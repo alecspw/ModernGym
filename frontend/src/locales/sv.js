@@ -6679,4 +6679,7 @@ export default {
   "Measure bar speed": "Mät stånghastighet",
   "Best rep {0} m/s": "Bästa rep {0} m/s",
   "Phone on the bar": "Telefon på stången",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Ett huvudlyft om dagen i vågor av 5, 3 och 5/3/1, med en deloadvecka. Fyra dagar.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Ett tungt lyft, ett volymlyft och en assistansövning varje dag. Fyra dagar.",
 }

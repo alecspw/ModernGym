@@ -21,7 +21,9 @@ const PPL = PLANS.ppl.routines
 // One catalogue line as a routine entry: reps by default, seconds when the line says 'time'.
 export function starterEntry([id, sets, amount, mode]) {
   if (mode === 'time') return { ...defaultConfig(id, 'time'), id, sets, sec: amount, weight: 0 }
-  return { id, sets, reps: amount, weight: 0 }
+  // A slot with a rule of its own (5/3/1, GZCL): its settings ride along, the rule and a rep floor.
+  const own = mode && typeof mode === 'object' ? mode : null
+  return { id, sets, reps: amount, weight: 0, ...(own?.prog ? { prog: own.prog } : {}), ...(own?.repsMin > 0 ? { repsMin: own.repsMin } : {}) }
 }
 
 const build = routines =>

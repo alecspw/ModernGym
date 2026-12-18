@@ -6598,4 +6598,7 @@ export default {
   "Measure bar speed": "Đo tốc độ đòn tạ",
   "Best rep {0} m/s": "Lần tốt nhất {0} m/s",
   "Phone on the bar": "Điện thoại trên đòn",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Mỗi ngày một bài chính theo các đợt 5, 3 và 5/3/1, có một tuần giảm tải. Bốn ngày.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Mỗi ngày một bài nặng, một bài khối lượng và một bài bổ trợ. Bốn ngày.",
 };

@@ -6564,4 +6564,7 @@ export default {
   "Measure bar speed": "バースピードを計測",
   "Best rep {0} m/s": "最高レップ {0} m/s",
   "Phone on the bar": "電話をバーに",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "1日1種目のメインリフトを5・3・5/3/1の波で、ディロード週つき。週4日。",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "毎日、高重量種目・ボリューム種目・補助種目を1つずつ。週4日。",
 }

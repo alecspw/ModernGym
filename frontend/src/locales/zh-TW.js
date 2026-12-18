@@ -6625,4 +6625,7 @@ export default {
   "Measure bar speed": "測量槓鈴速度",
   "Best rep {0} m/s": "最佳一下 {0} 公尺/秒",
   "Phone on the bar": "手機在槓上",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "每天一個主要動作，以 5、3、5/3/1 波段進行，另有減量週。每週四天。",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "每天一個大重量動作、一個訓練量動作和一個輔助動作。每週四天。",
 }

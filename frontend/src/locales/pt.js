@@ -6632,4 +6632,7 @@ export default {
   "Measure bar speed": "Medir velocidade da barra",
   "Best rep {0} m/s": "Melhor repetição {0} m/s",
   "Phone on the bar": "Telemóvel na barra",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Um levantamento principal por dia em ondas de 5, 3 e 5/3/1, com uma semana de descarga. Quatro dias.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Um levantamento pesado, um de volume e um acessório por dia. Quatro dias.",
 }

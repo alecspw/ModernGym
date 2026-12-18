@@ -6539,4 +6539,7 @@ export default {
   "Measure bar speed": "Mittaa tangon nopeus",
   "Best rep {0} m/s": "Paras toisto {0} m/s",
   "Phone on the bar": "Puhelin tangossa",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Yksi päänosto päivässä 5:n, 3:n ja 5/3/1:n aaltoina, keventävällä viikolla. Neljä päivää.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Joka päivä raskas nosto, volyyminosto ja apuliike. Neljä päivää.",
 }

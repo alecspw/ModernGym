@@ -6634,4 +6634,7 @@ export default {
   "Measure bar speed": "Измерить скорость штанги",
   "Best rep {0} m/s": "Лучший повтор {0} м/с",
   "Phone on the bar": "Телефон на грифе",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Одно основное упражнение в день волнами 5, 3 и 5/3/1, с разгрузочной неделей. Четыре дня.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Каждый день тяжёлое, объёмное и вспомогательное упражнение. Четыре дня.",
 }

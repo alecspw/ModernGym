@@ -97,6 +97,8 @@ const STARTER_META = {
   'upper-lower': { title: 'Upper / lower', goal: 'muscle', level: 'intermediate', split: 'upper-lower' },
   'full-body': { title: 'Full body', goal: 'general', level: 'beginner', split: 'full-body' },
   '5x5': { title: '5×5 strength', goal: 'strength', level: 'beginner', split: 'full-body' },
+  wendler: { title: '5/3/1', goal: 'strength', level: 'intermediate', split: 'upper-lower' },
+  gzcl: { title: 'GZCL (GZCLP)', goal: 'strength', level: 'beginner', split: 'full-body' },
   'home-bw': { title: 'Bodyweight at home', goal: 'general', level: 'beginner', split: 'full-body' },
   dumbbells: { title: 'Dumbbells only', goal: 'general', level: 'beginner', split: 'full-body' },
   bands: { title: 'Resistance bands', goal: 'general', level: 'beginner', split: 'full-body' },
@@ -114,7 +116,8 @@ export function builtinIndex() {
       days: plan.schedule.length,
       duration: 45,
       sessions: plan.routines.map(([, name, , list]) => ({
-        name, exercises: list.map(([id, sets, amount, mode]) => (mode === 'time' ? { id, sets, sec: amount } : { id, sets, reps: amount }))
+        name, exercises: list.map(([id, sets, amount, mode]) => (mode === 'time' ? { id, sets, sec: amount }
+          : { id, sets, reps: amount, ...(mode && typeof mode === 'object' && mode.repsMin ? { repsMin: mode.repsMin } : {}), ...(mode && typeof mode === 'object' && mode.prog ? { prog: mode.prog } : {}) }))
       })),
       schedule: plan.schedule.map(([day, k]) => [day, keys.indexOf(k)])
     });

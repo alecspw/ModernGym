@@ -6598,4 +6598,7 @@ export default {
   "Measure bar speed": "Změřit rychlost činky",
   "Best rep {0} m/s": "Nejlepší opakování {0} m/s",
   "Phone on the bar": "Telefon na čince",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Jeden hlavní cvik denně ve vlnách 5, 3 a 5/3/1, s odlehčovacím týdnem. Čtyři dny.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Každý den těžký cvik, objemový cvik a doplněk. Čtyři dny.",
 }

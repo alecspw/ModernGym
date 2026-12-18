@@ -6539,4 +6539,7 @@ export default {
   "Measure bar speed": "מדידת מהירות המוט",
   "Best rep {0} m/s": "החזרה הטובה {0} מ׳/ש׳",
   "Phone on the bar": "טלפון על המוט",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "תרגיל מרכזי אחד ביום בגלים של 5, 3 ו־5/3/1, עם שבוע הקלה. ארבעה ימים.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "תרגיל כבד, תרגיל נפח ותרגיל עזר בכל יום. ארבעה ימים.",
 }

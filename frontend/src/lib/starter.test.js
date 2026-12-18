@@ -33,10 +33,10 @@ const APPROVED = {
 const shape = r => r.ex.map(e => [e.id, e.sets, e.reps])
 
 describe('starter plan catalog', () => {
-  it('offers exactly the eight plans, with the day count read off the schedule', () => {
+  it('offers exactly the ten plans, with the day count read off the schedule', () => {
     expect(starterPlanOptions()).toEqual([
       { id: 'ppl', days: 3 }, { id: 'upper-lower', days: 4 },
-      { id: 'full-body', days: 3 }, { id: '5x5', days: 3 },
+      { id: 'full-body', days: 3 }, { id: '5x5', days: 3 }, { id: 'wendler', days: 4 }, { id: 'gzcl', days: 4 },
       { id: 'home-bw', days: 3 }, { id: 'dumbbells', days: 3 }, { id: 'bands', days: 3 }, { id: 'hotel', days: 2 },
     ])
     for (const { id, days } of starterPlanOptions()) expect(starterPlanDays(id)).toHaveLength(days)
@@ -224,5 +224,14 @@ describe('timed exercises in a starter plan (#964)', async () => {
     const { fitRoutines } = await import('./starter.js')
     const [[, , , list]] = fitRoutines([['k', 'K', 'x', [['0463', 3, 40, 'time'], ['0025', 3, 8]]]], ['body weight']).routines
     expect(list[0]).toEqual(['0463', 3, 40, 'time'])
+  })
+})
+
+describe('a starter slot with a rule of its own', () => {
+  it('keeps the rule and the rep floor', async () => {
+    const { starterEntry } = await import('./starter.js')
+    expect(starterEntry(['0043', 3, 5, { prog: 'wendler' }])).toMatchObject({ id: '0043', sets: 3, reps: 5, prog: 'wendler' })
+    expect(starterEntry(['0025', 3, 12, { prog: 'double', repsMin: 8 }])).toMatchObject({ reps: 12, repsMin: 8, prog: 'double' })
+    expect(starterEntry(['0025', 3, 8])).not.toHaveProperty('prog')
   })
 })

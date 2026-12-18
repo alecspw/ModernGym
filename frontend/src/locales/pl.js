@@ -6632,4 +6632,7 @@ export default {
   "Measure bar speed": "Zmierz prędkość sztangi",
   "Best rep {0} m/s": "Najlepsze powt. {0} m/s",
   "Phone on the bar": "Telefon na sztandze",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Jeden główny bój dziennie w falach 5, 3 i 5/3/1, z tygodniem roztrenowania. Cztery dni.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Codziennie ciężki bój, bój objętościowy i ćwiczenie dodatkowe. Cztery dni.",
 }

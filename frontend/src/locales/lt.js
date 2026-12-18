@@ -6628,4 +6628,7 @@ export default {
   "Measure bar speed": "Matuoti štangos greitį",
   "Best rep {0} m/s": "Geriausias pakartojimas {0} m/s",
   "Phone on the bar": "Telefonas ant štangos",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Vienas pagrindinis pratimas per dieną 5, 3 ir 5/3/1 bangomis, su lengvesne savaite. Keturios dienos.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Kasdien sunkus pratimas, apimties pratimas ir papildomas pratimas. Keturios dienos.",
 }

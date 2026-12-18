@@ -6642,4 +6642,7 @@ export default {
   "Measure bar speed": "Misura velocità bilanciere",
   "Best rep {0} m/s": "Ripetizione migliore {0} m/s",
   "Phone on the bar": "Telefono sul bilanciere",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Un’alzata principale al giorno in onde da 5, 3 e 5/3/1, con una settimana di scarico. Quattro giorni.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Un’alzata pesante, una di volume e un complementare ogni giorno. Quattro giorni.",
 }

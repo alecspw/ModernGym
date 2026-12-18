@@ -6632,4 +6632,7 @@ export default {
   "Measure bar speed": "Bar hızını ölç",
   "Best rep {0} m/s": "En iyi tekrar {0} m/sn",
   "Phone on the bar": "Telefon barda",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Günde bir ana hareket; 5, 3 ve 5/3/1 dalgalarıyla, bir hafif haftayla. Dört gün.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "Her gün bir ağır, bir hacim ve bir yardımcı hareket. Dört gün.",
 }

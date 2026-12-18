@@ -6632,4 +6632,7 @@ export default {
   "Measure bar speed": "测量杠铃速度",
   "Best rep {0} m/s": "最佳一次 {0} 米/秒",
   "Phone on the bar": "手机在杠上",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "每天一个主项，按 5、3、5/3/1 波段进行，另有减量周。每周四天。",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "每天一个大重量动作、一个训练量动作和一个辅助动作。每周四天。",
 }

@@ -6598,4 +6598,7 @@ export default {
   "Measure bar speed": "اندازه‌گیری سرعت هالتر",
   "Best rep {0} m/s": "بهترین تکرار {0} متر/ثانیه",
   "Phone on the bar": "گوشی روی میله",
+  "GZCL": "GZCL",
+  "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "هر روز یک حرکت اصلی در موج‌های ۵، ۳ و ۵/۳/۱، با یک هفتهٔ سبک. چهار روز.",
+  "A heavy lift, a volume lift and an accessory each day. Four days.": "هر روز یک حرکت سنگین، یک حرکت حجمی و یک حرکت کمکی. چهار روز.",
 }
