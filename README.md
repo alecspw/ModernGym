@@ -97,7 +97,7 @@ To switch back, run `docker compose up -d --build` without the second file. Noth
 
 ### iPhone
 
-- **From Windows, no Mac needed:** download `ModernGym-phone-only.ipa` from the [latest release](https://github.com/alecspw/ModernGym/releases/latest) and follow [docs/INSTALL-IPHONE.md](docs/INSTALL-IPHONE.md). Sideloadly is the recommended way (tested on Windows 11). AltStore Classic also works, with the source `https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/altstore/source.json`.
+- **From Windows, no Mac needed:** download `ModernGym-phone-only.ipa` from the [latest release](https://github.com/alecspw/ModernGym/releases/latest) and follow [docs/INSTALL-IPHONE.md](docs/INSTALL-IPHONE.md). Sideloadly is the recommended way (tested on Windows 11). AltStore Classic and SideStore (which refreshes on the phone, no PC after setup) also work, with the source `https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/altstore/source.json`.
 - **As a web app:** open your server in Safari, tap Share, then Add to Home Screen. No Apple developer account needed.
 - **Build it yourself:** in Xcode, on your own device. A free Apple ID works with a 7-day signing limit. See [docs/APP_STORES.md](docs/APP_STORES.md).
 

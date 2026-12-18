@@ -4,7 +4,7 @@ ModernGym is not on the App Store or TestFlight (the exercise media licence does
 NOTICE.md). You sign the app on your PC with your own Apple ID and put it on the phone. No Mac needed.
 
 **Recommended: Sideloadly** (Part A). It was tested end to end on Windows 11 Home.
-**Alternative: AltStore Classic** (Part B).
+**Alternatives: AltStore Classic** (Part B), or **SideStore** (Part C) to refresh on the phone without a PC.
 
 ## Which file to download
 
@@ -69,12 +69,24 @@ Sideloadly needs the versions from Apple's website, not the Microsoft Store ones
 
 AltStore PAL (EU, Japan, Brazil) does not work: it needs notarized apps. Use Classic.
 
+## Part C. SideStore (refreshes on the phone)
+
+SideStore is a fork of AltStore that re-signs apps on the iPhone itself, so after the first setup
+the 7-day refresh needs no PC. It reads the same source as AltStore.
+
+1. Set SideStore up with its own guide at https://docs.sidestore.io (it needs a PC once, to make a
+   pairing file, and a VPN app on the phone that SideStore uses to talk to itself).
+2. In SideStore open **Sources** > **+** and add:
+   `https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/altstore/source.json`
+3. Open ModernGym in that source and install it. Use **Refresh All** in SideStore before the 7 days
+   are up; it works on Wi-Fi or mobile data with the VPN app on.
+
 ## Keeping it working (free Apple ID)
 
 - The signature lasts **7 days**. Re-sign before it ends: Sideloadly can auto-refresh over Wi-Fi, or plug
-  in and click **Start** again. In AltStore, keep AltServer running and tap **Refresh All**.
+  in and click **Start** again. In AltStore, keep AltServer running and tap **Refresh All**. In SideStore, tap **Refresh All** on the phone.
 - Your data stays on the phone. Re-signing does not erase it.
-- Max 3 sideloaded apps at once (AltStore counts as one).
+- Max 3 sideloaded apps at once (AltStore or SideStore counts as one).
 - Widgets, Live Activities, Apple Health and Watch data sharing may not work on a free account.
 - A paid developer account ($99/yr) lasts a year and supports all of these.
 
