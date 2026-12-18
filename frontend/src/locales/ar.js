@@ -6691,4 +6691,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "تمرين أساسي واحد يوميًا على موجات 5 ثم 3 ثم 5/3/1، مع أسبوع تخفيف. أربعة أيام.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "تمرين ثقيل وتمرين حجم وتمرين مساعد كل يوم. أربعة أيام.",
   "Create superset with…": "إنشاء سوبر سِت مع…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "العودة إلى التمرين",
+  "Fill": "تعبئة",
+  "Fill in last time": "املأ من المرة السابقة",
+  "Per exercise": "لكل تمرين",
+  "Pinned": "مثبّتة",
+  "Saved with today’s workout.": "تُحفظ مع تمرين اليوم.",
+  "Shown every time you do this exercise.": "تظهر في كل مرة تؤدي فيها هذا التمرين.",
+  "Tonnage": "الحمولة",
+  "Working": "عمل",
+  "{0} sets done": "{0} مجموعات منجزة",
 }

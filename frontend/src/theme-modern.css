@@ -367,3 +367,6 @@
 :root[data-look="modern"] .whdr-finish.btn.primary::before{flex:none;display:block;position:static;inset:auto;transform:none}
 :root[data-look="modern"] .wk-end2>.btn.primary{background:var(--surface);color:var(--label);box-shadow:var(--m-shadow);border-radius:16px;min-height:52px}
 :root[data-look="modern"] .setrow .effcell :is(button,select,.eff-b){background:transparent;color:var(--label-2);box-shadow:none}
+:root[data-look="modern"] .wq-tile.wk-rest b{color:var(--mw-orange-ink)}
+:root[data-look="modern"] .wq-tile.wk-dur b{color:var(--mw-green-ink)}
+:root[data-look="modern"] .wq-tile b{font-variant-numeric:tabular-nums}

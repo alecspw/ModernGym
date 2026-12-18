@@ -6656,4 +6656,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Eine Hauptübung pro Tag in Wellen aus 5ern, 3ern und 5/3/1, mit Deload-Woche. Vier Tage.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Jeden Tag eine schwere Übung, eine Volumenübung und eine Zusatzübung. Vier Tage.",
   "Create superset with…": "Supersatz mit…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Zurück zum Training",
+  "Fill": "Übernehmen",
+  "Fill in last time": "Werte vom letzten Mal übernehmen",
+  "Per exercise": "Pro Übung",
+  "Pinned": "Angeheftet",
+  "Saved with today’s workout.": "Wird mit dem heutigen Training gespeichert.",
+  "Shown every time you do this exercise.": "Wird jedes Mal angezeigt, wenn du diese Übung machst.",
+  "Tonnage": "Tonnage",
+  "Working": "Arbeit",
+  "{0} sets done": "{0} Sätze erledigt",
 }

@@ -244,7 +244,7 @@ describe('a timed per-side hold (an L row and an R row)', () => {
 })
 
 describe('the swipe on a rendered set row', () => {
-  const swrows = () => [...container.querySelectorAll('.swrow')]
+  const swrows = () => [...container.querySelectorAll('.swrow:not(.wk-exswipe)')]
   // happy-dom lays nothing out: give rows a phone's width so the thresholds mean what they do there.
   let widthSpy
   beforeEach(() => { widthSpy = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(360) })
@@ -267,7 +267,7 @@ describe('the swipe on a rendered set row', () => {
     setActive([entry('1001', [row(80), row(80)])], { wc: { swipeSets: false } })
     render()
     expect(swrows()).toHaveLength(0)
-    expect(container.querySelector('[data-swipe-ignore]')).toBeNull()
+    expect(container.querySelector('.setrow[data-swipe-ignore], .swrow:not(.wk-exswipe)')).toBeNull()
     expect(container.querySelectorAll('.setrow')).toHaveLength(2)
   })
 
@@ -352,7 +352,7 @@ describe('the swipe on a rendered set row', () => {
 describe('the swipe on a timed per-side pair', () => {
   const pair = sec => [{ sec, w: 0, done: false, side: 'L' }, { sec, w: 0, done: false, side: 'R' }]
   const sided = rows => entry('1002', rows, { target: { sets: rows.length / 2, sec: 30, mode: 'time', side: true } })
-  const swrows = () => [...container.querySelectorAll('.swrow')]
+  const swrows = () => [...container.querySelectorAll('.swrow:not(.wk-exswipe)')]
   let widthSpy
   beforeEach(() => { widthSpy = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(360) })
   afterEach(() => widthSpy.mockRestore())
@@ -396,7 +396,7 @@ describe('the swipe panes’ words', () => {
   it('renders the copy pane with that key', () => {
     setActive([entry('1001', [row(80), row(80)])])
     render()
-    expect(container.querySelector('.swpane.cp b').textContent).toBe('Copy set')
+    expect(container.querySelector('.swrow:not(.wk-exswipe) .swpane.cp b').textContent).toBe('Copy set')
   })
 })
 
@@ -437,7 +437,7 @@ describe('the one-time hint', () => {
       act(() => vi.advanceTimersByTime(700))
       expect(useUI.getState().swipeHint).toMatchObject({ idx: 0, i: 1 })
       act(() => vi.advanceTimersByTime(100))    // mid-nudge
-      const hinted = container.querySelectorAll('.swrow')[1]
+      const hinted = container.querySelectorAll('.swrow:not(.wk-exswipe)')[1]
       swipe(hinted, 100, 330)
       act(() => vi.advanceTimersByTime(400))
       expect(sets().map(s => [s.w, s.done])).toEqual([[80, true], [70, false], [70, false]])

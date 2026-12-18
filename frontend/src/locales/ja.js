@@ -6568,4 +6568,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "1日1種目のメインリフトを5・3・5/3/1の波で、ディロード週つき。週4日。",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "毎日、高重量種目・ボリューム種目・補助種目を1つずつ。週4日。",
   "Create superset with…": "スーパーセットを組む…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "ワークアウトに戻る",
+  "Fill": "入力",
+  "Fill in last time": "前回の値を入力",
+  "Per exercise": "種目ごと",
+  "Pinned": "固定",
+  "Saved with today’s workout.": "今日のワークアウトと一緒に保存されます。",
+  "Shown every time you do this exercise.": "この種目を行うたびに表示されます。",
+  "Tonnage": "総重量",
+  "Working": "運動",
+  "{0} sets done": "{0}セット完了",
 }

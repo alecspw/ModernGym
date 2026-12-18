@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// The summary card under the workout's title bar: Duration | Volume | Sets.
+// The stat tiles under the workout's title bar: Tonnage | Rest | Duration.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MemoryRouter } from 'react-router-dom'
@@ -25,16 +25,15 @@ function mount(entries) {
   root = createRoot(container)
   act(() => root.render(<MemoryRouter><Workout /></MemoryRouter>))
 }
-const cells = () => [...container.querySelectorAll('.whdr .wk-sum > div')].map(d => [d.querySelector(':scope > span').textContent, d.querySelector(':scope > b').textContent])
+const cells = () => [...container.querySelectorAll('.whdr .wq-tile')].map(d => [d.querySelector(':scope > span').textContent, d.querySelector(':scope > b').textContent])
 
 describe('workout summary card', () => {
-  it('reads Duration, Volume and the sets done', () => {
+  it('reads Tonnage, Rest and Duration', () => {
     mount([{ id: '0025', target: { mode: 'reps', sets: 3, reps: 5 }, sets: [{ w: 60, r: 5, done: true }, { w: 60, r: 5, done: true }, { w: 60, r: 5, done: false }] }])
     const got = cells()
-    expect(got.map(c => c[0])).toEqual(['Duration', 'Volume', 'Sets'])
-    expect(got[0][1]).toMatch(/^\d+:\d\d/)
-    expect(got[1][1]).toBe('600 kg')
-    expect(got[2][1]).toBe('2')
+    expect(got.map(c => c[0])).toEqual(['Tonnage', 'Rest', 'Duration'])
+    expect(got[0][1]).toBe('600 kg')
+    expect(got[2][1]).toMatch(/^\d+:\d\d/)
   })
   it('the title is the workout name and Finish and ⋯ stay in the bar', () => {
     mount([{ id: '0025', target: { mode: 'reps', sets: 1, reps: 5 }, sets: [{ w: 60, r: 5, done: false }] }])
@@ -43,3 +42,26 @@ describe('workout summary card', () => {
     expect(container.querySelector('.whdr-bar button[aria-label="Workout options"]')).toBeTruthy()
   })
 })
+
+describe('the quick bits in a live workout', () => {
+  const two = () => [{ id: '0025', target: { mode: 'reps', sets: 2, reps: 5 }, sets: [{ w: 60, r: 5, done: true }, { w: 60, r: 5, done: false }] }]
+  it('a held set number opens Mark as warm-up, Add drop set and Delete set', () => {
+    vi.useFakeTimers()
+    try {
+      mount(two())
+      const n = container.querySelectorAll('.setrow .n')[1]
+      act(() => n.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, clientX: 5, clientY: 5 })))
+      act(() => vi.advanceTimersByTime(500))
+      const items = [...container.querySelectorAll('.wq-menu [role=menuitem]')].map(b => b.textContent)
+      expect(items).toEqual(['Mark as warm-up', 'Add drop set', 'Delete set'])
+    } finally { vi.useRealTimers() }
+  })
+  it('the rest of a ticked set shows as a row right under it', () => {
+    mount(two())
+    act(() => useUI.setState({ timer: { forIdx: 0, forSet: 0, left: 80, total: 90, endsAt: Date.now() + 80000 } }))
+    const rest = container.querySelector('.wq-rest')
+    expect(rest).toBeTruthy()
+    expect(container.querySelector('.restcard')).toBeNull()
+  })
+})
+

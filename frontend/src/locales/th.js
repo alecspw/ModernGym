@@ -6647,4 +6647,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "ท่าหลักวันละท่าในรอบ 5, 3 และ 5/3/1 พร้อมสัปดาห์ผ่อน สี่วัน",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "ท่าหนัก ท่าปริมาณ และท่าเสริมอย่างละท่าทุกวัน สี่วัน",
   "Create superset with…": "สร้างซูเปอร์เซ็ตกับ…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "กลับไปที่การออกกำลังกาย",
+  "Fill": "เติม",
+  "Fill in last time": "เติมตามครั้งที่แล้ว",
+  "Per exercise": "ต่อท่า",
+  "Pinned": "ปักหมุด",
+  "Saved with today’s workout.": "บันทึกไว้กับการออกกำลังกายวันนี้",
+  "Shown every time you do this exercise.": "แสดงทุกครั้งที่คุณเล่นท่านี้",
+  "Tonnage": "น้ำหนักรวม",
+  "Working": "ช่วงออกแรง",
+  "{0} sets done": "ทำแล้ว {0} เซ็ต",
 }

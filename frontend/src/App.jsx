@@ -127,6 +127,8 @@ const SettingsRoute = lazyView(() => import('./views/Settings.jsx').then(m => ({
 const loadTour = () => import('./components/Tour.jsx')
 const Tour = lazy(loadTour)
 // First-run setup (components/FirstRun): once, on an empty profile.
+// The running workout, minimised above the tab bar on other screens (only while one runs).
+const MiniWorkout = lazy(() => import('./components/MiniWorkout.jsx'))
 const FirstRun = lazy(() => import('./components/FirstRun/FirstRun.jsx'))
 let viewsPrefetched = false
 export const prefetchViews = () => {
@@ -492,6 +494,7 @@ function Shell() {
       <SyncAnnounce />
       {!noTabs && <TabBar onStart={startOrPreview} onPick={startPickerSheet} />}
       {!noTabs && authed && <ScrollTopButton off={loc.pathname === '/workout'} path={loc.pathname} />}
+      {!noTabs && authed && S.active && !S.active.editingWorkoutId && !S.active.backfill && <Suspense fallback={null}><MiniWorkout /></Suspense>}
       <RestTimer />
       <ClockCapsule />
       {/* A circuit's clock, the whole screen (lib/circuit.js): opened from its card in the workout. */}

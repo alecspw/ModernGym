@@ -1,0 +1,63 @@
+/* components/WorkoutQuick.jsx: inline rest, last-time chips, the set menu, notes, stat tiles. */
+.wq-rest{position:relative;display:flex;align-items:center;gap:8px;margin:4px 0 6px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--orange) 14%,var(--surface));color:var(--orange);overflow:hidden;animation:wq-in .2s var(--ease,cubic-bezier(.32,.72,0,1))}
+.wq-rest>.icn{flex:none}
+.wq-rest-bar{position:absolute;inset-inline:0;bottom:0;height:3px;background:color-mix(in srgb,var(--orange) 20%,transparent)}
+.wq-rest-bar i{display:block;height:100%;background:var(--orange);transform-origin:left;transition:transform 1s linear}
+[dir=rtl] .wq-rest-bar i{transform-origin:right}
+.wq-rest-t{font-weight:600;font-variant-numeric:tabular-nums;font-size:var(--fs-title3,1.25rem);flex:1}
+.wq-rest-b{flex:none;min-height:36px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange);font-weight:600;font-size:var(--fs-footnote)}
+.wq-rest-b.skip{background:var(--orange);color:#fff}
+.wq-rest-b:active{transform:scale(.96)}
+
+.wq-last{display:flex;align-items:center;gap:8px;margin-top:10px;min-width:0}
+.wq-last-h{flex:none;font-size:var(--fs-caption);color:var(--muted,var(--dim))}
+.wq-last-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px 0}
+.wq-last-chips::-webkit-scrollbar{display:none}
+.wq-chip{flex:none;display:inline-flex;gap:5px;align-items:baseline;padding:4px 9px;border-radius:999px;background:var(--surface-2,var(--surface));font-size:var(--fs-footnote);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wq-chip b{font-weight:600;color:var(--acc)}
+.wq-chip.drop b{color:var(--orange)}
+.wq-fill{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;background:var(--acc);color:var(--on-acc,#fff);font-size:var(--fs-footnote);font-weight:600}
+.wq-fill:active{transform:scale(.96)}
+
+.wq-scrim{position:fixed;inset:0;z-index:300}
+.wq-menu{position:fixed;z-index:301;min-width:200px;padding:6px;border-radius:14px;background:var(--surface);box-shadow:0 10px 40px rgba(0,0,0,.25),0 0 0 .5px var(--sep,rgba(0,0,0,.1));opacity:0;transform:scale(.92);transform-origin:top left;transition:opacity .16s var(--ease,ease),transform .2s var(--ease,cubic-bezier(.32,.72,0,1))}
+.wq-menu.up{transform-origin:bottom left}
+.wq-menu.in{opacity:1;transform:none}
+.wq-menu.still{transition:none}
+.wq-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border-radius:10px;text-align:start;font-size:var(--fs-body)}
+.wq-menu button:hover,.wq-menu button:focus-visible{background:var(--surface-2,rgba(127,127,127,.12))}
+.wq-menu button.danger{color:var(--red)}
+.wq-menu button[disabled]{opacity:.4}
+
+.wq-tabs{display:flex;gap:4px;padding:3px;margin:8px 0;border-radius:10px;background:var(--surface-2,rgba(127,127,127,.12))}
+.wq-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border-radius:8px;font-weight:500;transition:background .16s var(--ease,ease)}
+.wq-tabs button[aria-selected=true]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wq-notes-acts{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.wq-notes-acts .btn{width:auto}
+
+.wq-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px}
+.wq-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;padding:9px 12px;border-radius:14px;background:var(--surface);text-align:start;transition:transform .15s var(--ease,ease)}
+.wq-tile:active:not([disabled]){transform:scale(.97)}
+.wq-tile b{font-size:var(--fs-title3,1.2rem);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wq-tl{font-size:var(--fs-caption);color:var(--muted,var(--dim))}
+.wq-panel h3{margin-bottom:6px}
+.wq-rest-now{font-size:2.25rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:center;margin:8px 0 12px}
+.wq-presets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.wq-presets .chip.on{background:var(--acc);color:var(--on-acc,#fff)}
+.wq-sub{margin:16px 0 6px}
+.wq-list{display:flex;flex-direction:column;border-radius:12px;background:var(--surface-2,var(--surface));overflow:hidden}
+.wq-li{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;text-align:start}
+.wq-li+.wq-li{border-top:.5px solid var(--sep,rgba(127,127,127,.2))}
+.wq-li span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wq-split{height:8px;border-radius:4px;background:var(--orange);overflow:hidden;margin-bottom:8px}
+.wq-split i{display:block;height:100%;background:var(--acc)}
+.wq-split-l{display:flex;justify-content:space-between;margin-bottom:14px;font-size:var(--fs-footnote)}
+
+/* 5. the exercise header's swipe: two buttons in the start-side pane. */
+.swpane.del.two button{width:50%}
+.swpane.del.two button.alt{inset-inline-end:auto;inset-inline-start:0;background:var(--orange)}
+.swpane.del.two .lab{inset-inline-start:0;inset-inline-end:0;width:auto}
+
+/* 7. the workout, minimised above the tab bar */
+@keyframes wq-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wq-rest{animation:none}.wq-rest-bar i{transition:none}.wq-menu{transition:none}.wq-tile{transition:none}}

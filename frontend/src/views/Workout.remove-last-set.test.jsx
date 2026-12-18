@@ -178,7 +178,7 @@ describe('the workout moves on when the last open set is removed', () => {
       setActive([entry('1004', [{ sec: 30, w: 0, done: true }, { sec: 30, w: 0 }], { target: { sets: 2, sec: 30, mode: 'time' } }), entry('1002', [row(60)])])
       useStore.setState({ S: { ...useStore.getState().S, hints: { swipeSets: true } } })
       render()
-      swipeLeft(container.querySelectorAll('.swrow')[1])
+      swipeLeft(container.querySelectorAll('.swrow:not(.wk-exswipe)')[1])
       act(() => vi.advanceTimersByTime(800))
       expect(active().entries[0].sets).toHaveLength(1)
       expect(active().cur).toBe(1)                       // it did move on

@@ -6636,4 +6636,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Jeden główny bój dziennie w falach 5, 3 i 5/3/1, z tygodniem roztrenowania. Cztery dni.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Codziennie ciężki bój, bój objętościowy i ćwiczenie dodatkowe. Cztery dni.",
   "Create superset with…": "Połącz w superserię z…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Wróć do treningu",
+  "Fill": "Wypełnij",
+  "Fill in last time": "Wypełnij jak ostatnio",
+  "Per exercise": "Dla każdego ćwiczenia",
+  "Pinned": "Przypięta",
+  "Saved with today’s workout.": "Zapisywana z dzisiejszym treningiem.",
+  "Shown every time you do this exercise.": "Pokazywana za każdym razem, gdy robisz to ćwiczenie.",
+  "Tonnage": "Tonaż",
+  "Working": "Praca",
+  "{0} sets done": "Zrobione serie: {0}",
 }

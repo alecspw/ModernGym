@@ -6639,4 +6639,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Naponta egy fő gyakorlat 5-ös, 3-as és 5/3/1-es hullámokban, pihenőhéttel. Négy nap.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Minden nap egy nehéz, egy volumen- és egy kiegészítő gyakorlat. Négy nap.",
   "Create superset with…": "Szuperszett ezzel…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Vissza az edzéshez",
+  "Fill": "Kitöltés",
+  "Fill in last time": "Kitöltés a legutóbbi alapján",
+  "Per exercise": "Gyakorlatonként",
+  "Pinned": "Kitűzve",
+  "Saved with today’s workout.": "A mai edzéssel együtt mentődik.",
+  "Shown every time you do this exercise.": "Minden alkalommal megjelenik, amikor ezt a gyakorlatot végzed.",
+  "Tonnage": "Összsúly",
+  "Working": "Munka",
+  "{0} sets done": "{0} sorozat kész",
 }

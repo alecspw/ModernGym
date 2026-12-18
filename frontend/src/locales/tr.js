@@ -6636,4 +6636,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Günde bir ana hareket; 5, 3 ve 5/3/1 dalgalarıyla, bir hafif haftayla. Dört gün.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Her gün bir ağır, bir hacim ve bir yardımcı hareket. Dört gün.",
   "Create superset with…": "Superset yap…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Antrenmana dön",
+  "Fill": "Doldur",
+  "Fill in last time": "Geçen seferkiyle doldur",
+  "Per exercise": "Egzersiz başına",
+  "Pinned": "Sabitlenmiş",
+  "Saved with today’s workout.": "Bugünkü antrenmanla kaydedilir.",
+  "Shown every time you do this exercise.": "Bu egzersizi her yaptığında gösterilir.",
+  "Tonnage": "Toplam yük",
+  "Working": "Çalışma",
+  "{0} sets done": "{0} set tamamlandı",
 }

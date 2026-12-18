@@ -151,7 +151,7 @@ function install() {
  * again before it locks: false leaves the touch to someone else (the routine editor's long-press
  * reorder, once it has picked a row up).
  */
-export function useSwipeRow({ canDelete = true, canCopy = true, canSwipe, onCommit, onBlocked, onStart, closeKey }) {
+export function useSwipeRow({ canDelete = true, canCopy = true, canSwipe, onCommit, onBlocked, onStart, closeKey, reveal = REVEAL }) {
   const outerRef = useRef(null)
   const frontRef = useRef(null)
   const delRef = useRef(null)
@@ -220,7 +220,7 @@ export function useSwipeRow({ canDelete = true, canCopy = true, canSwipe, onComm
 
   const openTo = side => {
     if (shared.open && shared.open.el !== outerRef.current) closeOpenRow()
-    paint(side === 'delete' ? -REVEAL : REVEAL, 260)
+    paint(side === 'delete' ? -reveal : REVEAL, 260)
     setOpenSide(side)
     shared.open = { el: outerRef.current, close, dragging: () => !!g.current?.lock }
   }
@@ -367,7 +367,7 @@ export function useSwipeRow({ canDelete = true, canCopy = true, canSwipe, onComm
   }, [paint])
 
   return {
-    outerRef, frontRef, delRef, cpRef, openSide, peek,
+    outerRef, frontRef, delRef, cpRef, openSide, peek, close,
     pressDelete: doDelete, pressCopy: doCopy,
     handlers: {
       onPointerDown, onPointerMove,

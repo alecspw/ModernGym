@@ -6602,4 +6602,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Jeden hlavní cvik denně ve vlnách 5, 3 a 5/3/1, s odlehčovacím týdnem. Čtyři dny.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Každý den těžký cvik, objemový cvik a doplněk. Čtyři dny.",
   "Create superset with…": "Vytvořit supersérii s…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Zpět na trénink",
+  "Fill": "Vyplnit",
+  "Fill in last time": "Vyplnit podle minula",
+  "Per exercise": "Pro každý cvik",
+  "Pinned": "Připnutá",
+  "Saved with today’s workout.": "Uloží se k dnešnímu tréninku.",
+  "Shown every time you do this exercise.": "Zobrazí se pokaždé, když děláš tento cvik.",
+  "Tonnage": "Tonáž",
+  "Working": "Práce",
+  "{0} sets done": "Hotové série: {0}",
 }

@@ -6636,4 +6636,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "हर दिन एक मुख्य लिफ्ट, 5, 3 और 5/3/1 की लहरों में, एक डीलोड हफ़्ते के साथ। चार दिन।",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "हर दिन एक भारी लिफ्ट, एक वॉल्यूम लिफ्ट और एक सहायक व्यायाम। चार दिन।",
   "Create superset with…": "इसके साथ सुपरसेट बनाएं…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "वर्कआउट पर वापस जाएं",
+  "Fill": "भरें",
+  "Fill in last time": "पिछली बार से भरें",
+  "Per exercise": "हर एक्सरसाइज़ के लिए",
+  "Pinned": "पिन किया गया",
+  "Saved with today’s workout.": "आज के वर्कआउट के साथ सेव होता है।",
+  "Shown every time you do this exercise.": "हर बार यह एक्सरसाइज़ करने पर दिखता है।",
+  "Tonnage": "कुल भार",
+  "Working": "काम",
+  "{0} sets done": "{0} सेट पूरे",
 }

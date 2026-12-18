@@ -6543,4 +6543,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "תרגיל מרכזי אחד ביום בגלים של 5, 3 ו־5/3/1, עם שבוע הקלה. ארבעה ימים.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "תרגיל כבד, תרגיל נפח ותרגיל עזר בכל יום. ארבעה ימים.",
   "Create superset with…": "צור סופרסט עם…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "חזרה לאימון",
+  "Fill": "מילוי",
+  "Fill in last time": "מילוי לפי הפעם הקודמת",
+  "Per exercise": "לכל תרגיל",
+  "Pinned": "מוצמדת",
+  "Saved with today’s workout.": "נשמרת עם האימון של היום.",
+  "Shown every time you do this exercise.": "מוצגת בכל פעם שאתה עושה את התרגיל הזה.",
+  "Tonnage": "טונאז׳",
+  "Working": "עבודה",
+  "{0} sets done": "{0} סטים הושלמו",
 }

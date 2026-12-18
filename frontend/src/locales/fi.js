@@ -6543,4 +6543,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Yksi päänosto päivässä 5:n, 3:n ja 5/3/1:n aaltoina, keventävällä viikolla. Neljä päivää.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Joka päivä raskas nosto, volyyminosto ja apuliike. Neljä päivää.",
   "Create superset with…": "Tee supersarja kanssa…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Takaisin treeniin",
+  "Fill": "Täytä",
+  "Fill in last time": "Täytä viime kerran mukaan",
+  "Per exercise": "Liikkeittäin",
+  "Pinned": "Kiinnitetty",
+  "Saved with today’s workout.": "Tallentuu tämän päivän treeniin.",
+  "Shown every time you do this exercise.": "Näytetään aina, kun teet tämän liikkeen.",
+  "Tonnage": "Kokonaiskuorma",
+  "Working": "Työ",
+  "{0} sets done": "{0} sarjaa tehty",
 }

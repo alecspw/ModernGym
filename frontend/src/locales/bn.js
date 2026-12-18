@@ -6715,4 +6715,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "দিনে একটি প্রধান লিফট, 5, 3 আর 5/3/1-এর ঢেউয়ে, সাথে একটি ডিলোড সপ্তাহ। চার দিন।",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "প্রতিদিন একটি ভারী লিফট, একটি ভলিউম লিফট আর একটি সহায়ক ব্যায়াম। চার দিন।",
   "Create superset with…": "এর সাথে সুপারসেট করুন…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "ওয়ার্কআউটে ফিরুন",
+  "Fill": "পূরণ",
+  "Fill in last time": "গতবারের মতো পূরণ করুন",
+  "Per exercise": "প্রতি ব্যায়াম",
+  "Pinned": "পিন করা",
+  "Saved with today’s workout.": "আজকের ওয়ার্কআউটের সাথে সংরক্ষিত।",
+  "Shown every time you do this exercise.": "প্রতিবার এই ব্যায়াম করলে দেখানো হয়।",
+  "Tonnage": "মোট ভার",
+  "Working": "কাজ",
+  "{0} sets done": "{0}টি সেট সম্পন্ন",
 }

@@ -6632,4 +6632,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Vienas pagrindinis pratimas per dieną 5, 3 ir 5/3/1 bangomis, su lengvesne savaite. Keturios dienos.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Kasdien sunkus pratimas, apimties pratimas ir papildomas pratimas. Keturios dienos.",
   "Create superset with…": "Sudaryti supersetą su…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Grįžti į treniruotę",
+  "Fill": "Užpildyti",
+  "Fill in last time": "Užpildyti pagal praėjusį kartą",
+  "Per exercise": "Kiekvienam pratimui",
+  "Pinned": "Prisegta",
+  "Saved with today’s workout.": "Išsaugoma su šiandienos treniruote.",
+  "Shown every time you do this exercise.": "Rodoma kiekvieną kartą, kai darai šį pratimą.",
+  "Tonnage": "Bendras svoris",
+  "Working": "Darbas",
+  "{0} sets done": "Atlikta serijų: {0}",
 }

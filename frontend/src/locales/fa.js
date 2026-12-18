@@ -6602,4 +6602,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "هر روز یک حرکت اصلی در موج‌های ۵، ۳ و ۵/۳/۱، با یک هفتهٔ سبک. چهار روز.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "هر روز یک حرکت سنگین، یک حرکت حجمی و یک حرکت کمکی. چهار روز.",
   "Create superset with…": "ساخت سوپرست با…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "بازگشت به تمرین",
+  "Fill": "پر کردن",
+  "Fill in last time": "پر کردن از دفعه قبل",
+  "Per exercise": "برای هر حرکت",
+  "Pinned": "سنجاق‌شده",
+  "Saved with today’s workout.": "با تمرین امروز ذخیره می‌شود.",
+  "Shown every time you do this exercise.": "هر بار که این حرکت را انجام دهید نشان داده می‌شود.",
+  "Tonnage": "تناژ",
+  "Working": "کار",
+  "{0} sets done": "{0} ست انجام شد",
 }

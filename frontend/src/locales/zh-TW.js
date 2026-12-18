@@ -6629,4 +6629,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "每天一個主要動作，以 5、3、5/3/1 波段進行，另有減量週。每週四天。",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "每天一個大重量動作、一個訓練量動作和一個輔助動作。每週四天。",
   "Create superset with…": "與…組成超級組",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "返回訓練",
+  "Fill": "填入",
+  "Fill in last time": "填入上次的數值",
+  "Per exercise": "每個動作",
+  "Pinned": "已釘選",
+  "Saved with today’s workout.": "與今天的訓練一起儲存。",
+  "Shown every time you do this exercise.": "每次做這個動作時都會顯示。",
+  "Tonnage": "總重量",
+  "Working": "訓練",
+  "{0} sets done": "已完成 {0} 組",
 }

@@ -25,13 +25,15 @@ import Icon from './Icon.jsx'
 // The words on the pane stay as they are.
 const SwipeRow = forwardRef(function SwipeRow({
   children, canDelete = true, onDelete, onCopy, onBlocked, onStart, canSwipe, closeKey, flash, peek,
-  deleteLabel, copyLabel, deleteName, copyName, deleteIcon = 'trash', copyIcon = 'copy', className, ...rest
+  deleteLabel, copyLabel, deleteName, copyName, deleteIcon = 'trash', copyIcon = 'copy', className, alt, ...rest
 }, ref) {
   const canCopy = typeof onCopy === 'function'
   const sw = useSwipeRow({
     canDelete, canCopy, canSwipe,
     onCommit: kind => (kind === 'delete' ? onDelete?.() : onCopy?.()),
     onBlocked, onStart, closeKey,
+    // `alt`: a second button beside Delete in the same pane (the workout's exercise header: Note).
+    ...(alt ? { reveal: 152 } : {}),
   })
   useImperativeHandle(ref, () => ({ peek: sw.peek }), [sw.peek])
   // A peek asked for by the owner (the first-use hint), once per new value.
@@ -52,7 +54,10 @@ const SwipeRow = forwardRef(function SwipeRow({
         <span className="lab"><Icon name={copyIcon} /><b>{copyLabel ?? t('Copy set')}</b></span>
       </button>
     </div>}
-    <div ref={sw.delRef} className={'swpane del' + (canDelete ? '' : ' dis')} aria-hidden={shut('delete') || undefined} inert={shut('delete') ? true : undefined}>
+    <div ref={sw.delRef} className={'swpane del' + (canDelete ? '' : ' dis') + (alt ? ' two' : '')} aria-hidden={shut('delete') || undefined} inert={shut('delete') ? true : undefined}>
+      {alt && <button type="button" className="alt" tabIndex={shut('delete') ? -1 : 0} aria-label={alt.name || undefined} onClick={() => { sw.close?.(); alt.onClick() }}>
+        <span className="lab"><Icon name={alt.icon} /><b>{alt.label}</b></span>
+      </button>}
       <button type="button" tabIndex={shut('delete') ? -1 : 0} aria-label={deleteName || undefined} onClick={sw.pressDelete}>
         <span className="lab"><Icon name={deleteIcon} /><b>{deleteLabel ?? t('Delete')}</b></span>
       </button>

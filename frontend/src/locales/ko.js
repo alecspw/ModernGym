@@ -6636,4 +6636,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "하루 한 가지 주 운동을 5, 3, 5/3/1 파동으로, 디로드 주 포함. 주 4일.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "매일 고중량 운동, 볼륨 운동, 보조 운동 하나씩. 주 4일.",
   "Create superset with…": "슈퍼셋 만들기…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "운동으로 돌아가기",
+  "Fill": "채우기",
+  "Fill in last time": "지난번 기록으로 채우기",
+  "Per exercise": "운동별",
+  "Pinned": "고정됨",
+  "Saved with today’s workout.": "오늘 운동과 함께 저장됩니다.",
+  "Shown every time you do this exercise.": "이 운동을 할 때마다 표시됩니다.",
+  "Tonnage": "총 중량",
+  "Working": "운동 중",
+  "{0} sets done": "{0}세트 완료",
 }

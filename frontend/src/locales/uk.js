@@ -6633,4 +6633,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Одна основна вправа на день хвилями 5, 3 і 5/3/1, з розвантажувальним тижнем. Чотири дні.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Щодня важка, об’ємна й допоміжна вправа. Чотири дні.",
   "Create superset with…": "Суперсет із…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Повернутися до тренування",
+  "Fill": "Заповнити",
+  "Fill in last time": "Заповнити як минулого разу",
+  "Per exercise": "Для кожної вправи",
+  "Pinned": "Закріплена",
+  "Saved with today’s workout.": "Зберігається з сьогоднішнім тренуванням.",
+  "Shown every time you do this exercise.": "Показується щоразу, коли ти робиш цю вправу.",
+  "Tonnage": "Тоннаж",
+  "Working": "Робота",
+  "{0} sets done": "Виконано підходів: {0}",
 }

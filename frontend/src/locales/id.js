@@ -6601,4 +6601,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Satu angkatan utama per hari dalam gelombang 5, 3, dan 5/3/1, dengan minggu deload. Empat hari.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Satu angkatan berat, satu angkatan volume, dan satu aksesori tiap hari. Empat hari.",
   "Create superset with…": "Buat superset dengan…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Kembali ke latihan",
+  "Fill": "Isi",
+  "Fill in last time": "Isi dari terakhir kali",
+  "Per exercise": "Per latihan",
+  "Pinned": "Disematkan",
+  "Saved with today’s workout.": "Disimpan bersama latihan hari ini.",
+  "Shown every time you do this exercise.": "Ditampilkan setiap kali kamu melakukan latihan ini.",
+  "Tonnage": "Tonase",
+  "Working": "Kerja",
+  "{0} sets done": "{0} set selesai",
 };

@@ -6602,4 +6602,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Mỗi ngày một bài chính theo các đợt 5, 3 và 5/3/1, có một tuần giảm tải. Bốn ngày.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Mỗi ngày một bài nặng, một bài khối lượng và một bài bổ trợ. Bốn ngày.",
   "Create superset with…": "Tạo superset với…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Quay lại buổi tập",
+  "Fill": "Điền",
+  "Fill in last time": "Điền theo lần trước",
+  "Per exercise": "Theo bài tập",
+  "Pinned": "Đã ghim",
+  "Saved with today’s workout.": "Được lưu cùng buổi tập hôm nay.",
+  "Shown every time you do this exercise.": "Hiện mỗi lần bạn tập bài này.",
+  "Tonnage": "Tổng khối lượng",
+  "Working": "Tập",
+  "{0} sets done": "Đã xong {0} hiệp",
 };

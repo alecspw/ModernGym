@@ -15,13 +15,15 @@ const clock = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '
 // The rest as a big ring in the exercise whose set started it (presentation only: the same timer
 // state and actions as the bar in RestTimer.jsx). While it is on screen the bar steps aside
 // (body.rest-card-on, RestCard.css); scrolled away, or minimised, the bar is the one that shows.
-export default function RestCard({ entryIdx }) {
+// `withoutSet`: only a rest no set started; one that did shows as a row under that set
+// (WorkoutQuick.jsx InlineRest).
+export default function RestCard({ entryIdx, withoutSet = false }) {
   const timer = useUI(s => s.timer)
   const busy = useUI(s => !!(s.work || s.countIn))
   const S = useStore(s => s.S)
   const { addRest, skipRest } = useUI.getState()
   const ref = useRef(null)
-  const shown = !!timer && !busy && timer.forIdx === entryIdx && !timer.ready && !timer.paused && timer.kind !== 'switch'
+  const shown = !!timer && !busy && timer.forIdx === entryIdx && !timer.ready && !timer.paused && timer.kind !== 'switch' && !(withoutSet && timer.forSet != null)
   useEffect(() => {
     const el = ref.current
     if (!shown || !el || typeof IntersectionObserver === 'undefined') return

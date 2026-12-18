@@ -6576,4 +6576,15 @@ export default {
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Ét hovedløft om dagen i bølger af 5, 3 og 5/3/1 med en deload-uge. Fire dage.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Et tungt løft, et volumenløft og en hjælpeøvelse hver dag. Fire dage.",
   "Create superset with…": "Lav supersæt med…",
+  // --- Workout: stat tiles, last-time chips, notes, minimised workout ---
+  "Back to workout": "Tilbage til træningen",
+  "Fill": "Udfyld",
+  "Fill in last time": "Udfyld fra sidste gang",
+  "Per exercise": "Pr. øvelse",
+  "Pinned": "Fastgjort",
+  "Saved with today’s workout.": "Gemmes med dagens træning.",
+  "Shown every time you do this exercise.": "Vises hver gang du laver denne øvelse.",
+  "Tonnage": "Tonnage",
+  "Working": "Arbejde",
+  "{0} sets done": "{0} sæt udført",
 }
