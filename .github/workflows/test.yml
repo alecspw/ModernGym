@@ -470,7 +470,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Version bump tests
-        run: node --test scripts/release/
+        run: node --test scripts/release/bump-version.test.mjs
 
   # Builds *and runs* the api image targets and the web image. Building alone would not have
   # caught the api image shipping without coach/: that image built perfectly and exited on boot.

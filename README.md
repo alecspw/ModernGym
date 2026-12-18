@@ -162,15 +162,15 @@ cd frontend && npm run build
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers the guidelines and the checks CI runs; [CLAUDE.md](CLAUDE.md) has the same map for Claude Code sessions.
 
-## Coming in 1.3
+## New in 1.3.0
 
-Already on the `moderngym` branch:
-
-- The Modern look rebuilt: cards, numbers, buttons, the workout's set table and curved charts.
-- Haptics on every tap, motion across the app, and a buzz for every badge and record.
-- Lift goals with a plan: ahead or behind, remaining, required pace and deadline.
-- The Apple Watch app in the Modern look.
-- ModernGym's own app ids, and a signed Android APK on every release.
+- The Modern look: cards, large titles and soft glass in the openGym green, smooth animations and haptics everywhere.
+- The Apple Watch app in the Modern look, with double tap to mark a set done.
+- After a workout: a one-line takeaway, how it felt, heart-rate recovery, and a heart-rate chart on past workouts.
+- Bar speed with the phone on the bar, sets-and-effort-only logging, and spoken tempo cues.
+- Saved schedules, and new 5/3/1 and GZCL starter plans.
+- Rest taken against planned, your own muscle list for weekly sets, and recovery that learns your speed.
+- ModernGym's own app ids and a signed Android APK. Moving from an earlier version: export a backup in the old app and import it in the new one.
 
 ## New in 1.2.0
 

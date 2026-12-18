@@ -6,6 +6,46 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.3.0 (2026-12-18)
+
+**ModernGym 1.3.** A new look, motion and haptics everywhere, an app of its own on your phone and watch, and a lot more to learn from each workout.
+
+**Moving from an earlier version**
+- ModernGym now has its own app id (com.alecspw.moderngym), so 1.3 installs as a new app next to the old one instead of replacing it. Before you remove the old app, open it, go to Settings, Data & backup, and export a backup. Then import that file in the new app. If you sync with a server, just sign in instead.
+
+**A new look**
+- The Modern theme: large titles, cards and soft glass, in the openGym green. Light and dark.
+- Smooth animations across the app, numbers that count up, and a celebration when you finish.
+- Haptics on taps, ticks and timers. The phone buzzes when you earn a badge or set a record.
+- The Apple Watch app in the same look. A double tap of your fingers (watchOS 11 and later) marks the set done.
+
+**After a workout**
+- A one-line takeaway: volume against last time, first-time lifts, and lifts that have stalled.
+- How did it feel, from Easy to All out, kept with the workout.
+- Heart-rate recovery and drift, when your watch recorded it.
+- Past workouts show a heart-rate chart over the session.
+
+**Training**
+- Adjust the start time of a running workout.
+- Rest-pause shows the first set's reps and warns when the total looks wrong.
+- Bar speed: put the phone on the bar and see each rep's speed and the speed lost across the set.
+- Log sets and effort only: an exercise setting for work done by feel, with no reps column.
+- Spoken tempo cues (Down, Hold, Up) and a louder or quieter tone in the tempo guide.
+- A new rule for timed holds, Add time then weight: the hold climbs to its time, then the weight goes up.
+
+**Plan**
+- Saved schedules: keep a week or a rotation as "Heavy week" or "Light week" and switch in one tap.
+- Two new starter plans: 5/3/1 and GZCL.
+
+**Stats**
+- Rest taken between sets, against the rest you planned.
+- Choose which muscles count in Weekly sets per muscle.
+- Recovery that learns: tell the app how a muscle feels, and its ready times adjust to your own recovery speed.
+
+**Installing**
+- A signed Android APK with every release.
+- iPhone: SideStore in the install guide, which refreshes the app on the phone itself.
+
 ## v1.2.0 (2026-12-17)
 
 **ModernGym 1.2.** Records you can see, a plan builder, goals with a pace, and a new icon.
