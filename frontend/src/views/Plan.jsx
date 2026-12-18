@@ -41,6 +41,7 @@ import { deleteRoutineWithUndo } from '../lib/routine-undo.js'
 import { previewRoutine } from '../lib/context-preview.js'
 import { rightClick } from '../lib/right-click.js'
 import { routineSources } from '../lib/session-routines.js'
+import SavedSchedules from '../components/SavedSchedules.jsx'
 
 // Plan has two views (v1.3.11): Schedule (how you train, and when) and Routines (what you
 // train). The last one you looked at comes back: a per-device convenience, never synced, so it
@@ -327,6 +328,8 @@ function Schedule({ S, update, nav, mode }) {
               options={[{ value: 'week', label: t('Fixed Week') }, { value: 'rotation', label: t('Rotation') }]} />}
       </Row>
     </Section>
+
+    {S.routines.length > 0 && !external && <SavedSchedules />}
 
     {!S.routines.length && <EmptyState className="plan-empty" icon="clipboard" title={t('No routines yet.')} text={t('Make one, or grab the starter plan to get going.')}>
       <Button variant="tinted" icon="list" onClick={() => nav('/plan/build')}>{t('Build a plan')}</Button>
