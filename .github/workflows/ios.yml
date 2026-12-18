@@ -20,6 +20,10 @@ on:
         description: 'Only build, run WatchCore tests and take the watch screenshots (no UI tests, no widget or promo pictures)'
         type: boolean
         default: false
+      release_tag:
+        description: 'Attach the two sideload IPAs to this release (e.g. moderngym-v1.3.0) and add the version to the AltStore/SideStore source'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -483,6 +487,8 @@ jobs:
     if: needs.gate.outputs.run == 'true' && github.event_name != 'pull_request'
     runs-on: macos-26
     timeout-minutes: 60
+    permissions:
+      contents: write   # only used with release_tag: the IPAs onto the release, the source onto moderngym
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -545,3 +551,30 @@ jobs:
             frontend/ios/App/build/Sideload/ModernGym-full.ipa
             frontend/ios/App/build/Sideload/ModernGym-phone-only.ipa
           retention-days: 30
+      # ModernGym releases (release.yml): the IPAs onto the release, then the version at the top of
+      # the AltStore/SideStore source, pointing at the full IPA, committed to moderngym.
+      - name: Attach to the release, add it to the AltStore source
+        if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          cd frontend/ios/App/build/Sideload
+          gh release upload "$TAG" ModernGym-full.ipa ModernGym-phone-only.ipa --clobber -R "$GITHUB_REPOSITORY"
+          SIZE=$(stat -f%z ModernGym-full.ipa)
+          cd "$GITHUB_WORKSPACE"
+          BUILD=$(sed -n 's/.*CURRENT_PROJECT_VERSION = \([0-9]*\);.*/\1/p' frontend/ios/App/App.xcodeproj/project.pbxproj | sort -n | tail -1)
+          git fetch -q origin moderngym && git checkout -q -B moderngym origin/moderngym
+          node -e '
+            const fs = require("fs"), p = "altstore/source.json", s = JSON.parse(fs.readFileSync(p, "utf8"))
+            const [tag, size, build] = process.argv.slice(1), version = tag.replace(/^moderngym-v/, "")
+            const app = s.apps[0], min = (app.versions[0] || {}).minOSVersion || "15.5"
+            app.versions = [{ version, buildVersion: build, date: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
+              downloadURL: `https://github.com/${process.env.GITHUB_REPOSITORY}/releases/download/${tag}/ModernGym-full.ipa`,
+              size: Number(size), minOSVersion: min }, ...app.versions.filter(v => v.version !== version)]
+            fs.writeFileSync(p, JSON.stringify(s, null, 2) + "\n")' "$TAG" "$SIZE" "$BUILD"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add altstore/source.json
+          git diff --cached --quiet || { git commit -q -m "AltStore source: ${TAG#moderngym-v}" && git push -q origin moderngym; }

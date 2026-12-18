@@ -1,0 +1,74 @@
+# A ModernGym release in one go, started by hand with its version (e.g. 1.3.0). Write the
+# "## v1.3.0 (date)" section of CHANGELOG.md on moderngym first: this refuses a version without it.
+#
+#   1. scripts/release/bump-version.mjs sets the version everywhere (and the build numbers + 1),
+#      committed to moderngym and tagged moderngym-v1.3.0;
+#   2. the GitHub release "ModernGym 1.3" is created from the tag, its notes from that section;
+#   3. android-apk.yml and ios.yml are started on the tag: they build, sign (Android) and attach
+#      the APK and the two IPAs to the release, and ios.yml adds the version to the AltStore source.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 1.3.0 (CHANGELOG.md needs its "## v1.3.0" section)'
+        required: true
+      prerelease:
+        description: 'Mark the release as a pre-release'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'alecspw/ModernGym'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: moderngym
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: The tag is new
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/moderngym-v$VERSION" >/dev/null; then
+            echo "::error::moderngym-v$VERSION already exists"; exit 1
+          fi
+      - name: Set the version everywhere
+        run: node scripts/release/bump-version.mjs "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit, tag and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "ModernGym $VERSION: version bump"
+          git tag "moderngym-v$VERSION"
+          git push -q origin moderngym "moderngym-v$VERSION"
+      - name: Create the release from the CHANGELOG section
+        env:
+          PRE: ${{ inputs.prerelease && '--prerelease' || '' }}
+        run: |
+          awk -v h="## v$VERSION" 'index($0, h) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md" || echo "ModernGym $VERSION" > "$RUNNER_TEMP/notes.md"
+          gh release create "moderngym-v$VERSION" --title "ModernGym ${VERSION%.0}" --notes-file "$RUNNER_TEMP/notes.md" $PRE
+      - name: Build and attach the APK and the IPAs
+        run: |
+          gh workflow run android-apk.yml --ref moderngym -f ref="moderngym-v$VERSION" -f release_tag="moderngym-v$VERSION"
+          gh workflow run ios.yml --ref "moderngym-v$VERSION" -f release_tag="moderngym-v$VERSION"
+          {
+            echo "### moderngym-v$VERSION"
+            echo "Release created. The Android and iOS builds are running and attach their files when done:"
+            echo "${{ github.server_url }}/${{ github.repository }}/actions"
+          } >> "$GITHUB_STEP_SUMMARY"

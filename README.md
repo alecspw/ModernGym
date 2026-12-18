@@ -158,6 +158,8 @@ cd frontend && npm run build
 
 </details>
 
+**Releasing:** write the `## vX.Y.Z` section of [CHANGELOG.md](CHANGELOG.md), then run the **Release** workflow in Actions with that version. It sets the version everywhere, tags `moderngym-vX.Y.Z`, creates the release from the changelog, builds and signs the APK, builds both IPAs, attaches them and adds the version to the AltStore/SideStore source.
+
 [CONTRIBUTING.md](CONTRIBUTING.md) covers the guidelines and the checks CI runs; [CLAUDE.md](CLAUDE.md) has the same map for Claude Code sessions.
 
 ## Coming in 1.3
