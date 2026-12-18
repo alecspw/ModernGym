@@ -78,6 +78,17 @@ AltStore PAL (EU, Japan, Brazil) does not work: it needs notarized apps. Use Cla
 - Widgets, Live Activities, Apple Health and Watch data sharing may not work on a free account.
 - A paid developer account ($99/yr) lasts a year and supports all of these.
 
+## Coming from ModernGym 1.2 or older
+
+From 1.3, ModernGym has its own app ids (`com.alecspw.moderngym`, the watch `com.alecspw.moderngym.watchkitapp`) instead of openGym's. So it can sit beside openGym on the same iPhone, but the iPhone sees it as a new app: installing it does not replace the old ModernGym, and your workouts stay in the old one until you move them.
+
+1. In the old ModernGym: **Settings > Back up > Export with photos & videos (.zip)** (or **Export backup (JSON)**). If you sign in to a server, your data syncs and you can skip this.
+2. Install the new IPA with Sideloadly as above.
+3. In the new ModernGym: **Settings > Bring data in > Import backup** and pick the file.
+4. Check your history is there, then delete the old ModernGym.
+
+The same goes for Android: the APK is now `com.alecspw.moderngym`, a separate app from older ModernGym and openGym builds.
+
 ## Apple Watch
 
 The Watch app only comes with `ModernGym-full.ipa`. After installing it, open the iPhone **Watch** app, scroll to **Available Apps** and tap **Install** next to ModernGym. On a free Apple ID the Watch app may not get workout data from the phone.

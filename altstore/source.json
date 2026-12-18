@@ -3,7 +3,7 @@
   "apps": [
     {
       "name": "ModernGym",
-      "bundleIdentifier": "ch.opengym.app",
+      "bundleIdentifier": "com.alecspw.moderngym",
       "developerName": "alecspw",
       "localizedDescription": "A self-hosted gym tracker for iPhone. ModernGym is a fork of openGym and is not affiliated with Apple.",
       "iconURL": "https://raw.githubusercontent.com/alecspw/ModernGym/moderngym/frontend/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
