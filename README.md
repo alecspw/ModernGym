@@ -16,20 +16,22 @@ Your data stays in a folder you control: no account elsewhere, no subscription, 
 
 <table>
 <tr>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-dark.png"><img src="assets/screenshots/home-light.png" alt="Home" width="180"></picture></td>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/plan-routines-dark.png"><img src="assets/screenshots/plan-routines-light.png" alt="Plan" width="180"></picture></td>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/workout-dark.png"><img src="assets/screenshots/workout-light.png" alt="Workout" width="180"></picture></td>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/stats-dark.png"><img src="assets/screenshots/stats-light.png" alt="Stats" width="180"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-dark.png"><img src="assets/screenshots/home-light.png" alt="Home" width="180"></picture><br><sub>Home</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/workout-dark.png"><img src="assets/screenshots/workout-light.png" alt="Workout" width="180"></picture><br><sub>Workout</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/stats-dark.png"><img src="assets/screenshots/stats-light.png" alt="Stats" width="180"></picture><br><sub>Stats</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/goals-dark.png"><img src="assets/screenshots/goals-light.png" alt="Lift goals" width="180"></picture><br><sub>Lift goals</sub></td>
 </tr>
 <tr>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/exercise-3d-dark.png"><img src="assets/screenshots/exercise-3d-light.png" alt="Exercise, 3D figure" width="180"></picture></td>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/exercise-muscles-dark.png"><img src="assets/screenshots/exercise-muscles-light.png" alt="Exercise, muscles" width="180"></picture></td>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/settings-dark.png"><img src="assets/screenshots/settings-light.png" alt="Settings" width="180"></picture></td>
-<td><img src="assets/screenshots/welcome.png" alt="Sign in" width="180"></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/stats-charts-dark.png"><img src="assets/screenshots/stats-charts-light.png" alt="Training load chart" width="180"></picture><br><sub>Charts</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/plan-routines-dark.png"><img src="assets/screenshots/plan-routines-light.png" alt="Plan" width="180"></picture><br><sub>Plan</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/medals-dark.png"><img src="assets/screenshots/medals-light.png" alt="Medals" width="180"></picture><br><sub>Medals</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/library-dark.png"><img src="assets/screenshots/library-light.png" alt="Exercises by body part" width="180"></picture><br><sub>Exercises</sub></td>
 </tr>
 <tr>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/medals-dark.png"><img src="assets/screenshots/medals-light.png" alt="Medals" width="180"></picture></td>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/library-dark.png"><img src="assets/screenshots/library-light.png" alt="Exercises by body part" width="180"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/exercise-3d-dark.png"><img src="assets/screenshots/exercise-3d-light.png" alt="Exercise, 3D figure" width="180"></picture><br><sub>3D figure</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/exercise-muscles-dark.png"><img src="assets/screenshots/exercise-muscles-light.png" alt="Exercise, muscles" width="180"></picture><br><sub>Muscles</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/settings-dark.png"><img src="assets/screenshots/settings-light.png" alt="Settings" width="180"></picture><br><sub>Settings</sub></td>
+<td align="center"><img src="assets/screenshots/welcome.png" alt="Sign in" width="180"><br><sub>Sign in</sub></td>
 </tr>
 </table>
 
@@ -39,11 +41,13 @@ ModernGym is a modified fork of [openGym](https://github.com/DuarteSantos8/openG
 
 ## Highlights
 
-- **3D movement figure** for every one of the 5,600+ exercises, with real equipment, grips and the plates for your next set on the bar. One switch flips between the demo, the figure and the muscles worked.
-- **Modern, the default look:** native iOS styling in light and dark that follows your phone, grouped cards, Liquid Glass on the tab bar, headers and timers, and the openGym green throughout. Classic light and dark themes stay one tap away.
-- **A calm workout screen:** duration, volume and sets as three tiles, one hint per set with the rest a tap away, and the plates for each set drawn next to the numbers.
+- **Modern, the default look:** a clean, card-based iOS style in light and dark that follows your phone. Soft cards, big numbers, pill buttons, smooth curved charts and Liquid Glass on the tab bar and headers, all in the openGym green. Classic light and dark stay one tap away.
+- **Feels native:** every tap answers with a haptic tick, screens and charts animate in, buttons spring under your finger, and badges and records make the phone buzz. Reduce Motion and the Vibrate switch are respected.
+- **Lift goals with a plan:** set a target and a date, and see whether you are ahead of or behind the plan, what is left and the weekly pace that still gets you there.
+- **3D movement figure** for every one of the 5,600+ exercises, with real equipment, grips and the plates for your next set on the bar.
 - **Plans your next lift:** progression rules, "Why this weight?", adaptive rest, a fatigue warning and a readiness score from sleep, heart rate and your check-in.
-- **Reads your progress back:** estimated 1RM trends with likely ranges, a plateau detector, muscle balance, training load and monthly report cards.
+- **Reads your progress back:** estimated 1RM trends with likely ranges, a plateau detector, muscle balance, training load, records, medals and monthly report cards.
+- **On your wrist:** an Apple Watch app in the same look, with a tap on every press, plus Wear OS and Garmin.
 - **Beyond lifting:** treadmill runs with segments, holds such as planks and dead hangs, a stopwatch and timer.
 - **Brings your history:** imports from Lyfta, Strong, Hevy, FitNotes, Anneal and Apple Health, with automatic backups.
 
@@ -101,6 +105,11 @@ The App Store and Google Play are not possible for this fork: the store exceptio
 
 ### Android and watches
 
+- **Android:** download the signed `ModernGym-<version>.apk` from the [latest release](https://github.com/alecspw/ModernGym/releases/latest) and open it on your phone (allow installs from your browser when asked).
+- **Apple Watch:** comes with `ModernGym-full.ipa`. After installing, open the iPhone **Watch** app and tap **Install** next to ModernGym.
+
+ModernGym has its own app ids (`com.alecspw.moderngym`), so it installs beside openGym. Coming from ModernGym 1.2 or older? Move your data with a backup, as [the install guide](docs/INSTALL-IPHONE.md#coming-from-moderngym-12-or-older) shows.
+
 See [docs/MOBILE.md](docs/MOBILE.md) for the Android app, [docs/WEAR_OS.md](docs/WEAR_OS.md) for Wear OS and [docs/GARMIN.md](docs/GARMIN.md) for Garmin.
 
 ## Documentation
@@ -150,6 +159,16 @@ cd frontend && npm run build
 </details>
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers the guidelines and the checks CI runs; [CLAUDE.md](CLAUDE.md) has the same map for Claude Code sessions.
+
+## Coming in 1.3
+
+Already on the `moderngym` branch:
+
+- The Modern look rebuilt: cards, numbers, buttons, the workout's set table and curved charts.
+- Haptics on every tap, motion across the app, and a buzz for every badge and record.
+- Lift goals with a plan: ahead or behind, remaining, required pace and deadline.
+- The Apple Watch app in the Modern look.
+- ModernGym's own app ids, and a signed Android APK on every release.
 
 ## New in 1.2.0
 
