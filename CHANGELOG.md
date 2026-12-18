@@ -6,6 +6,26 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.4.0 (2026-12-19)
+
+**ModernGym 1.4.** A calmer, quicker workout screen and a 3D figure that moves the way each exercise really does.
+
+**The workout**
+- The rest timer now runs right under the set you just finished, with +30s and Skip rest.
+- Last time's sets sit above the table as chips. Fill copies them into today's open sets in one tap.
+- Hold a set's number for Mark as warm-up, Add drop set or Delete set.
+- Hold an exercise's name for its menu: Create superset with any other exercise of the session, Replace, Note, Add warm-up set, Rest timer, How to do it, Remove.
+- Swipe an exercise's header one way for Note and Remove, the other way for Replace.
+- Notes have two tabs: Pinned, shown every time, and This workout.
+- Three tiles at the top: Tonnage, Rest and Duration. Tap Rest to change it for the whole session, or Duration for your work and rest split and Pause.
+- Leave the workout and it waits as a small card above the tab bar, with your exercise and the rest countdown. Tap it to go back.
+
+**A new Modern look for the workout**
+- Light cards on a soft grey page, large rounded inputs, a green button on every set, the rest in orange and one blue Finish button. Dark mode follows.
+
+**The 3D figure**
+- About 100 new movements, so exercises stop sharing the same animation: kickbacks on all fours, fire hydrants, side-lying and machine abductions, flutter kicks, scissors, dead bug, V-ups and kicks; sumo, front, box, cossack, pistol and wall-sit squats; spider, drag, incline and lying curls; inverted, seal, renegade and chest-supported rows; reverse, cable and ball crunches; reverse, lateral and curtsy lunges; kneeling, diamond, pike and archer push-ups; cat-cow, seated fold, butterfly, downward dog, knee hug and twists among the stretches; foam rolling and halos.
+
 ## v1.3.1 (2026-12-18)
 
 **ModernGym 1.3.1.** Fixes for the new 1.3 features.

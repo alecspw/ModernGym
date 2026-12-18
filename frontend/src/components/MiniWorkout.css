@@ -1,11 +1,11 @@
 /* components/MiniWorkout.jsx: the running workout as a card above the tab bar. */
 .mwk{position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:calc(104px + var(--sab));z-index:59;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border-radius:18px;background:var(--surface);box-shadow:0 6px 24px rgba(0,0,0,.18),0 0 0 .5px var(--sep,rgba(0,0,0,.08));text-align:start;animation:mwk-in .22s var(--ease,cubic-bezier(.32,.72,0,1))}
 .mwk:active{transform:scale(.98)}
-.mwk-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--green,#34c759);box-shadow:0 0 0 4px color-mix(in srgb,var(--green,#34c759) 20%,transparent)}
+.mwk-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--green,#34c759);box-shadow:0 0 0 4px rgba(52,199,89,.2);box-shadow:0 0 0 4px color-mix(in srgb,var(--green,#34c759) 20%,transparent)}
 .mwk-m{flex:1;min-width:0;display:flex;flex-direction:column}
 .mwk-m b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mwk-s{font-size:var(--fs-caption);color:var(--muted,var(--dim));font-variant-numeric:tabular-nums}
-.mwk-rest{flex:none;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange);font-weight:600;font-variant-numeric:tabular-nums}
+.mwk-rest{flex:none;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:rgba(255,159,10,.16);background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange);font-weight:600;font-variant-numeric:tabular-nums}
 body.mini-wk-on #timer.rest:not(.ready):not(.paused):not(.switch){display:none}
 html.desktop-layout body:not(.no-tabbar) .mwk{bottom:calc(16px + var(--sab));inset-inline-start:calc(var(--side-w) + 12px);max-width:420px}
 @keyframes mwk-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
