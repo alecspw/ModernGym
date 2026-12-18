@@ -88,6 +88,8 @@ import { bindWidgetActions } from '../lib/widget-logger.js'
 import { isWarmupRow, isFailureSet, toggleFailure, isDropSet, isRestPauseSet, isClusterSet, dropsOf, clustersOf, addDrop, addCluster, removeDropAt, removeClusterAt, setDropAt, setClusterAt, nextDropWeight, nextBurstReps, isSideSet, makeSideSet, nextSideSet, setSideField, toggleSide, addSideDrop, removeSideDropAt, setSideDropAt, addSideCluster, removeSideClusterAt, setSideClusterAt, WEIGHT_ORIGIN_MANUAL, markWarmupEdited, activationOf } from '../lib/workout-model.ts'
 import { canMoveActiveWorkoutUnit, moveActiveWorkoutUnit, canMoveActiveWorkoutEntry, moveActiveWorkoutEntry, moveActiveWorkoutUnitTo } from '../lib/active-workout-order.js'
 import { useListReorder } from '../lib/use-list-reorder.js'
+import { useHold } from '../lib/use-hold.js'
+import { previewWorkoutExercise } from '../lib/context-preview.js'
 import { nextOpenSet, workoutKeyAction } from '../lib/workout-keys.js'
 import { MUSCLE_NAME } from '../lib/muscles.ts'
 import FocusView from './FocusView.jsx'
@@ -241,7 +243,7 @@ function LadderNext ({ entry, next }) {
   </div>
 }
 
-function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, onToggleSide, onField, onAddSet, onRemoveSet, onAddWarmup, onKeepWarmups, onAskCoach, onRemoveSetAt, onCopySetAt, onStartTimed, onPairPrev, onPairNext, onSetRowRef, onProgressionSettings, onRest, onNoProg, routineUpdate, onSwap, onSwapBackup, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onRemoveExercise, busy }) {
+function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, onToggleSide, onField, onAddSet, onRemoveSet, onAddWarmup, onKeepWarmups, onAskCoach, onRemoveSetAt, onCopySetAt, onStartTimed, onPairPrev, onPairNext, onSetRowRef, onProgressionSettings, onRest, onNoProg, routineUpdate, onSwap, onSwapBackup, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onRemoveExercise, onHold, busy }) {
   // The block reads the state as its exercise sees it (lib/ex-unit.js): in the exercise's own
   // weight unit when it has one (#657), so its rows, steppers, plates, owned weights, "last time"
   // and records all speak that unit. Every change goes through inEntryUnit or the parent's
@@ -721,6 +723,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
       { label: 'lb', on: pin === 'lb', onClick: () => set('lb') },
     ] })
   }
+  const hold = useHold(onHold && !busy ? onHold : null)
   const openMore = () => menuSheet({
     title: exerciseNameFor(ex),
     titleClass: exerciseNameClass(ex),
@@ -1126,7 +1129,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
       : <ExerciseViews ex={ex} floating notes={entry.target?.notes} key={entry.id} minimizable sayAs={exSay} />)}
     <div className="row between exhd wk-exhd">
       {thumb && <WorkoutThumb ex={ex} dense sayAs={exSay} onExpand={() => exerciseDetailSheet(ex)} />}
-      <div className="wk-exname">
+      <div className="wk-exname" {...hold}>
         <div style={{ fontSize: (compact || dense) ? 'var(--fs-body)' : 'var(--fs-title3)' }} className={'wk-exn ' + exerciseNameClass(ex)}>{exerciseNameFor(ex)}</div>
         {!dense && <div className="muted small wk-exsub">{t('{0} sets', entry.sets.filter(x => x.done).length + '/' + entry.sets.length)}</div>}
       </div>
@@ -2026,7 +2029,50 @@ function ActiveWorkout() {
     focusPointerEpoch.current++
     update(s => { remapMoved(s, moveActiveWorkoutUnitTo(s.active, at, toUnit)) }, true)
   }
-  const unitReorder = useListReorder(units.length, moveUnitTo)
+  // Held and let go where it was: the exercise's own menu (previewEntry below).
+  const unitReorder = useListReorder(units.length, moveUnitTo, ui => { const at = units[ui]?.[0]; if (at != null) previewEntry(at) })
+  // "Superset with…" any exercise of the session, not only the neighbours: the chosen one (or its
+  // whole superset) moves to sit right after this exercise's block, then the two are paired.
+  const supersetWith = (idx, other) => update(s => {
+    const a = s.active
+    if (!a) return
+    if (focusMode) focusPointerEpoch.current++
+    const mine = a.entries[idx], theirs = a.entries[other]
+    const us = supersetUnits(a.entries)
+    const from = us.findIndex(u => u.includes(idx)), to = us.findIndex(u => u.includes(other))
+    if (from < 0 || to < 0 || from === to) return
+    if (Math.abs(from - to) > 1) remapMoved(s, moveActiveWorkoutUnitTo(a, other, to > from ? from + 1 : from))
+    const after = supersetUnits(a.entries)
+    const um = after.find(u => u.includes(a.entries.indexOf(mine))), ut = after.find(u => u.includes(a.entries.indexOf(theirs)))
+    if (!um || !ut) return
+    const [l, r] = um[0] < ut[0] ? [um[um.length - 1], ut[0]] : [ut[ut.length - 1], um[0]]
+    a.entries = pairAdjacent(a.entries, l, r)
+  })
+  // Hold an exercise (its name, or its line in the list): what you reach for mid-set, in one place.
+  const previewEntry = idx => {
+    const st = useStore.getState().S, a = st.active, e = a?.entries[idx]
+    if (!e || working) return
+    const ex = exOr(e.id)
+    const us = supersetUnits(a.entries), mine = us.find(u => u.includes(idx)) || [idx]
+    const done = e.sets.filter(x => x.done).length
+    const note = e.note || exNoteFor(st, e.id)
+    previewWorkoutExercise(ex, {
+      sub: t('{0} sets', done + '/' + e.sets.length),
+      line: note || undefined,
+      actions: [
+        !editing && us.length > 1 && { icon: 'link', label: t('Create superset with…'), items: us.filter(u => u !== mine).map(u => ({
+          key: u.join('-'), label: u.map(i => exerciseNameText(exOr(a.entries[i].id))).join(' + '), onClick: () => supersetWith(idx, u[0]),
+        })) },
+        mine.length > 1 && { icon: 'link', label: t('Unpair'), onClick: () => unpairAt(idx) },
+        { icon: 'swap', label: t('Replace exercise'), onClick: () => swapExercise(idx) },
+        { icon: 'note', label: note ? t('Edit note') : t('Add note'), onClick: () => exerciseNoteSheet(idx) },
+        { icon: 'sunrise', label: t('Add warm-up set'), onClick: () => addWarmup(idx) },
+        !editing && { icon: 'timer', label: t('Rest timer'), onClick: () => openExerciseRest(idx) },
+        { icon: 'info', label: t('How to do it'), onClick: () => exerciseDetailSheet(ex) },
+        { icon: 'trash', label: t('Remove from workout'), danger: true, onClick: () => confirmRemoveExercise(idx) },
+      ],
+    })
+  }
 
   const moveCurrentUnit = direction => moveUnitAt(cur, direction)
 
@@ -2132,6 +2178,7 @@ function ActiveWorkout() {
     canMoveDown: canMoveActiveWorkoutEntry(A, idx, 1),
     onRemoveExercise: () => confirmRemoveExercise(idx),
     busy: working,
+    onHold: () => previewEntry(idx),
     onToggle: (i, onFocusProgress) => checkedToggle(idx, i, undefined, { onFocusProgress }),
     onToggleSide: (i, side, onFocusProgress) => checkedToggle(idx, i, side, { onFocusProgress }),
     onField: (i, f, v) => setField(idx, i, f, v),

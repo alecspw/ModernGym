@@ -6655,4 +6655,5 @@ export default {
   "GZCL": "GZCL",
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Eine Hauptübung pro Tag in Wellen aus 5ern, 3ern und 5/3/1, mit Deload-Woche. Vier Tage.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Jeden Tag eine schwere Übung, eine Volumenübung und eine Zusatzübung. Vier Tage.",
+  "Create superset with…": "Supersatz mit…",
 }

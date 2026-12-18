@@ -6600,4 +6600,5 @@ export default {
   "GZCL": "GZCL",
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Satu angkatan utama per hari dalam gelombang 5, 3, dan 5/3/1, dengan minggu deload. Empat hari.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Satu angkatan berat, satu angkatan volume, dan satu aksesori tiap hari. Empat hari.",
+  "Create superset with…": "Buat superset dengan…",
 };

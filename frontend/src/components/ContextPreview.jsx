@@ -67,12 +67,32 @@ export function ContextPreview({ label, card, actions, close }) {
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       <div className="cxp-card">{card}</div>
       <div className="cxp-menu" role="group">
-        {actions.filter(Boolean).map(a => <button key={a.label} type="button" disabled={a.disabled}
-          className={'cxp-act' + (a.danger ? ' danger' : '')} onClick={() => shut(a.onClick)}>
-          <span className="cxp-act-t">{a.label}</span><Icon name={a.icon} />
-        </button>)}
+        {actions.filter(Boolean).map(a => a.items
+          ? <SubMenu key={a.label} a={a} shut={shut} />
+          : <button key={a.label} type="button" disabled={a.disabled}
+            className={'cxp-act' + (a.danger ? ' danger' : '')} onClick={() => shut(a.onClick)}>
+            <span className="cxp-act-t">{a.label}</span><Icon name={a.icon} />
+          </button>)}
       </div>
     </div>
+  </div>
+}
+
+// An action that opens in place into its choices ("Superset with…" then the session's other
+// exercises), rather than a second sheet over the first. `items`: [{ label, sub, onClick }].
+function SubMenu({ a, shut }) {
+  const [open, setOpen] = useState(false)
+  const list = a.items.filter(Boolean)
+  return <div className={'cxp-sub-wrap' + (open ? ' open' : '')}>
+    <button type="button" className="cxp-act" aria-expanded={open} disabled={a.disabled || !list.length}
+      onClick={() => setOpen(o => !o)}>
+      <span className="cxp-act-t">{a.label}</span><Icon name={open ? 'chevronUp' : 'chevronDown'} />
+    </button>
+    {open && <div className="cxp-subs" role="group" aria-label={a.label}>
+      {list.map(it => <button key={it.key || it.label} type="button" className="cxp-act cxp-subact" onClick={() => shut(it.onClick)}>
+        <span className="cxp-act-t">{it.label}{it.sub && <span className="cxp-act-s">{it.sub}</span>}</span>
+      </button>)}
+    </div>}
   </div>
 }
 
@@ -176,5 +196,26 @@ export function openRoutinePreview(r, { edit, duplicate, remove } = {}) {
       { icon: 'share', label: t('Share'), disabled: !r.ex.length, onClick: () => shareRoutineSheet(r) },
       remove && { icon: 'trash', label: t('Delete'), danger: true, onClick: remove },
     ],
+  })
+}
+
+// The exercise you are doing, held in the workout: what you would want mid-session (superset it
+// with another, replace it, note it, take it out), not the library's favourites and plans.
+// The workout builds `actions` itself, since only it knows the session.
+export function openWorkoutExercisePreview(ex, { sub, line, actions }) {
+  try { haptic('light') } catch { /* no buzzer */ }
+  return openPreview({
+    label: exerciseNameText(ex),
+    card: <>
+      <div className="cxp-head">
+        <Thumb ex={ex} />
+        <div className="cxp-title">
+          <h3 className={'cxp-name ' + exerciseNameClass(ex)}>{exerciseNameFor(ex)}</h3>
+          {sub && <div className="cxp-sub">{sub}</div>}
+        </div>
+      </div>
+      {line && <div className="cxp-line">{line}</div>}
+    </>,
+    actions,
   })
 }

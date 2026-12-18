@@ -6714,4 +6714,5 @@ export default {
   "GZCL": "GZCL",
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "দিনে একটি প্রধান লিফট, 5, 3 আর 5/3/1-এর ঢেউয়ে, সাথে একটি ডিলোড সপ্তাহ। চার দিন।",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "প্রতিদিন একটি ভারী লিফট, একটি ভলিউম লিফট আর একটি সহায়ক ব্যায়াম। চার দিন।",
+  "Create superset with…": "এর সাথে সুপারসেট করুন…",
 }

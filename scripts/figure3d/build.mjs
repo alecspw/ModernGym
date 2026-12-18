@@ -154,6 +154,8 @@ function inferParams(n, e, textLow, pattern) {
     : pattern === 'chest_fly' && /\blow\b/.test(n) && !/\bhigh\b/.test(n) ? 'low'
     : pattern === 'handstand' && /\bpush|\bpress/.test(n) ? 'press' : null;
   if (variant) p.variant = variant;
+  if (pattern === 'stretch_static') { const sk = stretchKind(n); if (sk) p.kind = sk; }
+  if (pattern === 'leg_raise') { const lv = legVariant(n, e, textLow); if (lv) p.variant = lv; }
   if (pattern === 'squat' && /machine/.test(e.equipment)) { // hack squat sled vs pendulum / belt squat (patterns.js squat)
     const mk = e.machineKind || '';
     const m = /pendulum/.test(n) || mk === 'squat-machine' ? 'pendulum' : /\bbelt\b/.test(n) || mk === 'belt-squat' ? 'belt' : /hack|v-?squat/.test(n) || mk === 'hack-squat' ? 'hack' : null;
@@ -184,6 +186,52 @@ function inferParams(n, e, textLow, pattern) {
   if (pattern === 'stretch_static' || pattern === 'mobility_circle') p.stretchRegion = regionOf(n, e);
   if (pattern === 'neck') p.stretchRegion = 'neck';
   return p;
+}
+// leg_raise is a family (patterns.js LEG_VARIANTS): which leg lift, from the name first, then the set-up.
+function legVariant(n, e, text) {
+  const kneel = /\bkneeling|\ball fours|\bquadruped|\bon (your )?knees/.test(n) && !/half kneeling/.test(n);
+  const seated = /\bseated|\bsitting/.test(n);
+  const machine = seated || /lever|machine/.test(n + ' ' + (e.equipment || ''));
+  const standing = !kneel && !seated && /\bstanding|\bstand\b|cable|band/.test(n) && !/lying|on (your )?side/.test(n);
+  if (/\bflutter/.test(n)) return 'flutter';
+  if (/\bscissors?\b/.test(n)) return 'scissor';
+  if (/\bdead ?bug/.test(n)) return 'dead_bug';
+  if (/\bv[ -]?ups?\b|\bjack ?knife|\bv sit/.test(n)) return 'v_up';
+  if (/\btoes? touch|\btoe reach|\breach(es)? (to|for) (the )?toes/.test(n) && !standing) return 'toe_touch';
+  if (/\bclam ?shells?/.test(n)) return 'clamshell';
+  if (/\b(fire )?hydrants?\b/.test(n)) return 'fire_hydrant';
+  if (/\bdonkey|\bbent knee (kick|kickback|hip extension)/.test(n)) return 'donkey_kick';
+  if (e.category === 'combat' || /\bkickboxing|\b(front|snap|push|martial) kick|\bboxing/.test(n)) return 'front_kick';
+  if (kneel && /\babduct|\bside kick|\bside (leg )?(raise|lift)/.test(n)) return 'fire_hydrant';
+  if (/\badduct/.test(n)) return machine && !standing ? 'seated_adduction' : standing ? 'standing_adduction' : /\blying|\bside|\bfloor/.test(n) ? 'side_adduction' : 'standing_adduction';
+  if (/\babduct|\bside (leg )?(raise|lift)|\blateral (leg )?(raise|lift)|\bhip raise lateral/.test(n)) return machine && !standing ? 'seated_abduction' : standing ? 'standing_abduction' : 'side_abduction';
+  if (/\bkick ?backs?|\b(glute|hip|rear|reverse|back) (leg )?(kick|extension)|\b(rear|reverse|glute) leg (raise|lift)|\bkicks?\b/.test(n)) {
+    if (kneel) return /\bbent/.test(n) ? 'donkey_kick' : 'straight_kickback';
+    if (standing || /\bcable|\bband/.test(e.equipment || '')) return 'standing_kickback';
+    return /\bbent/.test(n) ? 'donkey_kick' : 'straight_kickback';
+  }
+  return null;
+}
+// stretch_static by name (patterns.js STRETCH_KINDS); null keeps the region's own pose.
+function stretchKind(n) {
+  for (const [re, k] of [
+    [/\bcat\b|\bcow\b|\btiger/, 'cat_cow'],
+    [/\bdown(ward)?[ -]?(facing )?dog|\bpike stretch/, 'down_dog'],
+    [/\bbutterfly|\bbound angle|\bcobbler/, 'butterfly'],
+    [/\blotus|\bmeditation|\bbreathing|\bcross[ -]legged|\beasy pose/, 'cross_legged'],
+    [/\bmalasana|\bgarland|\b(deep )?squat(ting)? (hold|stretch)|\bhip and knee flexion squatting/, 'deep_squat'],
+    [/\bknee roll|\blying .*(twist|rotation)|\bsupine twist|\brecumbent .*rotation/, 'lying_twist'],
+    [/\bhug|\bknees? to (the )?chest|\bleg tuck|\bwind relieving/, 'knee_hug'],
+    [/\b(lying|supine|recumbent).*hamstring|\bhamstring.*(lying|supine|strap)/, 'lying_hamstring'],
+    [/\b(seated|sitting).*(twist|rotation)|\bmatsyendrasana/, 'seated_twist'],
+    [/\b(seated|sitting).*(hamstring|forward|toe|reach|back stretch|fold)|\bsit and reach|\bhead to knee|\bpaschimottanasana|\bspine stretch forward/, 'seated_fold'],
+    [/\bneck\b.*\b(flexion|forward|chin)|\bchin to chest/, 'neck_flex'],
+    [/\bneck\b.*\bextension/, 'neck_extend'],
+    [/\bneck\b.*\b(rotation|rotating|rotational|turn)/, 'neck_turn'],
+    [/\bbehind (the )?back|\bclasp|\binterlock/, 'behind_back'],
+    [/\breach(ing)? up|\babove head|\boverhead|\bupright .*stretch|\bstanding .*reach up/, 'overhead_reach'],
+  ]) if (re.test(n)) return k;
+  return null;
 }
 function regionOf(n, e) {
   for (const [re, r] of [[/neck/, 'neck'], [/shoulder|deltoid/, 'shoulders'], [/wrist|forearm|finger/, 'lower arms'], [/hip|groin|glute|piriformis/, 'hips'], [/hamstring/, 'hamstrings'], [/quad/, 'quads'], [/calf|ankle|achilles/, 'lower legs'], [/chest|pec/, 'chest'], [/tricep|bicep|\barm\b|elbow/, 'upper arms'], [/back|lat\b|spine|spinal/, 'back'], [/abdom|\bab\b|waist|oblique/, 'waist']]) if (re.test(n)) return r;

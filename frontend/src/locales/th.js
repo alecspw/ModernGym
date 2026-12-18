@@ -6646,4 +6646,5 @@ export default {
   "GZCL": "GZCL",
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "ท่าหลักวันละท่าในรอบ 5, 3 และ 5/3/1 พร้อมสัปดาห์ผ่อน สี่วัน",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "ท่าหนัก ท่าปริมาณ และท่าเสริมอย่างละท่าทุกวัน สี่วัน",
+  "Create superset with…": "สร้างซูเปอร์เซ็ตกับ…",
 }

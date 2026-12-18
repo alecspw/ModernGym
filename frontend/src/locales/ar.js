@@ -6690,4 +6690,5 @@ export default {
   "GZCL": "GZCL",
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "تمرين أساسي واحد يوميًا على موجات 5 ثم 3 ثم 5/3/1، مع أسبوع تخفيف. أربعة أيام.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "تمرين ثقيل وتمرين حجم وتمرين مساعد كل يوم. أربعة أيام.",
+  "Create superset with…": "إنشاء سوبر سِت مع…",
 }

@@ -6628,4 +6628,5 @@ export default {
   "GZCL": "GZCL",
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "每天一個主要動作，以 5、3、5/3/1 波段進行，另有減量週。每週四天。",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "每天一個大重量動作、一個訓練量動作和一個輔助動作。每週四天。",
+  "Create superset with…": "與…組成超級組",
 }

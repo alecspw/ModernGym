@@ -38,7 +38,7 @@ const { createRoot } = await import('react-dom/client')
 const { default: Modals } = await import('./Modals.jsx')
 const CP = await import('./ContextPreview.jsx')
 CP.takeKit(kit())
-const { openRoutinePreview, openExercisePreview } = CP
+const { openRoutinePreview, openExercisePreview, openWorkoutExercisePreview } = CP
 const host = document.createElement('div')
 document.body.appendChild(host)
 const root = createRoot(host)
@@ -102,5 +102,27 @@ describe('ContextPreview', () => {
     const css = readFileSync(process.cwd() + '/src/components/ContextPreview.css', 'utf8')
     expect(css).toMatch(/prefers-reduced-motion:reduce/)
     for (const m of css.matchAll(/transition:([^;}]+)/g)) expect(m[1]).toMatch(/^(none|transform )/)
+  })
+
+  it('holds a workout exercise: "Create superset with…" opens in place into the others, one tap pairs', async () => {
+    vi.useFakeTimers()
+    const pick = vi.fn(), remove = vi.fn()
+    act(() => { openWorkoutExercisePreview({ id: 'barbell-bench-press', n: 'Bench Press' }, { sub: '1/3 sets', actions: [
+      { icon: 'link', label: 'Create superset with…', items: [{ label: 'Dumbbell Fly', onClick: pick }, { label: 'Cable Crossover', onClick: vi.fn() }] },
+      { icon: 'trash', label: 'Remove from workout', danger: true, onClick: remove },
+    ] }) })
+    expect(document.querySelector('.cxp-sub').textContent).toBe('1/3 sets')
+    expect(labels()).toEqual(['Create superset with…', 'Remove from workout'])
+    const head = document.querySelector('[aria-expanded]')
+    expect(head.getAttribute('aria-expanded')).toBe('false')
+    act(() => { head.click() })
+    expect(head.getAttribute('aria-expanded')).toBe('true')
+    expect(labels()).toEqual(['Create superset with…', 'Dumbbell Fly', 'Cable Crossover', 'Remove from workout'])
+    act(() => { [...document.querySelectorAll('.cxp-subact')][0].click() })
+    await act(async () => { vi.runAllTimers() })
+    expect(pick).toHaveBeenCalledTimes(1)
+    expect(remove).not.toHaveBeenCalled()
+    expect(dialog()).toBeNull()
+    vi.useRealTimers()
   })
 })

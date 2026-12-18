@@ -402,6 +402,219 @@ function kbSnatch(params) {
   return { keys, frames: { hL: 'w', hR: 'c' }, period: 3.2, cam: { az: 70 }, ...hold(k, { uni: true, axis: 'z' }) };
 }
 
+// ---------- leg_raise family: one movement per kind of leg lift ----------
+// The catalogue files kicks, kickbacks, hydrants, side-lying abductions, flutters, dead bugs and V-ups under
+// one 'leg_raise'; each gets its own body position and path here (build.mjs picks params.variant by name).
+const legR = (o) => ({ fR: mir(o.fL), kR: mir(o.kL) });
+const legBoth = (l, r) => ({ ...l, ...legR(r) });
+// lying on the back, arms by the sides, palms down
+const LIE_ARMS = { hL: [0.28, 0.05, 0.02], eL: [1, 0, 0] };
+const LIE_FR = { hL: 'w', hR: 'w', fL: 'p', fR: 'p' };
+const LIE_MAT = [['mat', { z0: -1.0, z1: 0.9 }]];
+// all fours: hands under the shoulders, knees under the hips, back flat, eyes to the floor
+const QUAD = { root: [0, 0.47, -0.02], rot: [84, 0, 0], neck: [-14, 0, 0], hL: [0.19, 0.05, 0.5], eL: [0.4, 0.2, -1], ...legBoth(leg(90, 90), leg(90, 90)), ground: 0, pitch: 90 };
+const QUAD_FR = { hL: 'w', hR: 'w', fL: 'p', fR: 'p' };
+const QUAD_MAT = [['mat', { z0: -0.6, z1: 0.75 }]];
+// lying on the left side, head on the left arm, right hand on the floor in front; legs long and stacked
+const SIDE = { root: [0, 0.14, 0], rot: [0, 0, -90], neck: [0, 0, 12], hL: [0.05, 0.62, 0.08], eL: [1, 0, 0.3], hR: [-0.08, 0.06, 0.3], eR: [-0.3, 0, 1], ground: 0, pitch: 30 };
+const SIDE_FR = { fL: 'p', fR: 'p' };
+const SIDE_MAT = [['mat', { z0: -0.4, z1: 0.45, w: 1.9, x: -0.2 }]];
+const SEAT_GRIP = arm(22, 24, 14); // hands on the seat handles beside the hips
+const HIPS_HANDS = { hL: [0.2, 0.05, 0.08], eL: [1, 0, -0.6] }; // hands on the hips, pelvis frame
+const SUPPORT_R = { fR: [-0.11, 0.075, 0], kR: [-0.12, 0, 1] };
+
+const LEG_VARIANTS = {
+  // hip extension on all fours, knee kept at 90: the sole drives up to the ceiling
+  donkey_kick() {
+    const f = (s) => ({ ...QUAD, ...leg(lerp(90, -8, s), lerp(90, 85, s)) });
+    return { keys: arc(f, { ecc: 'BA' }), frames: QUAD_FR, cam: { az: 85, el: 12 }, props: QUAD_MAT };
+  },
+  // on all fours, the leg straightens back to hip height
+  straight_kickback() {
+    const f = (s) => ({ ...QUAD, ...leg(lerp(90, -6, s), lerp(90, 4, s)), pitch: [lerp(90, 20, s), 90] });
+    return { keys: arc(f, { ecc: 'BA' }), frames: QUAD_FR, cam: { az: 85, el: 12 }, props: QUAD_MAT };
+  },
+  // on all fours, the bent knee opens out to the side
+  fire_hydrant() {
+    const f = (s) => ({ ...QUAD, rot: [84, 0, lerp(0, -6, s)], ...leg(90, 90, lerp(0, 55, s)) });
+    return { keys: arc(f, { ecc: 'BA' }), frames: QUAD_FR, cam: { az: 200, el: 18 }, props: QUAD_MAT };
+  },
+  // lying on the left side, the top (right) leg lifts straight up
+  side_abduction() {
+    const f = (s) => ({ ...SIDE, ...legBoth(leg(4, 4), leg(4, 4, lerp(0, 42, s))) });
+    return { keys: arc(f, { ecc: 'BA' }), frames: SIDE_FR, cam: { az: 0, el: 16 }, props: SIDE_MAT };
+  },
+  // lying on the left side, top leg bent over in front, the bottom (left) leg lifts off the floor
+  side_adduction() {
+    const f = (s) => ({ ...SIDE, ...legBoth(leg(4, 4, lerp(0, -22, s)), leg(70, 85, -12)) });
+    return { keys: arc(f, { ecc: 'BA' }), frames: SIDE_FR, cam: { az: 0, el: 16 }, props: SIDE_MAT };
+  },
+  // clamshell: on the side, knees bent, the top knee opens with the feet kept together
+  clamshell() {
+    const f = (s) => ({ ...SIDE, ...legBoth(leg(45, 90), { ...leg(45, 90, lerp(0, 38, s)) }) });
+    return { keys: arc(f, { ecc: 'BA' }), frames: SIDE_FR, cam: { az: 20, el: 22 }, props: SIDE_MAT };
+  },
+  // standing tall, hands on the hips, one leg sweeps out to the side
+  standing_abduction(params) {
+    const f = (s) => ({ ...STAND, rot: [0, 0, lerp(0, -5, s)], ...HIPS_HANDS, ...leg(0, 4, lerp(0, 38, s)), ...SUPPORT_R, ground: [1 - s, 1] });
+    return { keys: arc(f, { ecc: 'BA' }), frames: { hL: 'p', hR: 'p', fL: 'p' }, cam: { az: 5 }, ...cableLeg(params, [0.9, 0.1, 0]) };
+  },
+  // standing, one leg sweeps across in front of the other
+  standing_adduction(params) {
+    const f = (s) => ({ ...STAND, ...HIPS_HANDS, ...leg(lerp(0, 8, s), 4, lerp(22, -14, s)), ...SUPPORT_R, ground: 0 });
+    return { keys: arc(f, { ecc: 'AB' }), frames: { hL: 'p', hR: 'p', fL: 'p' }, cam: { az: 5 }, ...cableLeg(params, [0.9, 0.1, 0]) };
+  },
+  // standing, a slight forward lean, the straight leg drives back
+  standing_kickback(params) {
+    const f = (s) => ({ ...STAND, rot: [lerp(4, 16, s), 0, 0], neck: [lerp(-4, -14, s), 0, 0], ...HIPS_HANDS, ...leg(lerp(0, -32, s), lerp(4, 10, s)), ...SUPPORT_R, ground: [1 - s, 1], pitch: [lerp(0, 25, s), 0] });
+    return { keys: arc(f, { ecc: 'BA' }), frames: { hL: 'p', hR: 'p', fL: 'p' }, cam: { az: 85 }, ...cableLeg(params, [0, 0.1, 0.8]) };
+  },
+  // seated on the machine, knees open against the pads (abduction) or squeeze in (adduction)
+  seated_abduction() {
+    const f = (s) => ({ ...SEAT, ...SEAT_GRIP, ...legBoth(leg(86, 86, lerp(6, 34, s)), leg(86, 86, lerp(6, 34, s))), ground: 1 });
+    return { keys: arc(f, { ecc: 'BA' }), frames: { fL: 'p', fR: 'p' }, cam: { az: 10, el: 14 }, props: [SEAT_PROP] };
+  },
+  seated_adduction() {
+    const f = (s) => ({ ...SEAT, ...SEAT_GRIP, ...legBoth(leg(86, 86, lerp(34, 6, s)), leg(86, 86, lerp(34, 6, s))), ground: 1 });
+    return { keys: arc(f, { ecc: 'BA' }), frames: { fL: 'p', fR: 'p' }, cam: { az: 10, el: 14 }, props: [SEAT_PROP] };
+  },
+  // on the back, legs long and a hand's width up, quick small alternating kicks
+  flutter() {
+    const n = 8, poses = [];
+    for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI, d = 9 * Math.sin(a); poses.push({ ...LIE, ...LIE_ARMS, ...legBoth(leg(18 + d, 4), leg(18 - d, 4)), ground: 0 }); }
+    return { keys: loop(poses), frames: LIE_FR, period: 1.6, cam: { az: 70, el: 14 }, props: LIE_MAT };
+  },
+  // on the back, legs up off the floor, crossing over each other side to side
+  scissor() {
+    const n = 8, poses = [];
+    for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI, x = 16 * Math.cos(a); poses.push({ ...LIE, ...LIE_ARMS, ...legBoth(leg(28, 4, x), leg(32, 4, -x)), ground: 0 }); }
+    return { keys: loop(poses), frames: LIE_FR, period: 1.8, cam: { az: 20, el: 30 }, props: LIE_MAT };
+  },
+  // on the back, arms to the ceiling and legs in a tabletop; the opposite arm and leg reach long, then swap
+  dead_bug() {
+    const up = arm(90, 8, 4), over = arm(168, 10, 6);
+    const N0 = { ...LIE, ...up, hR: mir(up.hL), eR: mir(up.eL), ...legBoth(leg(88, 90), leg(88, 90)), ground: 0 };
+    const A = { ...N0, ...over, ...legR(leg(14, 6)) }; // left arm back, right leg long
+    const B = { ...N0, hR: mir(over.hL), eR: mir(over.eL), ...leg(14, 6) }; // right arm back, left leg long
+    return { keys: [{ t: 0, p: N0 }, { t: 0.06, p: N0 }, { t: 0.25, p: A }, { t: 0.31, p: A }, { t: 0.5, p: N0 }, { t: 0.56, p: N0 }, { t: 0.75, p: B }, { t: 0.81, p: B }], frames: { fL: 'p', fR: 'p' }, period: 5, cam: { az: 70, el: 20 }, props: LIE_MAT };
+  },
+  // flat on the back with the arms overhead, then fold: hands meet the shins over the hips
+  v_up() {
+    const f = (s) => {
+      const a = arm(lerp(178, 95, s), 10, 4);
+      return { ...LIE, root: [0, lerp(0.14, 0.13, s), lerp(0, 0.05, s)], rot: [lerp(-90, -62, s), 0, 0], spine: [lerp(0, 38, s), 0, 0], neck: [lerp(11, 20, s), 0, 0], ...a, ...legBoth(leg(lerp(4, 96, s), 4), leg(lerp(4, 96, s), 4)), ground: 0 };
+    };
+    return { keys: arc(f, { ecc: 'BA', holdA: 0.12, holdB: 0.08 }), frames: { fL: 'p', fR: 'p' }, period: 2.8, cam: { az: 80, el: 12 }, props: LIE_MAT };
+  },
+  // legs held straight up, the shoulders curl off the mat to reach the toes
+  toe_touch() {
+    const f = (s) => { const a = arm(lerp(92, 100, s), 10, 4); return { ...LIE, spine: [lerp(0, 34, s), 0, 0], neck: [lerp(11, 24, s), 0, 0], ...a, ...legBoth(leg(86, 4), leg(86, 4)), ground: 0 }; };
+    return { keys: arc(f, { ecc: 'BA' }), frames: { fL: 'p', fR: 'p' }, period: 2.2, cam: { az: 80, el: 12 }, props: LIE_MAT };
+  },
+  // a martial-arts front kick from a guard: knee chambers, the foot snaps out and back, the foot comes down
+  front_kick() {
+    const guard = arm(28, 14, 128), g = { ...guard, hR: mir(guard.hL), eR: mir(guard.eL) };
+    const base = { ...STAND, ...g, rot: [-4, 0, 0], ...SUPPORT_R, fR: [-0.11, 0.075, -0.06] };
+    const A = { ...base, ...leg(0, 4), ground: [1, 1] };
+    const C = { ...base, rot: [-8, 0, 0], ...leg(78, 105), ground: [0, 1], pitch: [-20, 0] };
+    const K = { ...base, rot: [-14, 0, 0], ...leg(84, 6), ground: [0, 1], pitch: [-35, 0] };
+    return { keys: [{ t: 0, p: A }, { t: 0.1, p: A }, { t: 0.34, stop: false, p: C }, { t: 0.5, p: K }, { t: 0.57, p: K }, { t: 0.72, stop: false, p: C }, { t: 0.92, p: A }], frames: { fL: 'p' }, period: 2.8, cam: { az: 70 } };
+  },
+};
+// ---------- stretch_static by kind: the named stretches, each in its own position ----------
+// A held stretch eases a little deeper on each breath out: A is the start, B the deeper hold.
+const ease = (A, B, period = 5) => ({ keys: rep(A, B, { holdA: 0.22, holdB: 0.28 }), period });
+// sitting on the floor, legs long in front
+const SITF = { root: [0, 0.15, -0.05], rot: [-8, 0, 0], neck: [4, 0, 0], ground: 0, pitch: 0 };
+const sitLegs = (pitch) => legBoth(leg(82 + pitch, 4), leg(82 + pitch, 4));
+const FLOOR_MAT = [['mat', { z0: -0.6, z1: 0.9 }]];
+const STRETCH_KINDS = {
+  // on all fours, the back rounds up to the ceiling (cat) and sinks down with the head up (cow)
+  cat_cow() {
+    const A = { ...QUAD, spine: [13, 0, 0], neck: [8, 0, 0], root: [0, 0.47, -0.04] }, B = { ...QUAD, spine: [-12, 0, 0], neck: [-34, 0, 0], root: [0, 0.465, -0.005] };
+    return { keys: rep(A, B, { holdA: 0.18, holdB: 0.18 }), frames: QUAD_FR, period: 5, cam: { az: 88, el: 10 }, props: QUAD_MAT };
+  },
+  // sitting, legs long, fold forward from the hips, hands slide down the shins toward the feet
+  seated_fold() {
+    const f = (s) => { const p = lerp(-8, 38, s); return { ...SITF, rot: [p, 0, 0], spine: [lerp(4, 22, s), 0, 0], neck: [lerp(4, 14, s), 0, 0], ...sitLegs(p + 8), ...arm(lerp(80, 138, s), 10, 8) }; };
+    return { keys: arc(f, { holdA: 0.2, holdB: 0.3 }), frames: { fL: 'p', fR: 'p' }, period: 5, cam: { az: 85, el: 10 }, props: FLOOR_MAT };
+  },
+  // sitting, the soles of the feet together and the knees falling open; hands hold the feet
+  butterfly() {
+    const legs = (k) => ({ fL: [0.05, -0.06, 0.3], kL: [1, k, 0.2] });
+    const A = { ...SITF, rot: [0, 0, 0], ...legs(0.7), ...arm(42, 8, 34) };
+    const B = { ...A, rot: [10, 0, 0], spine: [10, 0, 0], ...legs(0.3), ...arm(50, 8, 28) };
+    return { ...ease(A, B), frames: { fL: 'p', fR: 'p' }, cam: { az: 25, el: 22 }, props: FLOOR_MAT };
+  },
+  // sitting cross-legged, tall, hands on the knees, slow breaths
+  cross_legged() {
+    const A = { ...SITF, rot: [0, 0, 0], neck: [0, 0, 0], fL: [-0.12, -0.06, 0.2], kL: [1, 0.5, 0.3], fR: [0.12, -0.06, 0.26], kR: [-1, 0.5, 0.3], ...arm(34, 26, 24) };
+    const B = { ...A, root: [0, 0.153, -0.05], spine: [-4, 0, 0] };
+    return { ...ease(A, B, 6), frames: { fL: 'p', fR: 'p' }, cam: { az: 20, el: 18 }, props: FLOOR_MAT };
+  },
+  // sitting, legs long, the chest turns to one side: one hand on the floor behind, the other across the knee
+  seated_twist() {
+    const A = { ...SITF, rot: [0, 0, 0], ...sitLegs(8), ...arm(-28, 26, 4), hR: [0.12, -0.02, 0.3], eR: [-0.6, -0.6, 0.3] };
+    const B = { ...A, spine: [0, 34, 0], neck: [0, 22, 0] };
+    return { ...ease(A, B), frames: { fL: 'p', fR: 'p' }, cam: { az: 30, el: 18 }, props: FLOOR_MAT };
+  },
+  // on the back, both knees hugged in to the chest, head resting
+  knee_hug() {
+    const A = { ...LIE, ...legBoth(leg(108, 128), leg(108, 128)), ...arm(62, 18, 70), ground: 0 };
+    const B = { ...A, ...legBoth(leg(122, 132), leg(122, 132)), spine: [8, 0, 0] };
+    return { ...ease(A, B), frames: { fL: 'p', fR: 'p' }, cam: { az: 75, el: 16 }, props: LIE_MAT };
+  },
+  // on the back, arms out wide, both bent knees lowered to one side while the shoulders stay down
+  lying_twist() {
+    const arms = { hL: [0.72, 0.05, -0.42], eL: [0, 1, 0] };
+    const A = { ...LIE, ...arms, ...legBoth(leg(80, 90, 0), leg(80, 90, 0)), ground: 0 };
+    const B = { ...A, ...legBoth(leg(80, 90, 38), leg(80, 90, -38)), neck: [11, -30, 0] };
+    return { ...ease(A, B), frames: { hL: 'w', hR: 'w', fL: 'p', fR: 'p' }, cam: { az: 20, el: 40 }, props: LIE_MAT };
+  },
+  // on the back, one straight leg drawn up toward the face with both hands behind the thigh
+  lying_hamstring() {
+    const A = { ...LIE, ...legBoth(leg(70, 6), leg(4, 4)), ...arm(70, 12, 40), ground: 0, spine: [6, 0, 0] };
+    const B = { ...A, ...legBoth(leg(92, 4), leg(4, 4)), ...arm(82, 12, 30) };
+    return { ...ease(A, B), frames: { fL: 'p', fR: 'p' }, cam: { az: 80, el: 12 }, props: LIE_MAT };
+  },
+  // hands and feet on the floor, hips pushed up and back into an upside-down V, heels pressing down
+  down_dog() {
+    const A = { root: [0, 0.6, 0], rot: [124, 0, 0], neck: [-6, 0, 0], hL: [0.19, 0.05, 0.78], eL: [0.6, 0.6, 0], fL: [0.11, 0.1, -0.44], kL: [0, -0.4, 1], ground: 0.6, pitch: 22 };
+    const B = { ...A, root: [0, 0.63, -0.02], rot: [128, 0, 0], ground: 0.9, pitch: 8 };
+    return { ...ease(A, B), frames: { hL: 'w', hR: 'w' }, cam: { az: 85, el: 8 }, props: [['mat', { z0: -0.7, z1: 1.05 }]] };
+  },
+  // a deep squat held at the bottom, feet wide and turned out, elbows pressing the knees apart, palms together
+  deep_squat() {
+    const A = { root: [0, 0.3, -0.08], rot: [26, 0, 0], neck: [-14, 0, 0], aux: [0, 28], fL: [0.2, 0.075, 0.02], kL: [0.5, 0, 1], hL: [0.02, 0.0, 0.27], eL: [1, -0.4, 0.2] };
+    const B = { ...A, root: [0, 0.28, -0.07], rot: [22, 0, 0] };
+    return { ...ease(A, B), cam: { az: 30, el: 10 } };
+  },
+  // standing tall, fingers laced, both arms reaching straight overhead
+  overhead_reach() {
+    const a = arm(172, 6, 6), A = { ...STAND, ...a }, B = { ...STAND, ...arm(178, 4, 2), spine: [-6, 0, 0], neck: [-8, 0, 0], root: [0, 0.845, 0] };
+    return { ...ease(A, B), cam: { az: 50 } };
+  },
+  // standing, hands clasped behind the back, arms lifting as the chest opens
+  behind_back() {
+    const A = { ...STAND, ...arm(-28, -6, 12) }, B = { ...STAND, ...arm(-48, -4, 6), spine: [-8, 0, 0], neck: [-6, 0, 0] };
+    return { ...ease(A, B), cam: { az: 120 } };
+  },
+  // the neck: chin to the chest, or the head back, or the head turned to look over the shoulder
+  neck_flex() { return { ...ease({ ...STAND, ...DOWN, neck: [16, 0, 0] }, { ...STAND, ...DOWN, neck: [40, 0, 0] }), cam: { az: 70 } }; },
+  neck_extend() { return { ...ease({ ...STAND, ...DOWN, neck: [-10, 0, 0] }, { ...STAND, ...DOWN, neck: [-36, 0, 0] }), cam: { az: 70 } }; },
+  neck_turn() { return { ...ease({ ...STAND, ...DOWN, neck: [0, 20, 0] }, { ...STAND, ...DOWN, neck: [0, 60, 0] }), cam: { az: 20 } }; },
+};
+
+// The cable or band on a standing leg lift runs from a low anchor to the ankle.
+function cableLeg(params, anchor) {
+  const k = kind(params.equipment);
+  if (k !== 'cable' && k !== 'band') return {};
+  const r = { held: [], lines: [{ kind: k, from: anchor, to: 'footL' }], hprops: [], stacks: [] };
+  if (k === 'cable') { const t = tower(anchor, 'footL'); r.hprops.push(t.prop); r.stacks.push(t.stack); }
+  else r.hprops.push(['post', { x: anchor[0], z: anchor[2] + (anchor[2] >= 0 ? 0.06 : -0.06), h: anchor[1] + 0.1 }]);
+  return r;
+}
+
 // The camera's starting side per movement, degrees round from the front (90 is the figure's left side):
 // side on where the story is the hip and the bar path (squats, hinges, rows), face on where the arms open
 // out to the sides (raises, flyes). It wins over a pattern's own cam.az; anything not listed keeps that.
@@ -870,6 +1083,9 @@ export const PATTERNS = {
   },
 
   leg_raise(params) {
+    const v = params.variant;
+    if (v && LEG_VARIANTS[v]) return LEG_VARIANTS[v](params);
+    if (params.position === 'kneeling') return LEG_VARIANTS.donkey_kick(params);
     if (params.position === 'hanging') {
       const f = (s) => ({ ...HANG, ...leg(lerp(4, 90, s), 6), pitch: 0 });
       return { keys: arc(f, { ecc: 'BA' }), frames: { hL: 'w', hR: 'w', fL: 'p', fR: 'p' }, props: [['pullupBar', { y: BAR_Y, z: 0.04 }]], cam: { az: 60, el: 8 } };
@@ -1014,6 +1230,7 @@ export const PATTERNS = {
 
   // ======================= mobility =======================
   stretch_static(params) {
+    if (params.kind && STRETCH_KINDS[params.kind]) return STRETCH_KINDS[params.kind](params);
     const r = String(params.stretchRegion || '').toLowerCase();
     const breathe = (A, dz = 0.012) => ({ keys: rep(A, { ...A, root: [A.root[0], A.root[1] - dz, A.root[2]] }, { holdA: 0.2, holdB: 0.2 }), period: 5 });
     const S = { ...STAND, ...DOWN };

@@ -16,3 +16,8 @@ export function previewRoutine(routine, actions = {}) {
   return load().then(m => m.openRoutinePreview(routine, actions)).catch(() => {})
 }
 
+
+/** Preview an exercise of the workout in progress, with the workout's own `actions`. */
+export function previewWorkoutExercise(ex, opts) {
+  return load().then(m => m.openWorkoutExercisePreview(ex, opts)).catch(() => {})
+}

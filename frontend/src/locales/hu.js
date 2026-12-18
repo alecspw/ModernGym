@@ -6638,4 +6638,5 @@ export default {
   "GZCL": "GZCL",
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Naponta egy fő gyakorlat 5-ös, 3-as és 5/3/1-es hullámokban, pihenőhéttel. Négy nap.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Minden nap egy nehéz, egy volumen- és egy kiegészítő gyakorlat. Négy nap.",
+  "Create superset with…": "Szuperszett ezzel…",
 }

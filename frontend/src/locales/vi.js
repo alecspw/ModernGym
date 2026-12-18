@@ -6601,4 +6601,5 @@ export default {
   "GZCL": "GZCL",
   "One main lift a day in waves of 5s, 3s and 5/3/1, with a deload week. Four days.": "Mỗi ngày một bài chính theo các đợt 5, 3 và 5/3/1, có một tuần giảm tải. Bốn ngày.",
   "A heavy lift, a volume lift and an accessory each day. Four days.": "Mỗi ngày một bài nặng, một bài khối lượng và một bài bổ trợ. Bốn ngày.",
+  "Create superset with…": "Tạo superset với…",
 };
