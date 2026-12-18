@@ -6643,4 +6643,10 @@ export default {
   "How did it feel?": "كيف كان الشعور؟",
   "Add a muscle": "إضافة عضلة",
   "Neck exercises count towards Traps.": "تمارين الرقبة تُحسب لعضلة شبه المنحرفة.",
+  "Add time, then weight": "زد الوقت ثم الوزن",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "يرتفع وقت الثبات حتى وقت الروتين، ثم يزيد الوزن ويبدأ الوقت من جديد أقل.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "ثبتّ {0} ث في كل مجموعة. زد الوزن وعد إلى {1} ث.",
+  "Held every set. Same weight, {0}s this time.": "ثبتّ في كل مجموعة. الوزن نفسه، {0} ث هذه المرة.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} جلسات قصيرة متتالية. خفّف إلى {1} {2} عند {3} ث.",
+  "Came up short last time. Same weight and time again.": "لم تكمل في المرة الماضية. الوزن والوقت نفسهما مجددًا.",
 }

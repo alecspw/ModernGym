@@ -6554,4 +6554,10 @@ export default {
   "How did it feel?": "Jak to šlo?",
   "Add a muscle": "Přidat sval",
   "Neck exercises count towards Traps.": "Cviky na krk se počítají do trapézů.",
+  "Add time, then weight": "Přidat čas, pak váhu",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "Výdrž roste do času v rutině, pak se přidá váha a čas začne znovu níž.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Výdrž {0} s v každé sérii. Přidej váhu a vrať se na {1} s.",
+  "Held every set. Same weight, {0}s this time.": "Výdrž ve všech sériích. Stejná váha, tentokrát {0} s.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} krátkých tréninků za sebou. Uber na {1} {2} při {3} s.",
+  "Came up short last time. Same weight and time again.": "Minule to nevyšlo. Stejná váha i čas.",
 }

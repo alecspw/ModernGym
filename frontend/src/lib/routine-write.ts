@@ -158,7 +158,7 @@ export const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday',
 export const RANGE_POLICIES = ['double', 'steady', 'triple', 'accumulation']
 // A rule given as `policy`: one of the app's, or 'default' to take the override away (the slot
 // follows its routine, the routine follows the profile).
-export const POLICY_INPUTS = [...POLICIES_FOR.reps, 'time', 'default']
+export const POLICY_INPUTS = [...POLICIES_FOR.reps, 'time', 'timeweight', 'default']
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 const clean = (v: unknown, n: number): string => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : '')

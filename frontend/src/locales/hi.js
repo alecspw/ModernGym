@@ -6588,4 +6588,10 @@ export default {
   "How did it feel?": "कैसा लगा?",
   "Add a muscle": "मांसपेशी जोड़ें",
   "Neck exercises count towards Traps.": "गर्दन के व्यायाम ट्रैप्स में गिने जाते हैं।",
+  "Add time, then weight": "पहले समय, फिर वज़न",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "होल्ड रूटीन के समय तक बढ़ता है, फिर वज़न बढ़ता है और समय फिर कम से शुरू होता है।",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "हर सेट में {0} से होल्ड किया। वज़न बढ़ाएँ और {1} से पर लौटें।",
+  "Held every set. Same weight, {0}s this time.": "हर सेट होल्ड किया। वही वज़न, इस बार {0} से।",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "लगातार {0} छोटे सेशन। {3} से पर {1} {2} तक घटाएँ।",
+  "Came up short last time. Same weight and time again.": "पिछली बार कम रह गया। फिर वही वज़न और समय।",
 }

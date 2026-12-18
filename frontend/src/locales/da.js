@@ -6528,4 +6528,10 @@ export default {
   "How did it feel?": "Hvordan føltes det?",
   "Add a muscle": "Tilføj en muskel",
   "Neck exercises count towards Traps.": "Nakkeøvelser tæller med til traps.",
+  "Add time, then weight": "Læg tid til, så vægt",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "Holdet stiger op til rutinens tid, så stiger vægten, og tiden starter lavere igen.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Holdt {0} s i hvert sæt. Læg vægt på og gå tilbage til {1} s.",
+  "Held every set. Same weight, {0}s this time.": "Holdt i hvert sæt. Samme vægt, {0} s denne gang.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} korte sessioner i træk. Gå ned til {1} {2} ved {3} s.",
+  "Came up short last time. Same weight and time again.": "Det slog ikke til sidst. Samme vægt og tid igen.",
 }

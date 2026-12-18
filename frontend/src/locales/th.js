@@ -6599,4 +6599,10 @@ export default {
   "How did it feel?": "รู้สึกอย่างไร?",
   "Add a muscle": "เพิ่มกล้ามเนื้อ",
   "Neck exercises count towards Traps.": "ท่าบริหารคอนับรวมกับกล้ามเนื้อทราพีเซียส",
+  "Add time, then weight": "เพิ่มเวลาก่อน แล้วค่อยเพิ่มน้ำหนัก",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "เวลาค้างจะเพิ่มขึ้นจนถึงเวลาในรูทีน แล้วน้ำหนักจะเพิ่ม และเวลาจะเริ่มต่ำลงอีกครั้ง",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "ค้างได้ {0} วินาทีทุกเซ็ต เพิ่มน้ำหนักแล้วกลับไปที่ {1} วินาที",
+  "Held every set. Same weight, {0}s this time.": "ค้างได้ทุกเซ็ต น้ำหนักเท่าเดิม ครั้งนี้ {0} วินาที",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "สั้นไป {0} ครั้งติดกัน ลดลงเป็น {1} {2} ที่ {3} วินาที",
+  "Came up short last time. Same weight and time again.": "ครั้งที่แล้วยังไม่ถึง น้ำหนักและเวลาเท่าเดิมอีกครั้ง",
 }

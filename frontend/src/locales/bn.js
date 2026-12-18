@@ -6667,4 +6667,10 @@ export default {
   "How did it feel?": "কেমন লাগল?",
   "Add a muscle": "একটি পেশি যোগ করুন",
   "Neck exercises count towards Traps.": "ঘাড়ের ব্যায়াম ট্র্যাপসে গোনা হয়।",
+  "Add time, then weight": "আগে সময়, তারপর ওজন",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "হোল্ড রুটিনের সময় পর্যন্ত বাড়ে, তারপর ওজন বাড়ে আর সময় আবার কম থেকে শুরু হয়।",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "প্রতিটি সেটে {0} সে ধরে রেখেছেন। ওজন বাড়ান আর {1} সে-তে ফিরে যান।",
+  "Held every set. Same weight, {0}s this time.": "প্রতিটি সেট ধরে রেখেছেন। একই ওজন, এবার {0} সে।",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "টানা {0}টি সেশন কম হয়েছে। {1} {2}-এ {3} সে দিয়ে কমিয়ে নিন।",
+  "Came up short last time. Same weight and time again.": "গতবার কম হয়েছিল। আবার একই ওজন আর সময়।",
 }

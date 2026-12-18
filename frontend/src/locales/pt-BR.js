@@ -4799,6 +4799,11 @@ export const PT_BR_OVERRIDES = {
   "Your first set was at {0}. Pick that or earlier.": "Sua primeira série foi às {0}. Escolha esse horário ou um anterior.",
   "Start time changed": "Horário de início alterado",
   "Start now": "Começar agora",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Você segurou {0} s em cada série. Aumente o peso e volte para {1} s.",
+  "Held every set. Same weight, {0}s this time.": "Você segurou todas as séries. Mesmo peso, {0} s desta vez.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} sessões curtas seguidas. Reduza para {1} {2} com {3} s.",
+  "Came up short last time. Same weight and time again.": "Da última vez não deu. Mesmo peso e tempo de novo.",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "A sustentação sobe até o tempo da rotina; depois o peso aumenta e o tempo recomeça mais baixo.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

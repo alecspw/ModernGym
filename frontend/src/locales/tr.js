@@ -6588,4 +6588,10 @@ export default {
   "How did it feel?": "Nasıl hissettirdi?",
   "Add a muscle": "Kas ekle",
   "Neck exercises count towards Traps.": "Boyun egzersizleri trapez kasına sayılır.",
+  "Add time, then weight": "Önce süre, sonra ağırlık",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "Tutuş rutin süresine kadar uzar, sonra ağırlık artar ve süre yeniden daha aşağıdan başlar.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Her sette {0} sn tuttun. Ağırlık ekle ve {1} sn’ye dön.",
+  "Held every set. Same weight, {0}s this time.": "Her seti tuttun. Aynı ağırlık, bu kez {0} sn.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "Üst üste {0} kısa seans. {3} sn ile {1} {2}’ya in.",
+  "Came up short last time. Same weight and time again.": "Geçen sefer yetmedi. Aynı ağırlık ve süre.",
 }

@@ -6591,4 +6591,10 @@ export default {
   "How did it feel?": "Milyen volt?",
   "Add a muscle": "Izom hozzáadása",
   "Neck exercises count towards Traps.": "A nyakgyakorlatok a csuklyásizomhoz számítanak.",
+  "Add time, then weight": "Előbb idő, aztán súly",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "A tartás a rutin idejéig nő, aztán nő a súly, és az idő újra lejjebb indul.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Minden sorozatban {0} mp tartás. Tegyél rá súlyt, és vissza {1} mp-re.",
+  "Held every set. Same weight, {0}s this time.": "Minden sorozat megvolt. Ugyanaz a súly, most {0} mp.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} rövid edzés egymás után. Vissza {1} {2}-ra {3} mp-cel.",
+  "Came up short last time. Same weight and time again.": "Legutóbb nem jött össze. Ugyanaz a súly és idő.",
 }

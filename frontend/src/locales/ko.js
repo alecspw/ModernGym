@@ -6588,4 +6588,10 @@ export default {
   "How did it feel?": "어땠나요?",
   "Add a muscle": "근육 추가",
   "Neck exercises count towards Traps.": "목 운동은 승모근으로 집계돼요.",
+  "Add time, then weight": "시간 먼저, 그다음 무게",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "버티기 시간을 루틴 시간까지 늘린 뒤 무게를 올리고 시간은 다시 낮게 시작해요.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "모든 세트에서 {0}초 버텼어요. 무게를 올리고 {1}초로 돌아가요.",
+  "Held every set. Same weight, {0}s this time.": "모든 세트를 버텼어요. 같은 무게로 이번엔 {0}초.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0}번 연속 모자랐어요. {1} {2}, {3}초로 낮춰요.",
+  "Came up short last time. Same weight and time again.": "지난번엔 모자랐어요. 같은 무게와 시간으로 다시.",
 }

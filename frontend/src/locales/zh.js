@@ -6588,4 +6588,10 @@ export default {
   "How did it feel?": "感觉如何？",
   "Add a muscle": "添加肌群",
   "Neck exercises count towards Traps.": "颈部训练会计入斜方肌。",
+  "Add time, then weight": "先加时间，再加重量",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "支撑时间增加到课表的时间，之后加重量，时间再从较低处开始。",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "每组都撑住 {0} 秒。加重并回到 {1} 秒。",
+  "Held every set. Same weight, {0}s this time.": "每组都撑住了。同样重量，这次 {0} 秒。",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "连续 {0} 次不足。降到 {1} {2}、{3} 秒。",
+  "Came up short last time. Same weight and time again.": "上次差一点。同样的重量和时间再来一次。",
 }

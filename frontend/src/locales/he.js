@@ -6495,4 +6495,10 @@ export default {
   "How did it feel?": "איך הרגיש?",
   "Add a muscle": "הוספת שריר",
   "Neck exercises count towards Traps.": "תרגילי צוואר נספרים לטרפזים.",
+  "Add time, then weight": "קודם זמן, אחר כך משקל",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "ההחזקה עולה עד הזמן בשגרה, ואז המשקל עולה והזמן מתחיל שוב נמוך יותר.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "החזקת {0} שנ׳ בכל סט. הוסיפו משקל וחזרו ל-{1} שנ׳.",
+  "Held every set. Same weight, {0}s this time.": "החזקת בכל סט. אותו משקל, הפעם {0} שנ׳.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} אימונים קצרים ברצף. רדו ל-{1} {2} עם {3} שנ׳.",
+  "Came up short last time. Same weight and time again.": "בפעם הקודמת לא הגעת. שוב אותו משקל ואותו זמן.",
 }

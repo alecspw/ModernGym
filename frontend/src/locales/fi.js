@@ -6495,4 +6495,10 @@ export default {
   "How did it feel?": "Miltä tuntui?",
   "Add a muscle": "Lisää lihas",
   "Neck exercises count towards Traps.": "Niskaliikkeet lasketaan epäkäslihakseen.",
+  "Add time, then weight": "Ensin aikaa, sitten painoa",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "Pito pitenee rutiinin aikaan asti, sitten paino nousee ja aika alkaa taas alempaa.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Pidit {0} s joka sarjassa. Lisää painoa ja palaa {1} sekuntiin.",
+  "Held every set. Same weight, {0}s this time.": "Pidit joka sarjan. Sama paino, nyt {0} s.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} lyhyttä kertaa peräkkäin. Kevennä {1} {2}:oon ja {3} s.",
+  "Came up short last time. Same weight and time again.": "Viimeksi jäi vajaaksi. Sama paino ja aika uudelleen.",
 }

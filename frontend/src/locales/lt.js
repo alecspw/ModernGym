@@ -6584,4 +6584,10 @@ export default {
   "How did it feel?": "Kaip jautėtės?",
   "Add a muscle": "Pridėti raumenį",
   "Neck exercises count towards Traps.": "Kaklo pratimai skaičiuojami trapeciniams raumenims.",
+  "Add time, then weight": "Pirma laikas, tada svoris",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "Išlaikymas ilgėja iki rutinos laiko, tada didėja svoris, o laikas vėl pradedamas nuo mažesnio.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Kiekvienoje serijoje išlaikėte {0} s. Pridėkite svorio ir grįžkite į {1} s.",
+  "Held every set. Same weight, {0}s this time.": "Išlaikėte visas serijas. Tas pats svoris, šįkart {0} s.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} trumpos treniruotės iš eilės. Sumažinkite iki {1} {2} ir {3} s.",
+  "Came up short last time. Same weight and time again.": "Praėjusį kartą pritrūko. Tas pats svoris ir laikas.",
 }

@@ -6554,4 +6554,10 @@ export default {
   "How did it feel?": "چه حسی داشت؟",
   "Add a muscle": "افزودن عضله",
   "Neck exercises count towards Traps.": "تمرین‌های گردن برای ذوزنقه‌ای حساب می‌شوند.",
+  "Add time, then weight": "اول زمان، بعد وزنه",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "زمان نگه‌داشتن تا زمان روتین بالا می‌رود، بعد وزنه بیشتر می‌شود و زمان از پایین‌تر شروع می‌شود.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "در هر ست {0} ثانیه نگه داشتید. وزنه را بیشتر کنید و به {1} ثانیه برگردید.",
+  "Held every set. Same weight, {0}s this time.": "همهٔ ست‌ها را نگه داشتید. همان وزنه، این بار {0} ثانیه.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} جلسهٔ کوتاه پشت‌سرهم. به {1} {2} با {3} ثانیه برگردید.",
+  "Came up short last time. Same weight and time again.": "دفعهٔ قبل کم آوردید. دوباره همان وزنه و زمان.",
 }

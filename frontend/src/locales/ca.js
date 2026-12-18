@@ -6617,4 +6617,10 @@ export default {
   "How did it feel?": "Com t’has sentit?",
   "Add a muscle": "Afegeix un múscul",
   "Neck exercises count towards Traps.": "Els exercicis de coll compten per als trapezis.",
+  "Add time, then weight": "Afegeix temps, després pes",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "L’aguant puja fins al temps de la rutina; llavors puja el pes i el temps torna a començar més avall.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Has aguantat {0} s a cada sèrie. Afegeix pes i torna a {1} s.",
+  "Held every set. Same weight, {0}s this time.": "Has aguantat totes les sèries. Mateix pes, {0} s aquesta vegada.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} sessions curtes seguides. Baixa a {1} {2} amb {3} s.",
+  "Came up short last time. Same weight and time again.": "La darrera vegada no hi vas arribar. Mateix pes i temps.",
 }

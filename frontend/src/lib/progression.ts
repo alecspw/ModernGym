@@ -30,12 +30,12 @@ import { isTmPolicy, wendlerPrescription, accumulationPrescription, wendlerWeekN
 import type { Entry, Routine, SetRow, State } from '../types/model.ts'
 import type { DeloadCandidate, ExerciseCfg, Planned, Prescription, ProgPolicy, Session, SessionRead, Why } from '../types/training.ts'
 
-export const POLICIES: ProgPolicy[] = ['off', 'linear', 'greyskull', 'double', 'steady', 'triple', 'undulating', 'density', 'ladder', 'time', 'wendler', 'accumulation']
+export const POLICIES: ProgPolicy[] = ['off', 'linear', 'greyskull', 'double', 'steady', 'triple', 'undulating', 'density', 'ladder', 'time', 'timeweight', 'wendler', 'accumulation']
 
 // Which policies can sensibly drive which logging mode.
 export const POLICIES_FOR: Record<string, string[]> & { reps: string[]; time: string[]; cardio: string[] } = {
   reps: ['off', 'linear', 'greyskull', 'double', 'steady', 'triple', 'undulating', 'density', 'ladder', 'wendler', 'accumulation'],
-  time: ['off', 'time'],
+  time: ['off', 'time', 'timeweight'],
   cardio: ['off']
 }
 // The rules a whole routine or the profile can default to: the training-max rules (lib/training-max.ts)
@@ -53,6 +53,7 @@ export const POLICY_NAME: Record<ProgPolicy, string> = {
   density: 'Shorter rests',
   ladder: 'Skill ladder',
   time: 'Add time',
+  timeweight: 'Add time, then weight',
   wendler: '5/3/1',
   accumulation: 'Accumulation / intensification'
 }
@@ -67,6 +68,7 @@ export const POLICY_DESC: Record<ProgPolicy, string> = {
   density: 'Same weight, a bit less rest each time every set is clean. At your shortest rest the weight goes up and the rest starts over.',
   ladder: 'For bodyweight skills. One more rep each clean session up to the top of the range, then the next, harder variation of the ladder, back at the bottom.',
   time: 'Hold every set for the full duration and the target goes up.',
+  timeweight: 'The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.',
   wendler: 'Four weeks on a training max: 5s, 3s, then 5/3/1 with the last set as many reps as you can, then a light week. Every new cycle the training max goes up a step.',
   accumulation: 'Build reps at a light share of your training max up to the top of the range, then a few heavy sessions of low reps. After those the training max goes up and it starts over.'
 }
@@ -74,7 +76,7 @@ export const POLICY_DESC: Record<ProgPolicy, string> = {
 // The Epley target is a soft objective mapped onto the exercise's real load grid. Keep the
 // default out of saved configs so plans written before this policy stays byte-for-byte compatible.
 export const DELOAD_FACTOR = 0.9
-export const DELOAD_AFTER: Partial<Record<string, number>> = { linear: 3, greyskull: 1, double: 3, steady: 3, triple: 3, density: 3, time: 3 }
+export const DELOAD_AFTER: Partial<Record<string, number>> = { linear: 3, greyskull: 1, double: 3, steady: 3, triple: 3, density: 3, time: 3, timeweight: 3 }
 export const DELOAD_FACTOR_MIN = 0.5
 export const DELOAD_FACTOR_MAX = 0.95
 
@@ -110,6 +112,9 @@ export function weightIncrement(cfg: ExerciseCfg | null | undefined, unit?: stri
   return cfg && cfg.inc! > 0 ? cfg.inc! : defaultIncrement(cfg?.id, unit)
 }
 export const DEFAULT_SEC_INCREMENT = 5
+// The bottom of an Add time, then weight range: three quarters of the routine's time, on a 5 s
+// grid, at least 5 s. 40 s climbs from 30 s; 60 s from 45 s.
+export const timeRangeBottom = (top: number): number => Math.max(5, Math.min(top, Math.round(top * 0.75 / 5) * 5))
 // Where adding another set of push-ups stops being progress and starts being a way to spend
 // an evening. Past this the honest advice is load or a harder variation (issue #33).
 export const MAX_BW_SETS = 6
@@ -720,6 +725,30 @@ export function nextPrescription(S: State, cfg: ExerciseCfg, routine?: Routine |
 
   const stalls = stallCount(sessions, policy)
   const deloadAt = DELOAD_AFTER[policy] || 3
+
+  // Add time, then weight (upstream #1621): double progression on seconds. The hold climbs a
+  // step a clean session up to the routine's time; holding that in every set adds weight and
+  // starts again from the bottom of the range (timeRangeBottom). A run of short sessions takes
+  // the weight down, not the seconds. A hold with no load logged keeps climbing time, as Add time.
+  if (mode === 'time' && policy === 'timeweight' && last.weight > 0 && !assisted) {
+    const top = cfg.sec! > 0 ? cfg.sec! : (last.goal || 0)
+    const bottom = timeRangeBottom(top)
+    const goal = last.goal || top
+    const wInc = defaultIncrement(cfg.id, unit)
+    if (last.ok) {
+      if (goal >= top) {
+        const weight = addStep(last.weight, wInc, wInc)
+        return { policy, kind: 'up', weight, sec: bottom, why: ['Held {0}s in every set. Add weight and go back to {1}s.', top, bottom] }
+      }
+      const sec = Math.min(top, goal + inc)
+      return { policy, kind: 'hold', weight: last.weight, sec, why: ['Held every set. Same weight, {0}s this time.', sec] }
+    }
+    if (stalls >= deloadAt) {
+      const weight = deloadTo(last.weight, wInc)
+      return { policy, kind: 'deload', weight, sec: bottom, why: ['Short {0} sessions in a row. Back off to {1} {2} at {3}s.', stalls, weight, unit, bottom] }
+    }
+    return { policy, kind: 'hold', weight: last.weight, sec: goal, why: ['Came up short last time. Same weight and time again.'] }
+  }
 
   if (mode === 'time') {
     if (last.ok) {

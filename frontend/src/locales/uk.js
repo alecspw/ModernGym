@@ -6585,4 +6585,10 @@ export default {
   "How did it feel?": "Як відчуття?",
   "Add a muscle": "Додати м’яз",
   "Neck exercises count towards Traps.": "Вправи на шию зараховуються трапеціям.",
+  "Add time, then weight": "Спершу час, потім вага",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "Утримання зростає до часу з плану, потім зростає вага, а час знову починається нижче.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Утримали {0} с у кожному підході. Додайте вагу й поверніться до {1} с.",
+  "Held every set. Same weight, {0}s this time.": "Усі підходи утримано. Та сама вага, цього разу {0} с.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} коротких тренування поспіль. Зменште до {1} {2} при {3} с.",
+  "Came up short last time. Same weight and time again.": "Минулого разу не вистачило. Та сама вага й час.",
 }

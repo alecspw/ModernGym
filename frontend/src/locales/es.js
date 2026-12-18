@@ -6588,4 +6588,10 @@ export default {
   "How did it feel?": "¿Cómo te sentiste?",
   "Add a muscle": "Añadir un músculo",
   "Neck exercises count towards Traps.": "Los ejercicios de cuello cuentan para los trapecios.",
+  "Add time, then weight": "Añadir tiempo, luego peso",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "El aguante sube hasta el tiempo de la rutina; luego sube el peso y el tiempo vuelve a empezar más abajo.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Aguantaste {0} s en cada serie. Añade peso y vuelve a {1} s.",
+  "Held every set. Same weight, {0}s this time.": "Aguantaste todas las series. Mismo peso, {0} s esta vez.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} sesiones cortas seguidas. Baja a {1} {2} con {3} s.",
+  "Came up short last time. Same weight and time again.": "La última vez te quedaste corto. Mismo peso y tiempo.",
 }

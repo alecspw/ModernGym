@@ -6553,4 +6553,10 @@ export default {
   "How did it feel?": "Bagaimana rasanya?",
   "Add a muscle": "Tambah otot",
   "Neck exercises count towards Traps.": "Latihan leher dihitung untuk trapezius.",
+  "Add time, then weight": "Tambah waktu, lalu beban",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "Tahanan naik sampai waktu rutinitas, lalu beban naik dan waktu mulai lebih rendah lagi.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Menahan {0} dtk di tiap set. Tambah beban dan kembali ke {1} dtk.",
+  "Held every set. Same weight, {0}s this time.": "Semua set tertahan. Beban sama, {0} dtk kali ini.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} sesi kurang berturut-turut. Turunkan ke {1} {2} di {3} dtk.",
+  "Came up short last time. Same weight and time again.": "Terakhir kali kurang. Beban dan waktu yang sama lagi.",
 };

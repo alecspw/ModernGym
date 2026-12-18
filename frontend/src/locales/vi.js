@@ -6554,4 +6554,10 @@ export default {
   "How did it feel?": "Cảm thấy thế nào?",
   "Add a muscle": "Thêm nhóm cơ",
   "Neck exercises count towards Traps.": "Bài tập cổ được tính cho cơ thang.",
+  "Add time, then weight": "Tăng thời gian trước, rồi tăng tạ",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "Thời gian giữ tăng dần đến mức của buổi tập, rồi tăng tạ và thời gian bắt đầu lại thấp hơn.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Giữ được {0} giây mỗi hiệp. Tăng tạ và quay về {1} giây.",
+  "Held every set. Same weight, {0}s this time.": "Giữ được mọi hiệp. Mức tạ cũ, lần này {0} giây.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "Thiếu {0} buổi liên tiếp. Giảm về {1} {2} với {3} giây.",
+  "Came up short last time. Same weight and time again.": "Lần trước chưa đủ. Lại mức tạ và thời gian cũ.",
 };

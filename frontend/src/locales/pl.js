@@ -6588,4 +6588,10 @@ export default {
   "How did it feel?": "Jak było?",
   "Add a muscle": "Dodaj mięsień",
   "Neck exercises count towards Traps.": "Ćwiczenia szyi liczą się do czworobocznych.",
+  "Add time, then weight": "Najpierw czas, potem ciężar",
+  "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "Utrzymanie rośnie do czasu z planu, potem rośnie ciężar, a czas zaczyna się znów niżej.",
+  "Held {0}s in every set. Add weight and go back to {1}s.": "Utrzymane {0} s w każdej serii. Dodaj ciężar i wróć do {1} s.",
+  "Held every set. Same weight, {0}s this time.": "Każda seria utrzymana. Ten sam ciężar, tym razem {0} s.",
+  "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} krótkie treningi z rzędu. Zejdź do {1} {2} przy {3} s.",
+  "Came up short last time. Same weight and time again.": "Ostatnio zabrakło. Ten sam ciężar i czas.",
 }
