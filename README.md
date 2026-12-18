@@ -28,6 +28,10 @@ Your data stays in a folder you control: no account elsewhere, no subscription, 
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/library-dark.png"><img src="assets/screenshots/library-light.png" alt="Exercises by body part" width="180"></picture><br><sub>Exercises</sub></td>
 </tr>
 <tr>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/hr-chart-dark.png"><img src="assets/screenshots/hr-chart-light.png" alt="Workout detail with heart-rate chart" width="180"></picture><br><sub>Heart rate</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/schedules-dark.png"><img src="assets/screenshots/schedules-light.png" alt="Saved schedules" width="180"></picture><br><sub>Saved schedules</sub></td>
+</tr>
+<tr>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/exercise-3d-dark.png"><img src="assets/screenshots/exercise-3d-light.png" alt="Exercise, 3D figure" width="180"></picture><br><sub>3D figure</sub></td>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/exercise-muscles-dark.png"><img src="assets/screenshots/exercise-muscles-light.png" alt="Exercise, muscles" width="180"></picture><br><sub>Muscles</sub></td>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/settings-dark.png"><img src="assets/screenshots/settings-light.png" alt="Settings" width="180"></picture><br><sub>Settings</sub></td>
