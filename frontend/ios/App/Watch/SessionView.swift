@@ -355,7 +355,7 @@ struct NoteField: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: Theme.tap, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(Theme.surface))
+            .card()
             .contentShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         } onSubmit: { store.saveNote($0) }
         .buttonStyle(.plain)
@@ -411,7 +411,7 @@ struct OverviewRowView: View {
             .glass(RoundedRectangle(cornerRadius: 12, style: .continuous),
                    fill: dimmed ? Color.clear : (row.current ? Theme.surface2 : Theme.surface), dimmed: dimmed)
             .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(row.current ? accent : Theme.surface2, lineWidth: row.current ? 1.5 : (dimmed ? 1 : 0)))
+                .stroke(row.current ? accent : (dimmed ? Theme.surface2 : Theme.hairline), lineWidth: row.current ? 1.5 : 1))
             .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(PressStyle())

@@ -2,7 +2,8 @@ import SwiftUI
 import WatchKit
 
 /*
- * openGym's look on the wrist: the app's dark theme (frontend/src/index.css) as Swift tokens, and
+ * ModernGym's look on the wrist (Repio's style: a glow of the accent from the top, graphite cards
+ * with a hairline of light, filled pill tags, a bold Done): the app's dark theme (frontend/src/index.css) as Swift tokens, and
  * the few controls every screen shares. Black page, grey surfaces one step up, the accent only on
  * the one thing to press. The accent is the app's own, as the phone sends it (WatchSettings.accent),
  * handed down as an environment value so a change on the phone recolours every screen at once.
@@ -33,7 +34,9 @@ enum Theme {
     /// A control's fill (a box, a small round button).
     static let dim = surface2
     /// The corner of a box or card: a continuous curve, like the app's cards.
-    static let radius: CGFloat = 14
+    static let radius: CGFloat = 18
+    /// ModernGym's look (Repio's): a hairline of light round every card, so graphite reads on black.
+    static let hairline = Color.white.opacity(0.08)
     /// The smallest a thing a finger has to hit may be.
     static let tap: CGFloat = 44
 }
@@ -102,7 +105,7 @@ struct PrimaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(.body, design: .rounded).weight(.semibold))
+            .font(.system(.title3, design: .rounded).weight(.bold))
             .lineLimit(1)
             .minimumScaleFactor(0.55) // "Start hold" beside ‹ › on a 40 mm, German longer still
             .foregroundStyle(dimmed ? accent : onAccent)
@@ -113,9 +116,44 @@ struct PrimaryButtonStyle: ButtonStyle {
             .contentShape(Capsule())
             .opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.35)   // shows the press with Reduce Motion too
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.96 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
+            .onChange(of: configuration.isPressed) { down in if down { Tap.click() } }
     }
 }
+
+/// A tap on the wrist when a finger lands on a control, like the phone's tap haptics.
+enum Tap {
+    static func click() { WKInterfaceDevice.current().play(.click) }
+}
+
+/// ModernGym's page: black with a soft glow of the accent from the top, as Repio's watch screens
+/// have. Plain black in Always On, where every lit pixel costs.
+struct ModernBackdrop: View {
+    @Environment(\.accent) private var accent
+    @Environment(\.isLuminanceReduced) private var dimmed
+
+    var body: some View {
+        ZStack {
+            Color.black
+            if !dimmed {
+                LinearGradient(colors: [accent.opacity(0.28), accent.opacity(0.06), .clear],
+                               startPoint: .top, endPoint: .center)
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+/// A Repio card: graphite, 18 pt continuous corners, a hairline of light.
+struct CardBackground: ViewModifier {
+    @Environment(\.isLuminanceReduced) private var dimmed
+    func body(content: Content) -> some View {
+        content
+            .background(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(dimmed ? Color.clear : Theme.surface))
+            .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(Theme.hairline, lineWidth: 1))
+    }
+}
+extension View { func card() -> some View { modifier(CardBackground()) } }
 
 /// A plain button that shows it was pressed: dimmed and a touch smaller while the finger is on it.
 /// The glass's own bounce did that before it stopped taking the touch (glass above).
@@ -126,7 +164,8 @@ struct PressStyle: ButtonStyle {
         configuration.label
             .opacity(configuration.isPressed ? 0.6 : 1)
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.96 : 1)
-            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
+            .onChange(of: configuration.isPressed) { down in if down { Tap.click() } }
     }
 }
 
@@ -144,11 +183,12 @@ struct RowButtonStyle: ButtonStyle {
             .frame(maxWidth: .infinity, minHeight: Theme.tap, alignment: .leading)
             .glass(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous),
                    fill: dimmed ? Color.clear : (configuration.isPressed ? Theme.surface2 : Theme.surface), dimmed: dimmed)
-            .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(Theme.surface2, lineWidth: dimmed ? 1 : 0))
+            .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(dimmed ? Theme.surface2 : Theme.hairline, lineWidth: 1))
             .contentShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
             // The glass ignores `fill`, so on it the press shows here; before watchOS 26 and in Always On
             // the lighter fill shows it.
             .opacity(enabled ? (configuration.isPressed && Theme.hasGlass && !dimmed ? 0.6 : 1) : 0.35)
+            .onChange(of: configuration.isPressed) { down in if down { Tap.click() } }
     }
 }
 
@@ -160,13 +200,13 @@ struct Tag: View {
     var body: some View {
         text
             .font(.system(.caption2, design: .rounded).weight(.bold))
-            .textCase(.uppercase)
             .foregroundStyle(color)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 1)
-            .background(Capsule().fill(color.opacity(0.18)))
+            .padding(.horizontal, 7)
+            .padding(.vertical, 2)
+            .background(Capsule().fill(color.opacity(0.22)))
+            .overlay(Capsule().stroke(color.opacity(0.35), lineWidth: 0.5))
     }
 }
 
