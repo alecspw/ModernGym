@@ -141,6 +141,120 @@
 :root.text-big[data-look="modern"] :is(.tile .v,.kpis .tile .v){font-size:var(--fs-title2);overflow-wrap:anywhere}
 :root.text-big[data-look="modern"] .card-head{flex-wrap:wrap;row-gap:4px}
 
+/* ============================================================================
+   Repio look (design-refs/repio), in the openGym green.
+   - light: a cool grey page with a faint lavender wash at the top, white cards edged with a hairline
+     and a wide soft shadow, 26 px corners; dark: black page, graphite cards with a light hairline
+   - grey tiles nested inside cards, big semibold figures with a small grey unit
+   - round 44 px header buttons with a hairline, grouped actions in one capsule
+   - a floating capsule tab bar, the current tab on a grey pill in green
+   - tinted pill chips, full-width pill buttons, a 2 px green ring on the selected option
+   ========================================================================== */
+:root[data-look="modern"]{
+  --r-card:26px;
+  --m-line:rgba(255,255,255,.07);
+  --m-shadow:inset 0 0 0 1px var(--m-line);
+  --m-tile:#2c2c2e;
+  --m-btn:rgba(44,44,46,.82);
+}
+:root[data-look="modern"][data-theme="light"]{
+  --bg:#f1f2f6;
+  --m-line:rgba(15,23,42,.06);
+  --m-shadow:inset 0 0 0 1px var(--m-line),0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.06);
+  --m-tile:#f3f4f8;
+  --m-btn:rgba(255,255,255,.86);
+}
+:root[data-look="modern"][data-theme="light"] body{
+  background:radial-gradient(120% 340px at 20% -60px,rgba(196,189,255,.32),transparent 70%) var(--bg) no-repeat}
+
+/* cards */
+:root[data-look="modern"] :is(.card,.list,.kpis,.fold-h){border-radius:var(--r-card);box-shadow:var(--m-shadow)}
+:root[data-look="modern"] .card{padding:20px 22px}
+:root[data-look="modern"] .card-head-title,:root[data-look="modern"] .card>h2{font-size:1.1875rem;font-weight:600;letter-spacing:-.015em}
+:root[data-look="modern"] :is(.card-head-sub,.card .small.muted){color:var(--label-2)}
+/* anything grey inside a card is a nested, rounded tile */
+:root[data-look="modern"] .card :is(.today-row,.tile,.wk-row,.lrow.tap){background:var(--m-tile);border-radius:18px}
+:root[data-look="modern"] .sheet :is(.card,.list){box-shadow:inset 0 0 0 1px var(--m-line)}
+
+/* page header: a semibold title, round glass buttons */
+:root[data-look="modern"] .hdr h1{font-weight:700;letter-spacing:-.025em}
+:root[data-look="modern"] .hdr-actions{background:var(--m-btn);border-radius:999px;box-shadow:inset 0 0 0 1px var(--m-line),0 4px 14px rgba(15,23,42,.08);padding:2px 4px;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+:root[data-look="modern"] .hdr-actions .iconbtn{width:44px;height:44px;border-radius:999px;background:transparent}
+:root[data-look="modern"] .hdr>.iconbtn,:root[data-look="modern"] .sheet-hd .iconbtn{width:44px;height:44px;border-radius:999px;background:var(--m-btn);box-shadow:inset 0 0 0 1px var(--m-line),0 4px 14px rgba(15,23,42,.08)}
+
+/* week strip: today in a filled green circle, small grey weekday names */
+:root[data-look="modern"] .wday .lbl{font-size:var(--fs-footnote);color:var(--label-2);font-weight:500}
+:root[data-look="modern"] .wday .num{font-size:1.1875rem;font-weight:400}
+
+/* figures: big, semibold, the unit small and grey beside them */
+:root[data-look="modern"] :is(.tile .v,.stat-v,.card .big,.kpis .tile .v){font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;font-weight:600;letter-spacing:-.03em}
+:root[data-look="modern"] .card .big{font-size:2.75rem;line-height:1.05}
+:root[data-look="modern"] :is(.tile .v,.stat-v) :is(small,.u,.unit){font-size:.6em;font-weight:500;color:var(--label-2);letter-spacing:0}
+
+/* chips and tags: tinted pills */
+:root[data-look="modern"] :is(.chip,.tag,.badge,.pill){border-radius:999px;font-weight:600;border:0}
+:root[data-look="modern"] :is(.tag,.badge){background:rgba(163,230,53,.16);background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc-ink);padding:3px 10px}
+:root[data-look="modern"] .chip{background:var(--m-tile)}
+:root[data-look="modern"] .chip:is(.on,[aria-pressed="true"],[aria-checked="true"]){background:rgba(163,230,53,.18);background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc-ink)}
+
+/* buttons: full pills; the primary one is tall and wide like Next / Create */
+:root[data-look="modern"] .btn.primary:not(.sm):not(.xs){min-height:52px;font-size:var(--fs-body);font-weight:600;border-radius:999px}
+
+/* radio options (onboarding, choices): the chosen one gets a 2 px green ring on a green wash */
+:root[data-look="modern"] [role="radio"]{border-radius:18px;background:var(--m-tile);border:0;box-shadow:inset 0 0 0 1px var(--m-line)}
+:root[data-look="modern"] [role="radio"][aria-checked="true"]{background:var(--surface);background:color-mix(in srgb,var(--acc) 12%,var(--surface));box-shadow:inset 0 0 0 2px var(--acc-ink)}
+
+/* tab bar: a floating white capsule, icon over label, the current tab on a grey pill */
+:root[data-look="modern"] .tab-pill{border-radius:999px;background:var(--m-btn);box-shadow:inset 0 0 0 1px var(--m-line),0 10px 30px rgba(15,23,42,.12)}
+:root[data-look="modern"] .tab-pill .on{background:rgba(120,120,128,.16);border-radius:999px;color:var(--acc-ink)}
+:root[data-look="modern"] .tab-pill :is(a,button){font-weight:500}
+
+/* the selected tab's lens: a grey pill, not white */
+:root[data-look="modern"] .tab-drop{background:rgba(120,120,128,.16)!important;box-shadow:none!important}
+
+/* section headings between cards (Body, Lifts...): 22/700 like "Program schedule" */
+:root[data-look="modern"] .page>h2,:root[data-look="modern"] .sect-h{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;text-transform:none;color:var(--label)}
+
+/* charts: dashed grid, values on the right, a thicker line over a soft fill, slim round bars */
+:root[data-look="modern"] .chart-i svg line:not(.ctoday):not(.cvl):not(.chl):not([stroke-dasharray]){stroke-dasharray:3 4}
+:root[data-look="modern"] .chart-i .cline{stroke-width:2.6}
+:root[data-look="modern"] .cbars-plot{gap:5px;border-bottom:0;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),var(--sep-op) calc(25% - 1px) 25%)}
+:root[data-look="modern"] .cbars-col>span{max-width:14px;border-radius:999px}
+:root[data-look="modern"] .cbars-col.sel{background:none}
+:root[data-look="modern"] .cbars-col.sel>span{box-shadow:0 0 0 3px rgba(163,230,53,.25);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+/* a figure tile (Training load) is a nested tile with a big number */
+:root[data-look="modern"] .acwr-v{font-size:2.25rem;font-weight:600;letter-spacing:-.03em}
+/* KPI strip: three separate tiles instead of one ruled box */
+:root[data-look="modern"] .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:none;box-shadow:none;padding:0}
+:root[data-look="modern"] .kpis>*{background:var(--surface);border-radius:20px;box-shadow:var(--m-shadow);border:0!important;padding:12px 14px}
+
+/* workout: summary tiles with a small label over a monospaced figure (duration green) */
+:root[data-look="modern"] .wk-sum>div{border-radius:18px;padding:10px 14px}
+:root[data-look="modern"] .wk-sum b{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;font-size:1.0625rem;letter-spacing:-.01em}
+:root[data-look="modern"] .wk-sum .wk-dur b{color:var(--acc-ink)}
+:root[data-look="modern"] .whdr-title{font-weight:700;letter-spacing:-.02em}
+:root[data-look="modern"] .wthumb,:root[data-look="modern"] .wthumb img{border-radius:14px}
+/* the set table: grey column labels, the set number in a small grey box, rounded grey cells */
+:root[data-look="modern"] .wk-sets.card{padding:14px 12px}
+:root[data-look="modern"] .sethead{font-size:var(--fs-caption);font-weight:500;color:var(--label-2)}
+:root[data-look="modern"] .setrow .n{min-width:26px;height:34px;border-radius:9px;background:var(--m-tile);color:var(--label-2);font-size:var(--fs-footnote);font-weight:500}
+:root[data-look="modern"] .setrow :is(.stp,.effcell){background:var(--m-tile);border-radius:12px;border:0;box-shadow:none}
+:root[data-look="modern"] .setrow .stp input{font-weight:500}
+:root[data-look="modern"] .setrow .chk{border-radius:12px;border:0;box-shadow:inset 0 0 0 1px rgba(163,230,53,.35);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent)}
+:root[data-look="modern"] .setrow .chk.on{box-shadow:none}
+:root[data-look="modern"] .setrow.done :is(.stp,.effcell){background:var(--m-tile);background:color-mix(in srgb,var(--acc) 10%,var(--m-tile))}
+/* Add set: a tinted full-width pill; Finish: a full-width green pill */
+:root[data-look="modern"] .wk-addset{width:100%;min-height:44px;border-radius:14px}
+:root[data-look="modern"] .wk-end2 .btn.primary{width:100%;min-height:52px}
+/* the set chips over the exercise */
+:root[data-look="modern"] .wchip{background:var(--m-tile);border:0;box-shadow:inset 0 0 0 1px var(--m-line)}
+:root[data-look="modern"] .wchip.cur{box-shadow:inset 0 0 0 2px var(--acc-ink)}
+:root[data-look="modern"] .wchip.done{background:var(--acc);color:var(--on-acc);box-shadow:none}
+
+/* sheets */
+:root[data-look="modern"] .sheet{border-radius:34px 34px 0 0}
+:root[data-look="modern"] .sheet h2{font-weight:700;letter-spacing:-.02em}
+
 @media (prefers-contrast:more){
   :root[data-look="modern"] .card,:root[data-look="modern"] .list,:root[data-look="modern"] .kpis{box-shadow:none;border:1px solid var(--sep)}
 }

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { fmtNum, fmtDate, MONTHS, isoOf } from '../lib/format.ts'
+import { smoothPath } from '../lib/smooth-path.js'
 import { t } from '../lib/i18n.js'
 
 // Not in the startup chunk: only a chart whose table is opened pays for it (and for the CSV export).
@@ -136,6 +137,9 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
   }
 
   const poly = pts.map(p => X(p.t).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ')
+  // The Modern look draws curves (Repio's charts); smoothPath never overshoots a point.
+  const curved = typeof document !== 'undefined' && document.documentElement.dataset.look === 'modern'
+  const curve = ps => smoothPath(ps.map(p => [X(p.t), Y(p.y)]))
   const last = pts[pts.length - 1]
   const gid = 'g' + Math.round(t0 % 1e7) + '_' + H
   const hoverSource = single ? [points[0]] : points
@@ -279,14 +283,20 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
         {multi ? series.map((s, k) => {
           const end = s.points[s.points.length - 1]
           return <g key={'s' + k}>
-            {s.points.length > 1 && <polyline points={s.points.map(p => X(p.t).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ')}
-              fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />}
+            {s.points.length > 1 && (curved
+              ? <path d={curve(s.points)} fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+              : <polyline points={s.points.map(p => X(p.t).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ')}
+                fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />)}
             {s.points.slice(0, -1).map((p, i) => <circle key={i} cx={X(p.t)} cy={Y(p.y)} r="2.5" fill={s.color} />)}
             {end && <circle cx={X(end.t)} cy={Y(end.y)} r="4" fill={s.color} stroke="var(--bg)" strokeWidth="2" />}
           </g>
         }) : <>
-          {!fc && !bd && <polygon points={`${P.l},${H - P.b} ${poly} ${X(last.t).toFixed(1)},${H - P.b}`} fill={`url(#${gid})`} />}
-          <polyline className="cline" pathLength="1" points={poly} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          {!fc && !bd && (curved
+            ? <path d={`${curve(pts)} L${X(last.t).toFixed(1)},${H - P.b} L${X(pts[0].t).toFixed(1)},${H - P.b} Z`} fill={`url(#${gid})`} />
+            : <polygon points={`${P.l},${H - P.b} ${poly} ${X(last.t).toFixed(1)},${H - P.b}`} fill={`url(#${gid})`} />)}
+          {curved
+            ? <path className="cline" pathLength="1" d={curve(pts)} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+            : <polyline className="cline" pathLength="1" points={poly} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />}
           {fc && <polyline className="cfc" points={[last, ...fc].map(p => X(p.t).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ')}
             fill="none" stroke={color} strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />}
           {marked && pts.map((p, i) => (p.m == null ? null :
