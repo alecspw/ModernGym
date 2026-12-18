@@ -8,7 +8,7 @@ import { build } from '../coach/core/payload.js';
 import { builtinIndex, compactEntry } from '../coach/core/routine-library.js';
 
 const plan = { routines: [{ id: 'r1', name: 'Legs', ex: [{ id: '0043', sets: 3, reps: 8 }, { id: '0085', sets: 3, reps: 8 }] }], week: { 1: 'r1' } };
-const payload = { plan, library: [], routineLibrary: [compactEntry(builtinIndex()[4])] };
+const payload = { plan, library: [], routineLibrary: [compactEntry(builtinIndex().find(e => e.id === 'starter/home-bw'))] };
 const ask = (actions, extra = {}) => validateAsk({ coach_contract: 1, answer: 'Here you go.', actions }, payload, extra);
 
 test('three full-body bodyweight routines with a schedule become one created plan', () => {

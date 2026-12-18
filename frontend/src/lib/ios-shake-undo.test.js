@@ -11,6 +11,9 @@ describe('shake to undo on the iPhone (#921)', () => {
     const launch = swift.slice(swift.indexOf('didFinishLaunchingWithOptions'), swift.indexOf('return true'))
     expect(launch).toMatch(/application\.applicationSupportsShakeToEdit = false/)
   })
+  // Bar speed (lib/bar-speed.js) reads the motion sensor, only while a set is being recorded and
+  // for the lift itself; it is the one place allowed to, and it never undoes anything.
+  const MOTION_OK = /[\\/](components[\\/]BarSpeed\.jsx|lib[\\/]bar-speed\.js)$/
   it('and the page never listens for a shake', async () => {
     const { readdirSync, statSync } = await import('node:fs')
     const { join } = await import('node:path')
@@ -21,7 +24,10 @@ describe('shake to undo on the iPhone (#921)', () => {
         const p = join(dir, name)
         if (statSync(p).isDirectory()) { if (!/locales|exercise-names|exercise-desc|instr/.test(name)) walk(p); continue }
         if (!/\.(js|jsx|ts|tsx)$/.test(name) || /\.test\./.test(name)) continue
-        if (/devicemotion|DeviceMotionEvent/.test(readFileSync(p, 'utf8'))) hits.push(p)
+        const src = readFileSync(p, 'utf8')
+        if (!/devicemotion|DeviceMotionEvent/.test(src)) continue
+        if (MOTION_OK.test(p) && !/shake|undo/i.test(src)) continue
+        hits.push(p)
       }
     }
     walk(root)
