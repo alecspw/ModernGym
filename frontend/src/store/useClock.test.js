@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const m = vi.hoisted(() => ({ tone: vi.fn(), say: vi.fn(), sched: vi.fn(), cancel: vi.fn() }))
 vi.mock('./useStore.js', () => ({ useStore: { getState: () => ({ S: {} }) } }))
 vi.mock('../lib/cue-tone.js', () => ({ cueTone: m.tone, sayCount: m.say }))
-vi.mock('../lib/sound.js', () => ({ vibrate: vi.fn() }))
+vi.mock('../lib/sound.js', () => ({ badgeBuzz: vi.fn(), vibrate: vi.fn() }))
 vi.mock('../lib/clock-alert.js', () => ({ scheduleClockEnd: m.sched, cancelClockEnd: m.cancel }))
 import { useClock, CLOCK_KEY } from './useClock.js'
 

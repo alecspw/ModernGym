@@ -7,7 +7,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 vi.mock('../store/useStore.js', () => ({ useStore: { getState: () => ({ S: {} }) } }))
 vi.mock('../store/useUI.js', () => ({ useUI: { getState: () => ({ openSheet: vi.fn() }) } }))
 vi.mock('../lib/cue-tone.js', () => ({ cueTone: vi.fn(), sayCount: vi.fn() }))
-vi.mock('../lib/sound.js', () => ({ vibrate: vi.fn(), prepareAudio: vi.fn() }))
+vi.mock('../lib/sound.js', () => ({ badgeBuzz: vi.fn(), vibrate: vi.fn(), prepareAudio: vi.fn() }))
 vi.mock('../lib/clock-alert.js', () => ({ scheduleClockEnd: vi.fn(), cancelClockEnd: vi.fn() }))
 import ClockSheet from './ClockSheet.jsx'
 import ClockCapsule from './ClockCapsule.jsx'

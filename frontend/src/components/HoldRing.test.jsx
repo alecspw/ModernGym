@@ -6,7 +6,7 @@ import HoldRing from './HoldRing.jsx'
 import { useUI } from '../store/useUI.js'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
-vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep: vi.fn(), chime: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn() }))
+vi.mock('../lib/sound.js', () => ({ badgeBuzz: vi.fn(), prepareAudio: vi.fn(), beep: vi.fn(), chime: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn() }))
 
 it('shows the seconds left of a hold as a timer and adds 10 s', () => {
   useUI.setState({ countIn: null, work: { left: 20, total: 30, endsAt: Date.now() + 20000, label: 'Plank' } })

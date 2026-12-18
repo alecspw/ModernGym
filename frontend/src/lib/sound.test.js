@@ -468,6 +468,15 @@ describe('vibrate switch', () => {
     expect(calls).toEqual([[200, 100, 200]])
   })
 
+  it('buzzes a badge or record with its own pattern, and not when vibration is off', () => {
+    sound.badgeBuzz()
+    expect(calls).toEqual([sound.BADGE_BUZZ])
+    sound.setVibrate(false)
+    sound.badgeBuzz()
+    expect(calls).toHaveLength(1)
+    sound.setVibrate(true)
+  })
+
   it('stays still once switched off, and buzzes again once switched back on', () => {
     sound.setVibrate(false)
     sound.vibrate(30)

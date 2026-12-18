@@ -290,6 +290,11 @@ export function vibrate(p) {
 // page's own buzz stands in. A set tick never comes here: it should not override silent.
 let alarmBuzzer = null
 export function setAlarmBuzzer(fn) { alarmBuzzer = typeof fn === 'function' ? fn : null }
+// A badge or a record: a real buzz, two short pulses and a longer one, so it is felt in a pocket
+// (the tap haptic alone is easy to miss). Settings → Vibrate turns it off like every buzz here.
+export const BADGE_BUZZ = [60, 70, 60, 70, 140]
+export function badgeBuzz() { vibrate(BADGE_BUZZ) }
+
 export function alertBuzz(p) {
   if (!buzz) return
   const native = alarmBuzzer

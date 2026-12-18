@@ -12,7 +12,7 @@ vi.mock('../store/useUI.js', () => {
   useUI.getState = snap
   return { useUI }
 })
-vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn() }))
+vi.mock('../lib/sound.js', () => ({ badgeBuzz: vi.fn(), prepareAudio: vi.fn() }))
 vi.mock('../lib/haptics.js', () => ({ haptic: (...a) => mocks.vibrate(...a) }))
 
 import DurationWheel, { durationSheet, WHEEL_ITEM, SETTLE_MS } from './DurationWheel.jsx'
