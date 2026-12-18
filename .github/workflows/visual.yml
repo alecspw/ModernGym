@@ -1,0 +1,88 @@
+# Visual regression check (ModernGym list #23): the demo build's main screens, light and dark,
+# with a frozen clock (frontend/scripts/visual-shots.mjs), compared pixel by pixel with the last
+# accepted run's (frontend/scripts/visual-compare.mjs). Playwright, pixelmatch and pngjs are
+# installed here only, not package.json dependencies.
+#
+# The accepted screenshots live in the Actions cache, not the repository: each passing run on
+# moderngym becomes the next baseline. An intended change fails once; run this workflow by hand
+# with "accept" on to take the new screens as the baseline. Differences are uploaded as an artifact.
+name: Visual
+
+on:
+  pull_request:
+  push:
+    branches: [moderngym]
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: Take this run's screens as the new baseline, even if they changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screens:
+    if: github.repository == 'alecspw/ModernGym'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: frontend
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright pixelmatch pngjs
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+        env:
+          VITE_DEMO: '1'
+      - name: Screenshots
+        working-directory: frontend
+        run: |
+          npx vite preview --port 4173 &
+          for i in $(seq 30); do curl -sf http://localhost:4173/ >/dev/null && break; sleep 1; done
+          node scripts/visual-shots.mjs http://localhost:4173 visual-current
+      - name: Last accepted screens
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: frontend/visual-baseline
+          key: visual-baseline-${{ github.sha }}
+          restore-keys: visual-baseline-
+      - name: Compare
+        id: compare
+        working-directory: frontend
+        continue-on-error: ${{ inputs.accept == true }}
+        run: node scripts/visual-compare.mjs visual-baseline visual-current visual-diff
+      - name: Upload screens and differences
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: visual-${{ github.run_id }}
+          path: |
+            frontend/visual-current
+            frontend/visual-diff
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Keep as the baseline
+        if: github.event_name != 'pull_request' && (steps.compare.outcome == 'success' || inputs.accept == true)
+        run: rm -rf frontend/visual-baseline && mv frontend/visual-current frontend/visual-baseline
+      - name: Save the baseline
+        if: github.event_name != 'pull_request' && (steps.compare.outcome == 'success' || inputs.accept == true)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: frontend/visual-baseline
+          key: visual-baseline-${{ github.sha }}-${{ github.run_id }}
