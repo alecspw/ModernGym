@@ -6612,4 +6612,11 @@ export default {
   "Required pace": "الوتيرة المطلوبة",
   "{0} / wk": "{0} / أسبوع",
   "Goal deadline": "الموعد النهائي",
+  "Adjust start time": "تعديل وقت البدء",
+  "Started {0}": "بدأ {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "بدأت التمرين مبكرًا؟ حدّد متى بدأت فعلًا. مؤقت الراحة ومجموعاتك تحتفظ بأوقاتها.",
+  "{0} so far": "{0} حتى الآن",
+  "Your first set was at {0}. Pick that or earlier.": "كانت مجموعتك الأولى عند {0}. اختر هذا الوقت أو قبله.",
+  "Start time changed": "تم تغيير وقت البدء",
+  "Start now": "ابدأ الآن",
 }

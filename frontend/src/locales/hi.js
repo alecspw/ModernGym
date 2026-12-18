@@ -6557,4 +6557,11 @@ export default {
   "Required pace": "ज़रूरी रफ़्तार",
   "{0} / wk": "{0} / सप्ताह",
   "Goal deadline": "लक्ष्य की समय-सीमा",
+  "Adjust start time": "शुरू होने का समय बदलें",
+  "Started {0}": "{0} पर शुरू",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "वर्कआउट जल्दी शुरू कर दिया? असल में कब शुरू किया, वह सेट करें। रेस्ट टाइमर और आपके सेट अपना-अपना समय रखते हैं।",
+  "{0} so far": "अब तक {0}",
+  "Your first set was at {0}. Pick that or earlier.": "आपका पहला सेट {0} पर था। वह समय या उससे पहले का चुनें।",
+  "Start time changed": "शुरू होने का समय बदला गया",
+  "Start now": "अभी शुरू करें",
 }

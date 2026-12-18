@@ -6550,4 +6550,11 @@ export default {
   "Required pace": "所需進度",
   "{0} / wk": "{0} / 週",
   "Goal deadline": "目標期限",
+  "Adjust start time": "調整開始時間",
+  "Started {0}": "{0} 開始",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "太早開始訓練了嗎？設定你實際開始的時間。休息計時器和各組的時間不受影響。",
+  "{0} so far": "目前 {0}",
+  "Your first set was at {0}. Pick that or earlier.": "你的第一組在 {0}。請選擇這個時間或更早。",
+  "Start time changed": "開始時間已變更",
+  "Start now": "現在開始",
 }

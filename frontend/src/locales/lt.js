@@ -6553,4 +6553,11 @@ export default {
   "Required pace": "Reikalingas tempas",
   "{0} / wk": "{0} / sav.",
   "Goal deadline": "Tikslo terminas",
+  "Adjust start time": "Keisti pradžios laiką",
+  "Started {0}": "Pradėta {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Treniruotę pradėjote per anksti? Nustatykite, kada iš tikrųjų pradėjote. Poilsio laikmatis ir jūsų serijos išlaiko savo laikus.",
+  "{0} so far": "Iki šiol {0}",
+  "Your first set was at {0}. Pick that or earlier.": "Jūsų pirmoji serija buvo {0}. Pasirinkite šį ar ankstesnį laiką.",
+  "Start time changed": "Pradžios laikas pakeistas",
+  "Start now": "Pradėti dabar",
 }

@@ -6523,4 +6523,11 @@ export default {
   "Required pace": "Nhịp cần thiết",
   "{0} / wk": "{0} / tuần",
   "Goal deadline": "Hạn mục tiêu",
+  "Adjust start time": "Điều chỉnh thời gian bắt đầu",
+  "Started {0}": "Bắt đầu lúc {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Bạn bắt đầu buổi tập quá sớm? Hãy đặt thời điểm bạn thực sự bắt đầu. Đồng hồ nghỉ và các hiệp của bạn vẫn giữ thời gian riêng.",
+  "{0} so far": "{0} tính đến giờ",
+  "Your first set was at {0}. Pick that or earlier.": "Hiệp đầu tiên của bạn lúc {0}. Hãy chọn thời điểm đó hoặc sớm hơn.",
+  "Start time changed": "Đã đổi thời gian bắt đầu",
+  "Start now": "Bắt đầu ngay",
 };

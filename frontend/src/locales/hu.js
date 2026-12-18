@@ -6560,4 +6560,11 @@ export default {
   "Required pace": "Szükséges tempó",
   "{0} / wk": "{0} / hét",
   "Goal deadline": "Határidő",
+  "Adjust start time": "Kezdés idejének módosítása",
+  "Started {0}": "Kezdés: {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Túl korán indítottad az edzést? Állítsd be, mikor kezdtél valójában. A pihenőidőzítő és a sorozataid megtartják a saját idejüket.",
+  "{0} so far": "Eddig {0}",
+  "Your first set was at {0}. Pick that or earlier.": "Az első sorozatod {0}-kor volt. Ezt vagy egy korábbi időpontot válassz.",
+  "Start time changed": "Kezdés ideje módosítva",
+  "Start now": "Kezdés most",
 }

@@ -6557,4 +6557,11 @@ export default {
   "Required pace": "Gereken tempo",
   "{0} / wk": "{0} / hf",
   "Goal deadline": "Hedef tarihi",
+  "Adjust start time": "Başlangıç saatini ayarla",
+  "Started {0}": "{0} başladı",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Antrenmanı çok erken mi başlattın? Gerçekte ne zaman başladığını ayarla. Dinlenme sayacı ve setlerin kendi saatlerini korur.",
+  "{0} so far": "Şu ana kadar {0}",
+  "Your first set was at {0}. Pick that or earlier.": "İlk setin {0} saatindeydi. O saati ya da daha öncesini seç.",
+  "Start time changed": "Başlangıç saati değiştirildi",
+  "Start now": "Şimdi başla",
 }

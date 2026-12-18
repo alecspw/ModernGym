@@ -4792,6 +4792,13 @@ export const PT_BR_OVERRIDES = {
   "Bumper plates": "Anilhas bumper",
   "Adjustable pair": "Par ajustável",
   "Home pair": "Par para casa",
+  "Adjust start time": "Ajustar horário de início",
+  "Started {0}": "Iniciado às {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Começou o treino cedo demais? Defina quando você realmente começou. O timer de descanso e suas séries mantêm os próprios horários.",
+  "{0} so far": "{0} até agora",
+  "Your first set was at {0}. Pick that or earlier.": "Sua primeira série foi às {0}. Escolha esse horário ou um anterior.",
+  "Start time changed": "Horário de início alterado",
+  "Start now": "Começar agora",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

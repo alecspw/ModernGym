@@ -6636,4 +6636,11 @@ export default {
   "Required pace": "প্রয়োজনীয় গতি",
   "{0} / wk": "{0} / সপ্তাহ",
   "Goal deadline": "লক্ষ্যের শেষ তারিখ",
+  "Adjust start time": "শুরুর সময় বদলাও",
+  "Started {0}": "শুরু {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "ওয়ার্কআউট আগে শুরু করে ফেলেছ? আসলে কখন শুরু করেছিলে সেটা দাও। বিশ্রামের টাইমার আর তোমার সেটগুলো নিজেদের সময় রাখে।",
+  "{0} so far": "এখন পর্যন্ত {0}",
+  "Your first set was at {0}. Pick that or earlier.": "তোমার প্রথম সেট ছিল {0}-এ। সেটা বা তার আগের সময় বেছে নাও।",
+  "Start time changed": "শুরুর সময় বদলানো হয়েছে",
+  "Start now": "এখনই শুরু",
 }

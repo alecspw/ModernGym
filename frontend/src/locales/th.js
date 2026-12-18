@@ -6568,4 +6568,11 @@ export default {
   "Required pace": "อัตราที่ต้องการ",
   "{0} / wk": "{0} / สัปดาห์",
   "Goal deadline": "กำหนดเป้าหมาย",
+  "Adjust start time": "ปรับเวลาเริ่ม",
+  "Started {0}": "เริ่ม {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "เริ่มการฝึกเร็วเกินไปใช่ไหม ตั้งเวลาที่เริ่มจริง ตัวจับเวลาพักและเซ็ตของคุณยังคงเวลาของตัวเอง",
+  "{0} so far": "{0} จนถึงตอนนี้",
+  "Your first set was at {0}. Pick that or earlier.": "เซ็ตแรกของคุณอยู่ที่ {0} เลือกเวลานั้นหรือก่อนหน้า",
+  "Start time changed": "เปลี่ยนเวลาเริ่มแล้ว",
+  "Start now": "เริ่มเลย",
 }

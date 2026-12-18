@@ -6554,4 +6554,11 @@ export default {
   "Required pace": "Потрібний темп",
   "{0} / wk": "{0} / тиж.",
   "Goal deadline": "Термін цілі",
+  "Adjust start time": "Змінити час початку",
+  "Started {0}": "Початок о {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Запустили тренування зарано? Вкажіть, коли насправді почали. Таймер відпочинку та ваші підходи зберігають свій час.",
+  "{0} so far": "{0} поки що",
+  "Your first set was at {0}. Pick that or earlier.": "Ваш перший підхід був о {0}. Виберіть цей час або раніше.",
+  "Start time changed": "Час початку змінено",
+  "Start now": "Почати зараз",
 }

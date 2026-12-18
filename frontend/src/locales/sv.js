@@ -6604,4 +6604,11 @@ export default {
   "Required pace": "Nödvändigt tempo",
   "{0} / wk": "{0} / v.",
   "Goal deadline": "Måldatum",
+  "Adjust start time": "Justera starttid",
+  "Started {0}": "Startade {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Startade du passet för tidigt? Ange när du faktiskt började. Vilotimern och dina set behåller sina egna tider.",
+  "{0} so far": "{0} hittills",
+  "Your first set was at {0}. Pick that or earlier.": "Ditt första set var {0}. Välj den tiden eller tidigare.",
+  "Start time changed": "Starttid ändrad",
+  "Start now": "Starta nu",
 }

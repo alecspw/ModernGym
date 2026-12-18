@@ -6559,4 +6559,11 @@ export default {
   "Required pace": "Нужный темп",
   "{0} / wk": "{0} / нед.",
   "Goal deadline": "Срок цели",
+  "Adjust start time": "Изменить время начала",
+  "Started {0}": "Начало в {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Запустили тренировку слишком рано? Укажите, когда вы на самом деле начали. Таймер отдыха и ваши подходы сохраняют своё время.",
+  "{0} so far": "{0} пока",
+  "Your first set was at {0}. Pick that or earlier.": "Ваш первый подход был в {0}. Выберите это время или раньше.",
+  "Start time changed": "Время начала изменено",
+  "Start now": "Начать сейчас",
 }

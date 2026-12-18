@@ -6523,4 +6523,11 @@ export default {
   "Required pace": "Potřebné tempo",
   "{0} / wk": "{0} / týd.",
   "Goal deadline": "Termín cíle",
+  "Adjust start time": "Upravit čas začátku",
+  "Started {0}": "Začátek {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Spustil(a) jsi trénink moc brzo? Nastav, kdy jsi opravdu začal(a). Časovač pauzy a tvé série si ponechají své časy.",
+  "{0} so far": "Zatím {0}",
+  "Your first set was at {0}. Pick that or earlier.": "Tvoje první série byla v {0}. Vyber tento čas nebo dřívější.",
+  "Start time changed": "Čas začátku změněn",
+  "Start now": "Začít teď",
 }

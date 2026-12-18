@@ -6586,4 +6586,11 @@ export default {
   "Required pace": "Ritme necessari",
   "{0} / wk": "{0} / setm.",
   "Goal deadline": "Data límit",
+  "Adjust start time": "Ajusta l'hora d'inici",
+  "Started {0}": "Iniciat a les {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Has començat l'entrenament massa aviat? Indica quan vas començar de debò. El temporitzador de descans i les teves sèries conserven les seves hores.",
+  "{0} so far": "{0} fins ara",
+  "Your first set was at {0}. Pick that or earlier.": "La teva primera sèrie va ser a les {0}. Tria aquesta hora o una d'anterior.",
+  "Start time changed": "S'ha canviat l'hora d'inici",
+  "Start now": "Comença ara",
 }

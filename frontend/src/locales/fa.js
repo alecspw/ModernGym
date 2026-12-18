@@ -6523,4 +6523,11 @@ export default {
   "Required pace": "سرعت لازم",
   "{0} / wk": "{0} / هفته",
   "Goal deadline": "مهلت هدف",
+  "Adjust start time": "تنظیم زمان شروع",
+  "Started {0}": "شروع {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "تمرین را زود شروع کردی؟ زمانی را که واقعاً شروع کردی تنظیم کن. تایمر استراحت و ست‌هایت زمان خودشان را نگه می‌دارند.",
+  "{0} so far": "{0} تا الان",
+  "Your first set was at {0}. Pick that or earlier.": "اولین ستت ساعت {0} بود. همان زمان یا زودتر را انتخاب کن.",
+  "Start time changed": "زمان شروع تغییر کرد",
+  "Start now": "همین حالا شروع کن",
 }

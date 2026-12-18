@@ -6522,4 +6522,11 @@ export default {
   "Required pace": "Laju yang dibutuhkan",
   "{0} / wk": "{0} / mgg",
   "Goal deadline": "Tenggat target",
+  "Adjust start time": "Ubah waktu mulai",
+  "Started {0}": "Mulai {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Memulai latihan terlalu awal? Atur kapan kamu benar-benar mulai. Timer istirahat dan set kamu tetap memakai waktunya sendiri.",
+  "{0} so far": "{0} sejauh ini",
+  "Your first set was at {0}. Pick that or earlier.": "Set pertamamu pukul {0}. Pilih waktu itu atau lebih awal.",
+  "Start time changed": "Waktu mulai diubah",
+  "Start now": "Mulai sekarang",
 };

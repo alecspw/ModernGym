@@ -6577,4 +6577,11 @@ export default {
   "Required pace": "Nötiges Tempo",
   "{0} / wk": "{0} / Wo.",
   "Goal deadline": "Zieldatum",
+  "Adjust start time": "Startzeit anpassen",
+  "Started {0}": "Gestartet {0}",
+  "Started the workout too early? Set when you really began. The rest timer and your sets keep their own times.": "Training zu früh gestartet? Stell ein, wann du wirklich angefangen hast. Pausentimer und Sätze behalten ihre eigenen Zeiten.",
+  "{0} so far": "{0} bisher",
+  "Your first set was at {0}. Pick that or earlier.": "Dein erster Satz war um {0}. Wähl diese Zeit oder früher.",
+  "Start time changed": "Startzeit geändert",
+  "Start now": "Jetzt starten",
 }
