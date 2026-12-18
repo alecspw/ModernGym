@@ -169,3 +169,26 @@ export function workoutHr(w) {
   }
   return n ? { avg: Math.round(sum / n), max } : null
 }
+
+/**
+ * Heart-rate recovery and drift over a workout, from the per-set readings above. `recovery` is
+ * the median drop, in bpm, from a work set's peak to the average of the rest after it (how fast
+ * you come down); `drift` is how far the work sets' average climbed from the first three to the
+ * last three, in the order they were ticked (a rising one means the session wore on you). Each
+ * is null without enough readings: two rests for recovery, six sets for drift.
+ */
+export function hrRecovery(w) {
+  const sets = []
+  for (const e of w?.entries || []) for (const s of e?.sets || []) {
+    if (isWarmupRow(s)) continue
+    const hr = sanitizeHr(s?.hr)
+    if (hr) sets.push({ hr, rest: sanitizeHr(s?.restHr), at: Number(s?.at) || 0 })
+  }
+  sets.sort((a, b) => a.at - b.at)
+  const drops = sets.filter(x => x.rest).map(x => x.hr.max - x.rest.avg).sort((a, b) => a - b)
+  const mid = drops.length >> 1
+  const recovery = drops.length >= 2 ? Math.round(drops.length % 2 ? drops[mid] : (drops[mid - 1] + drops[mid]) / 2) : null
+  const mean = xs => xs.reduce((a, x) => a + x.hr.avg, 0) / xs.length
+  const drift = sets.length >= 6 ? Math.round(mean(sets.slice(-3)) - mean(sets.slice(0, 3))) : null
+  return recovery == null && drift == null ? null : { recovery, drift }
+}

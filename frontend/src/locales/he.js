@@ -6479,4 +6479,8 @@ export default {
   "You rest about {0}% longer than planned.": "אתם נחים בערך {0}% יותר מהמתוכנן.",
   "You rest about {0}% shorter than planned.": "אתם נחים בערך {0}% פחות מהמתוכנן.",
   "{0} · planned {1}": "{0} · מתוכנן {1}",
+  "Comes down {0} bpm in a rest": "יורד {0} פעימות בדקה במנוחה",
+  "Up {0} bpm by the last sets": "{0} פעימות יותר בסטים האחרונים",
+  "Down {0} bpm by the last sets": "{0} פעימות פחות בסטים האחרונים",
+  "Steady from the first set to the last": "יציב מהסט הראשון עד האחרון",
 }

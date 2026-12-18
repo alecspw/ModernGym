@@ -6512,4 +6512,8 @@ export default {
   "You rest about {0}% longer than planned.": "Du holder omkring {0}% længere pause end planlagt.",
   "You rest about {0}% shorter than planned.": "Du holder omkring {0}% kortere pause end planlagt.",
   "{0} · planned {1}": "{0} · planlagt {1}",
+  "Comes down {0} bpm in a rest": "Falder {0} slag/min i en pause",
+  "Up {0} bpm by the last sets": "{0} slag/min højere i de sidste sæt",
+  "Down {0} bpm by the last sets": "{0} slag/min lavere i de sidste sæt",
+  "Steady from the first set to the last": "Stabil fra første til sidste sæt",
 }

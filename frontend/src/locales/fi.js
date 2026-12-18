@@ -6479,4 +6479,8 @@ export default {
   "You rest about {0}% longer than planned.": "Palaudut noin {0} % suunniteltua pidempään.",
   "You rest about {0}% shorter than planned.": "Palaudut noin {0} % suunniteltua lyhyemmin.",
   "{0} · planned {1}": "{0} · suunniteltu {1}",
+  "Comes down {0} bpm in a rest": "Laskee {0} lyöntiä/min palautuksessa",
+  "Up {0} bpm by the last sets": "{0} lyöntiä/min ylempänä viimeisissä sarjoissa",
+  "Down {0} bpm by the last sets": "{0} lyöntiä/min alempana viimeisissä sarjoissa",
+  "Steady from the first set to the last": "Tasainen ensimmäisestä sarjasta viimeiseen",
 }

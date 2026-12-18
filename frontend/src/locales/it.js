@@ -6582,4 +6582,8 @@ export default {
   "You rest about {0}% longer than planned.": "Recuperi circa il {0}% in più del previsto.",
   "You rest about {0}% shorter than planned.": "Recuperi circa il {0}% in meno del previsto.",
   "{0} · planned {1}": "{0} · previsto {1}",
+  "Comes down {0} bpm in a rest": "Scende di {0} bpm in un recupero",
+  "Up {0} bpm by the last sets": "{0} bpm in più nelle ultime serie",
+  "Down {0} bpm by the last sets": "{0} bpm in meno nelle ultime serie",
+  "Steady from the first set to the last": "Stabile dalla prima serie all’ultima",
 }

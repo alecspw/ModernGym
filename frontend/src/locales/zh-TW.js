@@ -6565,4 +6565,8 @@ export default {
   "You rest about {0}% longer than planned.": "你的休息比計畫長約 {0}%。",
   "You rest about {0}% shorter than planned.": "你的休息比計畫短約 {0}%。",
   "{0} · planned {1}": "{0} · 計畫 {1}",
+  "Comes down {0} bpm in a rest": "休息時下降 {0} bpm",
+  "Up {0} bpm by the last sets": "最後幾組高了 {0} bpm",
+  "Down {0} bpm by the last sets": "最後幾組低了 {0} bpm",
+  "Steady from the first set to the last": "從第一組到最後一組都很平穩",
 }

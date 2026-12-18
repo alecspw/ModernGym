@@ -6538,4 +6538,8 @@ export default {
   "You rest about {0}% longer than planned.": "Bạn nghỉ lâu hơn dự định khoảng {0}%.",
   "You rest about {0}% shorter than planned.": "Bạn nghỉ ngắn hơn dự định khoảng {0}%.",
   "{0} · planned {1}": "{0} · dự định {1}",
+  "Comes down {0} bpm in a rest": "Giảm {0} bpm khi nghỉ",
+  "Up {0} bpm by the last sets": "Cao hơn {0} bpm ở các hiệp cuối",
+  "Down {0} bpm by the last sets": "Thấp hơn {0} bpm ở các hiệp cuối",
+  "Steady from the first set to the last": "Ổn định từ hiệp đầu đến hiệp cuối",
 };

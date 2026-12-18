@@ -6504,4 +6504,8 @@ export default {
   "You rest about {0}% longer than planned.": "予定より約{0}%長く休んでいます。",
   "You rest about {0}% shorter than planned.": "予定より約{0}%短く休んでいます。",
   "{0} · planned {1}": "{0} · 予定 {1}",
+  "Comes down {0} bpm in a rest": "休憩中に{0} bpm下がります",
+  "Up {0} bpm by the last sets": "最後のセットで{0} bpm上昇",
+  "Down {0} bpm by the last sets": "最後のセットで{0} bpm低下",
+  "Steady from the first set to the last": "最初のセットから最後まで安定",
 }

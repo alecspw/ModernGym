@@ -6619,4 +6619,8 @@ export default {
   "You rest about {0}% longer than planned.": "Du vilar ungefär {0} % längre än planerat.",
   "You rest about {0}% shorter than planned.": "Du vilar ungefär {0} % kortare än planerat.",
   "{0} · planned {1}": "{0} · planerat {1}",
+  "Comes down {0} bpm in a rest": "Sjunker {0} slag/min under en vila",
+  "Up {0} bpm by the last sets": "{0} slag/min högre i de sista seten",
+  "Down {0} bpm by the last sets": "{0} slag/min lägre i de sista seten",
+  "Steady from the first set to the last": "Jämn från första setet till sista",
 }

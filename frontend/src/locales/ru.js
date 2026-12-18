@@ -6574,4 +6574,8 @@ export default {
   "You rest about {0}% longer than planned.": "Вы отдыхаете примерно на {0}% дольше плана.",
   "You rest about {0}% shorter than planned.": "Вы отдыхаете примерно на {0}% меньше плана.",
   "{0} · planned {1}": "{0} · план {1}",
+  "Comes down {0} bpm in a rest": "В отдыхе снижается на {0} уд/мин",
+  "Up {0} bpm by the last sets": "На {0} уд/мин выше к последним подходам",
+  "Down {0} bpm by the last sets": "На {0} уд/мин ниже к последним подходам",
+  "Steady from the first set to the last": "Ровный от первого подхода до последнего",
 }

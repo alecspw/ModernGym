@@ -6538,4 +6538,8 @@ export default {
   "You rest about {0}% longer than planned.": "حدود {0}٪ بیشتر از برنامه استراحت می‌کنید.",
   "You rest about {0}% shorter than planned.": "حدود {0}٪ کمتر از برنامه استراحت می‌کنید.",
   "{0} · planned {1}": "{0} · برنامه {1}",
+  "Comes down {0} bpm in a rest": "در استراحت {0} ضربه پایین می‌آید",
+  "Up {0} bpm by the last sets": "{0} ضربه بالاتر در ست‌های آخر",
+  "Down {0} bpm by the last sets": "{0} ضربه پایین‌تر در ست‌های آخر",
+  "Steady from the first set to the last": "از ست اول تا آخر ثابت",
 }

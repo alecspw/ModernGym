@@ -6572,4 +6572,8 @@ export default {
   "You rest about {0}% longer than planned.": "Plandan yaklaşık %{0} daha uzun dinleniyorsun.",
   "You rest about {0}% shorter than planned.": "Plandan yaklaşık %{0} daha kısa dinleniyorsun.",
   "{0} · planned {1}": "{0} · plan {1}",
+  "Comes down {0} bpm in a rest": "Dinlenmede {0} bpm düşüyor",
+  "Up {0} bpm by the last sets": "Son setlerde {0} bpm daha yüksek",
+  "Down {0} bpm by the last sets": "Son setlerde {0} bpm daha düşük",
+  "Steady from the first set to the last": "İlk setten sonuncuya kadar sabit",
 }

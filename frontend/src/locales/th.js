@@ -6583,4 +6583,8 @@ export default {
   "You rest about {0}% longer than planned.": "คุณพักนานกว่าแผนประมาณ {0}%",
   "You rest about {0}% shorter than planned.": "คุณพักสั้นกว่าแผนประมาณ {0}%",
   "{0} · planned {1}": "{0} · ตามแผน {1}",
+  "Comes down {0} bpm in a rest": "ลดลง {0} bpm ระหว่างพัก",
+  "Up {0} bpm by the last sets": "สูงขึ้น {0} bpm ในเซ็ตท้าย ๆ",
+  "Down {0} bpm by the last sets": "ต่ำลง {0} bpm ในเซ็ตท้าย ๆ",
+  "Steady from the first set to the last": "คงที่ตั้งแต่เซ็ตแรกถึงเซ็ตสุดท้าย",
 }

@@ -6627,4 +6627,8 @@ export default {
   "You rest about {0}% longer than planned.": "ترتاح أطول من المخطط بنحو {0}%.",
   "You rest about {0}% shorter than planned.": "ترتاح أقصر من المخطط بنحو {0}%.",
   "{0} · planned {1}": "{0} · المخطط {1}",
+  "Comes down {0} bpm in a rest": "ينخفض {0} نبضة/د في الراحة",
+  "Up {0} bpm by the last sets": "ارتفع {0} نبضة/د في آخر المجموعات",
+  "Down {0} bpm by the last sets": "انخفض {0} نبضة/د في آخر المجموعات",
+  "Steady from the first set to the last": "ثابت من أول مجموعة إلى آخرها",
 }

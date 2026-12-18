@@ -6572,4 +6572,8 @@ export default {
   "You rest about {0}% longer than planned.": "계획보다 약 {0}% 더 오래 쉬어요.",
   "You rest about {0}% shorter than planned.": "계획보다 약 {0}% 짧게 쉬어요.",
   "{0} · planned {1}": "{0} · 계획 {1}",
+  "Comes down {0} bpm in a rest": "휴식 중 {0}bpm 내려가요",
+  "Up {0} bpm by the last sets": "마지막 세트에서 {0}bpm 높아요",
+  "Down {0} bpm by the last sets": "마지막 세트에서 {0}bpm 낮아요",
+  "Steady from the first set to the last": "첫 세트부터 마지막까지 안정적이에요",
 }

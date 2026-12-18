@@ -6537,4 +6537,8 @@ export default {
   "You rest about {0}% longer than planned.": "Istirahatmu sekitar {0}% lebih lama dari rencana.",
   "You rest about {0}% shorter than planned.": "Istirahatmu sekitar {0}% lebih singkat dari rencana.",
   "{0} · planned {1}": "{0} · rencana {1}",
+  "Comes down {0} bpm in a rest": "Turun {0} bpm saat istirahat",
+  "Up {0} bpm by the last sets": "Naik {0} bpm di set terakhir",
+  "Down {0} bpm by the last sets": "Turun {0} bpm di set terakhir",
+  "Steady from the first set to the last": "Stabil dari set pertama sampai terakhir",
 };

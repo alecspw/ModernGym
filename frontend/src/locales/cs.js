@@ -6538,4 +6538,8 @@ export default {
   "You rest about {0}% longer than planned.": "Odpočíváš asi o {0} % déle, než je plán.",
   "You rest about {0}% shorter than planned.": "Odpočíváš asi o {0} % kratší dobu, než je plán.",
   "{0} · planned {1}": "{0} · plán {1}",
+  "Comes down {0} bpm in a rest": "V pauze klesne o {0} tepů/min",
+  "Up {0} bpm by the last sets": "O {0} tepů/min výš v posledních sériích",
+  "Down {0} bpm by the last sets": "O {0} tepů/min níž v posledních sériích",
+  "Steady from the first set to the last": "Stálá od první série po poslední",
 }

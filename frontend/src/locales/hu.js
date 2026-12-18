@@ -6575,4 +6575,8 @@ export default {
   "You rest about {0}% longer than planned.": "Körülbelül {0}%-kal többet pihensz a tervezettnél.",
   "You rest about {0}% shorter than planned.": "Körülbelül {0}%-kal kevesebbet pihensz a tervezettnél.",
   "{0} · planned {1}": "{0} · terv {1}",
+  "Comes down {0} bpm in a rest": "Pihenőben {0} ütés/perccel csökken",
+  "Up {0} bpm by the last sets": "Az utolsó sorozatokra {0} ütés/perccel magasabb",
+  "Down {0} bpm by the last sets": "Az utolsó sorozatokra {0} ütés/perccel alacsonyabb",
+  "Steady from the first set to the last": "Egyenletes az első sorozattól az utolsóig",
 }

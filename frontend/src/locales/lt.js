@@ -6568,4 +6568,8 @@ export default {
   "You rest about {0}% longer than planned.": "Ilsitės apie {0} % ilgiau nei planuota.",
   "You rest about {0}% shorter than planned.": "Ilsitės apie {0} % trumpiau nei planuota.",
   "{0} · planned {1}": "{0} · planuota {1}",
+  "Comes down {0} bpm in a rest": "Poilsio metu nukrenta {0} k./min",
+  "Up {0} bpm by the last sets": "Paskutinėse serijose {0} k./min daugiau",
+  "Down {0} bpm by the last sets": "Paskutinėse serijose {0} k./min mažiau",
+  "Steady from the first set to the last": "Stabilus nuo pirmos serijos iki paskutinės",
 }

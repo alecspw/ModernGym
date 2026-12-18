@@ -6572,4 +6572,8 @@ export default {
   "You rest about {0}% longer than planned.": "आप योजना से लगभग {0}% ज़्यादा आराम करते हैं।",
   "You rest about {0}% shorter than planned.": "आप योजना से लगभग {0}% कम आराम करते हैं।",
   "{0} · planned {1}": "{0} · योजना {1}",
+  "Comes down {0} bpm in a rest": "आराम में {0} bpm नीचे आती है",
+  "Up {0} bpm by the last sets": "आख़िरी सेट तक {0} bpm ऊपर",
+  "Down {0} bpm by the last sets": "आख़िरी सेट तक {0} bpm नीचे",
+  "Steady from the first set to the last": "पहले सेट से आख़िरी तक स्थिर",
 }

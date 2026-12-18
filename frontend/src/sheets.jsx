@@ -111,7 +111,7 @@ import { editLeftEmpty, editedRecord, editChangesNothing } from './lib/session-e
 import { stampWorkout } from './lib/sync-merge.ts'
 import { withUndo } from './lib/undo.js'
 import { offerStartUndo } from './lib/cancel-workout.js'
-import { hrLabel, workoutHr } from './lib/heart-rate.js'
+import { hrLabel, workoutHr, hrRecovery } from './lib/heart-rate.js'
 import { weeklyWeights } from './lib/bodyweight.js'
 import { streakWeeks } from './lib/streak-explain.js'
 import { gymNoteText, withGymNote } from './lib/journal.js'
@@ -3238,6 +3238,7 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
   // Read from the store, so a heart rate Health delivers after the summary opened shows up by itself.
   const live = useStore(s => s.S.workouts.find(x => x.id === w.id)) || w
   const hr = workoutHr(live)
+  const hrr = hr ? hrRecovery(live) : null
   const stepsN = MOBILE ? stepsOf(live) : 0
   const zones = repZones([w])
   return <div style={{ textAlign: 'center', padding: '8px 0' }}>
@@ -3252,7 +3253,10 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
       <div className="tile wide"><div className="l">{t('Sets')}</div><div className="v v-sm">{setsWorkCount(setsDone(w), workSetsDone(w))}</div></div>
       <div className="tile narrow"><div className="l">{t('PRs')}</div><div className="v v-sm">{prs.length || '–'}</div></div>
       {stepsN > 0 && <div className="tile full" data-fin-steps><div className="l">{t('Steps')}</div><div className="v v-sm">{fmtNum(stepsN)}</div></div>}
-      {hr && <div className="tile full" data-fin-hr><div className="l">{t('Heart rate')}</div><div className="v v-sm">{t('{0} bpm', hr.avg)}<span className="v-max">{t('Max')} {hr.max}</span></div></div>}
+      {hr && <div className="tile full" data-fin-hr><div className="l">{t('Heart rate')}</div><div className="v v-sm">{t('{0} bpm', hr.avg)}<span className="v-max">{t('Max')} {hr.max}</span></div>{hrr && <div className="hr-rec small" data-fin-hrr>
+        {hrr.recovery != null && <span>{t('Comes down {0} bpm in a rest', hrr.recovery)}</span>}
+        {hrr.drift != null && <span>{hrr.drift >= 5 ? t('Up {0} bpm by the last sets', hrr.drift) : hrr.drift <= -5 ? t('Down {0} bpm by the last sets', -hrr.drift) : t('Steady from the first set to the last')}</span>}
+      </div>}</div>}
     </div>
     {(prs.length > 0 || e1prs.length > 0) && <div style={{ textAlign: 'start', marginBottom: 12 }}>
       {prs.map(id => <div key={id} className="small accent row" style={{ gap: 6, alignItems: 'flex-start' }}><Icon name="trophy" style={{ fontSize: 'var(--fs-footnote)', marginTop: 2, flex: 'none' }} /><span>{t('New PR:')} <span className={exerciseNameClass(EXIDX[id])}>{EXIDX[id] ? exerciseNameFor(EXIDX[id]) : id}</span></span></div>)}

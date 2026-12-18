@@ -6651,4 +6651,8 @@ export default {
   "You rest about {0}% longer than planned.": "আপনি পরিকল্পনার চেয়ে প্রায় {0}% বেশি বিশ্রাম নেন।",
   "You rest about {0}% shorter than planned.": "আপনি পরিকল্পনার চেয়ে প্রায় {0}% কম বিশ্রাম নেন।",
   "{0} · planned {1}": "{0} · পরিকল্পিত {1}",
+  "Comes down {0} bpm in a rest": "বিশ্রামে {0} bpm নামে",
+  "Up {0} bpm by the last sets": "শেষ সেটগুলোয় {0} bpm বেশি",
+  "Down {0} bpm by the last sets": "শেষ সেটগুলোয় {0} bpm কম",
+  "Steady from the first set to the last": "প্রথম সেট থেকে শেষ পর্যন্ত স্থির",
 }
