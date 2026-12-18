@@ -6,6 +6,19 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.3.1 (2026-12-18)
+
+**ModernGym 1.3.1.** Fixes for the new 1.3 features.
+
+- Loading the saved schedule you are already on no longer restarts your rotation.
+- Bar speed saves onto the set you measured, even if sets were added meanwhile, and the motion sensor stops when the sheet closes.
+- Sets and effort only: hidden planned reps no longer count toward volume, your estimated 1RM or records, and shared routines keep the setting.
+- How a session felt is no longer lost when two devices sync at once.
+- Rest between sets stays on Stats after a quiet month, so longer ranges can still be picked.
+- The heart-rate chart fits readings under 40 bpm and keeps the part of a workout before a pause.
+- 5/3/1 and GZCL imported from the Coach's library keep their progression rules.
+- Android: in-app updates can check and install new releases again.
+
 ## v1.3.0 (2026-12-18)
 
 **ModernGym 1.3.** A new look, motion and haptics everywhere, an app of its own on your phone and watch, and a lot more to learn from each workout.
