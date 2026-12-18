@@ -275,3 +275,20 @@ struct LockButton: View {
         }
     }
 }
+
+/// Double tap (watchOS 11, Series 9 and Ultra 2 or later): pinching twice presses the button this
+/// is on, so a set can be marked done with the other hand still on the bar. One per screen: the
+/// set page's own button, whichever of Done, Start hold or Save it is showing.
+struct DoubleTapPrimary: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(watchOS 11, *) {
+            content.handGestureShortcut(.primaryAction)
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func doubleTapPrimary() -> some View { modifier(DoubleTapPrimary()) }
+}
