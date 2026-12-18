@@ -26,6 +26,8 @@ export interface Cluster { r?: number | null; restSec?: number | null }
 export interface SetRow {
   /** Weight in the profile's unit; null for bodyweight or not entered. */
   w?: number | null
+  /** Each rep's mean lifting speed in m/s, measured with the phone on the bar (lib/bar-speed.js). */
+  vel?: number[]
   /** Reps. For a rest-pause row the total across every burst. */
   r?: number | null
   /** Seconds, for timed holds (and cardio minutes are stored as seconds too). */

@@ -4804,6 +4804,11 @@ export const PT_BR_OVERRIDES = {
   "Short {0} sessions in a row. Back off to {1} {2} at {3}s.": "{0} sessões curtas seguidas. Reduza para {1} {2} com {3} s.",
   "Came up short last time. Same weight and time again.": "Da última vez não deu. Mesmo peso e tempo de novo.",
   "The hold climbs to the routine’s time, then the weight goes up and the time starts lower again.": "A sustentação sobe até o tempo da rotina; depois o peso aumenta e o tempo recomeça mais baixo.",
+  "Motion access was refused. Allow it in the phone’s settings to measure bar speed.": "O acesso ao movimento foi recusado. Permita nas configurações do celular para medir a velocidade da barra.",
+  "Strap the phone to the bar, or hold it flat against it, screen up. Tap Start, do the set, then tap Stop.": "Prenda o celular na barra ou segure-o reto contra ela, com a tela para cima. Toque em Iniciar, faça a série e toque em Parar.",
+  "No reps found. Keep the phone fixed to the bar and pause briefly between reps.": "Nenhuma repetição encontrada. Mantenha o celular firme na barra e faça uma pausa curta entre as repetições.",
+  "Phone on the bar": "Celular na barra",
+  "Save to set": "Salvar na série",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

@@ -115,6 +115,8 @@ import { SET_TAGS, setTagOf, setTagName, withSetTag } from '../lib/set-tags.js'
 import { isOn } from '../lib/modules.js'
 import CardioEffortChip from '../components/CardioEffortChip.jsx'
 import { tempoSheet, tempoGuideSheet, repHoldGuideSheet, TempoTag, RepHoldTag } from '../components/Tempo.jsx'
+import { barSpeedSheet } from '../components/BarSpeed.jsx'
+import { fmtVel } from '../lib/bar-speed.js'
 import { repHoldOf } from '../lib/rep-hold.ts'
 import { tempoOf, normalizeTempo, guideReps } from '../lib/tempo.js'
 import { usesBands, setBandsOf, toggleSetBand, bandsOf } from '../lib/bands.js'
@@ -296,6 +298,19 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
       if (!row) return
       if (sec == null) delete row.restSec
       else row.restSec = Math.max(0, Math.min(REST_MAX, Math.round(sec)))
+    }, true)
+  }
+  // Bar speed measured with the phone (lib/bar-speed.js): each rep's mean lifting speed, m/s, on the set's first row.
+  const setVelAt = (i, vel) => {
+    const at = useStore.getState().S.active
+    const ref = { id: at?.id, entryId: at?.entries?.[entryIdx]?.id, rows: at?.entries?.[entryIdx]?.sets?.length }
+    update(s => {
+      const e = s.active?.entries?.[entryIdx]
+      if (!e || s.active.id !== ref.id || e.id !== ref.entryId || e.sets.length !== ref.rows) return
+      const row = e.sets[setSpanAt(e.sets, i)[0]]
+      if (!row) return
+      if (Array.isArray(vel) && vel.length) row.vel = vel.map(x => Math.round(x * 100) / 100)
+      else delete row.vel
     }, true)
   }
   // One set's own tempo for this session (#572): null goes back to the exercise's. On the set's
@@ -872,6 +887,10 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
             title: t('Tempo for this set'), value: tempoOf(entry.target, entry.sets[spanStart]),
             clearLabel: normalizeTempo(entry.target?.tempo) ? t('Like the exercise ({0})', normalizeTempo(entry.target.tempo)) : t('No tempo'),
             onDone: v => setTempoAt(spanStart, v),
+          }) },
+          // Bar speed with the phone on the bar (lib/bar-speed.js): each rep's mean speed, kept on the set.
+          !warm && mode === 'reps' && { icon: 'gauge', label: t('Measure bar speed'), sub: Array.isArray(entry.sets[spanStart]?.vel) ? t('Best rep {0} m/s', fmtVel(Math.max(...entry.sets[spanStart].vel))) : t('Phone on the bar'), onClick: () => barSpeedSheet({
+            name: exerciseNameText(ex), onSave: v => setVelAt(spanStart, v),
           }) },
           // Just this set's rest, this session (#609): a long one before the top set, none after a light one.
           !editing && { icon: 'timer', label: t('Rest after this set'), sub: ownRestHere == null ? t('Default ({0})', fmtRest(setRestDefault(i))) : ownRestHere === 0 ? t('No timer') : fmtRest(ownRestHere), onClick: () => openSetRest(i) },

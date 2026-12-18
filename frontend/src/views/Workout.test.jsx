@@ -3206,7 +3206,7 @@ describe('workout controls: the more menu and the set menu', () => {
   it('opens a per-set menu from the set number with drop, burst and remove', async () => {
     await mount([exercise('plain-bench', [false, false])])
     await act(async () => { container.querySelector('button[aria-label="Set 2"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
-    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Warm-up', 'Failure', 'Drop set', 'Rest-pause', 'Cluster', 'Copy this set', 'Film this set', 'Note', 'Tempo', 'Rest after this set', 'Colour tag', 'Remove set'])
+    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Warm-up', 'Failure', 'Drop set', 'Rest-pause', 'Cluster', 'Copy this set', 'Film this set', 'Note', 'Tempo', 'Measure bar speed', 'Rest after this set', 'Colour tag', 'Remove set'])
     expect(lastMenu().title).toBe('Set type')
 
     await act(async () => { item('Drop set').onClick() })
@@ -4061,7 +4061,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     await click(container.querySelector('button[aria-label="Set 1"]'))
     expect(lastMenu().sections.map(g => g.more ? ['More', menuItemsOf({ sections: g.more }).map(it => it.label)] : g.items.filter(Boolean).map(it => it.label))).toEqual([
       ['Warm-up', 'Failure', 'Drop set'],
-      ['More', ['Rest-pause', 'Cluster', 'Copy this set', 'Film this set', 'Note', 'Tempo', 'Rest after this set', 'Colour tag']],
+      ['More', ['Rest-pause', 'Cluster', 'Copy this set', 'Film this set', 'Note', 'Tempo', 'Measure bar speed', 'Rest after this set', 'Colour tag']],
       ['Remove set'],
     ])
   })

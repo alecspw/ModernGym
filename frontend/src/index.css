@@ -5184,3 +5184,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .rec-feel-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .rec-feel-own{margin-top:8px}
 .linklike{background:none;border:0;padding:0;color:var(--acc);font:inherit;cursor:pointer}
+.bs-live{display:flex;align-items:center;gap:10px;font-weight:600;padding:14px 0}
+.bs-dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:bs-pulse 1.2s ease-in-out infinite}
+@keyframes bs-pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.bs-dot{animation:none}}
+.bs-reps{display:flex;flex-direction:column;gap:8px}
+.bs-rep{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px}
+.bs-bar{height:8px;border-radius:4px;background:var(--fill-3, rgba(127,127,127,.15));overflow:hidden}
+.bs-bar span{display:block;height:100%;background:var(--acc);border-radius:4px}
+.bs-v{font-variant-numeric:tabular-nums;font-weight:600}
