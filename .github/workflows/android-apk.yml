@@ -1,5 +1,7 @@
-# A debug-signed sideload APK of a ModernGym tag, kept as a workflow artifact. Manual only.
-# No keystore and no secrets: Gradle signs with the runner's standard Android debug key.
+# The release-signed sideload APK of a ModernGym tag. Manual only. Gradle builds it unsigned;
+# zipalign and apksigner sign it here with ModernGym's release key from the repository secrets
+# (ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_PASSWORD, ANDROID_KEY_ALIAS), which
+# never reach Gradle, the repo or the log. Given release_tag, the APK is attached to that release.
 # Only the repository's 180 px exercise media may be in it (NOTICE.md); the last step enforces it.
 name: Android APK
 
@@ -8,10 +10,13 @@ on:
     inputs:
       ref:
         description: Tag, branch or SHA to build
-        default: moderngym-v1.1.0
+        default: moderngym
+      release_tag:
+        description: Release to attach the APK to (empty = artifact only)
+        default: ''
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -45,19 +50,34 @@ jobs:
           VITE_APK_VARIANT: standard
       - run: npx cap sync android
         working-directory: frontend
-      - name: Build debug APK
-        run: ./gradlew --no-daemon assembleSideloadDebug
+      - name: Build release APK (unsigned)
+        run: ./gradlew --no-daemon assembleSideloadRelease
         working-directory: frontend/android
-      - name: Name the APK
+      - name: Sign the APK
         id: apk
         working-directory: frontend/android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_B64" || { echo "::error::ANDROID_KEYSTORE_B64 is not set"; exit 1; }
           v=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle | head -1)
           c=$(sed -n 's/.*versionCode \([0-9]*\).*/\1/p' app/build.gradle | head -1)
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          ks="$RUNNER_TEMP/release.keystore"
+          echo "$KEYSTORE_B64" | base64 -d > "$ks"
           mkdir -p "$RUNNER_TEMP/out"
-          cp app/build/outputs/apk/sideload/debug/*.apk "$RUNNER_TEMP/out/ModernGym-$v-debug.apk"
-          echo "file=$RUNNER_TEMP/out/ModernGym-$v-debug.apk" >> "$GITHUB_OUTPUT"
-          echo "ModernGym $v (versionCode $c): $(du -h "$RUNNER_TEMP/out/ModernGym-$v-debug.apk" | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          out="$RUNNER_TEMP/out/ModernGym-$v.apk"
+          "$bt/zipalign" -p -f 4 app/build/outputs/apk/sideload/release/*-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$bt/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$out" "$RUNNER_TEMP/aligned.apk"
+          rm -f "$ks"
+          "$bt/apksigner" verify --print-certs "$out" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          echo "file=$out" >> "$GITHUB_OUTPUT"
+          echo "ModernGym $v (versionCode $c), release-signed: $(du -h "$out" | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
       # Reads the pixel size of every picture (WebP header) and clip (MP4 tkhd) in the APK.
       - name: No exercise media wider than 180 px
         env:
@@ -95,3 +115,10 @@ jobs:
           path: ${{ steps.apk.outputs.file }}
           retention-days: 14
           if-no-files-found: error
+      - name: Attach to the release
+        if: inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          APK: ${{ steps.apk.outputs.file }}
+        run: gh release upload "$TAG" "$APK" --clobber -R "$GITHUB_REPOSITORY"
