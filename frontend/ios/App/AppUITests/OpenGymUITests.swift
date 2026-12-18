@@ -259,8 +259,8 @@ final class OpenGymUITests: XCTestCase {
         tap(button(startingWith: "Finish and save"), "Finish and save")
         // The summary is a centred card taller than the screen: its button is at the foot of the
         // card's own scroll, below what shows (CI 10-13: the tap landed under the card).
-        let nice = app.buttons["Nice!"]
-        XCTAssertTrue(nice.waitForExistence(timeout: 20), "Nice! (the summary) did not show up")
+        let nice = app.buttons["Nice"]
+        XCTAssertTrue(nice.waitForExistence(timeout: 20), "Nice (the summary) did not show up")
         let window = app.windows.firstMatch
         let bottom = window.frame.maxY - 80
         for _ in 0..<6 where nice.frame.maxY > bottom {
