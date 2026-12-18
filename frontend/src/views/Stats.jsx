@@ -596,9 +596,12 @@ const restClock = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2,
 export function RestTakenCard({ S }) {
   const [win, setWin] = useState(30)
   const { rows, ratio } = useMemo(() => restReport(S, rangeStart(win)), [S.workouts, S.restSec, S.restCompoundSec, win])
-  if (!rows.length) return null
+  // Hidden only when no window has a row: a month without rests still shows the range, so 3M,
+  // 1Y and All stay one tap away.
+  const any = useMemo(() => win === 0 ? rows.length > 0 : restReport(S, 0).rows.length > 0, [S.workouts, S.restSec, S.restCompoundSec, win, rows])
+  if (!any) return null
   const shown = rows.slice(0, TIME_ROWS)
-  const max = Math.max(...shown.map(r => Math.max(r.taken, r.planned)))
+  const max = shown.length ? Math.max(...shown.map(r => Math.max(r.taken, r.planned))) : 0
   const nameOf = id => (EXIDX[id] ? exerciseNameFor(EXIDX[id]) : id)
   const pct = ratio == null ? 0 : Math.round((ratio - 1) * 100)
   const line = ratio == null ? '' : Math.abs(pct) < 10 ? t('You rest about as long as you planned.')
@@ -607,10 +610,10 @@ export function RestTakenCard({ S }) {
     <h2>{t('Rest between sets')} <span className="dim">· {t('The middle rest, timed from when your sets were ticked.')}</span></h2>
     <Segmented className="seg-range" of={t('Rest between sets')} value={win} onChange={setWin} options={rangeOptions()} />
     {line && <div className={'rest-taken-line' + (Math.abs(pct) >= 25 ? ' far' : '')}>{line}</div>}
-    <div className="sbar-list">{shown.map(r => <BarRow key={r.id} fill={max ? r.taken / max : 0}
+    {rows.length ? <div className="sbar-list">{shown.map(r => <BarRow key={r.id} fill={max ? r.taken / max : 0}
       label={nameOf(r.id)} labelClass={exerciseNameClass(EXIDX[r.id])}
       value={r.planned ? t('{0} · planned {1}', restClock(r.taken), restClock(r.planned)) : restClock(r.taken)}
-      onClick={() => exerciseHistorySheet(r.id)} />)}</div>
+      onClick={() => exerciseHistorySheet(r.id)} />)}</div> : <div className="muted small">{t('No timed sets in this period.')}</div>}
   </div>
 }
 

@@ -21,14 +21,18 @@ function BarSpeed({ name, close, onSave }) {
   const samples = useRef([])
   const listener = useRef(null)
   const stopListening = () => { if (listener.current) window.removeEventListener('devicemotion', listener.current); listener.current = null }
-  useEffect(() => stopListening, [])
+  // The sheet can be swiped away while iOS still asks for motion access: no listener after that.
+  const alive = useRef(true)
+  useEffect(() => { alive.current = true; return () => { alive.current = false; stopListening() } }, [])
 
   const start = async () => {
     // iOS asks once, and only from a tap.
     const DME = window.DeviceMotionEvent
     if (DME && typeof DME.requestPermission === 'function') {
-      try { if (await DME.requestPermission() !== 'granted') { setPhase('denied'); return } } catch { setPhase('denied'); return }
+      try { if (await DME.requestPermission() !== 'granted') { if (alive.current) setPhase('denied'); return } } catch { if (alive.current) setPhase('denied'); return }
+      if (!alive.current) return
     }
+    stopListening()
     samples.current = []
     listener.current = e => {
       const g = e.accelerationIncludingGravity

@@ -10,7 +10,10 @@ const W = 340, H = 120, PAD = { l: 28, r: 6, t: 8, b: 18 }
 export default function HrChart({ w }) {
   const tl = hrTimeline(w)
   if (!tl) return null
-  const lo = Math.max(40, Math.floor((tl.min - 8) / 10) * 10), hi = Math.ceil((tl.max + 5) / 10) * 10
+  // The scale covers every reading (a resting 35 is drawn, not cut off below the axis) and is
+  // never flat, so a session of near-equal low readings still has a height to divide by.
+  const lo = Math.max(10, Math.floor((tl.min - 8) / 10) * 10)
+  const hi = Math.max(lo + 20, Math.ceil((tl.max + 5) / 10) * 10)
   const x = m => PAD.l + (m / Math.max(1, tl.dur)) * (W - PAD.l - PAD.r)
   const y = v => PAD.t + (1 - (v - lo) / (hi - lo)) * (H - PAD.t - PAD.b)
   const avg = smoothPath(tl.points.map(p => [x(p.min), y(p.avg)]))

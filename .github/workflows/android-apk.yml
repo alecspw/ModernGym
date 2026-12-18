@@ -127,4 +127,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.release_tag }}
           APK: ${{ steps.apk.outputs.file }}
-        run: gh release upload "$TAG" "$APK" --clobber -R "$GITHUB_REPOSITORY"
+        # The app's updater installs only an APK whose "<name>.apk.sha256" sits next to it
+        # (lib/update.js pickApk, Settings.jsx "Checksum not available"), so the hash goes too.
+        run: |
+          set -euo pipefail
+          (cd "$(dirname "$APK")" && sha256sum "$(basename "$APK")" > "$(basename "$APK").sha256")
+          gh release upload "$TAG" "$APK" "$APK.sha256" --clobber -R "$GITHUB_REPOSITORY"

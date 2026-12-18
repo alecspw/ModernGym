@@ -165,6 +165,8 @@ function cleanEx(e, unit) {
   if (e.bodyweight != null && e.bodyweight !== isBodyweightEq(e.id)) o.bodyweight = e.bodyweight
   // Reps work and timed holds (a per-side hold is an L and an R hold per set); never cardio.
   if (e.side && mode !== 'cardio') o.side = true
+  // Logged as sets and effort only (upstream #1922): no reps column on the other end either.
+  if (e.effortOnly === true && mode === 'reps') o.effortOnly = true
   // Progression settings travel with the plan — a shared Greyskull routine that arrives
   // without its rule is just a list of weights.
   if (e.prog) o.prog = e.prog

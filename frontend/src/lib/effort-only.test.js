@@ -35,3 +35,14 @@ describe('progression on an effort-only exercise', () => {
     expect(nextPrescription(S, { ...cfg, effortOnly: undefined }).kind).toBe('up')
   })
 })
+
+describe('an effort-only session', () => {
+  it('starts its work sets with no reps, so nothing hidden counts', async () => {
+    const { buildSessionEntries } = await import('./session-start.js')
+    const r = { id: 'r1', name: 'R', ex: [{ id: '0025', sets: 3, reps: 10, weight: 60, effortOnly: true }] }
+    const [e] = buildSessionEntries({ unit: 'kg', routines: [r], workouts: [], exWeights: {} }, r)
+    const work = e.sets.filter(s => !s.warmup)
+    expect(work.length).toBe(3)
+    expect(work.every(s => s.r === 0)).toBe(true)
+  })
+})

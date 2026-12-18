@@ -301,10 +301,13 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     }, true)
   }
   // Bar speed measured with the phone (lib/bar-speed.js): each rep's mean lifting speed, m/s, on the set's first row.
-  const setVelAt = (i, vel) => {
+  // Called when the sheet opens, like setRestAt: the rows it was opened for are kept, so a set
+  // recorded while rows were added or removed (the watch, a re-ramp) saves nothing rather than
+  // landing on another set.
+  const setVelAt = i => {
     const at = useStore.getState().S.active
     const ref = { id: at?.id, entryId: at?.entries?.[entryIdx]?.id, rows: at?.entries?.[entryIdx]?.sets?.length }
-    update(s => {
+    return vel => update(s => {
       const e = s.active?.entries?.[entryIdx]
       if (!e || s.active.id !== ref.id || e.id !== ref.entryId || e.sets.length !== ref.rows) return
       const row = e.sets[setSpanAt(e.sets, i)[0]]
@@ -890,7 +893,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
           }) },
           // Bar speed with the phone on the bar (lib/bar-speed.js): each rep's mean speed, kept on the set.
           !warm && mode === 'reps' && { icon: 'gauge', label: t('Measure bar speed'), sub: Array.isArray(entry.sets[spanStart]?.vel) ? t('Best rep {0} m/s', fmtVel(Math.max(...entry.sets[spanStart].vel))) : t('Phone on the bar'), onClick: () => barSpeedSheet({
-            name: exerciseNameText(ex), onSave: v => setVelAt(spanStart, v),
+            name: exerciseNameText(ex), onSave: setVelAt(spanStart),
           }) },
           // Just this set's rest, this session (#609): a long one before the top set, none after a light one.
           !editing && { icon: 'timer', label: t('Rest after this set'), sub: ownRestHere == null ? t('Default ({0})', fmtRest(setRestDefault(i))) : ownRestHere === 0 ? t('No timer') : fmtRest(ownRestHere), onClick: () => openSetRest(i) },

@@ -8,6 +8,7 @@
  * runtime, and it only decides which few entries the model gets to see. */
 import { LIB_BY_ID } from './library.js';
 import { STARTER_PLANS } from './starter-plans.js';
+import { POLICIES } from './validate.js';
 
 export const FORMAT = 'opengym-routines';
 export const FORMAT_VERSION = 1;
@@ -28,7 +29,12 @@ function cleanExercise(e) {
   const sets = int(e.sets, 1, 10) ?? 3;
   const sec = int(e.sec, 5, 3600);
   const reps = int(e.reps, 1, 100);
-  return { id: e.id, sets, ...(sec ? { sec } : { reps: reps ?? 10 }), ...(int(e.rest, 0, 600) != null ? { rest: e.rest } : {}) };
+  // A slot's own rule and rep floor (the 5/3/1 and GZCL starters): a known rule only, and a floor
+  // under the reps, so the import's validatePlan takes them.
+  const repsMin = !sec ? int(e.repsMin, 1, reps ?? 10) : null;
+  const prog = POLICIES.includes(e.prog) ? e.prog : null;
+  return { id: e.id, sets, ...(sec ? { sec } : { reps: reps ?? 10 }), ...(repsMin ? { repsMin } : {}), ...(prog ? { prog } : {}),
+    ...(int(e.rest, 0, 600) != null ? { rest: e.rest } : {}) };
 }
 
 /** One index entry as the app will use it, or null when it cannot be one (no title, no session
@@ -168,7 +174,12 @@ export function compactEntry(e) {
 export function entryToBundle(e) {
   const routines = e.sessions.map((s, i) => ({
     id: 'r' + i, name: s.name, emoji: 'figureStrength',
-    ex: s.exercises.map(x => ({ id: x.id, sets: x.sets, ...(x.sec ? { mode: 'time', sec: x.sec } : { mode: 'reps', reps: x.reps }) }))
+    // A slot's own rule and rep floor (the 5/3/1 and GZCL starters, builtinIndex) go along: without
+    // them 5/3/1 imported as a plain 3 × 5 on the profile's rule and GZCL lost its rep ranges.
+    ex: s.exercises.map(x => ({
+      id: x.id, sets: x.sets, ...(x.sec ? { mode: 'time', sec: x.sec } : { mode: 'reps', reps: x.reps }),
+      ...(!x.sec && x.repsMin > 0 ? { repsMin: x.repsMin } : {}), ...(typeof x.prog === 'string' ? { prog: x.prog } : {})
+    }))
   }));
   const week = {};
   (e.schedule || []).forEach(([day, i]) => { week[day] = 'r' + i; });

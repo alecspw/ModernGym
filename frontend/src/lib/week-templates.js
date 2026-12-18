@@ -61,6 +61,9 @@ export function deleteTemplate(s, id) {
 export function loadTemplate(s, id) {
   const tpl = templatesOf(s).find(x => x.id === id)
   if (!tpl) return false
+  // Already the schedule in use: loading it again would only start the rotation's pass over
+  // (chooseRotation below), losing the sessions already done in it.
+  if (isCurrent(s, tpl)) return true
   const have = new Set((s.routines || []).map(r => r.id))
   const week = weekCopy(tpl.week)
   for (const d of Object.keys(week)) week[d] = week[d].filter(x => have.has(x))

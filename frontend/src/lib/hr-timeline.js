@@ -15,7 +15,13 @@ export function hrTimeline(w) {
     if (s && Number.isFinite(s.at)) rows.push(s)
   }))
   rows.sort((a, b) => a.at - b.at)
-  const start = Number.isFinite(w.start) ? w.start : rows[0]?.at
+  // A paused workout's `start` was moved on by its pauses (lib/workout-pause.js resumeWorkout), so
+  // the sets before a pause were ticked before it: the chart starts at the earlier of the two
+  // (within a few hours, so a stray old tick cannot stretch it), or it would drop that part.
+  const first = rows[0]?.at
+  const start = Number.isFinite(w.start)
+    ? (Number.isFinite(first) && first < w.start && w.start - first < 4 * 3600e3 ? first : w.start)
+    : first
   if (!Number.isFinite(start)) return null
   const pts = []
   rows.forEach((s, i) => {
