@@ -89,6 +89,8 @@ export const NAME_RULES = [
   R(/\bbulgarian|\bsplit squat|\bsplit lunge|\brear foot elevated/, 'split_squat'),
   R(/\blunges?\b|\bcurtsy|\bsingle leg split/, 'lunge'),
   R(/\b(jump|jumps|jumping|hop|hops|hopping|bound|bounds|skip|skips|skipping|leap|tuck jump|box jump|broad jump|plyo|plyometric|depth jump|rope jump)\b|\bjump rope|\bskip rope/, 'jump', null, (n) => !/push ?ups?\b|pushups?\b|pull ?ups?\b/.test(n)),
+  // a squat that drives straight into a press is a thruster
+  R(/\bsquat (to|and|with) (an )?(overhead |shoulder )?press|\bfull squat with overhead press|\bsquat to shoulder press/, 'thruster'),
   R(/\bwall sit|\bsquats?\b|\bhack squat|\bthruster|\bpistol|\bsissy|\bchair (pose|sit)|\bwide stance|\bsit squat|\bgoblet|\bfrog (squat|pose)|\bgarland|\bmalasana/, 'squat', null, (n) => !/\bsquat (cage|rack)\b/.test(n)),
   R(/\bchest (pass|push|throw)/, 'bench_press'),
   R(/\b(throws?|toss)\b/, 'overhead_press'),
@@ -122,6 +124,7 @@ export const NAME_RULES = [
   R(/\bskull ?crusher|\bfrench press|\btate press|\btriceps?\b.*\bextension|\bextension\b.*\btriceps?|\btricep.*\bextension|\bnose ?breaker|\bjm press|\btriceps? press|\blying (triceps?|tricep) /, 'triceps_extension'),
   R(/\bkick ?backs?\b|\brear drive/, 'triceps_kickback', null, (n, e) => (e.target === 'triceps' || /triceps?|tricep/.test(n)) && !/glute|donkey|leg|hip|butt|fire/.test(n)),
   R(/\b(glute|donkey|hip|leg|butt|rear|reverse leg|fire hydrant|hydrant|bent knee) (kick|kickback|extension|raise)|\bdonkey|\bhydrant|\bkick ?backs?\b/, 'leg_raise'),
+  R(/\bjefferson curl/, 'romanian_deadlift'), // a slow roll down the spine, not an arm curl
   R(/\bcurls?\b/, 'biceps_curl', null, (n) => !/curl up|curl ups|leg curl|hamstring curl|wrist curl|crunch|situp|sit up|nordic|ab curl|roll up/.test(n)),
   R(/\bbiceps?\b|\bhammer\b|\bpreacher|\bconcentration|\bzottman|\bspider\b/, 'biceps_curl'),
   // core
@@ -149,12 +152,23 @@ function inferParams(n, e, textLow, pattern) {
   // movement variants patterns.js draws on their own (classifier contract: params.variant)
   const variant = pattern === 'biceps_curl' && /\bconcentration/.test(n) ? 'concentration'
     : pattern === 'biceps_curl' && /\bpreacher|\bscott curl/.test(n) ? 'preacher'
+    : pattern === 'biceps_curl' ? curlVariant(n)
+    : pattern === 'push_up' ? pushVariant(n)
+    : pattern === 'mobility_circle' ? mobilityVariant(n)
+    : pattern === 'lunge' ? lungeVariant(n)
+    : pattern === 'crunch' ? crunchVariant(n, e)
+    : pattern === 'bent_over_row' ? rowVariant(n, e)
     : pattern === 'split_squat' && /\bbulgarian|\brear foot elevated/.test(n) ? 'bulgarian'
-    : pattern === 'squat' && /\bpistol/.test(n) ? 'pistol'
+    : pattern === 'squat' ? squatVariant(n, e)
     : pattern === 'chest_fly' && /\blow\b/.test(n) && !/\bhigh\b/.test(n) ? 'low'
     : pattern === 'handstand' && /\bpush|\bpress/.test(n) ? 'press' : null;
   if (variant) p.variant = variant;
   if (pattern === 'stretch_static') { const sk = stretchKind(n); if (sk) p.kind = sk; }
+  if (pattern === 'lunge') { // where the load rides (patterns.js lungeLoad)
+    const a = /\boverhead|\bhands overhead|\boverhead reach/.test(n) ? 'overhead' : /\bfront rack/.test(n) ? 'rack' : /\bgoblet/.test(n) ? 'goblet' : null;
+    if (a) p.arms = a;
+    if (/\blow lunge|\banjaneyasana|\blong distance lunge/.test(n)) p.knee = 'down';
+  }
   if (pattern === 'leg_raise') { const lv = legVariant(n, e, textLow); if (lv) p.variant = lv; }
   if (pattern === 'squat' && /machine/.test(e.equipment)) { // hack squat sled vs pendulum / belt squat (patterns.js squat)
     const mk = e.machineKind || '';
@@ -210,6 +224,120 @@ function legVariant(n, e, text) {
     if (standing || /\bcable|\bband/.test(e.equipment || '')) return 'standing_kickback';
     return /\bbent/.test(n) ? 'donkey_kick' : 'straight_kickback';
   }
+  return null;
+}
+// biceps_curl by name (patterns.js CURL_VARIANTS): where the upper arm sits.
+function curlVariant(n) {
+  for (const [re, v, not] of [
+    [/\bspider|\bprone|\bchest support|\bover incline bench/, 'spider'],
+    [/\bincline/, 'incline'],
+    [/\bbent over curl|\bbent over .*curl/, 'bent'],
+    [/\bdrag/, 'drag'],
+    [/\boverhead (biceps? )?curl|\bhigh curl/, 'overhead'],
+    [/\blying\b(?!.*towel)|\bsupine/, 'lying', /\bside lying|\broll\b/],
+    [/\bcross (body|chest)/, 'cross'],
+  ]) if (re.test(n) && !(not && not.test(n))) return v;
+  return null;
+}
+// bent_over_row by name (patterns.js ROW_VARIANTS): what holds the body up.
+function rowVariant(n, e) {
+  if (/\bstanding\b/.test(n) && /cable|band/.test(e.equipment || '') && !/bent over/.test(n)) return 'standing';
+  for (const [re, v] of [
+    [/\brenegade/, 'renegade'],
+    [/\binverted|\bunder (a )?table|\bbetween (3 )?chairs|\bbed sheet|\bdoorway|\bbody row|\bring row|\bsuspended row|\bsuspension row|\b(standing|squatting) (close grip |one arm |close-grip one arm |close-grip )?row|\bwith towel/, 'inverted'],
+    [/\bseal|\blying .*row on rack|\blying row|\bcambered bar lying/, 'seal'],
+    [/\bchest support|\bincline (bench )?(\w+ )?row|\bhead supported|\bincline .*row|\bprone row/, 'chest'],
+    [/\bpendlay|\bdeadstop/, 'pendlay'],
+    [/\blandmine|\bt ?bar/, 'tbar'],
+  ]) if (re.test(n)) return v === 'inverted' && /\bbent knees?/.test(n) ? 'inverted_bent' : v;
+  return null;
+}
+// crunch by name (patterns.js CRUNCH_VARIANTS): the set-up and what moves.
+function crunchVariant(n, e) {
+  const eq = e.equipment || '';
+  for (const [re, v] of [
+    [/\breverse crunch|\bhip crunch|\bbottoms ?up|\bpull in|\bcable tuck reverse/, 'reverse'],
+    [/\bkneeling .*crunch|\bkneeling ab crunch/, 'kneeling'],
+    [/\b(lever|machine) .*seated .*crunch|\bseated crunch \(|\blever seated|\bcable seated crunch/, 'seated'],
+    [/\bstanding .*crunch|\bstanding ab crunch/, 'standing'],
+    [/\bside crunch|\boblique crunch/, 'side'],
+    [/\btwist|\bcross body|\belbow to knee|\bopposite|\bhand opposite|\bknee touch|\bheel touch/, 'twist'],
+    [/\bstability ball|\bexercise ball|\bon bosu/, 'ball'],
+    [/\btuck|\bfrog|\bv crunch|\bcocoon|\bgroin|\b8 leg/, 'tuck'],
+    [/\bhands overhead|\boverhead crunch|\barms overhead/, 'overhead'],
+    [/\barms straight|\bstraight arms?|\blong arm|\bcurl ?up/, 'reach'],
+    [/\bfeet on bench|\blegs on|\bstraight leg up|\blegs up/, 'feet_up'],
+  ]) if (re.test(n)) return v === 'seated' && !/lever|machine|cable/.test(n + eq) ? null : v;
+  return null;
+}
+// lunge by name (patterns.js LUNGE_VARIANTS): which way the step goes.
+function lungeVariant(n) {
+  for (const [re, v] of [
+    [/\bside (walk|step)|\blateral walk|\bmonster walk|\btoe side walk/, 'side_walk'],
+    [/\bwarrior|\bcrescent|\blow lunge|\bhigh lunge|\banjaneyasana|\bhumble|\blunge pose|\blong distance lunge|\bwarming up in lunge/, 'hold'],
+    [/\bcurts(e)?y|\bcrossover reverse|\blunge back crossover|\bside cross lunge/, 'curtsy'],
+    [/\blateral lunge|\bside lunge|\bdiagonal lunge/, 'lateral'],
+    [/\b(rear|reverse|backward|step back) lunge|\brear lunge|\breverse lunge/, 'reverse'],
+    [/\bwalking/, 'walking'],
+    [/\bstatic lunge/, 'static'],
+  ]) if (re.test(n)) return v;
+  return null;
+}
+// mobility_circle by name (patterns.js MOB_VARIANTS); null keeps the body area's own circle.
+function mobilityVariant(n) {
+  if (/^roll\b|\broll(er)? ball|\bfoam roll/.test(n)) {
+    if (/forearm|wall/.test(n)) return null;
+    if (/quad|rectus femoris|vastus|tibialis anterior|iliopsoas|psoas|iliacus|pec|chest|abdom|diaphragm|adductor|front shoulder/.test(n)) return 'roll_front';
+    if (/glute|hamstring|piriformis|calf|calves|peroneus|peroneal|popliteal|tibialis posterior|foot|tensor|gluteus/.test(n)) return 'roll_seat';
+    return 'roll_back';
+  }
+  for (const [re, v] of [
+    [/\bhalo\b|\baround head|\baround the head/, 'halo'],
+    [/\bpass through|\bdislocate/, 'pass_through'],
+    [/\bside to side leg swing|\blateral leg swing/, 'leg_swing_side'],
+    [/\bshoulder circle|\bscapula elevation|\bshoulder rolls?\b/, 'shoulder_roll'],
+    [/^shoulder flexion|\bshoulder flexion back to wall|\balternate shoulder flexion/, 'shoulder_flex'],
+    [/^shoulder abduction/, 'shoulder_abd'],
+    [/\blying single leg circle|\bside lying leg circle|\blying leg circle/, 'leg_circle'],
+  ]) if (re.test(n)) return v;
+  return null;
+}
+// push_up by name (patterns.js PUSH_VARIANTS): hands, pivot and feet.
+function pushVariant(n) {
+  for (const [re, v] of [
+    [/\bwall\b(?! supported)|\bpush with chair/, 'wall'],
+    [/\bpike/, 'pike'],
+    [/\barcher/, 'archer'],
+    [/\bshoulder tap/, 'shoulder_tap'],
+    [/\bscapula|\bpush ?up plus/, 'scapula'],
+    [/\bdecline|\bfeet elevated|\belevated push/, 'decline'],
+    [/\bkneeling|\bon knees|\bknee push|\bmodified push/, 'knee'],
+    [/\bdiamond|\bclose[ -]grip|\bnarrow|\btriangle/, 'close'],
+    [/\bwide/, 'wide'],
+  ]) if (re.test(n)) return v;
+  return null;
+}
+// squat by name (patterns.js SQUAT_VARIANTS); null keeps the plain back / goblet / dumbbell squat.
+function squatVariant(n, e) {
+  const sled = /\b(lever|sled|hack|pendulum|belt|machine|pilates)\b/.test(n);
+  for (const [re, v] of [
+    [/\bpistol|\b(one|single) leg(ged)? (bench |low box |wall |quarter )?squat|\bone leg squat/, 'pistol'],
+    [/\bskater|\bshrimp/, 'skater'],
+    [/\bsissy/, 'sissy'],
+    [/\bcossack|\bside squat|\blateral squat|\bside to side squat/, 'cossack'],
+    [/\bwall sit|\bsit \(?wall|\bwall .*hold|\bmarch sit/, 'wall_sit'],
+    [/\bwall (squat|slide)|\bball wall squat|\bsquat .*wall\)/, 'wall_slide'],
+    [/\bzercher/, 'zercher'],
+    [/\boverhead squat|\bsquat \(arms overhead\)|\bsquat arms overhead|\bsnatch grip squat/, 'overhead'],
+    [/\bsquat to overhead reach/, 'reach'],
+    [/\bfront (chest )?squat|\bclean grip (front )?squat|\bfront bench squat|\bbench front squat/, 'front'],
+    [/\bsumo|\bwide (stance )?squat|\bplie|\bside to wide/, 'sumo'],
+    [/\bbox squat|\bbench (full )?squat|\bsquat to bench|\bchair squat|\bbench one leg/, 'box'],
+    [/\bgarland|\bmalasana|\bprayer squat|\bpotty squat|\bsquat mobility|\bfull squat mobility|\bholding squat|\bfrog squat/, 'deep'],
+    [/\bprisoner/, 'prisoner'],
+    [/\bnarrow (stance )?squat/, 'narrow'],
+    [/\bquarter squat|\bhalf squat|\bjerk dip|\bpulse/, 'partial'],
+  ]) if (re.test(n) && (!sled || /pistol/.test(n))) return v;
   return null;
 }
 // stretch_static by name (patterns.js STRETCH_KINDS); null keeps the region's own pose.
