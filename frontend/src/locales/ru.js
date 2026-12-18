@@ -6568,4 +6568,10 @@ export default {
   "Start now": "Начать сейчас",
   "Reps is the total: {0} in the first set, then the bursts.": "Повторы — это сумма: {0} в первом подходе, затем добивки.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Повторы считаются вместе с добивками, поэтому на первый подход остаётся только {0}. Прибавьте к ним первый подход.",
+  "Rest between sets": "Отдых между подходами",
+  "The middle rest, timed from when your sets were ticked.": "Средний отдых, по времени отметки подходов.",
+  "You rest about as long as you planned.": "Вы отдыхаете примерно столько, сколько планировали.",
+  "You rest about {0}% longer than planned.": "Вы отдыхаете примерно на {0}% дольше плана.",
+  "You rest about {0}% shorter than planned.": "Вы отдыхаете примерно на {0}% меньше плана.",
+  "{0} · planned {1}": "{0} · план {1}",
 }

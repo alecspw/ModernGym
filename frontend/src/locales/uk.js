@@ -6563,4 +6563,10 @@ export default {
   "Start now": "Почати зараз",
   "Reps is the total: {0} in the first set, then the bursts.": "Повтори — це сума: {0} у першому підході, далі добивки.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Повтори рахуються разом із добивками, тож на перший підхід лишається лише {0}. Додайте до них перший підхід.",
+  "Rest between sets": "Відпочинок між підходами",
+  "The middle rest, timed from when your sets were ticked.": "Середній відпочинок, за часом позначки підходів.",
+  "You rest about as long as you planned.": "Ви відпочиваєте приблизно стільки, скільки планували.",
+  "You rest about {0}% longer than planned.": "Ви відпочиваєте приблизно на {0}% довше за план.",
+  "You rest about {0}% shorter than planned.": "Ви відпочиваєте приблизно на {0}% менше за план.",
+  "{0} · planned {1}": "{0} · план {1}",
 }

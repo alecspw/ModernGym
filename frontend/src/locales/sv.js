@@ -6613,4 +6613,10 @@ export default {
   "Start now": "Starta nu",
   "Reps is the total: {0} in the first set, then the bursts.": "Reps är totalen: {0} i första setet, sedan stötarna.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Reps är totalen inklusive stötar, så bara {0} blir kvar till första setet. Lägg till första setet.",
+  "Rest between sets": "Vila mellan set",
+  "The middle rest, timed from when your sets were ticked.": "Den mittersta vilan, mätt från när dina set bockades av.",
+  "You rest about as long as you planned.": "Du vilar ungefär så länge du planerat.",
+  "You rest about {0}% longer than planned.": "Du vilar ungefär {0} % längre än planerat.",
+  "You rest about {0}% shorter than planned.": "Du vilar ungefär {0} % kortare än planerat.",
+  "{0} · planned {1}": "{0} · planerat {1}",
 }

@@ -6566,4 +6566,10 @@ export default {
   "Start now": "지금 시작",
   "Reps is the total: {0} in the first set, then the bursts.": "반복 수는 합계예요: 첫 세트 {0}회, 그다음 버스트.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "반복 수는 버스트를 포함한 합계라 첫 세트에는 {0}회만 남아요. 첫 세트를 더해 주세요.",
+  "Rest between sets": "세트 사이 휴식",
+  "The middle rest, timed from when your sets were ticked.": "세트를 체크한 시각으로 잰 중간 휴식 시간.",
+  "You rest about as long as you planned.": "계획한 만큼 쉬고 있어요.",
+  "You rest about {0}% longer than planned.": "계획보다 약 {0}% 더 오래 쉬어요.",
+  "You rest about {0}% shorter than planned.": "계획보다 약 {0}% 짧게 쉬어요.",
+  "{0} · planned {1}": "{0} · 계획 {1}",
 }

@@ -6532,4 +6532,10 @@ export default {
   "Start now": "Začít teď",
   "Reps is the total: {0} in the first set, then the bursts.": "Opakování jsou celkem: {0} v první sérii, pak dávky.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Opakování jsou celkem i s dávkami, takže na první sérii zbývá jen {0}. Přičtěte k nim první sérii.",
+  "Rest between sets": "Pauza mezi sériemi",
+  "The middle rest, timed from when your sets were ticked.": "Prostřední pauza, měřená od odškrtnutí sérií.",
+  "You rest about as long as you planned.": "Odpočíváš zhruba tak dlouho, jak jsi plánoval.",
+  "You rest about {0}% longer than planned.": "Odpočíváš asi o {0} % déle, než je plán.",
+  "You rest about {0}% shorter than planned.": "Odpočíváš asi o {0} % kratší dobu, než je plán.",
+  "{0} · planned {1}": "{0} · plán {1}",
 }

@@ -6566,4 +6566,10 @@ export default {
   "Start now": "अभी शुरू करें",
   "Reps is the total: {0} in the first set, then the bursts.": "रेप्स कुल हैं: पहले सेट में {0}, फिर बर्स्ट।",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "रेप्स बर्स्ट समेत कुल हैं, इसलिए पहले सेट के लिए सिर्फ़ {0} बचे। इसमें पहला सेट जोड़ें।",
+  "Rest between sets": "सेट के बीच आराम",
+  "The middle rest, timed from when your sets were ticked.": "बीच का आराम, सेट टिक करने के समय से मापा गया।",
+  "You rest about as long as you planned.": "आप लगभग उतना ही आराम करते हैं जितना तय किया था।",
+  "You rest about {0}% longer than planned.": "आप योजना से लगभग {0}% ज़्यादा आराम करते हैं।",
+  "You rest about {0}% shorter than planned.": "आप योजना से लगभग {0}% कम आराम करते हैं।",
+  "{0} · planned {1}": "{0} · योजना {1}",
 }

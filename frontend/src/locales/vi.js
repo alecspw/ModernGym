@@ -6532,4 +6532,10 @@ export default {
   "Start now": "Bắt đầu ngay",
   "Reps is the total: {0} in the first set, then the bursts.": "Số lần là tổng: {0} ở hiệp đầu, rồi các lượt dồn.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Số lần là tổng gồm cả các lượt dồn, nên chỉ còn {0} cho hiệp đầu. Hãy cộng thêm hiệp đầu.",
+  "Rest between sets": "Nghỉ giữa các hiệp",
+  "The middle rest, timed from when your sets were ticked.": "Thời gian nghỉ trung vị, tính từ lúc bạn đánh dấu hiệp.",
+  "You rest about as long as you planned.": "Bạn nghỉ gần đúng như dự định.",
+  "You rest about {0}% longer than planned.": "Bạn nghỉ lâu hơn dự định khoảng {0}%.",
+  "You rest about {0}% shorter than planned.": "Bạn nghỉ ngắn hơn dự định khoảng {0}%.",
+  "{0} · planned {1}": "{0} · dự định {1}",
 };

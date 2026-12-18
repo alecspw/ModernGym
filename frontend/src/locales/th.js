@@ -6577,4 +6577,10 @@ export default {
   "Start now": "เริ่มเลย",
   "Reps is the total: {0} in the first set, then the bursts.": "จำนวนครั้งคือยอดรวม: {0} ในเซ็ตแรก แล้วตามด้วยเบิร์สต์",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "จำนวนครั้งคือยอดรวมรวมเบิร์สต์ จึงเหลือเพียง {0} สำหรับเซ็ตแรก บวกเซ็ตแรกเข้าไปด้วย",
+  "Rest between sets": "พักระหว่างเซ็ต",
+  "The middle rest, timed from when your sets were ticked.": "เวลาพักค่ากลาง วัดจากเวลาที่ติ๊กเซ็ต",
+  "You rest about as long as you planned.": "คุณพักประมาณเท่าที่วางแผนไว้",
+  "You rest about {0}% longer than planned.": "คุณพักนานกว่าแผนประมาณ {0}%",
+  "You rest about {0}% shorter than planned.": "คุณพักสั้นกว่าแผนประมาณ {0}%",
+  "{0} · planned {1}": "{0} · ตามแผน {1}",
 }

@@ -6562,4 +6562,10 @@ export default {
   "Start now": "Pradėti dabar",
   "Reps is the total: {0} in the first set, then the bursts.": "Kartojimai yra suma: {0} pirmoje serijoje, tada pliūpsniai.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Kartojimai yra suma su pliūpsniais, todėl pirmai serijai lieka tik {0}. Pridėkite pirmą seriją.",
+  "Rest between sets": "Poilsis tarp serijų",
+  "The middle rest, timed from when your sets were ticked.": "Vidurinis poilsis, matuojamas nuo serijų pažymėjimo.",
+  "You rest about as long as you planned.": "Ilsitės maždaug tiek, kiek planavote.",
+  "You rest about {0}% longer than planned.": "Ilsitės apie {0} % ilgiau nei planuota.",
+  "You rest about {0}% shorter than planned.": "Ilsitės apie {0} % trumpiau nei planuota.",
+  "{0} · planned {1}": "{0} · planuota {1}",
 }

@@ -6473,4 +6473,10 @@ export default {
   "Start now": "Aloita nyt",
   "Reps is the total: {0} in the first set, then the bursts.": "Toistot ovat yhteensä: {0} ensimmäisessä sarjassa, sitten purskeet.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Toistot ovat yhteensä purskeineen, joten ensimmäiselle sarjalle jää vain {0}. Lisää ensimmäinen sarja siihen.",
+  "Rest between sets": "Palautus sarjojen välillä",
+  "The middle rest, timed from when your sets were ticked.": "Keskimmäinen palautus, mitattuna sarjojen kuittauksista.",
+  "You rest about as long as you planned.": "Palaudut suunnilleen suunnitellusti.",
+  "You rest about {0}% longer than planned.": "Palaudut noin {0} % suunniteltua pidempään.",
+  "You rest about {0}% shorter than planned.": "Palaudut noin {0} % suunniteltua lyhyemmin.",
+  "{0} · planned {1}": "{0} · suunniteltu {1}",
 }

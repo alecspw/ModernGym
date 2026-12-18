@@ -6506,4 +6506,10 @@ export default {
   "Start now": "Start nu",
   "Reps is the total: {0} in the first set, then the bursts.": "Gentagelser er det samlede antal: {0} i første sæt, derefter pustene.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Gentagelser er det samlede antal inklusive pust, så der er kun {0} tilbage til første sæt. Læg første sæt til.",
+  "Rest between sets": "Pause mellem sæt",
+  "The middle rest, timed from when your sets were ticked.": "Den midterste pause, målt fra når dine sæt blev afkrydset.",
+  "You rest about as long as you planned.": "Du holder omtrent den pause, du planlagde.",
+  "You rest about {0}% longer than planned.": "Du holder omkring {0}% længere pause end planlagt.",
+  "You rest about {0}% shorter than planned.": "Du holder omkring {0}% kortere pause end planlagt.",
+  "{0} · planned {1}": "{0} · planlagt {1}",
 }

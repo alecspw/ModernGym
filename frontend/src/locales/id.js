@@ -6531,4 +6531,10 @@ export default {
   "Start now": "Mulai sekarang",
   "Reps is the total: {0} in the first set, then the bursts.": "Repetisi adalah totalnya: {0} di set pertama, lalu burst.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Repetisi adalah total termasuk burst, jadi hanya {0} tersisa untuk set pertama. Tambahkan set pertama ke dalamnya.",
+  "Rest between sets": "Istirahat antar set",
+  "The middle rest, timed from when your sets were ticked.": "Istirahat tengah, dihitung dari saat set dicentang.",
+  "You rest about as long as you planned.": "Istirahatmu kurang lebih sesuai rencana.",
+  "You rest about {0}% longer than planned.": "Istirahatmu sekitar {0}% lebih lama dari rencana.",
+  "You rest about {0}% shorter than planned.": "Istirahatmu sekitar {0}% lebih singkat dari rencana.",
+  "{0} · planned {1}": "{0} · rencana {1}",
 };

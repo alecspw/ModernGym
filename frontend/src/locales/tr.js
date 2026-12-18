@@ -6566,4 +6566,10 @@ export default {
   "Start now": "Şimdi başla",
   "Reps is the total: {0} in the first set, then the bursts.": "Tekrar toplamdır: ilk sette {0}, ardından patlamalar.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Tekrar, patlamalar dahil toplamdır; bu yüzden ilk sete yalnızca {0} kalıyor. İlk seti de ekleyin.",
+  "Rest between sets": "Setler arası dinlenme",
+  "The middle rest, timed from when your sets were ticked.": "Setlerini işaretlediğin zamandan ölçülen ortanca dinlenme.",
+  "You rest about as long as you planned.": "Aşağı yukarı planladığın kadar dinleniyorsun.",
+  "You rest about {0}% longer than planned.": "Plandan yaklaşık %{0} daha uzun dinleniyorsun.",
+  "You rest about {0}% shorter than planned.": "Plandan yaklaşık %{0} daha kısa dinleniyorsun.",
+  "{0} · planned {1}": "{0} · plan {1}",
 }

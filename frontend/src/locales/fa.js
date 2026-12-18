@@ -6532,4 +6532,10 @@ export default {
   "Start now": "همین حالا شروع کن",
   "Reps is the total: {0} in the first set, then the bursts.": "تکرارها مجموع است: {0} در ست اول، سپس انفجارها.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "تکرارها مجموع همراه با انفجارهاست، پس فقط {0} برای ست اول می‌ماند. ست اول را به آن اضافه کنید.",
+  "Rest between sets": "استراحت بین ست‌ها",
+  "The middle rest, timed from when your sets were ticked.": "استراحت میانه، از زمان تیک‌خوردن ست‌ها.",
+  "You rest about as long as you planned.": "تقریباً به اندازهٔ برنامه استراحت می‌کنید.",
+  "You rest about {0}% longer than planned.": "حدود {0}٪ بیشتر از برنامه استراحت می‌کنید.",
+  "You rest about {0}% shorter than planned.": "حدود {0}٪ کمتر از برنامه استراحت می‌کنید.",
+  "{0} · planned {1}": "{0} · برنامه {1}",
 }

@@ -6621,4 +6621,10 @@ export default {
   "Start now": "ابدأ الآن",
   "Reps is the total: {0} in the first set, then the bursts.": "التكرارات هي المجموع: {0} في المجموعة الأولى، ثم الدفعات.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "التكرارات هي المجموع مع الدفعات، لذا يبقى {0} فقط للمجموعة الأولى. أضف المجموعة الأولى إليه.",
+  "Rest between sets": "الراحة بين المجموعات",
+  "The middle rest, timed from when your sets were ticked.": "الراحة الوسطى، محسوبة من وقت تأشير مجموعاتك.",
+  "You rest about as long as you planned.": "ترتاح تقريبًا بقدر ما خططت.",
+  "You rest about {0}% longer than planned.": "ترتاح أطول من المخطط بنحو {0}%.",
+  "You rest about {0}% shorter than planned.": "ترتاح أقصر من المخطط بنحو {0}%.",
+  "{0} · planned {1}": "{0} · المخطط {1}",
 }

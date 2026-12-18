@@ -6586,4 +6586,10 @@ export default {
   "Start now": "Jetzt starten",
   "Reps is the total: {0} in the first set, then the bursts.": "Wdh. ist die Summe: {0} im ersten Satz, dann die Nachschläge.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Wdh. ist die Summe samt Nachschlägen, für den ersten Satz bleiben also nur {0}. Zähl den ersten Satz dazu.",
+  "Rest between sets": "Pause zwischen Sätzen",
+  "The middle rest, timed from when your sets were ticked.": "Die mittlere Pause, gemessen ab dem Abhaken deiner Sätze.",
+  "You rest about as long as you planned.": "Du pausierst etwa so lange wie geplant.",
+  "You rest about {0}% longer than planned.": "Du pausierst etwa {0} % länger als geplant.",
+  "You rest about {0}% shorter than planned.": "Du pausierst etwa {0} % kürzer als geplant.",
+  "{0} · planned {1}": "{0} · geplant {1}",
 }

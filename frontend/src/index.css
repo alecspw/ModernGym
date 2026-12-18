@@ -5154,3 +5154,5 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .imp-review-row .chips{margin-top:8px}
 .chart-i .cline{stroke-dasharray:1;animation:cline-draw var(--draw) var(--ease) both}
 @keyframes cline-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.rest-taken-line{font-size:15px;color:var(--label-2);margin:2px 0 10px}
+.rest-taken-line.far{color:var(--orange,#ff9500);font-weight:600}

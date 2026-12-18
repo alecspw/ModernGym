@@ -6566,4 +6566,10 @@ export default {
   "Start now": "Empezar ahora",
   "Reps is the total: {0} in the first set, then the bursts.": "Las repeticiones son el total: {0} en la primera serie y luego las ráfagas.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Las repeticiones son el total con las ráfagas, así que solo quedan {0} para la primera serie. Súmale la primera serie.",
+  "Rest between sets": "Descanso entre series",
+  "The middle rest, timed from when your sets were ticked.": "El descanso medio, cronometrado desde que marcas las series.",
+  "You rest about as long as you planned.": "Descansas más o menos lo que planeaste.",
+  "You rest about {0}% longer than planned.": "Descansas un {0} % más de lo planeado.",
+  "You rest about {0}% shorter than planned.": "Descansas un {0} % menos de lo planeado.",
+  "{0} · planned {1}": "{0} · previsto {1}",
 }

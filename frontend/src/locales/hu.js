@@ -6569,4 +6569,10 @@ export default {
   "Start now": "Kezdés most",
   "Reps is the total: {0} in the first set, then the bursts.": "Az ismétlés az összes: {0} az első sorozatban, utána a löketek.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Az ismétlés az összes a lökettel együtt, így az első sorozatra csak {0} marad. Add hozzá az első sorozatot.",
+  "Rest between sets": "Pihenő a sorozatok között",
+  "The middle rest, timed from when your sets were ticked.": "A középső pihenő, a sorozatok kipipálásától mérve.",
+  "You rest about as long as you planned.": "Nagyjából annyit pihensz, amennyit terveztél.",
+  "You rest about {0}% longer than planned.": "Körülbelül {0}%-kal többet pihensz a tervezettnél.",
+  "You rest about {0}% shorter than planned.": "Körülbelül {0}%-kal kevesebbet pihensz a tervezettnél.",
+  "{0} · planned {1}": "{0} · terv {1}",
 }

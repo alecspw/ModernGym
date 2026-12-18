@@ -6595,4 +6595,10 @@ export default {
   "Start now": "Comença ara",
   "Reps is the total: {0} in the first set, then the bursts.": "Les repeticions són el total: {0} a la primera sèrie i després les ràfegues.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "Les repeticions són el total amb les ràfegues, així que només en queden {0} per a la primera sèrie. Afegeix-hi la primera sèrie.",
+  "Rest between sets": "Descans entre sèries",
+  "The middle rest, timed from when your sets were ticked.": "El descans del mig, cronometrat des que marques les sèries.",
+  "You rest about as long as you planned.": "Descanses més o menys el que havies previst.",
+  "You rest about {0}% longer than planned.": "Descanses un {0}% més del previst.",
+  "You rest about {0}% shorter than planned.": "Descanses un {0}% menys del previst.",
+  "{0} · planned {1}": "{0} · previst {1}",
 }

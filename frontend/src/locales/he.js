@@ -6473,4 +6473,10 @@ export default {
   "Start now": "התחל עכשיו",
   "Reps is the total: {0} in the first set, then the bursts.": "החזרות הן הסך הכול: {0} בסט הראשון, ואז הפרצים.",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "החזרות הן הסך הכול כולל הפרצים, אז נשארו רק {0} לסט הראשון. הוסיפו אליו את הסט הראשון.",
+  "Rest between sets": "מנוחה בין סטים",
+  "The middle rest, timed from when your sets were ticked.": "המנוחה האמצעית, נמדדת מסימון הסטים.",
+  "You rest about as long as you planned.": "אתם נחים בערך כמו שתכננתם.",
+  "You rest about {0}% longer than planned.": "אתם נחים בערך {0}% יותר מהמתוכנן.",
+  "You rest about {0}% shorter than planned.": "אתם נחים בערך {0}% פחות מהמתוכנן.",
+  "{0} · planned {1}": "{0} · מתוכנן {1}",
 }

@@ -6559,4 +6559,10 @@ export default {
   "Start now": "現在開始",
   "Reps is the total: {0} in the first set, then the bursts.": "次數是總數：第一組 {0} 次，接著是短休息衝刺。",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "次數是含衝刺的總數，所以第一組只剩 {0} 次。請把第一組加進去。",
+  "Rest between sets": "組間休息",
+  "The middle rest, timed from when your sets were ticked.": "休息時間中位數，依勾選組數的時間計算。",
+  "You rest about as long as you planned.": "你的休息時間大致符合計畫。",
+  "You rest about {0}% longer than planned.": "你的休息比計畫長約 {0}%。",
+  "You rest about {0}% shorter than planned.": "你的休息比計畫短約 {0}%。",
+  "{0} · planned {1}": "{0} · 計畫 {1}",
 }

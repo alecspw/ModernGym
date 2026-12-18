@@ -6645,4 +6645,10 @@ export default {
   "Start now": "এখনই শুরু",
   "Reps is the total: {0} in the first set, then the bursts.": "রেপস মোট সংখ্যা: প্রথম সেটে {0}, তারপর বার্স্ট।",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "রেপস হলো বার্স্টসহ মোট, তাই প্রথম সেটের জন্য মাত্র {0} বাকি। প্রথম সেটটি এতে যোগ করুন।",
+  "Rest between sets": "সেটের মাঝে বিশ্রাম",
+  "The middle rest, timed from when your sets were ticked.": "মাঝারি বিশ্রাম, সেট টিক করার সময় থেকে মাপা।",
+  "You rest about as long as you planned.": "আপনি পরিকল্পনামতোই বিশ্রাম নেন।",
+  "You rest about {0}% longer than planned.": "আপনি পরিকল্পনার চেয়ে প্রায় {0}% বেশি বিশ্রাম নেন।",
+  "You rest about {0}% shorter than planned.": "আপনি পরিকল্পনার চেয়ে প্রায় {0}% কম বিশ্রাম নেন।",
+  "{0} · planned {1}": "{0} · পরিকল্পিত {1}",
 }

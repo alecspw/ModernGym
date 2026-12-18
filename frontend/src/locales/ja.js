@@ -6498,4 +6498,10 @@ export default {
   "Start now": "今すぐ開始",
   "Reps is the total: {0} in the first set, then the bursts.": "回数は合計です：最初のセットで{0}回、その後にバースト。",
   "Reps is the total, bursts included, so only {0} are left for the first set. Add the first set to it.": "回数はバーストを含む合計なので、最初のセットには{0}回しか残りません。最初のセットの回数を足してください。",
+  "Rest between sets": "セット間の休憩",
+  "The middle rest, timed from when your sets were ticked.": "セットにチェックした時刻から測った、中央の休憩時間。",
+  "You rest about as long as you planned.": "休憩はほぼ予定どおりです。",
+  "You rest about {0}% longer than planned.": "予定より約{0}%長く休んでいます。",
+  "You rest about {0}% shorter than planned.": "予定より約{0}%短く休んでいます。",
+  "{0} · planned {1}": "{0} · 予定 {1}",
 }

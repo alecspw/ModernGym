@@ -8,6 +8,7 @@ import { EXIDX, matchExercise, betterWeight, isAssisted } from '../lib/exercises
 import { lastBW, setLabel, modeOf, effortOf, entriesForExercise, metricEntriesForExercise, metricModeForEntry, bestWeightForEntry, completedRepsOf, workoutDay, workoutAt, lifetimeVolume } from '../lib/history.ts'
 import { fmtNum, fmtDate, fmtVol, fmtDur, todayISO, isoOf, weekKey, weekStartOf, exerciseNameText } from '../lib/format.ts'
 import { entryTimes, exerciseTimeRows } from '../lib/exercise-time.js'
+import { restReport } from '../lib/rest-taken.js'
 import { speedUnitOf, speedLabel, toSpeed } from '../lib/speed.js'
 import { t, tn, exerciseNameFor, exerciseNameClass, getLang } from '../lib/i18n.js'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
@@ -582,6 +583,30 @@ export function ExerciseTimeCard({ S }) {
       onClick={() => exerciseHistorySheet(r.id)} />)}</div> : <div className="muted small">{t('No timed sets in this period.')}</div>}
     {rows.length > TIME_ROWS && <Button className="sbar-more" trailingIcon={all ? 'chevronUp' : 'chevronDown'} aria-expanded={all} aria-label={nameIn(t('Time per exercise'), t(all ? 'Show less' : 'Show more'))}
       onClick={() => setAll(v => !v)}>{t(all ? 'Show less' : 'Show more')}</Button>}
+  </div>
+}
+
+// The rest you take between sets against the rest you planned (lib/rest-taken.js), from tick
+// times like the card above. Only exercises with a few rests in the window get a row.
+const restClock = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
+export function RestTakenCard({ S }) {
+  const [win, setWin] = useState(30)
+  const { rows, ratio } = useMemo(() => restReport(S, rangeStart(win)), [S.workouts, S.restSec, S.restCompoundSec, win])
+  if (!rows.length) return null
+  const shown = rows.slice(0, TIME_ROWS)
+  const max = Math.max(...shown.map(r => Math.max(r.taken, r.planned)))
+  const nameOf = id => (EXIDX[id] ? exerciseNameFor(EXIDX[id]) : id)
+  const pct = ratio == null ? 0 : Math.round((ratio - 1) * 100)
+  const line = ratio == null ? '' : Math.abs(pct) < 10 ? t('You rest about as long as you planned.')
+    : pct > 0 ? t('You rest about {0}% longer than planned.', pct) : t('You rest about {0}% shorter than planned.', -pct)
+  return <div className="card" data-rest-taken>
+    <h2>{t('Rest between sets')} <span className="dim">· {t('The middle rest, timed from when your sets were ticked.')}</span></h2>
+    <Segmented className="seg-range" of={t('Rest between sets')} value={win} onChange={setWin} options={rangeOptions()} />
+    {line && <div className={'rest-taken-line' + (Math.abs(pct) >= 25 ? ' far' : '')}>{line}</div>}
+    <div className="sbar-list">{shown.map(r => <BarRow key={r.id} fill={max ? r.taken / max : 0}
+      label={nameOf(r.id)} labelClass={exerciseNameClass(EXIDX[r.id])}
+      value={r.planned ? t('{0} · planned {1}', restClock(r.taken), restClock(r.planned)) : restClock(r.taken)}
+      onClick={() => exerciseHistorySheet(r.id)} />)}</div>
   </div>
 }
 
@@ -1188,7 +1213,7 @@ export default function Stats() {
       { id: 'holdrecords', node: workouts.length > 0 && holdList(S).length > 0 && <HoldRecords S={S} /> },
       { id: 'plateaus', node: workouts.length > 0 && activePlateaus(S).length > 0 && <PlateauCard S={S} /> },
       { id: 'strength', node: workouts.length > 0 && on('strength') && strengthLevels(S).length > 0 && <StrengthLevelsCard S={S} /> },
-      { id: 'time', node: !effortOn && timeCard && <ExerciseTimeCard S={S} /> },
+      { id: 'time', node: !effortOn && timeCard && <><ExerciseTimeCard S={S} /><RestTakenCard S={S} /></> },
       { id: 'links', node: !bodyOn && statsLinks },
     ]
   // A part with nothing left to draw (every card hidden in Customize, the More rows all off, or
@@ -1268,7 +1293,7 @@ export default function Stats() {
       <h2 className="stats-sect-h" id="stats-h-effort">{t('Effort')}</h2>
     <Arranged page="stats" S={S} items={[
       { id: 'effort', node: effortCard && <EffortCard S={S} /> },
-      { id: 'time', node: timeCard && <ExerciseTimeCard S={S} /> },
+      { id: 'time', node: timeCard && <><ExerciseTimeCard S={S} /><RestTakenCard S={S} /></> },
     ]} />
     </section>,
   }
