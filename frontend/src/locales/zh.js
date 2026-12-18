@@ -6581,4 +6581,9 @@ export default {
   "Volume down {0}% on last time": "训练量比上次少 {0}%",
   "Volume up {0}% on last time": "训练量比上次多 {0}%",
   "{0} has stalled": "{0} 停滞了",
+  "Easy": "轻松",
+  "Moderate": "中等",
+  "Very hard": "非常吃力",
+  "All out": "全力以赴",
+  "How did it feel?": "感觉如何？",
 }

@@ -6513,4 +6513,9 @@ export default {
   "Volume down {0}% on last time": "ボリュームは前回より{0}%減",
   "Volume up {0}% on last time": "ボリュームは前回より{0}%増",
   "{0} has stalled": "{0}は停滞中",
+  "Easy": "楽",
+  "Moderate": "普通",
+  "Very hard": "とてもきつい",
+  "All out": "全力",
+  "How did it feel?": "どうでしたか？",
 }

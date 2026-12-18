@@ -6660,4 +6660,9 @@ export default {
   "Volume down {0}% on last time": "গতবারের চেয়ে ভলিউম {0}% কম",
   "Volume up {0}% on last time": "গতবারের চেয়ে ভলিউম {0}% বেশি",
   "{0} has stalled": "{0} আটকে গেছে",
+  "Easy": "সহজ",
+  "Moderate": "মাঝারি",
+  "Very hard": "খুব কঠিন",
+  "All out": "সর্বশক্তি",
+  "How did it feel?": "কেমন লাগল?",
 }

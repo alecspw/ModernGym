@@ -6581,4 +6581,9 @@ export default {
   "Volume down {0}% on last time": "Objętość o {0}% niższa niż ostatnio",
   "Volume up {0}% on last time": "Objętość o {0}% wyższa niż ostatnio",
   "{0} has stalled": "{0} stoi w miejscu",
+  "Easy": "Łatwo",
+  "Moderate": "Umiarkowanie",
+  "Very hard": "Bardzo ciężko",
+  "All out": "Na maksa",
+  "How did it feel?": "Jak było?",
 }

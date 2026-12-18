@@ -6592,4 +6592,9 @@ export default {
   "Volume down {0}% on last time": "วอลุ่มลดลง {0}% จากครั้งก่อน",
   "Volume up {0}% on last time": "วอลุ่มเพิ่มขึ้น {0}% จากครั้งก่อน",
   "{0} has stalled": "{0} ไม่ขยับ",
+  "Easy": "ง่าย",
+  "Moderate": "ปานกลาง",
+  "Very hard": "หนักมาก",
+  "All out": "สุดแรง",
+  "How did it feel?": "รู้สึกอย่างไร?",
 }

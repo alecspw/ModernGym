@@ -6547,4 +6547,9 @@ export default {
   "Volume down {0}% on last time": "حجم {0}٪ کمتر از دفعهٔ قبل",
   "Volume up {0}% on last time": "حجم {0}٪ بیشتر از دفعهٔ قبل",
   "{0} has stalled": "{0} متوقف شده است",
+  "Easy": "آسان",
+  "Moderate": "متوسط",
+  "Very hard": "خیلی سخت",
+  "All out": "تمام توان",
+  "How did it feel?": "چه حسی داشت؟",
 }

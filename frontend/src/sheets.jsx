@@ -5,6 +5,7 @@ import { useStore } from './store/useStore.js'
 import { lazySheet } from './lib/lazy-sheets.js'
 import RepZones from './components/RepZones.jsx'
 import WorkoutExtras from './components/WorkoutExtras.jsx'
+import SessionFeel from './components/SessionFeel.jsx'
 import { repZones } from './lib/rep-zones.ts'
 import { exView, exUnitPin, exUnitOf, withExUnit, profileUnit, storedBar, viewRow, shownWeight } from './lib/ex-unit.js'
 import { useUI } from './store/useUI.js'
@@ -3277,6 +3278,7 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
       {e1prs.map(p => <div key={p.id} className="small accent row" style={{ gap: 6, alignItems: 'flex-start' }}><Icon name="chartLine" style={{ fontSize: 'var(--fs-footnote)', marginTop: 2, flex: 'none' }} /><span>{t('Best estimated 1RM:')} <span className={exerciseNameClass(EXIDX[p.id])}>{EXIDX[p.id] ? exerciseNameFor(EXIDX[p.id]) : p.id}</span> · {fmtNum(p.est)} {st.unit}</span></div>)}
     </div>}
     <WorkoutExtras w={live} st={st} />
+    <SessionFeel w={live} />
     {zones.total > 0 && <div style={{ textAlign: 'start', marginBottom: 12 }} data-fin-zones>
       <h4 className="sec">{t('Rep ranges')}</h4>
       <RepZones amounts={zones.sets} total={zones.total} ariaLabel={t('Rep ranges')} />

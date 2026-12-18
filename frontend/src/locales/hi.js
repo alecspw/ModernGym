@@ -6581,4 +6581,9 @@ export default {
   "Volume down {0}% on last time": "पिछली बार से {0}% कम वॉल्यूम",
   "Volume up {0}% on last time": "पिछली बार से {0}% ज़्यादा वॉल्यूम",
   "{0} has stalled": "{0} अटक गया है",
+  "Easy": "आसान",
+  "Moderate": "मध्यम",
+  "Very hard": "बहुत कठिन",
+  "All out": "पूरी ताक़त",
+  "How did it feel?": "कैसा लगा?",
 }

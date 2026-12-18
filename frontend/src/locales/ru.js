@@ -6583,4 +6583,9 @@ export default {
   "Volume down {0}% on last time": "Объём на {0}% ниже, чем в прошлый раз",
   "Volume up {0}% on last time": "Объём на {0}% выше, чем в прошлый раз",
   "{0} has stalled": "{0} стоит на месте",
+  "Easy": "Легко",
+  "Moderate": "Умеренно",
+  "Very hard": "Очень тяжело",
+  "All out": "На пределе",
+  "How did it feel?": "Как ощущения?",
 }

@@ -6581,4 +6581,9 @@ export default {
   "Volume down {0}% on last time": "지난번보다 볼륨 {0}% 감소",
   "Volume up {0}% on last time": "지난번보다 볼륨 {0}% 증가",
   "{0} has stalled": "{0} 정체 중",
+  "Easy": "쉬움",
+  "Moderate": "보통",
+  "Very hard": "매우 힘듦",
+  "All out": "전력",
+  "How did it feel?": "어땠나요?",
 }

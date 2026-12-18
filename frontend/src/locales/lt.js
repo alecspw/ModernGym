@@ -6577,4 +6577,9 @@ export default {
   "Volume down {0}% on last time": "Apimtis {0} % mažesnė nei praėjusį kartą",
   "Volume up {0}% on last time": "Apimtis {0} % didesnė nei praėjusį kartą",
   "{0} has stalled": "{0} sustojo",
+  "Easy": "Lengva",
+  "Moderate": "Vidutiniškai",
+  "Very hard": "Labai sunku",
+  "All out": "Iš visų jėgų",
+  "How did it feel?": "Kaip jautėtės?",
 }

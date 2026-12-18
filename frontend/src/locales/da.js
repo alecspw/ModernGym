@@ -6521,4 +6521,9 @@ export default {
   "Volume down {0}% on last time": "Volumen {0}% under sidste gang",
   "Volume up {0}% on last time": "Volumen {0}% over sidste gang",
   "{0} has stalled": "{0} står stille",
+  "Easy": "Let",
+  "Moderate": "Moderat",
+  "Very hard": "Meget hårdt",
+  "All out": "Alt ud",
+  "How did it feel?": "Hvordan føltes det?",
 }

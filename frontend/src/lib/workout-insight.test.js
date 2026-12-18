@@ -17,6 +17,10 @@ describe('workoutInsight', () => {
     const S = { workouts: [prev] }
     expect(workoutInsight(S, wo('b', 2, 105)).vol).toEqual({ pct: 5 })
   })
+  it('says nothing about volume for a session cut short', () => {
+    const S = { workouts: [wo('a', 1, 100, { entries: [{ id: 'squat', sets: sets(100, 4) }] })] }
+    expect(workoutInsight(S, wo('b', 2, 100, { entries: [{ id: 'squat', sets: sets(100, 2) }] })).vol).toBeNull()
+  })
   it('says when it is the first time, and has nothing without a routine', () => {
     const S = { workouts: [wo('a', 1, 100)] }
     expect(workoutInsight(S, S.workouts[0])).toEqual({ vol: null, first: true, stalled: null })

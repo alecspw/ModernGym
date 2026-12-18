@@ -5158,3 +5158,10 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .rest-taken-line.far{color:var(--orange,#ff9500);font-weight:600}
 .hr-rec{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;color:var(--label-2)}
 .fin-insight{margin:-2px auto 12px;max-width:30ch;font-size:15px;line-height:1.35;color:var(--label-2)}
+.feel{text-align:start;margin-bottom:14px}
+.feel-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.feel-b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;border:0;border-radius:14px;background:var(--fill-3,rgba(120,120,128,.12));color:var(--label-2);font:inherit;font-size:12px;line-height:1.15;text-align:center;cursor:pointer;transition:transform .18s cubic-bezier(.3,1.4,.5,1),background-color .2s}
+.feel-b:active{transform:scale(.94)}
+.feel-dot{width:14px;height:14px;border-radius:50%;background:var(--feel);opacity:.45;transition:opacity .2s,transform .2s}
+.feel-b.on{background:rgba(120,120,128,.24);color:var(--label);font-weight:600}
+.feel-b.on .feel-dot{opacity:1;transform:scale(1.25)}

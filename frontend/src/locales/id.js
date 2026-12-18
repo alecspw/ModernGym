@@ -6546,4 +6546,9 @@ export default {
   "Volume down {0}% on last time": "Volume turun {0}% dari terakhir kali",
   "Volume up {0}% on last time": "Volume naik {0}% dari terakhir kali",
   "{0} has stalled": "{0} sedang stagnan",
+  "Easy": "Mudah",
+  "Moderate": "Sedang",
+  "Very hard": "Sangat berat",
+  "All out": "Habis-habisan",
+  "How did it feel?": "Bagaimana rasanya?",
 };

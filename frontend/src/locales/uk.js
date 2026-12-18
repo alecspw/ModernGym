@@ -6578,4 +6578,9 @@ export default {
   "Volume down {0}% on last time": "Обсяг на {0}% нижчий, ніж минулого разу",
   "Volume up {0}% on last time": "Обсяг на {0}% вищий, ніж минулого разу",
   "{0} has stalled": "{0} стоїть на місці",
+  "Easy": "Легко",
+  "Moderate": "Помірно",
+  "Very hard": "Дуже важко",
+  "All out": "На межі",
+  "How did it feel?": "Як відчуття?",
 }

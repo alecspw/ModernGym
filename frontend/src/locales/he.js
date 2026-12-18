@@ -6488,4 +6488,9 @@ export default {
   "Volume down {0}% on last time": "נפח נמוך ב-{0}% מהפעם הקודמת",
   "Volume up {0}% on last time": "נפח גבוה ב-{0}% מהפעם הקודמת",
   "{0} has stalled": "{0} נתקע",
+  "Easy": "קל",
+  "Moderate": "בינוני",
+  "Very hard": "קשה מאוד",
+  "All out": "עד הסוף",
+  "How did it feel?": "איך הרגיש?",
 }

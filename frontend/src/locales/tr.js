@@ -6581,4 +6581,9 @@ export default {
   "Volume down {0}% on last time": "Hacim geçen seferden %{0} düşük",
   "Volume up {0}% on last time": "Hacim geçen seferden %{0} yüksek",
   "{0} has stalled": "{0} durakladı",
+  "Easy": "Kolay",
+  "Moderate": "Orta",
+  "Very hard": "Çok zor",
+  "All out": "Tam gaz",
+  "How did it feel?": "Nasıl hissettirdi?",
 }

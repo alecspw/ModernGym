@@ -6584,4 +6584,9 @@ export default {
   "Volume down {0}% on last time": "A volumen {0}%-kal kisebb, mint legutóbb",
   "Volume up {0}% on last time": "A volumen {0}%-kal nagyobb, mint legutóbb",
   "{0} has stalled": "{0} megrekedt",
+  "Easy": "Könnyű",
+  "Moderate": "Közepes",
+  "Very hard": "Nagyon nehéz",
+  "All out": "Mindent bele",
+  "How did it feel?": "Milyen volt?",
 }

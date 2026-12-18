@@ -26,7 +26,9 @@ export function workoutInsight(S, w) {
       const a = done(prev), both = new Set([...done(w)].filter(id => a.has(id)))
       const only = x => ({ ...x, entries: (x.entries || []).filter(e => both.has(e?.id)) })
       const before = sessionVolume(only(prev), S), now = sessionVolume(only(w), S)
-      if (before > 0 && now > 0) {
+      // Far fewer sets than last time is a session cut short, not a weaker one: no volume line.
+      const nSets = x => only(x).entries.reduce((n, e) => n + (e.sets || []).filter(z => z?.done).length, 0)
+      if (before > 0 && now > 0 && nSets(w) >= 0.75 * nSets(prev)) {
         const pct = Math.round((now / before - 1) * 100)
         out.vol = { pct: Math.abs(pct) < 3 ? 0 : pct }
       }

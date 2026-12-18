@@ -6591,4 +6591,9 @@ export default {
   "Volume down {0}% on last time": "Volume giù del {0}% rispetto all’ultima volta",
   "Volume up {0}% on last time": "Volume su del {0}% rispetto all’ultima volta",
   "{0} has stalled": "{0} è in stallo",
+  "Easy": "Facile",
+  "Moderate": "Moderato",
+  "Very hard": "Molto duro",
+  "All out": "Al massimo",
+  "How did it feel?": "Com’è andata?",
 }

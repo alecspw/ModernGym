@@ -6547,4 +6547,9 @@ export default {
   "Volume down {0}% on last time": "Objem o {0} % nižší než minule",
   "Volume up {0}% on last time": "Objem o {0} % vyšší než minule",
   "{0} has stalled": "{0} stagnuje",
+  "Easy": "Lehké",
+  "Moderate": "Střední",
+  "Very hard": "Velmi těžké",
+  "All out": "Na maximum",
+  "How did it feel?": "Jak to šlo?",
 }

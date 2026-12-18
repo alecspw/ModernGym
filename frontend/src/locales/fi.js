@@ -6488,4 +6488,9 @@ export default {
   "Volume down {0}% on last time": "Volyymi {0} % alempi kuin viime kerralla",
   "Volume up {0}% on last time": "Volyymi {0} % suurempi kuin viime kerralla",
   "{0} has stalled": "{0} on jumissa",
+  "Easy": "Kevyt",
+  "Moderate": "Kohtalainen",
+  "Very hard": "Todella raskas",
+  "All out": "Kaikki peliin",
+  "How did it feel?": "Miltä tuntui?",
 }

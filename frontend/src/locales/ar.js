@@ -6636,4 +6636,9 @@ export default {
   "Volume down {0}% on last time": "الحجم أقل بـ{0}% من المرة الماضية",
   "Volume up {0}% on last time": "الحجم أعلى بـ{0}% من المرة الماضية",
   "{0} has stalled": "{0} توقف عن التقدم",
+  "Easy": "سهل",
+  "Moderate": "متوسط",
+  "Very hard": "صعب جدًا",
+  "All out": "بأقصى جهد",
+  "How did it feel?": "كيف كان الشعور؟",
 }

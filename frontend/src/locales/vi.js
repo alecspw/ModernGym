@@ -6547,4 +6547,9 @@ export default {
   "Volume down {0}% on last time": "Khối lượng giảm {0}% so với lần trước",
   "Volume up {0}% on last time": "Khối lượng tăng {0}% so với lần trước",
   "{0} has stalled": "{0} đang chững lại",
+  "Easy": "Dễ",
+  "Moderate": "Vừa",
+  "Very hard": "Rất nặng",
+  "All out": "Hết sức",
+  "How did it feel?": "Cảm thấy thế nào?",
 };
