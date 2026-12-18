@@ -6546,4 +6546,9 @@ export default {
   "Tap one to load, rename or delete it.": "Tryk på et for at indlæse, omdøbe eller slette det.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Gem denne uge som et skema, og skift mellem opsætninger med ét tryk.",
   "In use": "I brug",
+  "Down": "Ned",
+  "Up": "Op",
+  "Say each phase": "Sig hver fase",
+  "Down, Hold, Up, in the app’s voice": "Ned, hold, op, med appens stemme",
+  "Tone volume (%)": "Tonestyrke (%)",
 }

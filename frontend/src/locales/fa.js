@@ -6572,4 +6572,9 @@ export default {
   "Tap one to load, rename or delete it.": "برای بارگذاری، تغییر نام یا حذف روی یکی بزنید.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "این هفته را به‌عنوان برنامه نگه دارید و با یک ضربه بین چیدمان‌ها جابه‌جا شوید.",
   "In use": "در حال استفاده",
+  "Down": "پایین",
+  "Up": "بالا",
+  "Say each phase": "گفتن هر مرحله",
+  "Down, Hold, Up, in the app’s voice": "پایین، نگه دار، بالا، با صدای برنامه",
+  "Tone volume (%)": "بلندی صدای بوق (%)",
 }

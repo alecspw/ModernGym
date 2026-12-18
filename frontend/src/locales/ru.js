@@ -6608,4 +6608,9 @@ export default {
   "Tap one to load, rename or delete it.": "Нажмите, чтобы загрузить, переименовать или удалить.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Сохраните эту неделю как расписание и переключайтесь одним касанием.",
   "In use": "Используется",
+  "Down": "Вниз",
+  "Up": "Вверх",
+  "Say each phase": "Проговаривать фазы",
+  "Down, Hold, Up, in the app’s voice": "Вниз, держи, вверх голосом приложения",
+  "Tone volume (%)": "Громкость сигнала (%)",
 }

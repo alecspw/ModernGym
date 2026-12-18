@@ -6685,4 +6685,9 @@ export default {
   "Tap one to load, rename or delete it.": "লোড, নাম বদল বা মুছতে একটিতে ট্যাপ করুন।",
   "Keep this week as a schedule, then switch between layouts in one tap.": "এই সপ্তাহটি শিডিউল হিসেবে রাখুন, তারপর এক ট্যাপে লেআউট বদলান।",
   "In use": "ব্যবহৃত",
+  "Down": "নিচে",
+  "Up": "উপরে",
+  "Say each phase": "প্রতিটি ধাপ বলুন",
+  "Down, Hold, Up, in the app’s voice": "নিচে, ধরে রাখুন, উপরে, অ্যাপের কণ্ঠে",
+  "Tone volume (%)": "টোনের ভলিউম (%)",
 }

@@ -6606,4 +6606,9 @@ export default {
   "Tap one to load, rename or delete it.": "탭해서 불러오기, 이름 변경, 삭제를 할 수 있어요.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "이번 주를 일정으로 저장하고 한 번의 탭으로 바꿔 보세요.",
   "In use": "사용 중",
+  "Down": "내려",
+  "Up": "올려",
+  "Say each phase": "단계마다 말하기",
+  "Down, Hold, Up, in the app’s voice": "내려, 버텨, 올려를 앱 음성으로",
+  "Tone volume (%)": "신호음 볼륨(%)",
 }

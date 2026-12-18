@@ -6661,4 +6661,9 @@ export default {
   "Tap one to load, rename or delete it.": "اضغط على جدول لتحميله أو إعادة تسميته أو حذفه.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "احفظ هذا الأسبوع كجدول، ثم بدّل بين التنسيقات بلمسة واحدة.",
   "In use": "قيد الاستخدام",
+  "Down": "انزل",
+  "Up": "اصعد",
+  "Say each phase": "انطق كل مرحلة",
+  "Down, Hold, Up, in the app’s voice": "انزل، اثبت، اصعد، بصوت التطبيق",
+  "Tone volume (%)": "مستوى صوت النغمة (%)",
 }

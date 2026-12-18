@@ -97,11 +97,13 @@ export function beep(enabled, freq, dur, when) {
 // one gain node, so the whole run can be called off: the tempo guide (components/Tempo.jsx)
 // queues a set's every phase inside the Start tap, where it plays on the audio clock even with
 // the screen locked, and Stop takes it back. Answers the function that calls it off.
-export function queueTones(enabled, notes) {
+// `volume` scales the whole run (the tempo guide's own volume, lib/tempo-voice.js); 1 is as before.
+export function queueTones(enabled, notes, volume = 1) {
   if (!enabled || !Array.isArray(notes) || !notes.length) return () => {}
   try {
     const ctx = wake()
     const bus = ctx.createGain()
+    if (Number.isFinite(volume) && volume > 0 && volume !== 1) bus.gain.value = volume
     bus.connect(ctx.destination)
     for (const [freq, dur, when] of notes) tone(freq || 880, dur || 0.18, Math.max(0, when || 0), {}, bus)
     return () => { try { bus.disconnect() } catch (e) { /* already gone */ } }

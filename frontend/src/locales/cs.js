@@ -6572,4 +6572,9 @@ export default {
   "Tap one to load, rename or delete it.": "Klepnutím rozvrh načteš, přejmenuješ nebo smažeš.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Ulož tento týden jako rozvrh a pak mezi rozvrhy přepínej jedním klepnutím.",
   "In use": "Používá se",
+  "Down": "Dolů",
+  "Up": "Nahoru",
+  "Say each phase": "Hlásit každou fázi",
+  "Down, Hold, Up, in the app’s voice": "Dolů, výdrž, nahoru, hlasem aplikace",
+  "Tone volume (%)": "Hlasitost tónu (%)",
 }

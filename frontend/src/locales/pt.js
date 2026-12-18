@@ -6606,4 +6606,9 @@ export default {
   "Tap one to load, rename or delete it.": "Toque num para o carregar, renomear ou apagar.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Guarde esta semana como horário e troque de organização com um toque.",
   "In use": "Em uso",
+  "Down": "Desce",
+  "Up": "Sobe",
+  "Say each phase": "Dizer cada fase",
+  "Down, Hold, Up, in the app’s voice": "Desce, segura, sobe, com a voz da app",
+  "Tone volume (%)": "Volume do sinal (%)",
 }

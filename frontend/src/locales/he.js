@@ -6513,4 +6513,9 @@ export default {
   "Tap one to load, rename or delete it.": "הקישו על אחד כדי לטעון, לשנות שם או למחוק.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "שמרו את השבוע הזה כלוח זמנים, ועברו בין פריסות בהקשה אחת.",
   "In use": "בשימוש",
+  "Down": "למטה",
+  "Up": "למעלה",
+  "Say each phase": "הקראת כל שלב",
+  "Down, Hold, Up, in the app’s voice": "למטה, החזק, למעלה, בקול של האפליקציה",
+  "Tone volume (%)": "עוצמת הצליל (%)",
 }

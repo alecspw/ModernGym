@@ -6603,4 +6603,9 @@ export default {
   "Tap one to load, rename or delete it.": "Торкніться, щоб завантажити, перейменувати чи видалити.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Збережіть цей тиждень як розклад і перемикайтеся одним дотиком.",
   "In use": "Використовується",
+  "Down": "Вниз",
+  "Up": "Вгору",
+  "Say each phase": "Проговорювати фази",
+  "Down, Hold, Up, in the app’s voice": "Вниз, тримай, вгору голосом застосунку",
+  "Tone volume (%)": "Гучність сигналу (%)",
 }

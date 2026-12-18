@@ -6653,4 +6653,9 @@ export default {
   "Tap one to load, rename or delete it.": "Tryck på ett för att läsa in, byta namn på eller radera det.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Spara den här veckan som schema och växla mellan upplägg med ett tryck.",
   "In use": "Används",
+  "Down": "Ner",
+  "Up": "Upp",
+  "Say each phase": "Säg varje fas",
+  "Down, Hold, Up, in the app’s voice": "Ner, håll, upp, med appens röst",
+  "Tone volume (%)": "Tonvolym (%)",
 }

@@ -6609,4 +6609,9 @@ export default {
   "Tap one to load, rename or delete it.": "Koppints egyre a betöltéshez, átnevezéshez vagy törléshez.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Mentsd el ezt a hetet beosztásként, és válts közöttük egy koppintással.",
   "In use": "Használatban",
+  "Down": "Le",
+  "Up": "Fel",
+  "Say each phase": "Minden fázis bemondása",
+  "Down, Hold, Up, in the app’s voice": "Le, tartás, fel, az app hangján",
+  "Tone volume (%)": "Hangjelzés hangereje (%)",
 }

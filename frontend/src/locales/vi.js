@@ -6572,4 +6572,9 @@ export default {
   "Tap one to load, rename or delete it.": "Chạm vào một lịch để tải, đổi tên hoặc xóa.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Lưu tuần này thành lịch, rồi đổi bố cục chỉ với một chạm.",
   "In use": "Đang dùng",
+  "Down": "Xuống",
+  "Up": "Lên",
+  "Say each phase": "Đọc từng pha",
+  "Down, Hold, Up, in the app’s voice": "Xuống, giữ, lên, bằng giọng của ứng dụng",
+  "Tone volume (%)": "Âm lượng tín hiệu (%)",
 };

@@ -6602,4 +6602,9 @@ export default {
   "Tap one to load, rename or delete it.": "Bakstelėkite, kad įkeltumėte, pervadintumėte ar ištrintumėte.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Išsaugokite šią savaitę kaip tvarkaraštį ir keiskite juos vienu bakstelėjimu.",
   "In use": "Naudojamas",
+  "Down": "Žemyn",
+  "Up": "Aukštyn",
+  "Say each phase": "Sakyti kiekvieną fazę",
+  "Down, Hold, Up, in the app’s voice": "Žemyn, laikyk, aukštyn programėlės balsu",
+  "Tone volume (%)": "Signalo garsumas (%)",
 }

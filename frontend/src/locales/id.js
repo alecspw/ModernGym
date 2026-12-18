@@ -6571,4 +6571,9 @@ export default {
   "Tap one to load, rename or delete it.": "Ketuk salah satu untuk memuat, mengganti nama, atau menghapus.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Simpan minggu ini sebagai jadwal, lalu ganti tata letak dengan sekali ketuk.",
   "In use": "Dipakai",
+  "Down": "Turun",
+  "Up": "Naik",
+  "Say each phase": "Ucapkan tiap fase",
+  "Down, Hold, Up, in the app’s voice": "Turun, tahan, naik, dengan suara aplikasi",
+  "Tone volume (%)": "Volume nada (%)",
 };

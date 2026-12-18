@@ -6538,4 +6538,9 @@ export default {
   "Tap one to load, rename or delete it.": "タップして読み込み、名前変更、削除ができます。",
   "Keep this week as a schedule, then switch between layouts in one tap.": "この週をスケジュールとして保存すると、ワンタップで切り替えられます。",
   "In use": "使用中",
+  "Down": "下げて",
+  "Up": "上げて",
+  "Say each phase": "各フェーズを読み上げ",
+  "Down, Hold, Up, in the app’s voice": "下げて、キープ、上げて をアプリの音声で",
+  "Tone volume (%)": "トーンの音量（%）",
 }

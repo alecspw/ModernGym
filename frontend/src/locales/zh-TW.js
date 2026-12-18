@@ -6599,4 +6599,9 @@ export default {
   "Tap one to load, rename or delete it.": "點一下即可載入、重新命名或刪除。",
   "Keep this week as a schedule, then switch between layouts in one tap.": "把這週存成課表，之後一點就能切換。",
   "In use": "使用中",
+  "Down": "下",
+  "Up": "上",
+  "Say each phase": "說出每個階段",
+  "Down, Hold, Up, in the app’s voice": "用 App 的語音說「下、停、上」",
+  "Tone volume (%)": "提示音音量（%）",
 }

@@ -6617,4 +6617,9 @@ export default {
   "Tap one to load, rename or delete it.": "แตะเพื่อโหลด เปลี่ยนชื่อ หรือลบ",
   "Keep this week as a schedule, then switch between layouts in one tap.": "บันทึกสัปดาห์นี้เป็นตาราง แล้วสลับรูปแบบได้ในแตะเดียว",
   "In use": "กำลังใช้",
+  "Down": "ลง",
+  "Up": "ขึ้น",
+  "Say each phase": "พูดทุกช่วง",
+  "Down, Hold, Up, in the app’s voice": "ลง ค้าง ขึ้น ด้วยเสียงของแอป",
+  "Tone volume (%)": "ระดับเสียงสัญญาณ (%)",
 }

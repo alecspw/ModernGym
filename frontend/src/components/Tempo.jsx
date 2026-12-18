@@ -7,6 +7,8 @@ import { normalizeTempo, parseTempo, tempoSteps, stepAt, tutSec, PHASES, PHASE_L
 import { repHoldSteps } from '../lib/rep-hold.ts'
 import { Section, Row, Switch, Button, Stepper } from './ui.jsx'
 import Icon from './Icon.jsx'
+import { spokenCues, tempoVolumeOf, TEMPO_VOL_MIN, TEMPO_VOL_MAX } from '../lib/tempo-voice.js'
+import { sayCount } from '../lib/cue-tone.js'
 
 /* Tempo (#572): the editor for a tempo like 3-1-1-0 (an exercise's, or one set's) and the guide
    that counts a set through it, with a tone and a buzz at each phase so the phone can sit on the
@@ -20,6 +22,8 @@ const COUNT_IN = 3
 // between sets (QA 1.4.7), so it is the count-in's "Get set", counting toward the next rep.
 const LABEL = { ...PHASE_LABEL, hold: 'Hold', back: 'Get set' }
 const FREQ = { ...PHASE_FREQ, hold: 880, back: 523 }
+// The spoken cues' words (lib/tempo-voice.js SPOKEN), written out so the string check sees them.
+const SAID = { Down: () => t('Down'), Hold: () => t('Hold'), Up: () => t('Up'), Squeeze: () => t('Squeeze'), 'Get set': () => t('Get set') }
 
 /** The tempo picker. `onDone(tempo | null)`: null takes the tempo away. */
 export function tempoSheet({ title, value, onDone, clearLabel, footer }) {
@@ -75,6 +79,9 @@ export function TempoGuide({ tempo, hold = 0, reps: planned, name, close, onTick
   const update = useStore(s => s.update)
   const soundOn = S.tempoSound !== false
   const buzzOn = S.tempoVibrate !== false
+  // Spoken cues (#1829), off until switched on: "Down", "Hold", "Up" through the app's voice.
+  const voiceOn = S.tempoVoice === true
+  const volume = tempoVolumeOf(S)
   const [reps, setReps] = useState(Math.max(1, Math.min(50, Math.round(planned) || 8)))
   const [t0, setT0] = useState(null)         // ms when the first rep starts (after the count-in)
   const [now, setNow] = useState(Date.now())
@@ -100,7 +107,13 @@ export function TempoGuide({ tempo, hold = 0, reps: planned, name, close, onTick
       ...Array.from({ length: COUNT_IN }, (_, i) => [440, 0.08, i]),
       ...steps.map(s => [FREQ[s.phase], s.phase === 'up' || s.phase === 'down' || s.phase === 'hold' ? 0.14 : 0.09, COUNT_IN + s.at]),
       [1047, 0.3, COUNT_IN + end],
-    ])
+    ], volume)
+    if (voiceOn) {
+      for (const c of spokenCues(steps, COUNT_IN)) {
+        const word = SAID[c.word]?.() ?? c.word
+        timers.current.push(setTimeout(() => { sayCount(word, S) }, (COUNT_IN + c.at) * 1000))
+      }
+    }
     if (buzzOn) {
       for (const s of steps) timers.current.push(setTimeout(() => vibrate(s.phase === 'up' || s.phase === 'hold' ? [40, 60, 40] : 40), COUNT_IN * 1000 + s.at * 1000))
     }
@@ -142,10 +155,17 @@ export function TempoGuide({ tempo, hold = 0, reps: planned, name, close, onTick
       <Row icon="speaker" iconTint="var(--pink)" title={t('A tone for each phase')}>
         <Switch aria-label={t('A tone for each phase')} checked={soundOn} disabled={t0 != null && !done} onChange={v => update(s => { s.tempoSound = v })} />
       </Row>
+      <Row icon="chat" iconTint="var(--teal)" title={t('Say each phase')} subtitle={t('Down, Hold, Up, in the app’s voice')}>
+        <Switch aria-label={t('Say each phase')} checked={voiceOn} disabled={t0 != null && !done} onChange={v => update(s => { s.tempoVoice = v })} />
+      </Row>
       <Row icon="vibrate" iconTint="var(--orange)" title={t('A buzz for each phase')}>
         <Switch aria-label={t('A buzz for each phase')} checked={buzzOn} disabled={t0 != null && !done} onChange={v => update(s => { s.tempoVibrate = v })} />
       </Row>
     </Section>
+    {soundOn && t0 == null && <div className="row cfgrow" style={{ marginBottom: 8 }}>
+      <Stepper label={t('Tone volume (%)')} value={Math.round(volume * 100)} step={10} min={TEMPO_VOL_MIN * 100} max={TEMPO_VOL_MAX * 100} decimal={false}
+        onChange={v => update(s => { s.tempoVolume = Math.min(TEMPO_VOL_MAX, Math.max(TEMPO_VOL_MIN, Math.round(Number(v) || 100) / 100)) })} />
+    </div>}
     {t0 == null || done
       ? <Button variant="primary" icon={done ? 'reset' : 'play'} onClick={start}>{done ? t('Again') : t('Start')}</Button>
       : <Button variant="tinted" icon="pause" onClick={stop}>{t('Stop')}</Button>}

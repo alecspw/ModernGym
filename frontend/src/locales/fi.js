@@ -6513,4 +6513,9 @@ export default {
   "Tap one to load, rename or delete it.": "Napauta ladataksesi, nimetäksesi uudelleen tai poistaaksesi.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Tallenna tämä viikko aikatauluksi ja vaihda pohjia yhdellä napautuksella.",
   "In use": "Käytössä",
+  "Down": "Alas",
+  "Up": "Ylös",
+  "Say each phase": "Sano jokainen vaihe",
+  "Down, Hold, Up, in the app’s voice": "Alas, pidä, ylös, sovelluksen äänellä",
+  "Tone volume (%)": "Äänimerkin voimakkuus (%)",
 }

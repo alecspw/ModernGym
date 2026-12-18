@@ -6606,4 +6606,9 @@ export default {
   "Tap one to load, rename or delete it.": "Yüklemek, yeniden adlandırmak veya silmek için birine dokun.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Bu haftayı program olarak kaydet, sonra tek dokunuşla düzenler arasında geç.",
   "In use": "Kullanımda",
+  "Down": "İndir",
+  "Up": "Kaldır",
+  "Say each phase": "Her evreyi söyle",
+  "Down, Hold, Up, in the app’s voice": "İndir, tut, kaldır, uygulamanın sesiyle",
+  "Tone volume (%)": "Ton sesi (%)",
 }

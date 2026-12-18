@@ -6635,4 +6635,9 @@ export default {
   "Tap one to load, rename or delete it.": "Toca’n un per carregar-lo, canviar-ne el nom o esborrar-lo.",
   "Keep this week as a schedule, then switch between layouts in one tap.": "Desa aquesta setmana com a horari i canvia de distribució amb un toc.",
   "In use": "En ús",
+  "Down": "Baixa",
+  "Up": "Puja",
+  "Say each phase": "Digues cada fase",
+  "Down, Hold, Up, in the app’s voice": "Baixa, aguanta, puja, amb la veu de l’app",
+  "Tone volume (%)": "Volum del to (%)",
 }
