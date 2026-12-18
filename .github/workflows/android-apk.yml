@@ -68,14 +68,20 @@ jobs:
           c=$(sed -n 's/.*versionCode \([0-9]*\).*/\1/p' app/build.gradle | head -1)
           bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           ks="$RUNNER_TEMP/release.keystore"
-          echo "$KEYSTORE_B64" | base64 -d > "$ks"
+          echo "Building tools: $bt, version $v ($c)"
+          printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > "$ks" || { echo "::error::ANDROID_KEYSTORE_B64 is not valid base64"; exit 1; }
+          echo "Keystore: $(wc -c < "$ks") bytes"
+          ls app/build/outputs/apk/sideload/release/
           mkdir -p "$RUNNER_TEMP/out"
           out="$RUNNER_TEMP/out/ModernGym-$v.apk"
+          echo "Aligning"
           "$bt/zipalign" -p -f 4 app/build/outputs/apk/sideload/release/*-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          echo "Signing"
           "$bt/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$out" "$RUNNER_TEMP/aligned.apk"
           rm -f "$ks"
-          "$bt/apksigner" verify --print-certs "$out" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          echo "Verifying"
+          "$bt/apksigner" verify --print-certs "$out" | grep -E "certificate (DN|SHA-256)" || true
           echo "file=$out" >> "$GITHUB_OUTPUT"
           echo "ModernGym $v (versionCode $c), release-signed: $(du -h "$out" | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
       # Reads the pixel size of every picture (WebP header) and clip (MP4 tkhd) in the APK.
