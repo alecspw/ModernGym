@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import CountUp from '../components/CountUp.jsx'
 import { groupRoutines, folderOpen, setFolderOpen } from '../lib/routine-folders.js'
 import { isFavRoutine } from '../lib/routine-favs.js'
 import { sessionRoutineNotes } from '../lib/routine-note.ts'
@@ -3175,8 +3176,8 @@ function ActiveWorkout() {
     {/* Duration | Volume | Sets in one glass card, the progress bar thin under it. */}
     <div className="card wk-sum" style={{ '--cells': weighable ? 3 : 2 }}>
       <div className="wk-dur"><b>{(A.backfill || editing) ? '–' : <Elapsed start={A.start} pausedAt={A.pausedAt} />}</b><span>{t('Duration')}</span></div>
-      {weighable && <div><b data-session-volume>{fmtVol(vol, S.unit)}</b><span>{t('Volume')}</span></div>}
-      <div><b>{done}</b><span>{t('Sets')}</span></div>
+      {weighable && <div><b data-session-volume><CountUp value={vol} fmt={v => fmtVol(v, S.unit)} /></b><span>{t('Volume')}</span></div>}
+      <div><b><CountUp value={done} /></b><span>{t('Sets')}</span></div>
     </div>
     <div className="wprog"><i style={{ width: (total ? done / total * 100 : 0) + '%' }} /></div>
     {/* In the list the chips ride in the pinned header, so any exercise is one tap away from

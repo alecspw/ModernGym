@@ -6,6 +6,7 @@ import { lazySheet } from './lib/lazy-sheets.js'
 import RepZones from './components/RepZones.jsx'
 import WorkoutExtras from './components/WorkoutExtras.jsx'
 import SessionFeel from './components/SessionFeel.jsx'
+import CountUp from './components/CountUp.jsx'
 import { repZones } from './lib/rep-zones.ts'
 import { exView, exUnitPin, exUnitOf, withExUnit, profileUnit, storedBar, viewRow, shownWeight } from './lib/ex-unit.js'
 import { useUI } from './store/useUI.js'
@@ -26,6 +27,8 @@ import { plateSizesFor, isPlateSize, isStandardPlate, withoutPlateSize, DEFAULT_
 import { toScale, rirOf, EFFORT_PRESETS, effortColor } from './lib/effort.ts'
 import { beep } from './lib/sound.js'
 import { haptic } from './lib/haptics.js'
+import { Burst } from './components/Streak.jsx'
+import { reducedMotion } from './lib/display-prefs.js'
 import { previewExercise, setPreviewKit } from './lib/context-preview.js'
 import { bestSetFor } from './lib/exercise-history.js'
 // Read by the long-press preview's kit (setPreviewKit below), kept here since its sheets moved out.
@@ -3255,16 +3258,21 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
   const hrr = hr ? hrRecovery(live) : null
   const stepsN = MOBILE ? stepsOf(live) : 0
   const zones = repZones([w])
+  // The moment it is saved: the trophy pops in on a burst of confetti and the phone taps once.
+  const [still] = useState(() => reducedMotion())
+  useEffect(() => { haptic('success') }, [])
   return <div style={{ textAlign: 'center', padding: '8px 0' }}>
     {/* Sticky, so the summary can be left from the top however far it has been scrolled. */}
     <div className="fin-x"><button type="button" className="iconbtn" aria-label={t('Close')} onClick={() => closeThenNav(close, '/home')}><Icon name="xmark" /></button></div>
-    <div style={{ fontSize: '2.75rem', display: 'flex', justifyContent: 'center', color: 'var(--acc-ink)', position: 'relative' }}><Icon name="trophy" /></div>
+    <div className={'fin-trophy' + (still ? ' still' : '')} style={{ fontSize: '2.75rem', display: 'flex', justifyContent: 'center', color: 'var(--acc-ink)', position: 'relative' }}>
+      <span className="fin-trophy-art"><Icon name="trophy" /></span>{!still && <span className="fin-burst"><Burst /></span>}
+    </div>
     <h3 style={{ margin: '8px 0' }}>{t('Workout complete')}</h3>
     <FinishInsight w={live} st={st} />
     <AutoEndedNote w={w} />
     <div className="tiles fin" style={{ textAlign: 'start' }}>
       <div className="tile"><div className="l">{t('Duration')}</div><div className="v v-sm">{fmtDur(w.end - w.start)}</div></div>
-      <div className="tile"><div className="l">{t('Volume')}</div><div className="v v-sm">{fmtVol(sessionVolume(w, st), st.unit)}</div></div>
+      <div className="tile"><div className="l">{t('Volume')}</div><div className="v v-sm"><CountUp value={sessionVolume(w, st)} from={0} ms={900} fmt={v => fmtVol(v, st.unit)} /></div></div>
       <div className="tile wide"><div className="l">{t('Sets')}</div><div className="v v-sm">{setsWorkCount(setsDone(w), workSetsDone(w))}</div></div>
       <div className="tile narrow"><div className="l">{t('PRs')}</div><div className="v v-sm">{prs.length || '–'}</div></div>
       {stepsN > 0 && <div className="tile full" data-fin-steps><div className="l">{t('Steps')}</div><div className="v v-sm">{fmtNum(stepsN)}</div></div>}

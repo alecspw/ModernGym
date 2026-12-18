@@ -5165,3 +5165,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .feel-dot{width:14px;height:14px;border-radius:50%;background:var(--feel);opacity:.45;transition:opacity .2s,transform .2s}
 .feel-b.on{background:rgba(120,120,128,.24);color:var(--label);font-weight:600}
 .feel-b.on .feel-dot{opacity:1;transform:scale(1.25)}
+/* The finish summary's trophy: it pops in on a wide burst of confetti (the streak party's, doubled). */
+.fin-trophy-art{display:inline-flex;animation:party-pop .6s cubic-bezier(.34,1.56,.64,1) .05s both}
+.fin-trophy.still .fin-trophy-art{animation:none}
+.fin-burst{position:absolute;inset:50% auto auto 50%;transform:scale(2.4);pointer-events:none}
