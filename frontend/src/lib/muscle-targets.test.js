@@ -41,3 +41,26 @@ describe('weekly sets per muscle', () => {
     expect(mostRoom([{ slug: 'c', status: 'in' }])).toBe(null)
   })
 })
+
+describe('your own muscle list (#1865)', () => {
+  test('is the main muscles until changed', async () => {
+    const { targetMusclesOf, TARGET_MUSCLES } = await import('./muscle-targets.js')
+    expect(targetMusclesOf({})).toEqual(TARGET_MUSCLES)
+  })
+  test('adds a muscle with a starting range, and drops one without losing its range', async () => {
+    const { targetMusclesOf, targetOf, withMuscles, TARGET_MUSCLES } = await import('./muscle-targets.js')
+    const S = { targetMuscles: withMuscles([...TARGET_MUSCLES.filter(m => m !== 'abs'), 'forearm', 'nope']), muscleTargets: { abs: [2, 9] } }
+    expect(targetMusclesOf(S)).toContain('forearm')
+    expect(targetMusclesOf(S)).not.toContain('abs')
+    expect(targetMusclesOf(S)).not.toContain('nope')
+    expect(targetMusclesOf(S).at(-1)).toBe('forearm')
+    expect(targetOf(S, 'forearm')).toEqual([4, 12])
+    expect(targetOf(S, 'abs')).toBeNull()
+    expect(targetOf({ ...S, targetMuscles: [...S.targetMuscles, 'abs'] }, 'abs')).toEqual([2, 9])
+  })
+  test('stores nothing for the default list, and counts the week over the list', async () => {
+    const { withMuscles, weeklyMuscleSets, TARGET_MUSCLES } = await import('./muscle-targets.js')
+    expect(withMuscles([...TARGET_MUSCLES].reverse())).toBeNull()
+    expect(weeklyMuscleSets({ targetMuscles: ['chest', 'forearm'], workouts: [] }).map(r => r.slug)).toEqual(['chest', 'forearm'])
+  })
+})

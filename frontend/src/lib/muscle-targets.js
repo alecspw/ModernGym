@@ -20,7 +20,7 @@
 // S.muscleTargets = { [slug]: [low, high] }, synced like any setting.
 //
 // Below the range is "room for more", never a failing grade.
-import { loadOfWorkouts, MUSCLE_NAME } from './muscles.ts'
+import { loadOfWorkouts, MUSCLE_NAME, MUSCLES } from './muscles.ts'
 import { weekKey, weekStartOf, todayISO } from './format.ts'
 
 // The main groups, in body order, with their default [low, high] weekly working sets.
@@ -45,17 +45,43 @@ export const DEFAULT_TARGETS = {
 export const TARGET_MUSCLES = Object.keys(DEFAULT_TARGETS)
 export const TARGET_MAX = 40
 
+// Your own list (#1865): S.targetMuscles = [slug, ...], absent until changed, so a profile that
+// never touched it counts exactly as before. Any body-map muscle can join (traps, forearms,
+// obliques...) and starts at ADDED_RANGE; one taken off keeps its saved range for when it comes
+// back, and has no range meanwhile, so Stats draws it as a plain bar like any other muscle.
+export const ADDED_RANGE = [4, 12]
+export const ADDABLE_MUSCLES = MUSCLES.filter(m => !DEFAULT_TARGETS[m])
+const KNOWN = new Set([...TARGET_MUSCLES, ...ADDABLE_MUSCLES])
+const defaultRange = slug => DEFAULT_TARGETS[slug] || (KNOWN.has(slug) ? ADDED_RANGE : null)
+
+/** The muscles with a range on this profile, the main ones in body order and then the added ones. */
+export function targetMusclesOf(S) {
+  const own = S?.targetMuscles
+  if (!Array.isArray(own)) return TARGET_MUSCLES
+  const on = new Set(own.filter(m => KNOWN.has(m)))
+  return [...TARGET_MUSCLES.filter(m => on.has(m)), ...ADDABLE_MUSCLES.filter(m => on.has(m))]
+}
+
+/** The setting for `list`: null (delete it) when it is the default list, else the list. */
+export function withMuscles(list) {
+  const next = [...new Set((list || []).filter(m => KNOWN.has(m)))]
+  const same = next.length === TARGET_MUSCLES.length && TARGET_MUSCLES.every(m => next.includes(m))
+  return same ? null : next
+}
+
 /** The `[low, high]` range of a muscle: the profile's own when it set one, else the default. */
 // Ranges saved before the 1.4.5 split (#638): "Shoulders" set the side and rear heads' (the ones
 // that need their own sets), "Lats & upper back" both of its halves. A range set since wins.
 const LEGACY_TARGET = { 'side-delts': 'deltoids', 'rear-delts': 'deltoids', lats: 'upper-back' }
 export function targetOf(S, slug) {
+  if (!targetMusclesOf(S).includes(slug)) return null
   const own = S?.muscleTargets?.[slug] ?? (LEGACY_TARGET[slug] ? S?.muscleTargets?.[LEGACY_TARGET[slug]] : undefined)
   if (Array.isArray(own) && own.length === 2) {
     const lo = Math.round(Number(own[0])), hi = Math.round(Number(own[1]))
     if (Number.isFinite(lo) && Number.isFinite(hi) && lo >= 0 && hi >= lo && hi <= TARGET_MAX) return [lo, hi]
   }
-  return DEFAULT_TARGETS[slug] ? [...DEFAULT_TARGETS[slug]] : null
+  const d = defaultRange(slug)
+  return d ? [...d] : null
 }
 
 /** 'below', 'in' or 'above' the range. */
@@ -73,7 +99,7 @@ export function weeklyMuscleSets(S, today = todayISO()) {
   const wk = weekKey(today, ws)
   const workouts = (S?.workouts || []).filter(w => w && weekKey(w.d, ws) === wk)
   const load = loadOfWorkouts(workouts)
-  return TARGET_MUSCLES.map(slug => {
+  return targetMusclesOf(S).map(slug => {
     const [lo, hi] = targetOf(S, slug)
     const sets = roundSets(load[slug] || 0)
     return { slug, name: MUSCLE_NAME[slug], sets, lo, hi, status: statusOf(sets, [lo, hi]) }
@@ -93,7 +119,7 @@ export function withTarget(targets, slug, range) {
   if (!range) { delete out[slug]; return out }
   let [lo, hi] = range.map(n => Math.max(0, Math.min(TARGET_MAX, Math.round(Number(n) || 0))))
   if (hi < lo) [lo, hi] = [hi, lo]
-  const d = DEFAULT_TARGETS[slug]
+  const d = defaultRange(slug)
   if (d && d[0] === lo && d[1] === hi) delete out[slug]
   else out[slug] = [lo, hi]
   return out

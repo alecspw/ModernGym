@@ -6641,4 +6641,6 @@ export default {
   "Very hard": "صعب جدًا",
   "All out": "بأقصى جهد",
   "How did it feel?": "كيف كان الشعور؟",
+  "Add a muscle": "إضافة عضلة",
+  "Neck exercises count towards Traps.": "تمارين الرقبة تُحسب لعضلة شبه المنحرفة.",
 }

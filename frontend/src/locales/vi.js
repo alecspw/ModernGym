@@ -6552,4 +6552,6 @@ export default {
   "Very hard": "Rất nặng",
   "All out": "Hết sức",
   "How did it feel?": "Cảm thấy thế nào?",
+  "Add a muscle": "Thêm nhóm cơ",
+  "Neck exercises count towards Traps.": "Bài tập cổ được tính cho cơ thang.",
 };

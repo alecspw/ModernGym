@@ -6586,4 +6586,6 @@ export default {
   "Very hard": "Çok zor",
   "All out": "Tam gaz",
   "How did it feel?": "Nasıl hissettirdi?",
+  "Add a muscle": "Kas ekle",
+  "Neck exercises count towards Traps.": "Boyun egzersizleri trapez kasına sayılır.",
 }

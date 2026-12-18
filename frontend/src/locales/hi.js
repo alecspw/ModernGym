@@ -6586,4 +6586,6 @@ export default {
   "Very hard": "बहुत कठिन",
   "All out": "पूरी ताक़त",
   "How did it feel?": "कैसा लगा?",
+  "Add a muscle": "मांसपेशी जोड़ें",
+  "Neck exercises count towards Traps.": "गर्दन के व्यायाम ट्रैप्स में गिने जाते हैं।",
 }

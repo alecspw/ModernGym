@@ -6582,4 +6582,6 @@ export default {
   "Very hard": "Labai sunku",
   "All out": "Iš visų jėgų",
   "How did it feel?": "Kaip jautėtės?",
+  "Add a muscle": "Pridėti raumenį",
+  "Neck exercises count towards Traps.": "Kaklo pratimai skaičiuojami trapeciniams raumenims.",
 }

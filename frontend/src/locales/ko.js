@@ -6586,4 +6586,6 @@ export default {
   "Very hard": "매우 힘듦",
   "All out": "전력",
   "How did it feel?": "어땠나요?",
+  "Add a muscle": "근육 추가",
+  "Neck exercises count towards Traps.": "목 운동은 승모근으로 집계돼요.",
 }

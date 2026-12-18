@@ -6493,4 +6493,6 @@ export default {
   "Very hard": "Todella raskas",
   "All out": "Kaikki peliin",
   "How did it feel?": "Miltä tuntui?",
+  "Add a muscle": "Lisää lihas",
+  "Neck exercises count towards Traps.": "Niskaliikkeet lasketaan epäkäslihakseen.",
 }

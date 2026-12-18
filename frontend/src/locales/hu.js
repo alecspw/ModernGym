@@ -6589,4 +6589,6 @@ export default {
   "Very hard": "Nagyon nehéz",
   "All out": "Mindent bele",
   "How did it feel?": "Milyen volt?",
+  "Add a muscle": "Izom hozzáadása",
+  "Neck exercises count towards Traps.": "A nyakgyakorlatok a csuklyásizomhoz számítanak.",
 }

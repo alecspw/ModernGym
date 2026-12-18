@@ -6518,4 +6518,6 @@ export default {
   "Very hard": "とてもきつい",
   "All out": "全力",
   "How did it feel?": "どうでしたか？",
+  "Add a muscle": "筋肉を追加",
+  "Neck exercises count towards Traps.": "首のトレーニングは僧帽筋に数えられます。",
 }

@@ -6588,4 +6588,6 @@ export default {
   "Very hard": "Очень тяжело",
   "All out": "На пределе",
   "How did it feel?": "Как ощущения?",
+  "Add a muscle": "Добавить мышцу",
+  "Neck exercises count towards Traps.": "Упражнения на шею засчитываются трапециям.",
 }

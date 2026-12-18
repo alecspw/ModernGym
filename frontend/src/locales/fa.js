@@ -6552,4 +6552,6 @@ export default {
   "Very hard": "خیلی سخت",
   "All out": "تمام توان",
   "How did it feel?": "چه حسی داشت؟",
+  "Add a muscle": "افزودن عضله",
+  "Neck exercises count towards Traps.": "تمرین‌های گردن برای ذوزنقه‌ای حساب می‌شوند.",
 }

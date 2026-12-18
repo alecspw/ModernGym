@@ -6633,4 +6633,6 @@ export default {
   "Very hard": "Mycket tungt",
   "All out": "Allt",
   "How did it feel?": "Hur kändes det?",
+  "Add a muscle": "Lägg till en muskel",
+  "Neck exercises count towards Traps.": "Nackövningar räknas till trapezius.",
 }

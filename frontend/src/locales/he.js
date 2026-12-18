@@ -6493,4 +6493,6 @@ export default {
   "Very hard": "קשה מאוד",
   "All out": "עד הסוף",
   "How did it feel?": "איך הרגיש?",
+  "Add a muscle": "הוספת שריר",
+  "Neck exercises count towards Traps.": "תרגילי צוואר נספרים לטרפזים.",
 }

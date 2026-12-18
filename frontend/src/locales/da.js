@@ -6526,4 +6526,6 @@ export default {
   "Very hard": "Meget hårdt",
   "All out": "Alt ud",
   "How did it feel?": "Hvordan føltes det?",
+  "Add a muscle": "Tilføj en muskel",
+  "Neck exercises count towards Traps.": "Nakkeøvelser tæller med til traps.",
 }

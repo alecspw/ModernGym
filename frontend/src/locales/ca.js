@@ -6615,4 +6615,6 @@ export default {
   "Very hard": "Molt dur",
   "All out": "A tope",
   "How did it feel?": "Com t’has sentit?",
+  "Add a muscle": "Afegeix un múscul",
+  "Neck exercises count towards Traps.": "Els exercicis de coll compten per als trapezis.",
 }

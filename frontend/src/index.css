@@ -5169,3 +5169,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .fin-trophy-art{display:inline-flex;animation:party-pop .6s cubic-bezier(.34,1.56,.64,1) .05s both}
 .fin-trophy.still .fin-trophy-art{animation:none}
 .fin-burst{position:absolute;inset:50% auto auto 50%;transform:scale(2.4);pointer-events:none}
+.wsets-rm{margin-inline-start:2px;color:var(--label-3)}
+.wsets-add{margin-top:14px}
+.wsets-add .chips{display:flex;flex-wrap:wrap;gap:8px}
+.wsets-add .chip{display:inline-flex;flex-direction:row;align-items:center;gap:4px}

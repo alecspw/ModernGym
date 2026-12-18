@@ -6665,4 +6665,6 @@ export default {
   "Very hard": "খুব কঠিন",
   "All out": "সর্বশক্তি",
   "How did it feel?": "কেমন লাগল?",
+  "Add a muscle": "একটি পেশি যোগ করুন",
+  "Neck exercises count towards Traps.": "ঘাড়ের ব্যায়াম ট্র্যাপসে গোনা হয়।",
 }

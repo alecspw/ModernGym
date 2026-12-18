@@ -6579,4 +6579,6 @@ export default {
   "Very hard": "非常吃力",
   "All out": "全力以赴",
   "How did it feel?": "感覺如何？",
+  "Add a muscle": "新增肌群",
+  "Neck exercises count towards Traps.": "頸部訓練會計入斜方肌。",
 }

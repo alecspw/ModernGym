@@ -6597,4 +6597,6 @@ export default {
   "Very hard": "หนักมาก",
   "All out": "สุดแรง",
   "How did it feel?": "รู้สึกอย่างไร?",
+  "Add a muscle": "เพิ่มกล้ามเนื้อ",
+  "Neck exercises count towards Traps.": "ท่าบริหารคอนับรวมกับกล้ามเนื้อทราพีเซียส",
 }

@@ -1,6 +1,6 @@
 // Radar of weekly muscle-group load against the target ranges.
 import { MUSCLE_GROUPS } from './muscle-filter.js'
-import { TARGET_MUSCLES, targetOf } from './muscle-targets.js'
+import { targetOf } from './muscle-targets.js'
 import { weekKey, isoOf } from './format.ts'
 import { workoutAt } from './history/lookups.ts'
 import type { Workout } from '../types/model.ts'
@@ -12,8 +12,9 @@ export function groupBalance(load: Record<string, number>, weeks: number, S: unk
   return MUSCLE_GROUPS.map(g => {
     let got = 0, want = 0
     for (const m of g.muscles) {
-      if (!TARGET_MUSCLES.includes(m)) continue
-      const [lo, hi] = targetOf(S, m) as [number, number]
+      const range = targetOf(S, m) as [number, number] | null
+      if (!range) continue
+      const [lo, hi] = range
       got += (load?.[m] || 0) / weeks
       want += (lo + hi) / 2
     }

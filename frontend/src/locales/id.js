@@ -6551,4 +6551,6 @@ export default {
   "Very hard": "Sangat berat",
   "All out": "Habis-habisan",
   "How did it feel?": "Bagaimana rasanya?",
+  "Add a muscle": "Tambah otot",
+  "Neck exercises count towards Traps.": "Latihan leher dihitung untuk trapezius.",
 };

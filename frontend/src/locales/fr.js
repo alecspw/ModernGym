@@ -6586,4 +6586,6 @@ export default {
   "Very hard": "Très dur",
   "All out": "À fond",
   "How did it feel?": "Comment c’était ?",
+  "Add a muscle": "Ajouter un muscle",
+  "Neck exercises count towards Traps.": "Les exercices du cou comptent pour les trapèzes.",
 }

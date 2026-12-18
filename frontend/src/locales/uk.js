@@ -6583,4 +6583,6 @@ export default {
   "Very hard": "Дуже важко",
   "All out": "На межі",
   "How did it feel?": "Як відчуття?",
+  "Add a muscle": "Додати м’яз",
+  "Neck exercises count towards Traps.": "Вправи на шию зараховуються трапеціям.",
 }

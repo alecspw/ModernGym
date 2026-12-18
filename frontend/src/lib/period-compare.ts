@@ -18,7 +18,7 @@ import { fmtDate, todayISO, weekKey, weekStartOf } from './format.ts'
 import { sessionVolume, workoutDay, workoutDuration } from './history/volume.ts'
 import { e1rmSeries } from './onerm.ts'
 import { loadOfWorkouts, MUSCLE_NAME } from './muscles.ts'
-import { TARGET_MUSCLES } from './muscle-targets.js'
+import { targetMusclesOf } from './muscle-targets.js'
 import { deloadWhy } from './deload-cycle.js'
 import { setCounts, dayNum, isoOfDay, median } from './training-load.ts'
 import type { ISODate, State, Workout } from '../types/model.ts'
@@ -103,7 +103,7 @@ export function comparePeriods(S: State, cur: Range, prev: Range = before(cur)):
     if (after && prior) items.push({ id, before: prior, after, pct: (after - prior) / prior })
   }
   const la = loadOfWorkouts(a), lb = loadOfWorkouts(b)
-  const muscles = (TARGET_MUSCLES as string[]).map(slug => ({
+  const muscles = (targetMusclesOf(S) as string[]).map(slug => ({
     slug, name: (MUSCLE_NAME as Record<string, string>)[slug] || slug,
     cur: norm(Math.round((la[slug] || 0) * 10) / 10, cur), prev: norm(Math.round((lb[slug] || 0) * 10) / 10, prev),
   })).filter(m => m.cur > 0 || m.prev > 0).sort((x, y) => Math.max(y.cur, y.prev) - Math.max(x.cur, x.prev))

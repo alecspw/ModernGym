@@ -6552,4 +6552,6 @@ export default {
   "Very hard": "Velmi těžké",
   "All out": "Na maximum",
   "How did it feel?": "Jak to šlo?",
+  "Add a muscle": "Přidat sval",
+  "Neck exercises count towards Traps.": "Cviky na krk se počítají do trapézů.",
 }

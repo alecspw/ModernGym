@@ -6586,4 +6586,6 @@ export default {
   "Very hard": "Bardzo ciężko",
   "All out": "Na maksa",
   "How did it feel?": "Jak było?",
+  "Add a muscle": "Dodaj mięsień",
+  "Neck exercises count towards Traps.": "Ćwiczenia szyi liczą się do czworobocznych.",
 }
