@@ -6,6 +6,14 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.4.3 (2026-12-19)
+
+- Rep and hold ranges without automatic progression. Pick No automatic progression on an exercise and set "Reps from" (or "Seconds from") for targets like 3 x 5-8 or 3 x 30-45 s. The app shows the range and last time's numbers and never changes the weight, reps or sets for you.
+- 57 more movements in 3D, so many more exercises move the way they should: Arnold, landmine and push presses, raises of every kind, plank variations, twists and side bends, pulldowns, face pulls, flies, Nordic and standing leg curls, punches, Pallof presses and rope waves.
+- Equipment has a small drawing beside its name in the filters and gym profiles, so you can tell kit apart without knowing its name.
+- The note line in a workout shows your note as plain text instead of formatting marks.
+- Exercise names are capitalised in calendar files and in the "has stalled" notes.
+
 ## v1.4.2 (2026-12-19)
 
 - Notes can be formatted: bold, italic, strikethrough and bullet lists, with a formatting bar while you type. Links in notes open with a tap.
