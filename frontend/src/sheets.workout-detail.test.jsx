@@ -180,7 +180,9 @@ describe('export as .fit', () => {
   it('saves the saved record as a .fit file named after its day and time', async () => {
     const blobs = []
     const createObjectURL = vi.fn(blob => { blobs.push(blob); return 'blob:fit' })
-    vi.stubGlobal('URL', Object.assign(Object.create(URL), { createObjectURL, revokeObjectURL: vi.fn() }))
+    // Spy on the two statics only: URL must stay a constructor, the module loader uses it mid-test.
+    const made = vi.spyOn(URL, 'createObjectURL').mockImplementation(createObjectURL)
+    const revoked = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
     const clicked = []
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () { clicked.push(this.download) })
     const w = workout([{ id: lifts[0], target: { mode: 'reps' }, sets: [done(60, 5), done(60, 5)] }])
@@ -194,7 +196,7 @@ describe('export as .fit', () => {
     const bytes = new Uint8Array(await blobs[0].arrayBuffer())
     expect(String.fromCharCode(...bytes.slice(8, 12))).toBe('.FIT')
     expect(toast).toHaveBeenCalledWith('Saved. Garmin Connect can take it from here.')
-    click.mockRestore()
+    click.mockRestore(); made.mockRestore(); revoked.mockRestore()
   })
 
   it('says so when the workout cannot be written', async () => {

@@ -69,8 +69,11 @@ test('parseNote: trailing extra marker stays literal after the pair', () => {
 // Best of 3, 250 ms ceiling: a normal parse at the cap is about 60 ms on a slow laptop, the cubic version took over 3 s.
 const best = fn => Math.min(...[0, 1, 2].map(() => { const t0 = performance.now(); fn(); return performance.now() - t0; }));
 
+// Bounds catch a runaway parse (seconds and up), not a busy CI runner: ~50 ms here, 1.2 s once on CI
+// next to the other suites. Notes stop at 2000 characters (NOTE_MAX).
+const SLOW = 2000;
 test('parseNote is linear on hostile input', () => {
-  ok(best(() => { parseNote('*'.repeat(2000)); parseNote('**a '.repeat(500)); }) < 250);
+  ok(best(() => { parseNote('*'.repeat(2000)); parseNote('**a '.repeat(500)); }) < SLOW);
 });
 
 test('parseNote: links', () => {
@@ -112,13 +115,13 @@ test('parseNote: a link inside link text stays out', () => {
 test('parseNote: link scans stay bounded on hostile input', () => {
   for (const s of ['*x[a]('.repeat(333), '_x[a]('.repeat(333), '*x[a](https://'.repeat(150), '[a]('.repeat(500), 'https://x.y/'.repeat(160)]) {
     const dt = best(() => parseNote(s));
-    ok(dt < 250, `${s.slice(0, 14)} x${s.length} took ${dt.toFixed(0)} ms`);
+    ok(dt < SLOW, `${s.slice(0, 14)} x${s.length} took ${dt.toFixed(0)} ms`);
   }
 });
 
 test('parseNote: a very long line is not parsed, and plainNote returns it unchanged', () => {
   for (const s of ['*x[a]('.repeat(16000), 'a **b** '.repeat(12500), '- ' + '*x[a]('.repeat(16000)]) {
-    ok(best(() => plainNote(s)) < 250);
+    ok(best(() => plainNote(s)) < SLOW);
     equal(plainNote(s), s);
   }
   deepEqual(parseNote('**b** ' + 'x'.repeat(4000)).length, 1);
