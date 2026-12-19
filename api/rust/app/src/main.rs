@@ -116,6 +116,10 @@ async fn signal() {
 
 /// Core mode: no Node child; the server answers by itself. A route not ported yet is a 501, never proxied.
 async fn run_core(cfg: env::Config) -> Result<u8, String> {
+    // Install the SIGTERM handler before anything else: tokio keeps it for the life of the process, so
+    // a stop that arrives right after the "gym-api on" line is a graceful stop and not the default kill.
+    #[cfg(unix)]
+    let _term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).map_err(|e| format!("SIGTERM handler: {e}"))?;
     let rp_id = std::env::var("RP_ID").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| "localhost".into());
     let origin = std::env::var("ORIGIN").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| "http://localhost:8080".into());
     let listener = match std::env::var("LISTEN_HOST").ok().filter(|v| !v.is_empty()) {
