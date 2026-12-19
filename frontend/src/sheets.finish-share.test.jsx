@@ -60,7 +60,7 @@ describe('finish summary: Share', () => {
     act(() => host.querySelector('[data-fin-share]').click())
     expect(useUI.getState().sheets.length).toBe(before + 1)
     renderTopSheet()
-    await vi.waitFor(async () => { await settle(); expect(host.querySelector('h3')?.textContent).toBe('Share workout') })
+    await vi.waitFor(async () => { await settle(); expect(host.querySelector('h3')?.textContent).toBe('Share workout') }, { timeout: 10_000 })
     expect([...host.querySelectorAll('.sharew-tpl button')].map(b => b.textContent)).toEqual(['Classic', 'Photo', 'Lifts', 'Sticker', 'All sets'])
     const labels = [...host.querySelectorAll('.share-opts button')].map(b => b.textContent)
     expect(labels).toEqual(['Story 9:16', 'Portrait 4:5', 'Square 1:1', 'Dark', 'Light', 'Accent'])

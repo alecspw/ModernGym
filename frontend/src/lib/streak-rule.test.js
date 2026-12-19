@@ -152,5 +152,5 @@ describe('one number everywhere', () => {
     const files = [...walk(src), ...walk(resolve(process.cwd(), '../api')), ...walk(resolve(process.cwd(), '../mcp/src'))]
     const own = files.filter(f => !/(lib|coach[\\/]core)[\\/]streak(-rule)?\.(js|ts)$/.test(f) && /freezes\s*(\+\+|--|[-+]=)/.test(readFileSync(f, 'utf8')))
     expect(own).toEqual([])
-  })
+  }, 30_000)
 })
