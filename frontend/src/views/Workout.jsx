@@ -1170,7 +1170,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
         exercise's rest. */}
     {!dense && <div className="wk-meta">
       <button type="button" className="wk-meta-b" aria-label={inEx(t('Note'))} onClick={() => notesSheet(entryIdx)}>
-        <Icon name="note" /><span>{entry.note || t('Notes…')}</span></button>
+        <Icon name="note" /><span>{entry.note ? plainNote(entry.note).split('\n').map(l => l.replace(/^\s*[-*•]\s+/, '').trim()).filter(Boolean).join(' · ') : t('Notes…')}</span></button>
       {machine && <button type="button" className="wk-meta-b" aria-label={inEx(t('Machine settings'))} onClick={() => machineSheet(entry.id)}>
         <Icon name="slider" /><span>{machine}</span></button>}
       {onRest && <button type="button" className="wk-meta-b acc" onClick={onRest}><Icon name="timer" /><span>{t('Rest timer: {0}', restSub)}</span></button>}

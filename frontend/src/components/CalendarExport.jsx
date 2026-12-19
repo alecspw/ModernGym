@@ -4,8 +4,8 @@
 import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
-import { t, exerciseNameFor } from '../lib/i18n.js'
-import { todayISO } from '../lib/format.ts'
+import { t } from '../lib/i18n.js'
+import { todayISO, exerciseNameText } from '../lib/format.ts'
 import { exOr } from '../lib/exercises.ts'
 import { exLine } from '../lib/history.ts'
 import { effectiveRoutineIds } from '../lib/history/day-plan.ts'
@@ -20,7 +20,7 @@ export function routineIcs(S, routine, time) {
   const today = todayISO()
   const events = routineSchedule(S, routine.id, today, iso => effectiveRoutineIds(S, iso, today))
   const minutes = averageMinutes(S.workouts, routine.id) || DEFAULT_MINUTES
-  const description = routineDescription(routine, id => plain(exerciseNameFor(exOr(id))), e => plain(exLine(e, S.unit || 'kg')))
+  const description = routineDescription(routine, id => plain(exerciseNameText(exOr(id))), e => plain(exLine(e, S.unit || 'kg')))
   return buildRoutineIcs({ name: routine.name, description, events, time, minutes, uidBase: routine.id })
 }
 
