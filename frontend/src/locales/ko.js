@@ -6658,4 +6658,17 @@ export default {
   "Link address": "링크 주소",
   "Insert link": "링크 삽입",
   "No room left in this note": "이 메모에 더 이상 공간이 없습니다",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "운동 시작 시 알림",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "시작할 때 보이는 짧은 메모, 예: \"워치 시작하기\". 체중 기록 뒤에 나옵니다.",
+  "Start your watch": "워치 시작하기",
+  "Reminder text": "알림 문구",
+  "Add to calendar": "캘린더에 추가",
+  "A routine as a repeating event in your calendar app.": "루틴을 캘린더 앱의 반복 일정으로 추가합니다.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "캘린더 파일을 저장했어요. 파일을 열어 루틴을 캘린더에 추가하세요.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "\"{0}\"이(가) 캘린더에 추가되고 플랜대로 반복됩니다. 캘린더에서 바꾼 내용은 캘린더에만 남습니다.",
+  "All day": "종일",
+  "At a time": "시간 지정",
+  "{0} min, the average of your recent workouts of this routine.": "{0}분, 이 루틴의 최근 운동 평균입니다.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0}분. 이 루틴을 하고 나면 운동 기록에 맞춰집니다.",
 }

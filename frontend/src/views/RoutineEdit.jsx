@@ -711,6 +711,8 @@ export default function RoutineEdit() {
       <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={() => shareRoutineSheet(r)}><Icon name="share" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Share with a friend')}</span></span></button>
       {showCoach && <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={() => nav('/coach', { state: { improve: r.id } })}><Icon name="wrench" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Improve with Coach')}</span><span className="lrow-s">{t('What to change in this routine, and why')}</span></span></button>}
       <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={printRoutine}><Icon name="download" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Print / Save as PDF')}</span></span></button>
+      {/* #2141: the routine into the calendar app as an .ics file, one way (components/CalendarExport.jsx). */}
+      <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={() => import('../components/CalendarExport.jsx').then(m => m.calendarExportSheet(r))}><Icon name="calendar" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Add to calendar')}</span></span></button>
     </div>
     <div className="sect-b re-acts re-danger">
       <button type="button" className="lrow tap danger" onClick={() => { if (deleteRoutineWithUndo(id)) nav('/plan') }}><Icon name="trash" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Delete routine')}</span>

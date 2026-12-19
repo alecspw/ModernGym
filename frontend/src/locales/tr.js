@@ -6658,4 +6658,17 @@ export default {
   "Link address": "Bağlantı adresi",
   "Insert link": "Bağlantı ekle",
   "No room left in this note": "Bu notta yer kalmadı",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Antrenman başlarken hatırlatıcı",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Başlarken kısa bir not, örneğin “Saatini başlat”. Tartılmadan sonra gelir.",
+  "Start your watch": "Saatini başlat",
+  "Reminder text": "Hatırlatıcı metni",
+  "Add to calendar": "Takvime ekle",
+  "A routine as a repeating event in your calendar app.": "Bir rutin, takvim uygulamanda tekrarlanan bir etkinlik olarak.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Takvim dosyası kaydedildi. Rutini takvimine eklemek için aç.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "“{0}” takvimine eklenir ve planındaki gibi tekrarlanır. Takvimde yapılan değişiklikler orada kalır.",
+  "All day": "Tüm gün",
+  "At a time": "Belirli bir saatte",
+  "{0} min, the average of your recent workouts of this routine.": "{0} dk, bu rutindeki son antrenmanlarının ortalaması.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} dk. Bu rutini yaptıktan sonra antrenmanlarına göre ayarlanır.",
 }

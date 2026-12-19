@@ -6565,4 +6565,17 @@ export default {
   "Link address": "כתובת הקישור",
   "Insert link": "הוספת קישור",
   "No room left in this note": "אין עוד מקום בהערה הזו",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "תזכורת בתחילת אימון",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "הערה קצרה כשמתחילים, למשל \"הפעל את השעון\". מופיעה אחרי השקילה.",
+  "Start your watch": "הפעל את השעון",
+  "Reminder text": "טקסט התזכורת",
+  "Add to calendar": "הוספה ללוח השנה",
+  "A routine as a repeating event in your calendar app.": "שגרה כאירוע חוזר באפליקציית לוח השנה שלך.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "קובץ לוח השנה נשמר. פתח אותו כדי להוסיף את השגרה ללוח השנה.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "\"{0}\" נכנסת ללוח השנה שלך וחוזרת כפי שהתוכנית שלך קובעת. שינויים בלוח השנה נשארים שם.",
+  "All day": "כל היום",
+  "At a time": "בשעה מסוימת",
+  "{0} min, the average of your recent workouts of this routine.": "{0} דק׳, הממוצע של האימונים האחרונים שלך בשגרה זו.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} דק׳. זה יתאים את עצמו לאימונים שלך אחרי שתבצע את השגרה הזו.",
 }

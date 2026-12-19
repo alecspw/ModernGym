@@ -6624,4 +6624,17 @@ export default {
   "Link address": "نشانی پیوند",
   "Insert link": "درج پیوند",
   "No room left in this note": "در این یادداشت جایی باقی نمانده است",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "یادآوری هنگام شروع تمرین",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "یادداشتی کوتاه هنگام شروع، مثل «ساعتت را روشن کن». بعد از وزن‌کشی می‌آید.",
+  "Start your watch": "ساعتت را روشن کن",
+  "Reminder text": "متن یادآوری",
+  "Add to calendar": "افزودن به تقویم",
+  "A routine as a repeating event in your calendar app.": "یک روتین به‌صورت رویداد تکراری در برنامهٔ تقویمت.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "فایل تقویم ذخیره شد. بازش کن تا روتین به تقویمت اضافه شود.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "«{0}» به تقویمت اضافه می‌شود و همان‌طور که برنامه‌ات دارد تکرار می‌شود. تغییرات در تقویم همان‌جا می‌مانند.",
+  "All day": "تمام روز",
+  "At a time": "در ساعتی مشخص",
+  "{0} min, the average of your recent workouts of this routine.": "{0} دقیقه، میانگین تمرین‌های اخیرت با این روتین.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} دقیقه. وقتی این روتین را انجام دادی، از تمرین‌هایت پیروی می‌کند.",
 }

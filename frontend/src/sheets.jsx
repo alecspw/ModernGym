@@ -127,6 +127,7 @@ import { activityDays } from './lib/activities.js'
 import { StreakSummary, StreakLegend, WeekMark, WeekNote } from './components/StreakCalendar.jsx'
 import { DAY_NOTE_TAGS, DAY_NOTE_LABEL, DAY_NOTE_ICON, dayNoteOf, dayNoteLine, withDayNote } from './lib/day-notes.js'
 import { isOn } from './lib/modules.js'
+import { withStartReminder } from './lib/start-reminder.js'
 import { checkinMode, withForm, readForm, goLighter, canGoLighter, LIGHTER_KINDS } from './lib/daily-form.js'
 import { sleepHoursOn } from './lib/vitals.js'
 import DailyCheckin from './components/DailyCheckin.jsx'
@@ -2408,8 +2409,17 @@ export function startFlow(routineIds, opts = {}) {
   // The weigh-in is a setting (Settings → During a workout, issue #137): off goes straight
   // into the session with no body weight on it, same as "Start without weighing in".
   // Off in Settings → Workout, or with the Body module (Settings → Modules): straight into the session.
-  if (S().weighIn === false || !isOn(S(), 'body')) { beginWorkout(routineIds, null, opts); return }
-  bwSheet({ required: true, onDone: bw => beginWorkout(routineIds, bw, opts) })
+  // The reminder (#2114, lib/start-reminder.js) comes after the weigh-in, just before the session.
+  const begin = bw => remindThen(() => beginWorkout(routineIds, bw, opts))
+  if (S().weighIn === false || !isOn(S(), 'body')) { begin(null); return }
+  bwSheet({ required: true, onDone: begin })
+}
+// "Start your watch" in the user's own words, when Settings → Workout has it on: the centred
+// dialog, locked so a stray tap cannot dismiss it, and both buttons carry on into the session.
+function remindThen(go) {
+  withStartReminder(S(), go, (text, done) => confirmSheet({
+    title: text, confirmText: t('Started'), cancelText: t('Skip'), locked: true, onConfirm: done, onCancel: done,
+  }))
 }
 function dailyCheckinSheet(routineIds, opts) {
   const st = S()
@@ -2497,9 +2507,10 @@ export function repeatWorkout(w, close) {
     autoGymHere()
     if (skipped) toast(tn('{0} exercise no longer exists and was left out.', '{0} exercises no longer exist and were left out.', skipped))
   }
-  if (st.weighIn === false || !isOn(st, 'body')) { go(null); return }
+  const goAfter = bw => remindThen(() => go(bw))
+  if (st.weighIn === false || !isOn(st, 'body')) { goAfter(null); return }
   if (close) close()
-  bwSheet({ required: true, onDone: go })
+  bwSheet({ required: true, onDone: goAfter })
 }
 
 // A built session (components/SessionBuilder.jsx, lib/session-builder.js) as a freestyle workout
@@ -2523,9 +2534,10 @@ export function startBuiltSession(cfgs, name, close) {
     if (close) closeThenNav(close, '/workout'); else navToWorkout()
     autoGymHere()
   }
-  if (st.weighIn === false || !isOn(st, 'body')) { go(null); return }
+  const goAfter = bw => remindThen(() => go(bw))
+  if (st.weighIn === false || !isOn(st, 'body')) { goAfter(null); return }
   if (close) close()
-  bwSheet({ required: true, onDone: go })
+  bwSheet({ required: true, onDone: goAfter })
 }
 
 /* ============================ log a past workout ============================ */

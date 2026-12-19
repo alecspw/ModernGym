@@ -157,6 +157,11 @@ export default function Plan() {
       items: [
         { icon: 'share', label: t('Export plan file'), sub: t('A small file a friend can import into their own openGym. Routines only, none of your workouts or weigh-ins.'), disabled: !has, onClick: exportPlanFile },
         { icon: 'note', label: t('Print / Save as PDF'), disabled: !has, onClick: printWholePlan },
+        // #2141: one routine into the calendar app, repeating as the plan has it.
+        { icon: 'calendar', label: t('Add to calendar'), sub: t('A routine as a repeating event in your calendar app.'), disabled: !has, onClick: () => menuSheet({
+          title: t('Add to calendar'),
+          items: S.routines.filter(r => r.ex?.length).map(r => ({ icon: 'calendar', label: r.name, onClick: () => import('../components/CalendarExport.jsx').then(m => m.calendarExportSheet(r)) })),
+        }) },
         { icon: 'download', label: t('Import a plan file'), onClick: () => fileRef.current?.click() },
         { icon: 'qr', label: t('Scan a QR code'), sub: t('A routine from a friend’s phone, the website or the poster by the squat rack.'), onClick: () => import('../components/ScanCode.jsx').then(m => m.scanQrCode()) },
         { icon: 'list', label: t('Build a plan'), sub: t('A few questions, then a weekly plan made for you.'), onClick: () => nav('/plan/build') },

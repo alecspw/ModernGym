@@ -6705,4 +6705,17 @@ export default {
   "Link address": "Länkadress",
   "Insert link": "Infoga länk",
   "No room left in this note": "Det finns inte mer plats i anteckningen",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Påminnelse när ett pass startar",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "En kort notis när du startar, till exempel ”Starta klockan”. Den kommer efter vägningen.",
+  "Start your watch": "Starta klockan",
+  "Reminder text": "Påminnelsetext",
+  "Add to calendar": "Lägg till i kalendern",
+  "A routine as a repeating event in your calendar app.": "En rutin som återkommande händelse i din kalenderapp.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Kalenderfil sparad. Öppna den för att lägga till rutinen i din kalender.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "”{0}” läggs i din kalender och upprepas som din plan har den. Ändringar i kalendern stannar där.",
+  "All day": "Hela dagen",
+  "At a time": "Vid en tid",
+  "{0} min, the average of your recent workouts of this routine.": "{0} min, snittet av dina senaste pass med den här rutinen.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Den följer dina pass när du har kört den här rutinen.",
 }

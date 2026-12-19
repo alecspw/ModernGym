@@ -99,6 +99,7 @@ import { OidcRow } from '../components/OidcAccount.jsx'
 import { DeleteAccountRow } from '../components/DeleteAccount.jsx'
 import { warmupAutoOf } from '../lib/warmup-ramp.js'
 import { MACHINE_EQ, machinesSummary } from '../lib/machine-kinds.js'
+import { START_REMINDER_MAX } from '../lib/start-reminder.js'
 import { Section, Row, SelectRow, Switch, Segmented, Button, TextField, SearchField } from '../components/ui.jsx'
 import LiveWidgetSettings, { LiveWidgetCustomise } from '../components/LiveWidgetSettings.jsx'
 import { liveOff } from '../lib/live-activity.js'
@@ -813,6 +814,16 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           subtitle={t('Asks for your body weight when a workout starts. Off skips the question.')}>
           <Switch checked={S.weighIn !== false} onChange={v => update(s => { s.weighIn = v })} />
         </Row>}
+        {/* #2114: a nudge in the user's own words when a workout starts (lib/start-reminder.js). */}
+        <Row icon="watch" iconTint="var(--orange)" title={t('Reminder when starting a workout')}
+          subtitle={t('A short note when you start, like “Start your watch”. It comes after the weigh-in.')}>
+          <Switch aria-label={t('Reminder when starting a workout')} checked={S.startReminder === true}
+            onChange={v => update(s => { s.startReminder = v; if (v && !String(s.startReminderText || '').trim()) s.startReminderText = t('Start your watch') })} />
+        </Row>
+        {S.startReminder === true && <div style={{ padding: '0 16px 12px' }}>
+          <TextField aria-label={t('Reminder text')} placeholder={t('Start your watch')} maxLength={START_REMINDER_MAX}
+            value={S.startReminderText || ''} onChange={e => { const v = e.target.value; update(s => { s.startReminderText = v }) }} />
+        </div>}
         {/* The daily-form check-in (v1.4.5, lib/daily-form.js): asked once on its own, then this. */}
         {on('health') && <Row icon="moon" iconTint="var(--indigo)" title={t('Daily check-in')}
           subtitle={t('Sleep, energy, soreness and stress in four taps before you train. On a rough day it offers to go lighter.')}>

@@ -6655,4 +6655,17 @@ export default {
   "Link address": "Адреса посилання",
   "Insert link": "Вставити посилання",
   "No room left in this note": "У цій нотатці більше немає місця",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Нагадування на початку тренування",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Коротка нотатка на старті, наприклад «Увімкни годинник». З’являється після зважування.",
+  "Start your watch": "Увімкни годинник",
+  "Reminder text": "Текст нагадування",
+  "Add to calendar": "Додати до календаря",
+  "A routine as a repeating event in your calendar app.": "Програма як повторювана подія у твоєму календарі.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Файл календаря збережено. Відкрий його, щоб додати програму до календаря.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "«{0}» потрапить до твого календаря й повторюватиметься так, як у твоєму плані. Зміни в календарі залишаються там.",
+  "All day": "Увесь день",
+  "At a time": "У певний час",
+  "{0} min, the average of your recent workouts of this routine.": "{0} хв, середнє твоїх останніх тренувань за цією програмою.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} хв. Тривалість підлаштується під тренування, коли ти виконаєш цю програму.",
 }

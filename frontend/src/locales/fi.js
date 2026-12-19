@@ -6565,4 +6565,17 @@ export default {
   "Link address": "Linkin osoite",
   "Insert link": "Lisää linkki",
   "No room left in this note": "Muistiinpanossa ei ole enää tilaa",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Muistutus treenin alussa",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Lyhyt muistiinpano aloittaessa, esimerkiksi ”Käynnistä kello”. Se tulee punnituksen jälkeen.",
+  "Start your watch": "Käynnistä kello",
+  "Reminder text": "Muistutuksen teksti",
+  "Add to calendar": "Lisää kalenteriin",
+  "A routine as a repeating event in your calendar app.": "Rutiini toistuvana tapahtumana kalenterisovelluksessasi.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Kalenteritiedosto tallennettu. Avaa se lisätäksesi rutiinin kalenteriisi.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "”{0}” lisätään kalenteriisi ja toistuu suunnitelmasi mukaan. Kalenterissa tehdyt muutokset jäävät sinne.",
+  "All day": "Koko päivän",
+  "At a time": "Tiettyyn aikaan",
+  "{0} min, the average of your recent workouts of this routine.": "{0} min, tämän rutiinin viimeisimpien treeniesi keskiarvo.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Kesto seuraa treenejäsi, kun olet tehnyt tämän rutiinin.",
 }

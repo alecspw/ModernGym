@@ -6623,4 +6623,17 @@ export default {
   "Link address": "Alamat tautan",
   "Insert link": "Sisipkan tautan",
   "No room left in this note": "Tidak ada ruang lagi di catatan ini",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Pengingat saat memulai latihan",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Catatan singkat saat mulai, misalnya \"Nyalakan jam tanganmu\". Muncul setelah menimbang.",
+  "Start your watch": "Nyalakan jam tanganmu",
+  "Reminder text": "Teks pengingat",
+  "Add to calendar": "Tambahkan ke kalender",
+  "A routine as a repeating event in your calendar app.": "Rutinitas sebagai acara berulang di aplikasi kalendermu.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "File kalender disimpan. Buka untuk menambahkan rutinitas ke kalendermu.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "\"{0}\" masuk ke kalendermu dan berulang sesuai rencanamu. Perubahan di kalender tetap di sana.",
+  "All day": "Sepanjang hari",
+  "At a time": "Pada jam tertentu",
+  "{0} min, the average of your recent workouts of this routine.": "{0} mnt, rata-rata latihan terbarumu untuk rutinitas ini.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} mnt. Akan mengikuti latihanmu setelah kamu melakukan rutinitas ini.",
 };

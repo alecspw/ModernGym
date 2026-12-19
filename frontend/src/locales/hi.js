@@ -6658,4 +6658,17 @@ export default {
   "Link address": "लिंक का पता",
   "Insert link": "लिंक जोड़ें",
   "No room left in this note": "इस नोट में अब जगह नहीं है",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "वर्कआउट शुरू करते समय रिमाइंडर",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "शुरू करते समय एक छोटा नोट, जैसे \"अपनी घड़ी चालू करें\"। यह वज़न लेने के बाद आता है।",
+  "Start your watch": "अपनी घड़ी चालू करें",
+  "Reminder text": "रिमाइंडर का टेक्स्ट",
+  "Add to calendar": "कैलेंडर में जोड़ें",
+  "A routine as a repeating event in your calendar app.": "एक रूटीन, आपके कैलेंडर ऐप में दोहराए जाने वाले इवेंट के रूप में।",
+  "Calendar file saved. Open it to add the routine to your calendar.": "कैलेंडर फ़ाइल सहेजी गई। रूटीन को कैलेंडर में जोड़ने के लिए इसे खोलें।",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "\"{0}\" आपके कैलेंडर में जाता है और आपकी योजना के अनुसार दोहराता है। कैलेंडर में किए बदलाव वहीं रहते हैं।",
+  "All day": "पूरा दिन",
+  "At a time": "किसी समय पर",
+  "{0} min, the average of your recent workouts of this routine.": "{0} मिनट, इस रूटीन के आपके हाल के वर्कआउट का औसत।",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} मिनट। यह रूटीन करने के बाद यह आपके वर्कआउट के अनुसार होगा।",
 }

@@ -6624,4 +6624,17 @@ export default {
   "Link address": "Địa chỉ liên kết",
   "Insert link": "Chèn liên kết",
   "No room left in this note": "Ghi chú này đã hết chỗ",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Nhắc nhở khi bắt đầu buổi tập",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Một ghi chú ngắn khi bắt đầu, như \"Bật đồng hồ\". Hiện sau khi cân.",
+  "Start your watch": "Bật đồng hồ",
+  "Reminder text": "Nội dung nhắc nhở",
+  "Add to calendar": "Thêm vào lịch",
+  "A routine as a repeating event in your calendar app.": "Một bài tập dưới dạng sự kiện lặp lại trong ứng dụng lịch của bạn.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Đã lưu tệp lịch. Mở tệp để thêm bài tập vào lịch của bạn.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "\"{0}\" được thêm vào lịch và lặp lại theo kế hoạch của bạn. Thay đổi trong lịch sẽ ở lại đó.",
+  "All day": "Cả ngày",
+  "At a time": "Vào một giờ",
+  "{0} min, the average of your recent workouts of this routine.": "{0} phút, trung bình các buổi tập gần đây của bài này.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} phút. Sẽ theo các buổi tập của bạn khi bạn đã tập bài này.",
 };

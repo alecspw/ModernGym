@@ -6713,4 +6713,17 @@ export default {
   "Link address": "عنوان الرابط",
   "Insert link": "إدراج رابط",
   "No room left in this note": "لا توجد مساحة متبقية في هذه الملاحظة",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "تذكير عند بدء التمرين",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "ملاحظة قصيرة عند البدء، مثل \"شغّل ساعتك\". تظهر بعد الوزن.",
+  "Start your watch": "شغّل ساعتك",
+  "Reminder text": "نص التذكير",
+  "Add to calendar": "إضافة إلى التقويم",
+  "A routine as a repeating event in your calendar app.": "روتين كحدث متكرر في تطبيق التقويم لديك.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "تم حفظ ملف التقويم. افتحه لإضافة الروتين إلى تقويمك.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "يُضاف \"{0}\" إلى تقويمك ويتكرر كما في خطتك. التغييرات في التقويم تبقى هناك.",
+  "All day": "طوال اليوم",
+  "At a time": "في وقت محدد",
+  "{0} min, the average of your recent workouts of this routine.": "{0} دقيقة، متوسط تمارينك الأخيرة لهذا الروتين.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} دقيقة. ستتبع تمارينك بعد أن تؤدي هذا الروتين.",
 }

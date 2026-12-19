@@ -6687,4 +6687,17 @@ export default {
   "Link address": "Adreça de l'enllaç",
   "Insert link": "Insereix un enllaç",
   "No room left in this note": "No queda espai en aquesta nota",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Recordatori en començar un entrenament",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Una nota breu en començar, com «Engega el rellotge». Surt després de pesar-te.",
+  "Start your watch": "Engega el rellotge",
+  "Reminder text": "Text del recordatori",
+  "Add to calendar": "Afegeix al calendari",
+  "A routine as a repeating event in your calendar app.": "Una rutina com a esdeveniment repetit a la teva app de calendari.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Fitxer de calendari desat. Obre’l per afegir la rutina al teu calendari.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "«{0}» va al teu calendari i es repeteix com ho té el teu pla. Els canvis al calendari s’hi queden.",
+  "All day": "Tot el dia",
+  "At a time": "A una hora",
+  "{0} min, the average of your recent workouts of this routine.": "{0} min, la mitjana dels teus últims entrenaments d’aquesta rutina.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Seguirà els teus entrenaments quan hagis fet aquesta rutina.",
 }

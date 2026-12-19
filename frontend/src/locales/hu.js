@@ -6661,4 +6661,17 @@ export default {
   "Link address": "Link címe",
   "Insert link": "Link beszúrása",
   "No room left in this note": "Nincs több hely ebben a jegyzetben",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Emlékeztető edzés indításakor",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Rövid jegyzet indításkor, például „Indítsd el az órát”. A mérlegelés után jön.",
+  "Start your watch": "Indítsd el az órát",
+  "Reminder text": "Emlékeztető szövege",
+  "Add to calendar": "Hozzáadás a naptárhoz",
+  "A routine as a repeating event in your calendar app.": "Egy rutin ismétlődő eseményként a naptáralkalmazásodban.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Naptárfájl mentve. Nyisd meg, hogy a rutin bekerüljön a naptáradba.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "A(z) „{0}” bekerül a naptáradba, és úgy ismétlődik, ahogy a terved tartalmazza. A naptárban tett módosítások ott maradnak.",
+  "All day": "Egész nap",
+  "At a time": "Adott időpontban",
+  "{0} min, the average of your recent workouts of this routine.": "{0} perc, ennek a rutinnak a legutóbbi edzéseid átlaga.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} perc. Az edzéseidet követi majd, ha már elvégezted ezt a rutint.",
 }

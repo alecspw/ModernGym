@@ -6669,4 +6669,17 @@ export default {
   "Link address": "ที่อยู่ลิงก์",
   "Insert link": "แทรกลิงก์",
   "No room left in this note": "บันทึกนี้ไม่มีที่ว่างเหลือแล้ว",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "การแจ้งเตือนเมื่อเริ่มออกกำลังกาย",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "ข้อความสั้นๆ ตอนเริ่ม เช่น \"เริ่มนาฬิกา\" แสดงหลังการชั่งน้ำหนัก",
+  "Start your watch": "เริ่มนาฬิกา",
+  "Reminder text": "ข้อความแจ้งเตือน",
+  "Add to calendar": "เพิ่มลงในปฏิทิน",
+  "A routine as a repeating event in your calendar app.": "รูทีนเป็นกิจกรรมที่เกิดซ้ำในแอปปฏิทินของคุณ",
+  "Calendar file saved. Open it to add the routine to your calendar.": "บันทึกไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มรูทีนลงในปฏิทิน",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "\"{0}\" จะอยู่ในปฏิทินของคุณและเกิดซ้ำตามแผนของคุณ การเปลี่ยนแปลงในปฏิทินจะอยู่ที่นั่น",
+  "All day": "ทั้งวัน",
+  "At a time": "ตามเวลา",
+  "{0} min, the average of your recent workouts of this routine.": "{0} นาที ค่าเฉลี่ยของการออกกำลังกายล่าสุดในรูทีนนี้",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} นาที จะเป็นไปตามการออกกำลังกายของคุณเมื่อคุณทำรูทีนนี้แล้ว",
 }

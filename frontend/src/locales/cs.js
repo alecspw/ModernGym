@@ -6624,4 +6624,17 @@ export default {
   "Link address": "Adresa odkazu",
   "Insert link": "Vložit odkaz",
   "No room left in this note": "V této poznámce už není místo",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Připomínka při zahájení tréninku",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Krátká poznámka při startu, třeba „Zapni hodinky“. Přijde po vážení.",
+  "Start your watch": "Zapni hodinky",
+  "Reminder text": "Text připomínky",
+  "Add to calendar": "Přidat do kalendáře",
+  "A routine as a repeating event in your calendar app.": "Rutina jako opakovaná událost v aplikaci kalendáře.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Soubor kalendáře uložen. Otevři ho a přidej rutinu do kalendáře.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "„{0}“ se přidá do kalendáře a opakuje se podle tvého plánu. Změny v kalendáři zůstanou tam.",
+  "All day": "Celý den",
+  "At a time": "V určitý čas",
+  "{0} min, the average of your recent workouts of this routine.": "{0} min, průměr tvých posledních tréninků této rutiny.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Bude se řídit tvými tréninky, jakmile tuto rutinu odcvičíš.",
 }

@@ -6668,4 +6668,17 @@ export default {
   "Link address": "Indirizzo del link",
   "Insert link": "Inserisci link",
   "No room left in this note": "Non c'è più spazio in questa nota",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Promemoria all’inizio dell’allenamento",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Una breve nota all’avvio, come «Avvia l’orologio». Arriva dopo la pesata.",
+  "Start your watch": "Avvia l’orologio",
+  "Reminder text": "Testo del promemoria",
+  "Add to calendar": "Aggiungi al calendario",
+  "A routine as a repeating event in your calendar app.": "Una routine come evento ricorrente nella tua app calendario.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "File del calendario salvato. Aprilo per aggiungere la routine al tuo calendario.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "«{0}» va nel tuo calendario e si ripete come prevede il tuo piano. Le modifiche nel calendario restano lì.",
+  "All day": "Tutto il giorno",
+  "At a time": "A un orario",
+  "{0} min, the average of your recent workouts of this routine.": "{0} min, la media dei tuoi ultimi allenamenti di questa routine.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Seguirà i tuoi allenamenti quando avrai fatto questa routine.",
 }

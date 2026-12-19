@@ -4816,6 +4816,19 @@ export const PT_BR_OVERRIDES = {
   "Link address": "Endereço do link",
   "Insert link": "Inserir link",
   "No room left in this note": "Não há mais espaço nesta nota",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Lembrete ao começar um treino",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Uma nota curta ao começar, como “Ligue o relógio”. Aparece depois da pesagem.",
+  "Start your watch": "Ligue o relógio",
+  "Reminder text": "Texto do lembrete",
+  "Add to calendar": "Adicionar à agenda",
+  "A routine as a repeating event in your calendar app.": "Uma rotina como evento recorrente no seu app de agenda.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Arquivo de agenda salvo. Abra-o para adicionar a rotina à sua agenda.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "“{0}” vai para a sua agenda e se repete como no seu plano. As mudanças feitas na agenda ficam lá.",
+  "All day": "Dia inteiro",
+  "At a time": "Em um horário",
+  "{0} min, the average of your recent workouts of this routine.": "{0} min, a média dos seus treinos recentes desta rotina.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Vai acompanhar seus treinos quando você tiver feito esta rotina.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

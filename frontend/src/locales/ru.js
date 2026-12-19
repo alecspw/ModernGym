@@ -6660,4 +6660,17 @@ export default {
   "Link address": "Адрес ссылки",
   "Insert link": "Вставить ссылку",
   "No room left in this note": "В этой заметке больше нет места",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Напоминание при начале тренировки",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Короткая заметка при старте, например «Включи часы». Появляется после взвешивания.",
+  "Start your watch": "Включи часы",
+  "Reminder text": "Текст напоминания",
+  "Add to calendar": "Добавить в календарь",
+  "A routine as a repeating event in your calendar app.": "Программа как повторяющееся событие в твоём календаре.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Файл календаря сохранён. Открой его, чтобы добавить программу в календарь.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "«{0}» попадёт в твой календарь и будет повторяться так, как в твоём плане. Изменения в календаре остаются там.",
+  "All day": "Весь день",
+  "At a time": "В определённое время",
+  "{0} min, the average of your recent workouts of this routine.": "{0} мин, среднее твоих последних тренировок по этой программе.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} мин. Длительность подстроится под тренировки, когда ты выполнишь эту программу.",
 }

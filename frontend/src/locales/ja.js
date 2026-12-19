@@ -6590,4 +6590,17 @@ export default {
   "Link address": "リンクのアドレス",
   "Insert link": "リンクを挿入",
   "No room left in this note": "このメモにはこれ以上入りません",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "ワークアウト開始時のリマインダー",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "開始時の短いメモ。例:「ウォッチを開始」。体重記録の後に表示されます。",
+  "Start your watch": "ウォッチを開始",
+  "Reminder text": "リマインダーの文",
+  "Add to calendar": "カレンダーに追加",
+  "A routine as a repeating event in your calendar app.": "ルーティンをカレンダーアプリの繰り返し予定として追加します。",
+  "Calendar file saved. Open it to add the routine to your calendar.": "カレンダーファイルを保存しました。開いてルーティンをカレンダーに追加してください。",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "「{0}」がカレンダーに追加され、プランどおりに繰り返されます。カレンダーでの変更はカレンダーにだけ残ります。",
+  "All day": "終日",
+  "At a time": "時刻を指定",
+  "{0} min, the average of your recent workouts of this routine.": "{0}分、このルーティンの最近のワークアウトの平均です。",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0}分。このルーティンを行うと、ワークアウトに合わせて変わります。",
 }

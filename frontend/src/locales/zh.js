@@ -6658,4 +6658,17 @@ export default {
   "Link address": "链接地址",
   "Insert link": "插入链接",
   "No room left in this note": "这条备注已经没有空间了",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "开始训练时的提醒",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "开始时的一条简短提示，例如“开启手表”。在称重之后出现。",
+  "Start your watch": "开启手表",
+  "Reminder text": "提醒文字",
+  "Add to calendar": "添加到日历",
+  "A routine as a repeating event in your calendar app.": "将计划作为重复日程添加到你的日历应用。",
+  "Calendar file saved. Open it to add the routine to your calendar.": "日历文件已保存。打开它即可将计划添加到日历。",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "“{0}”会加入你的日历，并按你的计划重复。在日历中做的修改只留在日历里。",
+  "All day": "全天",
+  "At a time": "指定时间",
+  "{0} min, the average of your recent workouts of this routine.": "{0} 分钟，这是你最近几次该计划训练的平均时长。",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} 分钟。完成这个计划后会按你的训练时长调整。",
 }

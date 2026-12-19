@@ -6654,4 +6654,17 @@ export default {
   "Link address": "Nuorodos adresas",
   "Insert link": "Įterpti nuorodą",
   "No room left in this note": "Šioje pastaboje vietos nebėra",
+  // --- Start reminder (#2114) and Add to calendar (#2141) ---
+  "Reminder when starting a workout": "Priminimas pradedant treniruotę",
+  "A short note when you start, like “Start your watch”. It comes after the weigh-in.": "Trumpa pastaba pradedant, pvz., „Įjunk laikrodį“. Ji rodoma po svėrimosi.",
+  "Start your watch": "Įjunk laikrodį",
+  "Reminder text": "Priminimo tekstas",
+  "Add to calendar": "Įtraukti į kalendorių",
+  "A routine as a repeating event in your calendar app.": "Rutina kaip pasikartojantis įvykis tavo kalendoriaus programėlėje.",
+  "Calendar file saved. Open it to add the routine to your calendar.": "Kalendoriaus failas išsaugotas. Atidaryk jį, kad įtrauktum rutiną į kalendorių.",
+  "“{0}” goes into your calendar, repeating the way your plan has it. Changes in the calendar stay there.": "„{0}“ įtraukiama į tavo kalendorių ir kartojasi taip, kaip numato tavo planas. Pakeitimai kalendoriuje lieka ten.",
+  "All day": "Visą dieną",
+  "At a time": "Tam tikru laiku",
+  "{0} min, the average of your recent workouts of this routine.": "{0} min., tavo paskutinių šios rutinos treniruočių vidurkis.",
+  "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Trukmė seks tavo treniruotes, kai atliksi šią rutiną.",
 }

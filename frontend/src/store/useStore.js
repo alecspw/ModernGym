@@ -249,6 +249,9 @@ export const DEF = {
   // started from nothing begins with it off (freshState below, v1.3.11): most people weigh in at
   // home in the morning, not at the gym, and the step cost a tap every workout.
   weighIn: true,
+  // A reminder when a workout starts (upstream #2114, lib/start-reminder.js): "Start your watch" in
+  // the user's own words, after the weigh-in. Off by default.
+  startReminder: false, startReminderText: '',
   // Whether "Share as image" puts this session's muscle map on the card (components/
   // ShareWorkout.jsx, #453). On by default; absent reads as on (`!== false`).
   shareMap: true,
