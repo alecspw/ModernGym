@@ -6,6 +6,11 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.4.1 (2026-12-19)
+
+- Modern now has its own Light, Dark and Automatic choice in Settings, Look. Dark is a black page with graphite cards.
+- The workout moves more: the rest row opens under the set, last time's chips and the top tiles arrive one by one, a finished set settles, buttons give way when pressed, and the minimised workout card rises into place and pulses in the last five seconds of rest. Reduce motion turns all of it off.
+
 ## v1.4.0 (2026-12-19)
 
 **ModernGym 1.4.** A calmer, quicker workout screen and a 3D figure that moves the way each exercise really does.
