@@ -6,6 +6,14 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.4.2 (2026-12-19)
+
+- Notes can be formatted: bold, italic, strikethrough and bullet lists, with a formatting bar while you type. Links in notes open with a tap.
+- A reminder when you start a workout, such as "Start your watch". Turn it on in Settings, Workout, and write your own wording.
+- Add a routine to your calendar from the routine's page or the Plan menu. Weekly routines repeat every week, rotations every few days, all day or at the time you pick.
+- Exercises you keep out of progression no longer get records or trophies.
+- A note set to show next time now shows once, as it should.
+
 ## v1.4.1 (2026-12-19)
 
 - Modern now has its own Light, Dark and Automatic choice in Settings, Look. Dark is a black page with graphite cards.
