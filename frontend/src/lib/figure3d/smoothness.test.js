@@ -39,5 +39,5 @@ describe('figure3d smoothness', () => {
       if (acc > (LIMIT[pattern] || DEFAULT) || speed > MAX_SPEED) bad.push(`${pattern} ${JSON.stringify(params)} acc=${acc.toFixed(1)} m/s2 speed=${speed.toFixed(2)} m/s`)
     }
     expect(bad).toEqual([])
-  })
+  }, 60_000) // every catalogue spec, several hundred since the 1.4 variants: slow CI runners need more than 5 s
 })

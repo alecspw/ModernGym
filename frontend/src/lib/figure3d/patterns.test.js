@@ -25,7 +25,7 @@ describe('figure3d patterns', () => {
       if (miss > 0.03 || low < 0.02) bad.push(`${pattern} ${JSON.stringify(params)} miss=${miss.toFixed(3)} ankle=${low.toFixed(3)}`)
     }
     expect(bad).toEqual([])
-  })
+  }, 60_000)
 
   // scene.js stretches a rep to an exercise's tempo from these marks: they must be in order inside the rep
   it('marks the parts of a rep for the tempo', () => {
@@ -58,5 +58,5 @@ describe('figure3d patterns', () => {
       if (spin > 1500 || twist > 80) bad.push(`${pattern} ${JSON.stringify(params)} spin=${Math.round(spin)} deg/s twist=${Math.round(twist)}`)
     }
     expect(bad).toEqual([])
-  })
+  }, 60_000)
 })
