@@ -28,10 +28,15 @@ for (let r = 0; r < RUNS; r++) {
   await p.getByRole('button', { name: 'Choose a different workout' }).first().click()
   // Inside the sheet: on some days Home's own card behind it also reads Push Day.
   await p.locator('#modal-root').getByText('Push Day').first().click()
-  // With a weigh-in already logged today the preview sheet opens instead.
-  await p.getByRole('button', { name: /^Start Push Day/ }).click({ timeout: 3000 }).catch(() => {})
-  // The weigh-in prompt only shows in some states; skip it when absent.
-  await p.getByRole('button', { name: 'Start without weighing in' }).click({ timeout: 3000 }).catch(() => {})
+  // Then the preview sheet (weigh-in logged today) or the weigh-in prompt, in either order and
+  // slowly at 4x: keep tapping whichever is showing until the workout's first set is there.
+  for (let k = 0; k < 30 && !(await p.locator('[aria-label="Set 1 done"]').count()); k++) {
+    for (const name of [/^Start Push Day/, 'Start without weighing in']) {
+      const btn = p.getByRole('button', { name }).first()
+      if (await btn.isVisible().catch(() => false)) await btn.click({ timeout: 2000 }).catch(() => {})
+    }
+    await p.waitForTimeout(500)
+  }
   await p.waitForTimeout(2500)
   for (let i = 1; i <= 4; i++) {
     res.tick.push(await t(() => p.locator(`[aria-label="Set ${i} done"]`).click({ timeout: 8000 }).catch(async (e) => { console.log(await p.evaluate(() => location.hash + ' ' + document.body.innerText.slice(0, 600))); throw e })))
