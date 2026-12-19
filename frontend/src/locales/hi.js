@@ -1135,6 +1135,8 @@ export default {
   'Step (seconds)': 'स्टेप (सेकंड)',
   'Reps from': 'रेप्स से',
   'Reps up to': 'रेप्स तक',
+  'Seconds from': 'सेकंड से',
+  'Seconds up to': 'सेकंड तक',
   'No automatic progression': 'कोई स्वचालित प्रोग्रेशन नहीं',
   'The next regular target continues from the last included workout.': 'अगला सामान्य लक्ष्य अंतिम शामिल वर्कआउट से जारी रहता है।',
   'Deload routine': 'डीलोड रूटीन',

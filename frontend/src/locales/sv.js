@@ -1155,6 +1155,8 @@ export default {
   'Step (seconds)': 'Steg (sekunder)',
   'Reps from': 'Reps från',
   'Reps up to': 'Reps upp till',
+  'Seconds from': 'Sekunder från',
+  'Seconds up to': 'Sekunder upp till',
   'No automatic progression': 'Ingen automatisk progression',
   'The next regular target continues from the last included workout.': 'Nästa ordinarie mål fortsätter från det senast inkluderade passet.',
   'Deload routine': 'Avlastningsrutin',

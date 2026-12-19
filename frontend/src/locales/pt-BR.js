@@ -1018,6 +1018,8 @@ export const PT_BR_OVERRIDES = {
 
   'Press back again to exit': 'Pressione voltar novamente para sair',
   'Reps up to': 'Reps até',
+  'Seconds from': 'Segundos a partir de',
+  'Seconds up to': 'Segundos até',
   'Delete': 'Excluir',
   'Save': 'Salvar',
   'Log': 'Registrar',

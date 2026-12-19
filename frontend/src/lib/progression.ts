@@ -268,6 +268,8 @@ export function plannedOf(cfg: ExerciseCfg | null | undefined): Planned {
   if (mode === 'reps' && c.reps! > 0) out.reps = c.reps
   if (mode === 'reps' && c.repsMin! > 0) out.repsMin = c.repsMin
   if (mode === 'time' && c.sec! > 0) out.sec = c.sec
+  // A hold range with no rule climbing it (#2125): "30–45 s", kept as the plan.
+  if (mode === 'time' && c.secMin! > 0 && c.secMin! < (c.sec || 0)) out.secMin = c.secMin
   // A carry or a sled is planned by its distance: without it the workout's plan line fell back to
   // "2 × 20 m" for a routine asking for 40 (QA 1.4.5).
   if (mode === 'distance' && c.m! > 0) out.m = c.m
@@ -292,7 +294,7 @@ const climbsReps = (cfg: ExerciseCfg): boolean => isBw(cfg) || !isLoadedEq(cfg.i
 const snapReps = (v: unknown, step: number): number => Math.floor((Number(v) || 0) / step) * step
 const splitSideReps = (side: string, r: number): number => (side === 'L' ? Math.ceil(r / 2) : Math.floor(r / 2))
 
-const PLAN_KEYS: (keyof Planned)[] = ['sets', 'reps', 'repsMin', 'sec', 'm', 'setsMax']
+const PLAN_KEYS: (keyof Planned)[] = ['sets', 'reps', 'repsMin', 'sec', 'secMin', 'm', 'setsMax']
 // A carry's distance joined the plan in 1.4.5: a session stamped before that has no `m`, and is not
 // a changed plan for lacking it.
 // Double and steady progression judge the reps reached at a weight, every set against the same

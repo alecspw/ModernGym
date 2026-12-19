@@ -798,6 +798,8 @@ export default {
   'Step (seconds)': 'Pas (segons)',
   'Reps from': 'Repeticions des de',
   'Reps up to': 'Repeticions fins a',
+  'Seconds from': 'Segons des de',
+  'Seconds up to': 'Segons fins a',
   'No automatic progression': 'Sense progressió automàtica',
   'The next regular target continues from the last included workout.': 'El següent objectiu habitual continua a partir de l\'últim entrenament inclòs.',
   'Deload routine': 'Rutina de descàrrega',

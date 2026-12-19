@@ -1135,6 +1135,8 @@ export default {
   'Step (seconds)': 'Incremento (segundos)',
   'Reps from': 'Reps desde',
   'Reps up to': 'Reps hasta',
+  'Seconds from': 'Segundos desde',
+  'Seconds up to': 'Segundos hasta',
   'No automatic progression': 'Sin progresión automática',
   'The next regular target continues from the last included workout.': 'El siguiente objetivo normal continúa desde el último entrenamiento incluido.',
   'Deload routine': 'Rutina de descarga',

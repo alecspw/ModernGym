@@ -121,6 +121,8 @@ export interface RoutineSlot {
   repsMin?: number
   setsMax?: number
   sec?: number
+  /** The bottom of a hold range kept as the plan, with no rule climbing it (#2125). */
+  secMin?: number
   m?: number
   note?: string
   [key: string]: unknown

@@ -881,6 +881,8 @@ export default {
   "Step (seconds)": "調整幅（秒）",
   "Reps from": "回数の下限",
   "Reps up to": "回数の上限",
+  "Seconds from": "秒数の下限",
+  "Seconds up to": "秒数の上限",
   "No automatic progression": "自動プログレッションなし",
   "The next regular target continues from the last included workout.": "次回の通常トレーニングの目標は、直近の調整対象トレーニングから引き継ぎます。",
   "Deload routine": "ディロードルーティン",

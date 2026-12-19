@@ -520,3 +520,22 @@ describe('kept out of progression, no records (upstream #2138)', () => {
     expect(sessionPrs(H, [heavier], { workout: { excludeFromProgression: true } })).toEqual({ prs: [], e1prs: [] })
   })
 })
+
+// #2125: a range kept with no automatic progression survives the finish and moves nothing next time.
+describe('a range with no automatic progression', () => {
+  it('keeps the plan through finishing, and the next session holds it with last time as the guide', async () => {
+    const { nextPrescription } = await import('./progression.ts')
+    const slot = { id: '0025', sets: 3, reps: 8, repsMin: 5, weight: 60, prog: 'off' }
+    const st = { unit: 'kg', exWeights: {}, routines: [{ id: 'r', ex: [slot] }], workouts: [] }
+    const first = buildSessionEntries(st, st.routines[0])[0]
+    expect(first.planned).toMatchObject({ reps: 8, repsMin: 5 })
+    const rows = [8, 7, 6].map(r => ({ w: 60, r, done: true }))
+    const saved = buildCompletedWorkout({ id: 'a', d: '2026-12-01', start: 1000, routineIds: ['r'], entries: [{ ...first, sets: rows }] }, { end: 2000 })
+    expect(saved.entries[0].planned).toMatchObject({ reps: 8, repsMin: 5 })
+    const next = { ...st, workouts: [saved] }
+    expect(nextPrescription(next, slot, st.routines[0])).toMatchObject({ kind: 'off' })
+    const again = buildSessionEntries(next, st.routines[0])[0]
+    expect(again.sets.map(s => s.w)).toEqual([60, 60, 60])
+    expect(again.sets.length).toBe(3)
+  })
+})

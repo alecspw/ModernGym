@@ -61,6 +61,8 @@ export interface ExerciseCfg {
   /** Triple progression's set ceiling. */
   setsMax?: number
   sec?: number
+  /** The bottom of a hold range (#2125): `secMin`..`sec`, kept as the plan. */
+  secMin?: number
   m?: number
   weight?: number | null
   /** The load step (seconds for a hold). */
@@ -119,6 +121,7 @@ export interface Planned {
   reps?: number
   repsMin?: number
   sec?: number
+  secMin?: number
   m?: number
   setsMax?: number
   weight?: unknown

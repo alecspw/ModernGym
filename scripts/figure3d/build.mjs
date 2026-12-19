@@ -160,6 +160,16 @@ function inferParams(n, e, textLow, pattern) {
     : pattern === 'bent_over_row' ? rowVariant(n, e)
     : pattern === 'split_squat' && /\bbulgarian|\brear foot elevated/.test(n) ? 'bulgarian'
     : pattern === 'squat' ? squatVariant(n, e)
+    : pattern === 'plank' ? plankVariant(n)
+    : pattern === 'russian_twist' ? twistVariant(n)
+    : pattern === 'woodchop' ? chopVariant(n)
+    : pattern === 'overhead_press' ? pressVariant(n)
+    : pattern === 'lateral_raise' ? pickBy(n, LATERAL_V)
+    : pattern === 'front_raise' ? pickBy(n, FRONT_V)
+    : pattern === 'rear_delt_fly' ? pickBy(n, REAR_V)
+    : pattern === 'chest_fly' && !/\blow\b/.test(n) ? pickBy(n, FLY_V)
+    : pattern === 'pulldown' ? pickBy(n, PULLDOWN_V)
+    : pattern === 'leg_curl' ? pickBy(n, LEG_CURL_V)
     : pattern === 'chest_fly' && /\blow\b/.test(n) && !/\bhigh\b/.test(n) ? 'low'
     : pattern === 'handstand' && /\bpush|\bpress/.test(n) ? 'press' : null;
   if (variant) p.variant = variant;
@@ -340,6 +350,100 @@ function squatVariant(n, e) {
   ]) if (re.test(n) && (!sled || /pistol/.test(n))) return v;
   return null;
 }
+// first [regex, variant, not?] whose regex matches the name (and its `not` does not)
+function pickBy(n, table) {
+  for (const [re, v, not] of table) if (re.test(n) && !(not && not.test(n))) return v;
+  return null;
+}
+// plank by name (patterns.js PLANK_VARIANTS): the hold or drill and what the body rests on.
+function plankVariant(n) {
+  return pickBy(n, [
+    [/\brollout|\brollerout|\broller ?out|\bab roller|\bwheel/, 'rollout'],
+    [/\bbody saw|\bsaw\b/, 'saw'],
+    [/\bbird dog/, 'bird_dog'],
+    [/\bhollow hold|\bhollow rock|\bdish hold|\b6 inch hold/, 'hollow', /\bhanging/],
+    [/\bboat|\bnavasana|\bv.?sit/, 'boat'],
+    [/\bcobra|\bupward dog/, 'cobra'],
+    [/\bdownward|\bdown dog|\bdolphin pose/, 'down_dog'],
+    [/\breverse plank|\bsupine plank/, 'reverse'],
+    [/\bjack\b/, 'jack'],
+    [/\bshoulder tap/, 'shoulder_tap'],
+    [/\barm and leg|\barm leg/, 'arm_leg'],
+    [/\bleg (lift|raise)|\bkicked leg|\bleg extension plank|\bsingle leg plank/, 'leg_lift', /\bto chest/],
+    [/\barm (lift|raise)|\barm lifts/, 'arm_lift'],
+    [/\bkneeling plank\b(?! tap)/, 'kneeling'],
+    [/\bplank on hands|\bstraight arm|\bpush up position|\bhigh plank/, 'high'],
+  ]);
+}
+// russian_twist by name (patterns.js TWIST_VARIANTS): side bends, windmills and lying twists.
+function twistVariant(n) {
+  return pickBy(n, [
+    [/\bside bend|\bside bent|\bside lean/, 'side_bend', /crunch|hanging/],
+    [/\bwindmill/, 'windmill'],
+    [/\bwipers?\b|\bwindshield|\bfloor wiper/, 'wipers'],
+    [/\b(bent knee )?lying twist|\bweighted lying twist/, 'knee_drop'],
+  ]);
+}
+// woodchop by name (patterns.js WOODCHOP_VARIANTS): presses, punches, slams and ropes.
+function chopVariant(n) {
+  return pickBy(n, [
+    [/\bslam/, 'slam', /sit up/],
+    [/\bbattl(e|ing) ropes?/, 'ropes'],
+    [/\bvertical pallof/, 'pallof_v'],
+    [/\bpallof|\bpress out/, 'pallof', /lying|glute bridge/],
+    [/\bright uppercut/, 'uppercut_rear', /sitting|seated/],
+    [/\buppercut/, 'uppercut', /sitting|seated/],
+    [/\bright hook/, 'hook_rear'],
+    [/\bhook\b/, 'hook'],
+    [/\bright cross|\bboxing .*cross\b/, 'cross'],
+    [/\bjab\b|\bpunch/, 'jab', /\bv sit|squat|balance|hamstring|seated|sitting|cross body/],
+    [/\breverse (wood)?chop|\bthor lift|\bcable standing lift/, 'lift'],
+  ]);
+}
+// overhead_press by name (patterns.js OHP_VARIANTS): the path the weight takes up.
+function pressVariant(n) {
+  return pickBy(n, [
+    [/\barnold/, 'arnold'],
+    [/\blandmine/, 'landmine'],
+    [/\bbehind (the )?(neck|head)/, 'behind_neck'],
+    [/\bz press/, 'z_press'],
+    [/\bpush press|\bpush jerk|\bpower jerk|\bsplit jerk|\bdouble jerk|\bone arm jerk/, 'push_press'],
+  ]);
+}
+const LATERAL_V = [
+  [/\bside lying/, 'side_lying'],
+  [/\bleaning/, 'leaning'],
+  [/\bbent arm/, 'bent_arm'],
+  [/\bwall slide/, 'wall_slide'],
+  [/\blu raise/, 'lu'],
+];
+const FRONT_V = [
+  [/\babove head|\bover ?head|\bfull front raise|\bvertical front/, 'overhead'],
+  [/\bchest support/, 'incline'],
+  [/\blying/, 'lying'],
+];
+const REAR_V = [
+  [/\bface pull/, 'face_pull', /bent over/],
+  [/\brear delt (horizontal )?row/, 'rear_row'],
+  [/\by[ -]raise|\by elevation/, 'y_raise'],
+  [/\bincline|\bchest support|\blying (rear|one arm rear)|\bprone|\bsupport head|\bt[ -]raise|\blying on floor/, 'incline', /\bcable|\bsupine/],
+];
+const FLY_V = [
+  [/\bsvend|\bchest squeeze|\bprayer chest|\bhex press/, 'svend'],
+  [/\bmiddle fly/, 'middle'],
+  [/\bfloor fly/, 'floor'],
+];
+const PULLDOWN_V = [
+  [/\bbehind neck|\brear pulldown/, 'behind_neck'],
+  [/\bkneeling/, 'kneeling', /\bone arm|\bsingle/],
+  [/\b(one|single) arm|\bkneeling single/, 'one_arm', /\bstraight arm|wall/],
+  [/\bclose|\bnarrow|\bv.?bar|\bunderhand|\breverse grip|\bneutral grip lat|\bparallel grip lat|\btwin handle/, 'close', /\bwide/],
+];
+const LEG_CURL_V = [
+  [/\bnordic|\binverse leg curl|\bprone hamstring/, 'nordic'],
+  [/\bstanding/, 'standing'],
+  [/\bkneeling|\bquadruped/, 'kneeling'],
+];
 // stretch_static by name (patterns.js STRETCH_KINDS); null keeps the region's own pose.
 function stretchKind(n) {
   for (const [re, k] of [

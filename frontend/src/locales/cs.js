@@ -1177,6 +1177,8 @@ export default {
   'Step (seconds)': 'Krok (s)',
   'Reps from': 'Opak. od',
   'Reps up to': 'Opak. do',
+  'Seconds from': 'Sekundy od',
+  'Seconds up to': 'Sekundy do',
   'No automatic progression': 'Bez automatické progrese',
   'The next regular target continues from the last included workout.': 'Další běžný cíl naváže na poslední započítaný trénink.',
   'Deload routine': 'Odlehčovací sestava',

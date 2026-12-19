@@ -454,6 +454,10 @@ export default function ExConfig({ ex, existing, onSave, onDelete, onReplace, cl
   // Both climb a range: the flat Reps stepper gives way to "Reps from" / "Reps up to".
   const ranged = mode === 'reps' && climbsRange(activePolicy)
   const triple = mode === 'reps' && activePolicy === 'triple'
+  // No automatic progression keeps a range as the plan (#2125): "3 × 5–8" or "3 × 30–45 s", with
+  // nothing moving it. "Reps from" / "Seconds from" left empty is a single number, as before.
+  const openRange = activePolicy === 'off' && !ruleless && !pyramid && (mode === 'reps' || mode === 'time')
+  const fromStep = (top, step) => (v, s, dir) => (!(v > 0) ? Math.max(step, (Number(top) || 0) - (dir > 0 ? s : 2 * s)) : Math.max(0, v + dir * s))
   // 5/3/1 takes its sets and reps from the week of the cycle once it has a training max to run on
   // (the plan's, or 90 % of the best e1RM), so the Sets and Reps steppers would edit nothing and
   // give way to the line that says so (QA 1.4.7). Without either the first session is a baseline
@@ -572,7 +576,7 @@ export default function ExConfig({ ex, existing, onSave, onDelete, onReplace, cl
     const level = clampLevel(c.level)
     if (cardio) saveAs({ sets, min: Math.max(1, Math.round(c.min) || 20), speed: Math.max(0, c.speed || 8), ...(incline > 0 ? { incline } : {}), ...(level > 0 ? { level } : {}), ...withNote, ...withRest, ...withNext, ...withSubs })
     else if (mode === 'distance') saveAs({ sets, mode: 'distance', m: Math.max(1, Math.round(c.m) || 20), weight: Math.max(0, c.weight || 0), ...flags, ...withNote, ...withWarmups, ...withRest, ...withSetRests, ...withMeant, ...withFailure, ...withSubs })
-    else if (mode === 'time') saveAs({ sets, mode: 'time', sec: Math.max(1, Math.round(c.sec) || 45), weight: Math.max(0, c.weight || 0), ...flags, ...(perSide ? { side: true } : {}), ...prog, ...withNote, ...withWarmups, ...withRest, ...withSetRests, ...withMeant, ...withFailure, ...withSubs })
+    else if (mode === 'time') saveAs({ sets, mode: 'time', sec: Math.max(1, Math.round(c.sec) || 45), ...(openRange && Math.round(c.secMin) > 0 && Math.round(c.secMin) < (Math.round(c.sec) || 45) ? { secMin: Math.round(c.secMin) } : {}), weight: Math.max(0, c.weight || 0), ...flags, ...(perSide ? { side: true } : {}), ...prog, ...withNote, ...withWarmups, ...withRest, ...withSetRests, ...withMeant, ...withFailure, ...withSubs })
     else {
       // A unilateral target is stored even: the split has to divide, and a typed 15 would
       // otherwise plan seven reps on one side and eight on the other, every session.
@@ -681,7 +685,9 @@ export default function ExConfig({ ex, existing, onSave, onDelete, onReplace, cl
         {!bw && <Stepper label={t('Weight ({0})', st.unit)} value={c.weight} {...loadStepper} onChange={v => setC(x => ({ ...x, weight: v }))} />}
       </> : mode === 'time' ? <>
         <Stepper label={t('Sets')} value={c.sets} step={1} min={1} max={PLAN_MAX_SETS} decimal={false} onChange={v => setC(x => ({ ...x, sets: v }))} />
-        <Stepper label={t('Seconds')} value={c.sec} step={5} decimal={false} onChange={v => setC(x => ({ ...x, sec: v }))} />
+        {openRange && <Stepper label={t('Seconds from')} value={c.secMin > 0 ? c.secMin : null} nullable step={5} decimal={false}
+          onStep={fromStep(c.sec, 5)} onChange={v => setC(x => ({ ...x, secMin: v > 0 ? v : undefined }))} />}
+        <Stepper label={openRange && c.secMin > 0 ? t('Seconds up to') : t('Seconds')} value={c.sec} step={5} decimal={false} onChange={v => setC(x => ({ ...x, sec: v }))} />
         {/* A bodyweight hold's load is the "Added" row below — showing both put two fields on
             one value. */}
         {!bw && <Stepper label={t('Weight ({0})', st.unit)} value={c.weight} {...loadStepper} onChange={v => setC(x => ({ ...x, weight: v }))} />}
@@ -690,7 +696,9 @@ export default function ExConfig({ ex, existing, onSave, onDelete, onReplace, cl
             "Sets" has nothing left to mean and only invites a mismatch. */}
         {c.intensifier?.type !== 'restpause' && !pyramid && !cycleSets &&
           <Stepper label={triple ? t('Sets from') : t('Sets')} value={c.sets} step={1} min={1} max={PLAN_MAX_SETS} decimal={false} onChange={v => setC(x => ({ ...x, sets: v }))} />}
-        {!ranged && !pyramid && !cycleSets && <Stepper label={t('Reps')} value={c.reps} step={perSide ? 2 : 1} max={PLAN_MAX_REPS} decimal={false} onChange={v => setC(x => ({ ...x, reps: v }))} />}
+        {openRange && !cycleSets && <Stepper label={t('Reps from')} value={c.repsMin > 0 ? c.repsMin : null} nullable step={perSide ? 2 : 1} decimal={false}
+          onStep={fromStep(c.reps, perSide ? 2 : 1)} onChange={v => setC(x => ({ ...x, repsMin: v > 0 ? v : undefined }))} />}
+        {!ranged && !pyramid && !cycleSets && <Stepper label={openRange && c.repsMin > 0 ? t('Reps up to') : t('Reps')} value={c.reps} step={perSide ? 2 : 1} max={PLAN_MAX_REPS} decimal={false} onChange={v => setC(x => ({ ...x, reps: v }))} />}
         {/* On bodyweight work the weight stepper is the click #32 is about, so it is not here
             until there is a belt to describe — see the added-weight row below. */}
         {!bw && !pyramid && !tmLoads && <Stepper label={t('Weight ({0})', st.unit)} value={c.weight} {...loadStepper} onChange={v => setC(x => ({ ...x, weight: v }))} />}

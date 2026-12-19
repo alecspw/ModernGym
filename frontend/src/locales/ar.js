@@ -1163,6 +1163,8 @@ export default {
   'Hevy stores weights in kg, so they’ll be converted to {0}.': 'يخزن Hevy الأوزان بالكيلوجرام، لذا ستُحوَّل إلى {0}.',
   'Back': 'رجوع',
   'Reps up to': 'تكرارات حتى',
+  'Seconds from': 'الثواني من',
+  'Seconds up to': 'الثواني حتى',
   'The next regular target continues from the last included workout.': 'يستمر الهدف المنتظم التالي من آخر تمرين مدرج.',
   'Hevy is rate-limiting requests. Wait a minute and try again': 'Hevy يحد من معدل الطلبات. انتظر دقيقة وحاول مجددًا',
   'Log a past workout': 'تسجيل تمرين سابق',

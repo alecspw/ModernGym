@@ -1135,6 +1135,8 @@ export default {
   'Step (seconds)': 'Artış (saniye)',
   'Reps from': 'Tekrar en az',
   'Reps up to': 'Tekrar en çok',
+  'Seconds from': 'Saniye en az',
+  'Seconds up to': 'Saniye en çok',
   'No automatic progression': 'Otomatik ilerleme yok',
   'The next regular target continues from the last included workout.': 'Sonraki normal hedef, dahil edilen son antrenmandan devam eder.',
   'Deload routine': 'Deload rutini',

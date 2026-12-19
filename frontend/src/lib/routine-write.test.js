@@ -145,6 +145,10 @@ describe('rep range and progression rule (#1258)', () => {
     let r = createRoutine(S, { name: 'X', exercises: [{ exercise: 'squat', reps: 12, reps_min: 8 }] })
     expect(r.problems[0]).toMatchObject({ field: 'exercises[0].reps_min' })
     expect(r.problems[0].problem).toMatch(/follows linear/)
+    // Off keeps a range as the plan with nothing climbing it (#2125).
+    r = createRoutine(base(), { name: 'X', exercises: [{ exercise: 'squat', reps: 8, reps_min: 5, policy: 'off' }] })
+    expect(r.problems).toBeUndefined()
+    expect(r.routine.ex[0]).toMatchObject({ reps: 8, repsMin: 5, prog: 'off' })
     r = createRoutine(S, { name: 'X', exercises: [{ exercise: 'squat', reps: 8, reps_min: 8, policy: 'triple' }] })
     expect(r.problems[0].problem).toMatch(/below reps/)
     r = createRoutine(S, { name: 'X', exercises: [{ exercise: 'plank', seconds: 30, policy: 'double' }] })

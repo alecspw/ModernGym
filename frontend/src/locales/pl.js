@@ -1135,6 +1135,8 @@ export default {
   'Step (seconds)': 'Skok (sekundy)',
   'Reps from': 'Powt. od',
   'Reps up to': 'Powt. do',
+  'Seconds from': 'Sekundy od',
+  'Seconds up to': 'Sekundy do',
   'No automatic progression': 'Bez automatycznej progresji',
   'The next regular target continues from the last included workout.': 'Następny zwykły cel bazuje na ostatnim uwzględnionym treningu.',
   'Deload routine': 'Plan deloadowy',

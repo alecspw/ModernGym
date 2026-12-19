@@ -1212,6 +1212,8 @@ export default {
   "Step (seconds)": "Trin (sekunder)",
   "Reps from": "Reps fra",
   "Reps up to": "Reps op til",
+  "Seconds from": "Sekunder fra",
+  "Seconds up to": "Sekunder op til",
   "No automatic progression": "Ingen automatisk progression",
   "The next regular target continues from the last included workout.": "Det næste normale mål fortsætter fra den sidst medregnede træning.",
   "Deload routine": "Deload-rutine",

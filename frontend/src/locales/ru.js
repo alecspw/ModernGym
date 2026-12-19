@@ -1117,6 +1117,8 @@ export default {
   'Step (seconds)': 'Шаг (секунды)',
   'Reps from': 'Повт. от',
   'Reps up to': 'Повт. до',
+  'Seconds from': 'Секунды от',
+  'Seconds up to': 'Секунды до',
   'No automatic progression': 'Без автопрогрессии',
   'The next regular target continues from the last included workout.': 'Следующая обычная цель продолжает прогрессию от последней учтённой тренировки.',
   'Deload routine': 'Разгрузочная программа',

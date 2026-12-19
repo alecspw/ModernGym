@@ -1178,6 +1178,8 @@ export default {
   "Step (seconds)": "Žingsnis (sekundės)",
   "Reps from": "Pakartojimai nuo",
   "Reps up to": "Pakartojimai iki",
+  "Seconds from": "Sekundės nuo",
+  "Seconds up to": "Sekundės iki",
   "No automatic progression": "Automatinės progresijos nėra",
   "The next regular target continues from the last included workout.": "Kitas įprastas tikslas tęsiamas nuo paskutinės įtrauktos treniruotės.",
   "Deload routine": "Sumažinto krūvio programa",

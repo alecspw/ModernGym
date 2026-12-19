@@ -1142,6 +1142,8 @@ export default {
   "Hevy stores weights in kg, so they’ll be converted to {0}.": "Hevy وزن‌ها را بر حسب کیلوگرم ذخیره می‌کند، بنابراین آنها به {0} تبدیل می‌شوند.",
   "Back": "برگشت",
   "Reps up to": "تکرار تا",
+  "Seconds from": "ثانیه از",
+  "Seconds up to": "ثانیه تا",
   "The next regular target continues from the last included workout.": "هدف عادی بعدی بر اساس آخرین جلسه‌ای که در پیشرفت محاسبه شده ادامه می‌یابد.",
   "Hevy is rate-limiting requests. Wait a minute and try again": "Hevy تعداد درخواست‌ها را محدود کرده است. یک دقیقه صبر کنید و دوباره امتحان کنید",
   "Log a past workout": "یک تمرین گذشته را ثبت کنید",

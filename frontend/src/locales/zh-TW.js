@@ -1127,6 +1127,8 @@ export default {
   'Step (seconds)': '時間增幅（秒）',
   'Reps from': '目標次數下限',
   'Reps up to': '目標次數上限',
+  'Seconds from': '秒數下限',
+  'Seconds up to': '秒數上限',
   'No automatic progression': '不啟用自動進階',
   'The next regular target continues from the last included workout.': '下一個目標將直接延續上次採計的訓練數據。',
   'Deload routine': '減量訓練課表',

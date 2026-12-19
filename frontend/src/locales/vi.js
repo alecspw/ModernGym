@@ -1177,6 +1177,8 @@ export default {
   'Step (seconds)': 'Bước tăng (giây)',
   'Reps from': 'Reps từ',
   'Reps up to': 'Reps đến',
+  'Seconds from': 'Giây từ',
+  'Seconds up to': 'Giây đến',
   'No automatic progression': 'Không tự động tăng tiến',
   'The next regular target continues from the last included workout.': 'Mục tiêu thông thường tiếp theo sẽ tiếp nối từ buổi tập được tính gần nhất.',
   'Deload routine': 'Lịch tập xả cơ (Deload)',

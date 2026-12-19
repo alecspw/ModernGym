@@ -1205,6 +1205,8 @@ export default {
   "Step (seconds)": "Lisäys (sekuntia)",
   "Reps from": "Toistot alkaen",
   "Reps up to": "Toistot enintään",
+  "Seconds from": "Sekunnit alkaen",
+  "Seconds up to": "Sekunnit enintään",
   "No automatic progression": "Ei automaattista progressiota",
   "The next regular target continues from the last included workout.": "Seuraava varsinainen tavoite jatkuu viimeisimmästä mukaan lasketusta treenistä.",
   "Deload routine": "Kevennysohjelma",

@@ -1153,6 +1153,8 @@ export default {
   "Hevy stores weights in kg, so they’ll be converted to {0}.": "Hevy שומרת משקלים בק״ג, ולכן הם יומרו ל-{0}.",
   "Back": "חזרה",
   "Reps up to": "חזרות עד",
+  "Seconds from": "שניות מ-",
+  "Seconds up to": "שניות עד",
   "The next regular target continues from the last included workout.": "היעד הרגיל הבא ימשיך מהאימון האחרון שנכלל.",
   "Hevy is rate-limiting requests. Wait a minute and try again": "Hevy מגבילה את קצב הבקשות. כדאי לחכות דקה ולנסות שוב",
   "Log a past workout": "רישום אימון קודם",

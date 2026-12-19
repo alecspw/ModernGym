@@ -957,6 +957,8 @@ export default {
   'Step (seconds)': 'Крок (секунди)',
   'Reps from': 'Повт. від',
   'Reps up to': 'Повт. до',
+  'Seconds from': 'Секунди від',
+  'Seconds up to': 'Секунди до',
   'No automatic progression': 'Без автопрогресії',
   'The next regular target continues from the last included workout.': 'Наступна звичайна ціль продовжує прогресію від останнього врахованого тренування.',
   'Linear progression': 'Лінійна прогресія',

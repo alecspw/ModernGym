@@ -1154,6 +1154,8 @@ export default {
   'Step (seconds)': 'Schritt (Sekunden)',
   'Reps from': 'Wdh. ab',
   'Reps up to': 'Wdh. bis',
+  'Seconds from': 'Sekunden ab',
+  'Seconds up to': 'Sekunden bis',
   'No automatic progression': 'Keine automatische Progression',
   'The next regular target continues from the last included workout.': 'Das nächste reguläre Ziel setzt beim letzten einbezogenen Workout fort.',
   'Deload routine': 'Deload-Routine',

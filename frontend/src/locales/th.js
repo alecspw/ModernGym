@@ -1314,6 +1314,8 @@ export default {
   'Hevy stores weights in kg, so they’ll be converted to {0}.': 'Hevy เก็บน้ำหนักเป็นกก. จึงจะถูกแปลงเป็น {0}',
   'Back': 'กลับ',
   'Reps up to': 'ครั้งสูงสุด',
+  'Seconds from': 'วินาทีเริ่มจาก',
+  'Seconds up to': 'วินาทีสูงสุด',
   'The next regular target continues from the last included workout.': 'เป้าหมายปกติครั้งถัดไปจะต่อจากการออกกำลังกายล่าสุดที่นับรวม',
   'Deload routine': 'รูทีนดีโหลด',
   'Its workouts do not count toward progression. They still show in history and statistics.': 'การออกกำลังกายของรูทีนนี้ไม่นับรวมในการเพิ่มระดับ แต่ยังแสดงในประวัติและสถิติ',

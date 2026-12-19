@@ -1217,6 +1217,8 @@ export default {
   "Step (seconds)": "Kenaikan (detik)",
   "Reps from": "Repetisi dari",
   "Reps up to": "Repetisi hingga",
+  "Seconds from": "Detik dari",
+  "Seconds up to": "Detik hingga",
   "No automatic progression": "Tanpa progresi otomatis",
   "The next regular target continues from the last included workout.": "Target reguler berikutnya berlanjut dari latihan terakhir yang disertakan.",
   "Deload routine": "Rutinitas deload",

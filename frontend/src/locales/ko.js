@@ -1135,6 +1135,8 @@ export default {
   'Step (seconds)': '증가폭 (초)',
   'Reps from': '최소 횟수',
   'Reps up to': '최대 횟수',
+  'Seconds from': '최소 초',
+  'Seconds up to': '최대 초',
   'No automatic progression': '자동 증가 없음',
   'The next regular target continues from the last included workout.': '다음 일반 목표는 마지막으로 포함된 운동에서 이어집니다.',
   'Deload routine': '디로딩 루틴',

@@ -109,6 +109,8 @@ function swapConfig(s, entry, c, open) {
     delete base.setsMax
     delete base.warmupSets
   }
+  // A hold range (#2125) means nothing once the swap is not a hold.
+  if (newMode !== 'time') delete base.secMin
   if (c.reps) {
     if (base.repsMin > c.reps) delete base.repsMin
     if (base.repsMax < c.reps) delete base.repsMax

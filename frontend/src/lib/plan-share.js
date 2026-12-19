@@ -185,6 +185,8 @@ function cleanEx(e, unit) {
   // as a bare 20 and the other end counts half the volume.
   if (dbLoadOf(e.dbLoad)) o.dbLoad = dbLoadOf(e.dbLoad)
   if (e.repsMin != null) o.repsMin = e.repsMin
+  // A hold range kept as the plan (#2125), timed work only.
+  if (mode === 'time' && e.secMin > 0 && e.secMin < e.sec) o.secMin = Math.round(e.secMin)
   // Triple progression's set ceiling (progression.js tripleSetsOf), rep work only.
   if (mode === 'reps' && e.setsMax > 0) o.setsMax = Math.min(MAX_TRIPLE_SETS, Math.round(e.setsMax))
   if (e.repsMax != null) o.repsMax = e.repsMax

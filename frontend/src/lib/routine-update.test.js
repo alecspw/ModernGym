@@ -307,3 +307,21 @@ describe('a rest picked in the session (#2057)', () => {
     expect(ex.restSec).toBeUndefined()
   })
 })
+
+// #2125: a range with no automatic progression is not narrowed to the reps of one day.
+describe('routineOffers: a range kept with no progression', () => {
+  it('offers no reps change for rows inside or at the edge of the range', () => {
+    const r = routine([slot('0025', { reps: 8, repsMin: 5, prog: 'off' })])
+    const e = entry('0025', three(60, 6), { plan: off, target: { sets: 3, reps: 8, repsMin: 5 }, planned: { sets: 3, reps: 8, repsMin: 5, weight: 60 } })
+    expect(offerFor(r, [e])).toBeUndefined()
+  })
+  it('a hold range edited on the sheet is offered back to the routine, and written with its bottom', () => {
+    const r = routine([slot('0464', { mode: 'time', sec: 45, prog: 'off', reps: undefined })])
+    const hold = [1, 2, 3].map(() => ({ sec: 45, w: 0, done: true }))
+    const e = { id: '0464', rid: 'r1', target: { sets: 3, sec: 45, mode: 'time' }, planned: { sets: 3, sec: 45, secMin: 30 }, plan: off, sets: hold }
+    const offer = offerFor(r, [e])
+    expect(offer.changes).toMatchObject([{ kind: 'reps', to: { sec: 45, secMin: 30 } }])
+    const ex = updatedRoutineEx(r, offer, offer.changes.map(c => c.key), { swapSlot })
+    expect(ex[0]).toMatchObject({ sec: 45, secMin: 30 })
+  })
+})

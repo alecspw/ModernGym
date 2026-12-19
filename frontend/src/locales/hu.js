@@ -1306,6 +1306,8 @@ export default {
   'Hevy stores weights in kg, so they’ll be converted to {0}.': 'A Hevy kg-ban tárolja a súlyokat, így átváltjuk őket erre: {0}.',
   'Back': 'Vissza',
   'Reps up to': 'Ism. legfeljebb',
+  'Seconds from': 'Másodperc ettől',
+  'Seconds up to': 'Mp. legfeljebb',
   'The next regular target continues from the last included workout.': 'A következő normál cél az utolsó beszámított edzéstől folytatódik.',
   'Deload routine': 'Deload rutin',
   'Its workouts do not count toward progression. They still show in history and statistics.': 'Az edzései nem számítanak bele a progresszióba. Az előzményekben és a statisztikában továbbra is megjelennek.',
