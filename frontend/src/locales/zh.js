@@ -6648,4 +6648,14 @@ export default {
   "Tonnage": "总重量",
   "Working": "训练",
   "{0} sets done": "已完成 {0} 组",
+  // --- note formatting bar ---
+  "Format note": "备注格式",
+  "Bold": "粗体",
+  "Italic": "斜体",
+  "Strikethrough": "删除线",
+  "Bulleted list": "项目符号列表",
+  "Cancel link": "取消添加链接",
+  "Link address": "链接地址",
+  "Insert link": "插入链接",
+  "No room left in this note": "这条备注已经没有空间了",
 }

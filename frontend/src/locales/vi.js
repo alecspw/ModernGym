@@ -6614,4 +6614,14 @@ export default {
   "Tonnage": "Tổng khối lượng",
   "Working": "Tập",
   "{0} sets done": "Đã xong {0} hiệp",
+  // --- note formatting bar ---
+  "Format note": "Định dạng ghi chú",
+  "Bold": "In đậm",
+  "Italic": "In nghiêng",
+  "Strikethrough": "Gạch ngang",
+  "Bulleted list": "Danh sách gạch đầu dòng",
+  "Cancel link": "Hủy liên kết",
+  "Link address": "Địa chỉ liên kết",
+  "Insert link": "Chèn liên kết",
+  "No room left in this note": "Ghi chú này đã hết chỗ",
 };

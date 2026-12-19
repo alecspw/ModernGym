@@ -6648,4 +6648,14 @@ export default {
   "Tonnage": "총 중량",
   "Working": "운동 중",
   "{0} sets done": "{0}세트 완료",
+  // --- note formatting bar ---
+  "Format note": "메모 서식",
+  "Bold": "굵게",
+  "Italic": "기울임꼴",
+  "Strikethrough": "취소선",
+  "Bulleted list": "글머리 기호 목록",
+  "Cancel link": "링크 취소",
+  "Link address": "링크 주소",
+  "Insert link": "링크 삽입",
+  "No room left in this note": "이 메모에 더 이상 공간이 없습니다",
 }

@@ -6648,4 +6648,14 @@ export default {
   "Tonnage": "Toplam yük",
   "Working": "Çalışma",
   "{0} sets done": "{0} set tamamlandı",
+  // --- note formatting bar ---
+  "Format note": "Notu biçimlendir",
+  "Bold": "Kalın",
+  "Italic": "İtalik",
+  "Strikethrough": "Üstü çizili",
+  "Bulleted list": "Madde işaretli liste",
+  "Cancel link": "Bağlantıyı iptal et",
+  "Link address": "Bağlantı adresi",
+  "Insert link": "Bağlantı ekle",
+  "No room left in this note": "Bu notta yer kalmadı",
 }

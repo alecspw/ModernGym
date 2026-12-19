@@ -6648,4 +6648,14 @@ export default {
   "Tonnage": "Tonelaje",
   "Working": "Trabajo",
   "{0} sets done": "{0} series hechas",
+  // --- note formatting bar ---
+  "Format note": "Formato de la nota",
+  "Bold": "Negrita",
+  "Italic": "Cursiva",
+  "Strikethrough": "Tachado",
+  "Bulleted list": "Lista con viñetas",
+  "Cancel link": "Cancelar enlace",
+  "Link address": "Dirección del enlace",
+  "Insert link": "Insertar enlace",
+  "No room left in this note": "No queda espacio en esta nota",
 }

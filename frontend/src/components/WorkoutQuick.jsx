@@ -14,6 +14,7 @@ import { exOr } from '../lib/exercises.ts'
 import { exerciseNameText } from '../lib/format.ts'
 import { lastTimeChips, canFill, workRestSplit, REST_PRESETS } from '../lib/workout-glance.js'
 import Icon from './Icon.jsx'
+import NoteField from './NoteField.jsx'
 import Elapsed from './Elapsed.jsx'
 import CountUp from './CountUp.jsx'
 import { Button } from './ui.jsx'
@@ -175,21 +176,22 @@ function NotesSheet({ entryIdx, close, initial }) {
   const pinTab = tab === 'pin' && !editing
   const value = pinTab ? pinned : today
   const setValue = pinTab ? setPinned : setToday
-  return <div className="wq-notes">
+  // A fragment, not a wrapper: on a phone NoteField's formatting foot has to be a direct child of the sheet.
+  return <>
     <h3>{exerciseNameText(exOr(entry.id))}</h3>
     {!editing && <div className="wq-tabs" role="tablist">
       <button type="button" role="tab" aria-selected={tab === 'pin'} onClick={() => setTab('pin')}><Icon name="pin" />{t('Pinned')}</button>
       <button type="button" role="tab" aria-selected={tab !== 'pin'} onClick={() => setTab('today')}><Icon name="note" />{t('This workout')}</button>
     </div>}
     <p className="small muted">{pinTab ? t('Shown every time you do this exercise.') : t('Saved with today’s workout.')}</p>
-    <textarea className="input" rows={4} maxLength={NOTE_MAX} value={value} aria-label={pinTab ? t('Pinned') : t('This workout')}
+    <NoteField rows={4} maxLength={NOTE_MAX} value={value} aria-label={pinTab ? t('Pinned') : t('This workout')}
       placeholder={pinTab ? t('Seat height, pin position, a form cue. Shown every session.') : t('How it went, what to change. Saved with today’s workout.')}
-      onChange={e => setValue(e.target.value)} />
+      onChange={e => setValue(e.target.value)} onSave={save} />
     <div className="wq-notes-acts">
       <Button size="sm" icon="trash" disabled={!value} onClick={() => setValue('')}>{t('Delete')}</Button>
-      <Button size="sm" variant="primary" onClick={save}>{t('Save')}</Button>
+      <Button size="sm" variant="primary" className="note-sheet-save" onClick={save}>{t('Save')}</Button>
     </div>
-  </div>
+  </>
 }
 export const notesSheet = (entryIdx, initial) => useUI.getState().openSheet(close => <NotesSheet entryIdx={entryIdx} close={close} initial={initial} />)
 

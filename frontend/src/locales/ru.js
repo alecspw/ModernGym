@@ -6650,4 +6650,14 @@ export default {
   "Tonnage": "Тоннаж",
   "Working": "Работа",
   "{0} sets done": "Выполнено подходов: {0}",
+  // --- note formatting bar ---
+  "Format note": "Форматирование заметки",
+  "Bold": "Полужирный",
+  "Italic": "Курсив",
+  "Strikethrough": "Зачёркнутый",
+  "Bulleted list": "Маркированный список",
+  "Cancel link": "Отменить ссылку",
+  "Link address": "Адрес ссылки",
+  "Insert link": "Вставить ссылку",
+  "No room left in this note": "В этой заметке больше нет места",
 }

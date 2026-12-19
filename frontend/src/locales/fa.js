@@ -6614,4 +6614,14 @@ export default {
   "Tonnage": "تناژ",
   "Working": "کار",
   "{0} sets done": "{0} ست انجام شد",
+  // --- note formatting bar ---
+  "Format note": "قالب‌بندی یادداشت",
+  "Bold": "پررنگ",
+  "Italic": "کج",
+  "Strikethrough": "خط‌خورده",
+  "Bulleted list": "فهرست گلوله‌ای",
+  "Cancel link": "لغو پیوند",
+  "Link address": "نشانی پیوند",
+  "Insert link": "درج پیوند",
+  "No room left in this note": "در این یادداشت جایی باقی نمانده است",
 }

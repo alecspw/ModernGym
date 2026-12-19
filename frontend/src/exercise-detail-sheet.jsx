@@ -20,7 +20,7 @@ import { StrengthLevelBlock } from './components/StrengthLevel.jsx'
 import { isBellEx, dbLoadFor, withDbLoad, currentDbLoad, canHaveStack } from './lib/dumbbells.ts'
 import { speedUnitOf } from './lib/speed.js'
 import { youtubeSearchUrl } from './lib/youtube.js'
-import { openExternal } from './components/CustomMedia.jsx'
+import { openExternal } from './lib/media-refs.js'
 import { GymSplitRow, ExUnitRow, BarWeightEditor, DbLoadPicker, StackEditor, OneRM, detailTags, FavButton, duplicateExercise, exerciseHistorySheet, addToRoutineSheet, customExSheet, deleteCustomEx, mergeExerciseFlow } from './sheets.jsx'
 
 const S = () => useStore.getState().S

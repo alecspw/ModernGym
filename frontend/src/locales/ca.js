@@ -6677,4 +6677,14 @@ export default {
   "Tonnage": "Tonatge",
   "Working": "Treball",
   "{0} sets done": "{0} sèries fetes",
+  // --- note formatting bar ---
+  "Format note": "Formata la nota",
+  "Bold": "Negreta",
+  "Italic": "Cursiva",
+  "Strikethrough": "Ratllat",
+  "Bulleted list": "Llista amb vinyetes",
+  "Cancel link": "Cancel·la l'enllaç",
+  "Link address": "Adreça de l'enllaç",
+  "Insert link": "Insereix un enllaç",
+  "No room left in this note": "No queda espai en aquesta nota",
 }

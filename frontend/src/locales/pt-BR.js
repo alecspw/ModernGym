@@ -4811,6 +4811,11 @@ export const PT_BR_OVERRIDES = {
   "No reps found. Keep the phone fixed to the bar and pause briefly between reps.": "Nenhuma repetição encontrada. Mantenha o celular firme na barra e faça uma pausa curta entre as repetições.",
   "Phone on the bar": "Celular na barra",
   "Save to set": "Salvar na série",
+  // --- note formatting bar: pt-BR says "link", not "ligação" ---
+  "Cancel link": "Cancelar link",
+  "Link address": "Endereço do link",
+  "Insert link": "Inserir link",
+  "No room left in this note": "Não há mais espaço nesta nota",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

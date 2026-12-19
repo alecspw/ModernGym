@@ -1,6 +1,8 @@
 // A finished workout's detail sheet (sheets.jsx workoutDetailSheet). Its own chunk (lib/lazy-sheets.js).
 import { CircuitResults } from './components/CircuitCard.jsx'
 import { Fragment, useEffect, useRef, useState } from 'react'
+import NoteText from './components/NoteText.jsx'
+import NoteField from './components/NoteField.jsx'
 import { useStore } from './store/useStore.js'
 import WorkoutExtras from './components/WorkoutExtras.jsx'
 import { exUnitOf, exUnitTag, viewEntry } from './lib/ex-unit.js'
@@ -127,10 +129,10 @@ export default function WorkoutDetail({ w, close, again }) {
           <Icon name="timer" style={{ fontSize: 'var(--fs-caption)', marginInlineEnd: 4, verticalAlign: '-1px' }} />{fmtDur(Math.max(times[i], 60000))}
         </span>}
         {e.note && <span className="small dim" style={{ marginTop: 3 }}>
-          {e.notePin && <Icon name="pin" style={{ fontSize: 'var(--fs-caption)', marginInlineEnd: 4, verticalAlign: '-1px', color: 'var(--gold-ink)' }} />}{e.note}
+          {e.notePin && <Icon name="pin" style={{ fontSize: 'var(--fs-caption)', marginInlineEnd: 4, verticalAlign: '-1px', color: 'var(--gold-ink)' }} />}<NoteText inline text={e.note} />
         </span>}
         {/* Each set's own note (lib/set-notes.js), under the sets: "Set 2: grip slipped". */}
-        {setNotesOf(e).map(n => <span key={n.i} className="small dim setnote-hist"><Icon name="note" />{n.label}: {n.note}</span>)}</button>
+        {setNotesOf(e).map(n => <span key={n.i} className="small dim setnote-hist"><Icon name="note" /><span>{n.label}: <NoteText inline text={n.note} /></span></span>)}</button>
       <Icon name="chevronRight" className="chev" style={{ alignSelf: 'center' }} />
     </div>
   }
@@ -266,7 +268,7 @@ export default function WorkoutDetail({ w, close, again }) {
     {/* Progress photos and form-check videos: added and removed right here, on the saved record. */}
     <WorkoutMediaSection w={w} />
     <div className="small muted" style={{ margin: '4px 0 6px' }}>{t('Session note')}</div>
-    <textarea ref={noteRef} className="input" rows={2} maxLength={NOTE_MAX} value={note} data-tour="wd-note"
+    <NoteField ref={noteRef} rows={2} maxLength={NOTE_MAX} value={note} data-tour="wd-note"
       placeholder={t('How the session went as a whole.')}
       onFocus={onNoteFocus} onChange={e => setNote(e.target.value)} onBlur={saveNote} />
     <div style={{ height: 14 }} />

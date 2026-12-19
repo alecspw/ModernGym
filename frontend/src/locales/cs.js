@@ -6614,4 +6614,14 @@ export default {
   "Tonnage": "Tonáž",
   "Working": "Práce",
   "{0} sets done": "Hotové série: {0}",
+  // --- note formatting bar ---
+  "Format note": "Formát poznámky",
+  "Bold": "Tučně",
+  "Italic": "Kurzíva",
+  "Strikethrough": "Přeškrtnutí",
+  "Bulleted list": "Odrážkový seznam",
+  "Cancel link": "Zrušit odkaz",
+  "Link address": "Adresa odkazu",
+  "Insert link": "Vložit odkaz",
+  "No room left in this note": "V této poznámce už není místo",
 }

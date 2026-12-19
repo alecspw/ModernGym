@@ -6651,4 +6651,14 @@ export default {
   "Tonnage": "Összsúly",
   "Working": "Munka",
   "{0} sets done": "{0} sorozat kész",
+  // --- note formatting bar ---
+  "Format note": "Jegyzet formázása",
+  "Bold": "Félkövér",
+  "Italic": "Dőlt",
+  "Strikethrough": "Áthúzott",
+  "Bulleted list": "Felsorolás",
+  "Cancel link": "Link mégse",
+  "Link address": "Link címe",
+  "Insert link": "Link beszúrása",
+  "No room left in this note": "Nincs több hely ebben a jegyzetben",
 }

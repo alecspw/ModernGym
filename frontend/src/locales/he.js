@@ -6555,4 +6555,14 @@ export default {
   "Tonnage": "טונאז׳",
   "Working": "עבודה",
   "{0} sets done": "{0} סטים הושלמו",
+  // --- note formatting bar ---
+  "Format note": "עיצוב הערה",
+  "Bold": "מודגש",
+  "Italic": "נטוי",
+  "Strikethrough": "קו חוצה",
+  "Bulleted list": "רשימת תבליטים",
+  "Cancel link": "ביטול הקישור",
+  "Link address": "כתובת הקישור",
+  "Insert link": "הוספת קישור",
+  "No room left in this note": "אין עוד מקום בהערה הזו",
 }

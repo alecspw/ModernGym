@@ -6727,4 +6727,14 @@ export default {
   "Tonnage": "মোট ভার",
   "Working": "কাজ",
   "{0} sets done": "{0}টি সেট সম্পন্ন",
+  // --- note formatting bar ---
+  "Format note": "নোট ফরম্যাট করুন",
+  "Bold": "বোল্ড",
+  "Italic": "ইটালিক",
+  "Strikethrough": "স্ট্রাইকথ্রু",
+  "Bulleted list": "বুলেট তালিকা",
+  "Cancel link": "লিংক বাতিল",
+  "Link address": "লিংকের ঠিকানা",
+  "Insert link": "লিংক যোগ করুন",
+  "No room left in this note": "এই নোটে আর জায়গা নেই",
 }

@@ -2,6 +2,8 @@ import { useCircuit } from './store/useCircuit.js'
 import { CircuitResults } from './components/CircuitCard.jsx'
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from './store/useStore.js'
+import NoteText from './components/NoteText.jsx'
+import NoteField from './components/NoteField.jsx'
 import { lazySheet } from './lib/lazy-sheets.js'
 import RepZones from './components/RepZones.jsx'
 import WorkoutExtras from './components/WorkoutExtras.jsx'
@@ -44,7 +46,7 @@ import { buildStarterPlan, starterPlanDays, starterPlanOptions, AWAY_PLANS } fro
 import CustomMediaField from './components/CustomMediaField.jsx'
 import WorkoutMediaSection, { workoutMediaCount } from './components/WorkoutMedia.jsx'
 import { workoutSetVideos } from './lib/set-videos.js'
-import { mediaOf, normalizeMediaRef, cleanUrl, workoutMediaOf } from './lib/media-refs.js'
+import { mediaOf, normalizeMediaRef, cleanUrl, workoutMediaOf, openExternal } from './lib/media-refs.js'
 import { syncMedia } from './lib/media-sync.js'
 import LineChart from './components/LineChart.jsx'
 import Stepper from './components/Stepper.jsx'
@@ -2051,11 +2053,11 @@ function DayNote({ iso, close }) {
       {DAY_NOTE_TAGS.map(k => <button key={k} className={'chip nocap ichip' + (tag === k ? ' on' : '')} aria-pressed={tag === k}
         onClick={() => setTag(tag === k ? null : k)}><Icon name={DAY_NOTE_ICON[k]} />{t(DAY_NOTE_LABEL[k])}</button>)}
     </div>
-    <textarea ref={noteRef} className="input" rows={3} maxLength={NOTE_MAX} value={text}
+    <NoteField ref={noteRef} rows={3} maxLength={NOTE_MAX} value={text}
       placeholder={t('Anything else? (optional)')}
-      onFocus={onNoteFocus} onChange={e => setText(e.target.value)} />
+      onFocus={onNoteFocus} onChange={e => setText(e.target.value)} onSave={save} />
     <div style={{ height: 18 }} />
-    <Button variant="primary" onClick={save}>{t('Save')}</Button>
+    <Button variant="primary" className="note-sheet-save" onClick={save}>{t('Save')}</Button>
     {had && <><div style={{ height: 10 }} /><Button variant="ghost" icon="trash" onClick={remove}>{t('Remove note')}</Button></>}
   </>
 }
@@ -2390,7 +2392,7 @@ export function DayNoteRow({ iso, note }) {
   return <div className="item day-note-row" {...tappable(() => dayNoteSheet(iso))}>
     <span className="lrow-i" style={{ width: 34, height: 34, borderRadius: 8, fontSize: 19, background: 'var(--surface-3)' }}><Icon name={note.tag ? DAY_NOTE_ICON[note.tag] : 'note'} /></span>
     <div className="grow"><div className="tt">{note.tag ? t(DAY_NOTE_LABEL[note.tag]) : t('Day note')}</div>
-      <div className="ss">{[fmtDate(iso, true), note.text].filter(Boolean).join(' · ')}</div></div>
+      <div className="ss">{fmtDate(iso, true)}{note.text?.trim() && <> · <NoteText inline text={note.text} /></>}</div></div>
     <Icon name="chevronRight" className="chev" />
   </div>
 }
@@ -2741,9 +2743,9 @@ function ExerciseNote({ entryIdx, close }) {
   return <>
     <h3 className={exerciseNameClass(ex)}>{exerciseNameFor(ex)}</h3>
     <div className="small muted" style={{ marginBottom: 6 }}>{t('This session')}</div>
-    <textarea ref={noteRef} className="input" rows={3} maxLength={NOTE_MAX} value={note}
+    <NoteField ref={noteRef} rows={3} maxLength={NOTE_MAX} value={note}
       placeholder={t('How it went, what to change. Saved with today’s workout.')}
-      onFocus={onNoteFocus} onChange={e => setNote(e.target.value)} />
+      onFocus={onNoteFocus} onChange={e => setNote(e.target.value)} onSave={save} />
     <div style={{ height: 10 }} />
     <div className="sect-b">
       <Row icon="pin" iconTint="var(--yellow)" title={t('Show this next time')}
@@ -2754,19 +2756,19 @@ function ExerciseNote({ entryIdx, close }) {
     {!editing && <>
       <div style={{ height: 18 }} />
       <div className="small muted" style={{ marginBottom: 6 }}>{t('Always for this exercise')}</div>
-      <textarea className="input" rows={2} maxLength={NOTE_MAX} value={standing}
+      <NoteField rows={2} maxLength={NOTE_MAX} value={standing}
         placeholder={t('Seat height, pin position, a form cue. Shown every session.')}
-        onChange={e => setStanding(e.target.value)} />
+        onChange={e => setStanding(e.target.value)} onSave={save} />
     </>}
     {gym && <>
       <div style={{ height: 18 }} />
       <div className="small muted" style={{ marginBottom: 6 }}><Icon name="mapPin" style={{ marginInlineEnd: 4, verticalAlign: '-2px' }} />{t('Only at {0}', gymLabel(gym))}</div>
-      <textarea className="input" rows={2} maxLength={NOTE_MAX} value={atGym}
+      <NoteField rows={2} maxLength={NOTE_MAX} value={atGym}
         placeholder={t('The machine here, the rack you like. Shown when you train at this gym.')}
-        onChange={e => setAtGym(e.target.value)} />
+        onChange={e => setAtGym(e.target.value)} onSave={save} />
     </>}
     <div style={{ height: 18 }} />
-    <Button variant="primary" onClick={save}>{t('Save')}</Button>
+    <Button variant="primary" className="note-sheet-save" onClick={save}>{t('Save')}</Button>
   </>
 }
 export const exerciseNoteSheet = entryIdx => ui().openSheet(close => <ExerciseNote entryIdx={entryIdx} close={close} />)
@@ -2817,11 +2819,11 @@ function SetNote({ entryIdx, setIdx, title, close }) {
 
   return <>
     <h3>{title || t('Set note')}</h3>
-    <textarea ref={noteRef} className="input" rows={2} maxLength={SET_NOTE_MAX} value={note}
+    <NoteField ref={noteRef} rows={2} maxLength={SET_NOTE_MAX} value={note}
       placeholder={t('Grip slipped, a little twinge, felt easy…')} aria-label={t('Set note')}
-      onFocus={onNoteFocus} onChange={event => setNote(event.target.value)} />
+      onFocus={onNoteFocus} onChange={event => setNote(event.target.value)} onSave={() => save(note)} />
     <div style={{ height: 18 }} />
-    <Button variant="primary" onClick={() => save(note)}>{t('Save')}</Button>
+    <Button variant="primary" className="note-sheet-save" onClick={() => save(note)}>{t('Save')}</Button>
     {had && <><div style={{ height: 8 }} /><Button variant="ghost" className="dim" icon="trash" onClick={() => save('')}>{t('Remove note')}</Button></>}
   </>
 }
@@ -2852,11 +2854,11 @@ function SessionNote({ close }) {
 
   return <>
     <h3>{t('Session note')}</h3>
-    <textarea ref={noteRef} className="input" rows={4} maxLength={NOTE_MAX} value={note}
+    <NoteField ref={noteRef} rows={4} maxLength={NOTE_MAX} value={note}
       placeholder={t('How the session went as a whole.')}
-      onFocus={onNoteFocus} onChange={e => setNote(e.target.value)} />
+      onFocus={onNoteFocus} onChange={e => setNote(e.target.value)} onSave={save} />
     <div style={{ height: 18 }} />
-    <Button variant="primary" onClick={save}>{t('Save')}</Button>
+    <Button variant="primary" className="note-sheet-save" onClick={save}>{t('Save')}</Button>
   </>
 }
 export const sessionNoteSheet = () => ui().openSheet(close => <SessionNote close={close} />)

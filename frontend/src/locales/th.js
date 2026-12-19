@@ -6659,4 +6659,14 @@ export default {
   "Tonnage": "น้ำหนักรวม",
   "Working": "ช่วงออกแรง",
   "{0} sets done": "ทำแล้ว {0} เซ็ต",
+  // --- note formatting bar ---
+  "Format note": "จัดรูปแบบโน้ต",
+  "Bold": "ตัวหนา",
+  "Italic": "ตัวเอียง",
+  "Strikethrough": "ขีดฆ่า",
+  "Bulleted list": "รายการแบบจุด",
+  "Cancel link": "ยกเลิกลิงก์",
+  "Link address": "ที่อยู่ลิงก์",
+  "Insert link": "แทรกลิงก์",
+  "No room left in this note": "บันทึกนี้ไม่มีที่ว่างเหลือแล้ว",
 }

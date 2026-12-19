@@ -6588,4 +6588,14 @@ export default {
   "Tonnage": "Tonnage",
   "Working": "Arbejde",
   "{0} sets done": "{0} sæt udført",
+  // --- note formatting bar ---
+  "Format note": "Formatér note",
+  "Bold": "Fed",
+  "Italic": "Kursiv",
+  "Strikethrough": "Gennemstreget",
+  "Bulleted list": "Punktliste",
+  "Cancel link": "Annuller link",
+  "Link address": "Linkadresse",
+  "Insert link": "Indsæt link",
+  "No room left in this note": "Der er ikke mere plads i denne note",
 }

@@ -6555,4 +6555,14 @@ export default {
   "Tonnage": "Kokonaiskuorma",
   "Working": "Työ",
   "{0} sets done": "{0} sarjaa tehty",
+  // --- note formatting bar ---
+  "Format note": "Muotoile muistiinpano",
+  "Bold": "Lihavoi",
+  "Italic": "Kursivoi",
+  "Strikethrough": "Yliviivaus",
+  "Bulleted list": "Luettelomerkitty lista",
+  "Cancel link": "Peruuta linkki",
+  "Link address": "Linkin osoite",
+  "Insert link": "Lisää linkki",
+  "No room left in this note": "Muistiinpanossa ei ole enää tilaa",
 }

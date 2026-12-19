@@ -6580,4 +6580,14 @@ export default {
   "Tonnage": "総重量",
   "Working": "運動",
   "{0} sets done": "{0}セット完了",
+  // --- note formatting bar ---
+  "Format note": "メモの書式",
+  "Bold": "太字",
+  "Italic": "斜体",
+  "Strikethrough": "取り消し線",
+  "Bulleted list": "箇条書き",
+  "Cancel link": "リンクを取り消す",
+  "Link address": "リンクのアドレス",
+  "Insert link": "リンクを挿入",
+  "No room left in this note": "このメモにはこれ以上入りません",
 }

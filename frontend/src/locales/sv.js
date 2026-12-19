@@ -6695,4 +6695,14 @@ export default {
   "Tonnage": "Tonnage",
   "Working": "Arbete",
   "{0} sets done": "{0} set klara",
+  // --- note formatting bar ---
+  "Format note": "Formatera anteckningen",
+  "Bold": "Fetstil",
+  "Italic": "Kursiv",
+  "Strikethrough": "Genomstruken",
+  "Bulleted list": "Punktlista",
+  "Cancel link": "Avbryt länken",
+  "Link address": "Länkadress",
+  "Insert link": "Infoga länk",
+  "No room left in this note": "Det finns inte mer plats i anteckningen",
 }

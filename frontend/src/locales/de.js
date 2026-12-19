@@ -6668,4 +6668,14 @@ export default {
   "Tonnage": "Tonnage",
   "Working": "Arbeit",
   "{0} sets done": "{0} Sätze erledigt",
+  // --- note formatting bar ---
+  "Format note": "Notiz formatieren",
+  "Bold": "Fett",
+  "Italic": "Kursiv",
+  "Strikethrough": "Durchgestrichen",
+  "Bulleted list": "Aufzählung",
+  "Cancel link": "Link abbrechen",
+  "Link address": "Link-Adresse",
+  "Insert link": "Link einfügen",
+  "No room left in this note": "In dieser Notiz ist kein Platz mehr",
 }

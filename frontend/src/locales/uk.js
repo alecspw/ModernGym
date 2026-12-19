@@ -6645,4 +6645,14 @@ export default {
   "Tonnage": "Тоннаж",
   "Working": "Робота",
   "{0} sets done": "Виконано підходів: {0}",
+  // --- note formatting bar ---
+  "Format note": "Форматування нотатки",
+  "Bold": "Жирний",
+  "Italic": "Курсив",
+  "Strikethrough": "Закреслений",
+  "Bulleted list": "Маркований список",
+  "Cancel link": "Скасувати посилання",
+  "Link address": "Адреса посилання",
+  "Insert link": "Вставити посилання",
+  "No room left in this note": "У цій нотатці більше немає місця",
 }

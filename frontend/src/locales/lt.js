@@ -6644,4 +6644,14 @@ export default {
   "Tonnage": "Bendras svoris",
   "Working": "Darbas",
   "{0} sets done": "Atlikta serijų: {0}",
+  // --- note formatting bar ---
+  "Format note": "Formatuoti pastabą",
+  "Bold": "Pusjuodis",
+  "Italic": "Kursyvas",
+  "Strikethrough": "Perbrauktas",
+  "Bulleted list": "Sąrašas su ženklais",
+  "Cancel link": "Atšaukti nuorodą",
+  "Link address": "Nuorodos adresas",
+  "Insert link": "Įterpti nuorodą",
+  "No room left in this note": "Šioje pastaboje vietos nebėra",
 }

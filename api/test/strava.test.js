@@ -402,3 +402,9 @@ test('a delivery that renews its token uses the new one for the rest: one refres
   assert.equal(s.uploads.at(-1).polls, 1);
   assert.equal(s.calls.filter(c => c.url === TOKEN_URL && c.form.grant_type === 'refresh_token').length, 1);
 });
+
+test('the Strava description carries the session note as plain text, without markers', () => {
+  const act = activityFor(workoutPayload({ ...lifting, note: '**left** side\n- a' }, doc), { strength: true });
+  assert.ok(act.description.includes('left side\n- a'));
+  assert.ok(!act.description.includes('*'));
+});

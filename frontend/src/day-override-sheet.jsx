@@ -1,6 +1,7 @@
 // The day sheet of the calendar (sheets.jsx dayOverrideSheet). Its own chunk (lib/lazy-sheets.js).
 import { useRef } from 'react'
 import { useStore } from './store/useStore.js'
+import NoteText from './components/NoteText.jsx'
 import { fmtDate, todayISO, exCount } from './lib/format.ts'
 import { effectiveRoutineIds, dayOverridden } from './lib/history.ts'
 import { t } from './lib/i18n.js'
@@ -106,7 +107,7 @@ export default function DayOverride({ iso, close }) {
       <div className="item day-note-row" {...tappable(() => dayNoteSheet(iso))}>
         <span className="lrow-i" style={{ background: 'var(--surface-3)' }}><Icon name={note?.tag ? DAY_NOTE_ICON[note.tag] : 'note'} /></span>
         <div className="grow">{note
-          ? <><div className="tt">{note.tag ? t(DAY_NOTE_LABEL[note.tag]) : t('Day note')}</div>{note.text && <div className="ss" style={{ whiteSpace: 'pre-wrap' }}>{note.text}</div>}</>
+          ? <><div className="tt">{note.tag ? t(DAY_NOTE_LABEL[note.tag]) : t('Day note')}</div>{note.text && <div className="ss" style={{ whiteSpace: 'pre-wrap' }}><NoteText links={false} text={note.text} /></div>}</>
           : <div className="tt">{t('Add a note for this day')}</div>}</div>
         <Icon name={note ? 'pencil' : 'plus'} className="chev" />
       </div>

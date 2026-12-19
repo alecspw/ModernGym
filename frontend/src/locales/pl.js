@@ -6648,4 +6648,14 @@ export default {
   "Tonnage": "Tonaż",
   "Working": "Praca",
   "{0} sets done": "Zrobione serie: {0}",
+  // --- note formatting bar ---
+  "Format note": "Formatowanie notatki",
+  "Bold": "Pogrubienie",
+  "Italic": "Kursywa",
+  "Strikethrough": "Przekreślenie",
+  "Bulleted list": "Lista punktowana",
+  "Cancel link": "Anuluj link",
+  "Link address": "Adres linku",
+  "Insert link": "Wstaw link",
+  "No room left in this note": "W tej notatce nie ma już miejsca",
 }

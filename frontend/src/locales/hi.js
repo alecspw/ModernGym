@@ -6648,4 +6648,14 @@ export default {
   "Tonnage": "कुल भार",
   "Working": "काम",
   "{0} sets done": "{0} सेट पूरे",
+  // --- note formatting bar ---
+  "Format note": "नोट फ़ॉर्मैटिंग",
+  "Bold": "बोल्ड",
+  "Italic": "इटैलिक",
+  "Strikethrough": "स्ट्राइकथ्रू",
+  "Bulleted list": "बुलेट सूची",
+  "Cancel link": "लिंक रद्द करें",
+  "Link address": "लिंक का पता",
+  "Insert link": "लिंक जोड़ें",
+  "No room left in this note": "इस नोट में अब जगह नहीं है",
 }

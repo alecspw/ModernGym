@@ -6613,4 +6613,14 @@ export default {
   "Tonnage": "Tonase",
   "Working": "Kerja",
   "{0} sets done": "{0} set selesai",
+  // --- note formatting bar ---
+  "Format note": "Format catatan",
+  "Bold": "Tebal",
+  "Italic": "Miring",
+  "Strikethrough": "Coret",
+  "Bulleted list": "Daftar berpoin",
+  "Cancel link": "Batalkan tautan",
+  "Link address": "Alamat tautan",
+  "Insert link": "Sisipkan tautan",
+  "No room left in this note": "Tidak ada ruang lagi di catatan ini",
 };

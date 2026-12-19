@@ -6641,4 +6641,14 @@ export default {
   "Tonnage": "總重量",
   "Working": "訓練",
   "{0} sets done": "已完成 {0} 組",
+  // --- note formatting bar ---
+  "Format note": "筆記格式",
+  "Bold": "粗體",
+  "Italic": "斜體",
+  "Strikethrough": "刪除線",
+  "Bulleted list": "項目符號清單",
+  "Cancel link": "取消新增連結",
+  "Link address": "連結網址",
+  "Insert link": "插入連結",
+  "No room left in this note": "這則備註已經沒有空間了",
 }
