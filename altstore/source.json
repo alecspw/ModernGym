@@ -17,6 +17,14 @@
       ],
       "versions": [
         {
+          "version": "1.4.1",
+          "buildVersion": "95",
+          "date": "2026-12-19T00:45:23Z",
+          "downloadURL": "https://github.com/alecspw/ModernGym/releases/download/moderngym-v1.4.1/ModernGym-full.ipa",
+          "size": 224292290,
+          "minOSVersion": "15.5"
+        },
+        {
           "version": "1.4.0",
           "buildVersion": "94",
           "date": "2026-12-18T23:36:15Z",
