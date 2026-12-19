@@ -152,15 +152,18 @@ bindUI(useUI)   // lets the shared controls open sheets without importing the st
 // theme === 'modern' (the default) is the native iOS look (theme-modern.css) over the light or dark
 // theme, following the system like 'system', always in the original openGym green ('brand', #a3e635)
 // whatever accent is picked.
-const resolveTheme = theme => theme === 'light' || theme === 'dark'
+// Modern can also be pinned to light or dark (S.modernMode); 'auto' or unset follows the system.
+const resolveTheme = (theme, mode) => theme === 'light' || theme === 'dark'
   ? theme
-  : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-const followsSystem = theme => theme !== 'light' && theme !== 'dark'
+  : theme === 'modern' && (mode === 'light' || mode === 'dark')
+    ? mode
+    : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+const followsSystem = (theme, mode) => theme !== 'light' && theme !== 'dark' && !(theme === 'modern' && (mode === 'light' || mode === 'dark'))
 let modernCss = null
 
-function applyPrefs(theme, accent) {
+function applyPrefs(theme, accent, mode) {
   const de = document.documentElement
-  de.dataset.theme = resolveTheme(theme)
+  de.dataset.theme = resolveTheme(theme, mode)
   if (theme === 'modern') {
     // The stylesheet loads only for those who pick the look, so the startup bundle stays as it was.
     modernCss ||= import('./theme-modern.css').catch(() => { modernCss = null })
@@ -247,7 +250,7 @@ function Shell() {
   // there: a preset only exists once signed in); a colour someone chose stays.
   const signedOut = !user && !isGuest
   const accent = signedOut && accentValue(S) === 'lime' ? NEW_ACCENT : accentValue(S)
-  useEffect(() => { applyPrefs(S.theme, accent) }, [S.theme, accent])
+  useEffect(() => { applyPrefs(S.theme, accent, S.modernMode) }, [S.theme, accent, S.modernMode])
   // Settings → Icons: openGym's own or the emoji (components/Glyph.jsx, index.css .glyph).
   useEffect(() => { document.documentElement.dataset.icons = S.icons === 'emoji' ? 'emoji' : 'opengym' }, [S.icons])
   // Settings → Icons → your own streak flame and freeze: the tints around them come from their
@@ -270,12 +273,12 @@ function Shell() {
   // the next mount — a fixed 'dark'/'light' choice never re-fires this since matchMedia
   // isn't consulted for those.
   useEffect(() => {
-    if (!followsSystem(S.theme) || !window.matchMedia) return
+    if (!followsSystem(S.theme, S.modernMode) || !window.matchMedia) return
     const mql = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => applyPrefs(S.theme, accent)
+    const onChange = () => applyPrefs(S.theme, accent, S.modernMode)
     mql.addEventListener('change', onChange)
     return () => mql.removeEventListener('change', onChange)
-  }, [S.theme, accent])
+  }, [S.theme, accent, S.modernMode])
   // A profile that never picked a language follows the instance default or the browser (#303) —
   // worked out here, on this device, and never written into the synced state (lib/default-lang.js).
   const config = useStore(s => s.config)

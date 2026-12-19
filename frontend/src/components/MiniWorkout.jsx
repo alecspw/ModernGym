@@ -18,7 +18,7 @@ const clock = sec => Math.floor(Math.max(0, sec) / 60) + ':' + String(Math.max(0
 function RestLeft() {
   const left = useUI(s => (s.timer && !s.timer.ready && !s.timer.paused && s.timer.kind !== 'switch' ? s.timer.left : null))
   if (left == null) return null
-  return <span className="mwk-rest" role="timer" aria-live="off"><Icon name="timer" />{clock(left)}</span>
+  return <span className={"mwk-rest" + (left <= 5 ? " is-low" : "")} role="timer" aria-live="off"><Icon name="timer" />{clock(left)}</span>
 }
 
 export default function MiniWorkout() {

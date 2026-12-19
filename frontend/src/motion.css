@@ -106,3 +106,44 @@
 /* A primary button arrives with a small pop; a chosen option settles with a spring. */
 .btn.primary{animation:lg-pop 300ms var(--ease) both}
 @supports (animation-timing-function:linear(0,1)){[role="radio"][aria-checked="true"],.chip.on{animation:lg-pop 360ms var(--spring) both}}
+
+/* ---------------------------------------------------- the workout, in motion -- */
+/* Transform and opacity only, short and on one curve, so it stays smooth on older phones. The
+   reduce-motion rules in index.css switch all of it off. */
+@keyframes mv-in{from{opacity:0;translate:0 8px}}
+@keyframes mv-open{from{opacity:0;scale:1 .6;translate:0 -6px}}
+@keyframes mv-up{from{opacity:0;translate:0 24px;scale:.96}}
+@keyframes mv-bump{40%{scale:1.08}}
+@keyframes mv-done{0%{scale:1}35%{scale:.985}100%{scale:1}}
+@keyframes mv-bar{from{scale:0 1}}
+
+/* Pressing gives way a little, the way a real button does. */
+:is(.wq-tile,.wq-chip,.wq-fill,.wq-rest-b,.mwk,.lrow,.card>button,.wk-dots>button,.setrow .chk,.btn,.tile)
+  {transition:scale 160ms var(--ease),opacity 160ms var(--ease)}
+:is(.wq-tile,.wq-chip,.wq-fill,.wq-rest-b,.mwk,.card>button,.wk-dots>button,.btn,.tile):active:not(:disabled){scale:.96}
+.lrow:active{scale:.985}
+.setrow .chk:active:not(:disabled){scale:.9}
+
+/* The rest row opens under the set, its bar fills from the left. */
+.wq-rest{animation:mv-open 300ms var(--ease) both;transform-origin:top center}
+.wq-rest-bar{transform-origin:left center;animation:mv-bar 400ms var(--ease) both}
+
+/* Last time's chips arrive one after another. */
+.wq-last-chips>*{animation:mv-in 320ms var(--ease) both}
+.wq-last-chips>:nth-child(2){animation-delay:40ms}
+.wq-last-chips>:nth-child(3){animation-delay:80ms}
+.wq-last-chips>:nth-child(n+4){animation-delay:120ms}
+.wq-tiles>*{animation:mv-in 360ms var(--ease) both}
+.wq-tiles>:nth-child(2){animation-delay:40ms}
+.wq-tiles>:nth-child(3){animation-delay:80ms}
+
+/* A finished set settles; its tick pops (lg-tick, above). */
+.setrow.done{animation:mv-done 320ms var(--ease)}
+
+/* Menus and the minimised card rise into place. */
+.wq-menu,.wq-panel{animation:lg-pop 220ms var(--ease) both}
+.wq-scrim{animation:pop-fade 200ms var(--ease) both}
+.mwk{animation:mv-up 380ms var(--ease) both}
+@supports (animation-timing-function:linear(0,1)){.mwk{animation-timing-function:var(--spring)}}
+.mwk-rest{animation:mv-bump 1s var(--ease) infinite;animation-play-state:paused}
+.mwk-rest.is-low{animation-play-state:running}

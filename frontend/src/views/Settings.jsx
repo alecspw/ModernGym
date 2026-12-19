@@ -518,7 +518,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   const layout = ['list', 'compact', 'focus'].includes(S.workoutView) ? S.workoutView : 'cards'
   const layoutLabel = { cards: t('Cards'), list: t('List'), compact: t('Compact'), focus: t('Focus') }[layout] || t('Cards')
   const activeProfile = (S.equipProfiles || []).find(p => p.id === S.activeEquipId)
-  const themeLabel = { dark: t('Dark'), light: t('Light'), modern: t('Modern'), system: t('System') }[S.theme || 'modern'] || t('Modern')
+  const themeLabel = ({ dark: t('Dark'), light: t('Light'), modern: t('Modern'), system: t('System') }[S.theme || 'modern'] || t('Modern'))
+    + (S.theme === 'modern' && (S.modernMode === 'dark' || S.modernMode === 'light') ? ' · ' + (S.modernMode === 'dark' ? t('Dark') : t('Light')) : '')
   // The value a root row shows, so most questions are answered without opening the page.
   const preview = {
     workout: () => (S.restSec > 0 ? t('{0} rest', fmtRest(S.restSec)) : t('No rest timer')) + ' · ' + layoutLabel,
@@ -1216,6 +1217,18 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             onChange={v => update(s => { s.theme = v })}
           />
         </Row>
+        {S.theme === 'modern' && <Row icon="sun" iconTint="var(--orange)" title={t('Appearance')}>
+          <Segmented
+            className="seg-inline"
+            options={[
+              { value: 'auto', icon: 'gear', label: t('Automatic') },
+              { value: 'light', icon: 'sun', label: t('Light') },
+              { value: 'dark', icon: 'moon', label: t('Dark') },
+            ]}
+            value={S.modernMode || 'auto'}
+            onChange={v => update(s => { s.modernMode = v })}
+          />
+        </Row>}
         {/* Modern always wears the original openGym green, so the accent choice waits until another theme is picked. */}
         {S.theme !== 'modern' && <div className="lrow" style={{ flexWrap: 'wrap', rowGap: 12, paddingBottom: 14 }}>
           <span className="lrow-i" style={{ '--tint': 'var(--purple)' }}><Icon name="palette" /></span>
