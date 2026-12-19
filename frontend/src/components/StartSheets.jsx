@@ -5,7 +5,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { startFlow, menuSheet } from '../sheets.jsx'
 import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
-import { exCount, todayISO, DAYN, fmtDaysAgo } from '../lib/format.ts'
+import { exCount, todayISO, DAYN, fmtDaysAgo, exerciseNameText } from '../lib/format.ts'
 import { setLabel, setsFromRows } from '../lib/history.ts'
 import { isWarmupRow } from '../lib/workout-model.ts'
 import { buildCombinedEntries, deriveSessionName } from '../lib/session-merge.js'
@@ -239,7 +239,7 @@ function Preview({ ids, close }) {
       </ol>
       : <div className="muted small" style={{ margin: '12px 0 16px' }}>{t('No exercises in it yet. You can add them once it runs.')}</div>}
     {tired.length > 0 && <div className="muted small" role="note" style={{ marginBottom: 12 }}>{fatigueWarningText(tired[0])}</div>}
-    {stalled && <div className="muted small" role="note" style={{ marginBottom: 12 }}>{t('{0} has stalled for {1} weeks', EXIDX[stalled.exId] ? exerciseNameFor(EXIDX[stalled.exId]) : stalled.exId, stalled.weeks)}</div>}
+    {stalled && <div className="muted small" role="note" style={{ marginBottom: 12 }}>{t('{0} has stalled for {1} weeks', EXIDX[stalled.exId] ? exerciseNameText(EXIDX[stalled.exId]) : stalled.exId, stalled.weeks)}</div>}
     <div className="sp-bar">
       <Button variant="primary" icon="play" onClick={start}>{t('Start {0}', name)}</Button>
       {built.entries.length > 0 && <Button variant="ghost" icon="sunrise" className="sp-warm" onClick={warm}>{t('Warm up first')}</Button>}

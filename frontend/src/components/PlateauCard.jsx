@@ -3,11 +3,11 @@
 // The Stats card, one row inside a lift's history sheet, and a one-line note on Home.
 import { useMemo } from 'react'
 import { useStore } from '../store/useStore.js'
-import { t, exerciseNameFor } from '../lib/i18n.js'
+import { t } from '../lib/i18n.js'
 import { EXIDX } from '../lib/exercises.ts'
 import { activePlateaus, snoozePlateau } from '../lib/plateau.js'
 import { addDeload, plusWeeks } from '../lib/deload-cycle.js'
-import { weekKey, weekStartOf, todayISO } from '../lib/format.ts'
+import { weekKey, weekStartOf, todayISO, exerciseNameText } from '../lib/format.ts'
 import { coachAvailable } from '../lib/coach.js'
 import { DEMO } from '../lib/demo.js'
 import { MOBILE } from '../lib/mobile.js'
@@ -17,7 +17,7 @@ import { nav, onSheetEntry } from '../lib/nav.js'
 import Icon from './Icon.jsx'
 import { Button } from './ui.jsx'
 
-const nameOf = id => (EXIDX[id] ? exerciseNameFor(EXIDX[id]) : id)
+const nameOf = id => (EXIDX[id] ? exerciseNameText(EXIDX[id]) : id)
 
 export function plateauHint(p) {
   const s = p.suggestion
