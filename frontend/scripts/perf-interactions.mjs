@@ -27,7 +27,7 @@ for (let r = 0; r < RUNS; r++) {
   // done (it depends on the clock's time zone), and the nav tab is also called Start.
   await p.getByRole('button', { name: 'Choose a different workout' }).first().click()
   // Inside the sheet: on some days Home's own card behind it also reads Push Day.
-  await p.locator('#modal-root').getByText('Push Day').first().click()
+  await p.locator('#modal-root').getByText('Push Day', { exact: true }).first().click()
   // Then the preview sheet (weigh-in logged today) or the weigh-in prompt, in either order and
   // slowly at 4x: keep tapping whichever is showing until the workout's first set is there.
   for (let k = 0; k < 30 && !(await p.locator('[aria-label="Set 1 done"]').count()); k++) {
