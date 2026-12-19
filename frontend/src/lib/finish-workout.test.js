@@ -507,3 +507,16 @@ describe('load PRs from a done side (upstream #2103)', () => {
     expect(sessionPrs(H, [e]).prs).toEqual(['1663'])
   })
 })
+
+describe('kept out of progression, no records (upstream #2138)', () => {
+  const H = { workouts: [{ id: 'a', d: '2026-01-01', entries: [{ id: 'bench', sets: [{ w: 60, r: 5, done: true }] }] }] }
+  const heavier = { id: 'bench', sets: [{ w: 80, r: 5, done: true }] }
+  it('an exercise switched off sets no load or 1RM record', () => {
+    expect(sessionPrs(H, [heavier]).prs).toEqual(['bench'])
+    const out = sessionPrs(H, [{ ...heavier, noProg: true }])
+    expect(out).toEqual({ prs: [], e1prs: [] })
+  })
+  it('nor does any exercise of a workout switched off as a whole', () => {
+    expect(sessionPrs(H, [heavier], { workout: { excludeFromProgression: true } })).toEqual({ prs: [], e1prs: [] })
+  })
+})

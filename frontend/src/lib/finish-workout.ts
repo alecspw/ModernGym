@@ -1,7 +1,7 @@
 // The persisted boundary for a finished session. Keep this pure so compatibility tests can
 // exercise the exact shape the UI writes without mounting React or mutating store state.
 import { stopAt, pauseSpans, pausedBetween } from './workout-pause.js'
-import { bestWeightForEntry, bestWeightFor, cleanupSg } from './history.ts'
+import { bestWeightForEntry, bestWeightFor, cleanupSg, entryExcluded } from './history.ts'
 import { hasCompletedWork, isSideSet, isWarmupRow } from './workout-model.ts'
 import { beatsWeight, betterWeight } from './exercises.ts'
 import { is1RMRecord } from './onerm.ts'
@@ -116,10 +116,12 @@ export const isWeightPr = (H: State, exId: string, w: unknown, as: string = 'as'
 
 // `prs`: the exercises whose top load is a PR. `e1prs`: a heavier estimate without a heavier top
 // set (same weight, more reps), reported apart so it can't be read as a load PR.
-export function sessionPrs(H: State, entries: Entry[] | null | undefined, { formula }: { formula?: string } = {}): { prs: string[]; e1prs: ({ id: string } & OneRmRecord)[] } {
+// An exercise kept out of progression (its own switch or the whole workout's) sets no record (#2138).
+export function sessionPrs(H: State, entries: Entry[] | null | undefined, { formula, workout }: { formula?: string; workout?: Partial<Workout> | null } = {}): { prs: string[]; e1prs: ({ id: string } & OneRmRecord)[] } {
   const prs: string[] = []
   const e1prs: ({ id: string } & OneRmRecord)[] = []
   ;(entries || []).forEach(e => {
+    if (entryExcluded(workout, e)) return
     // A done side counts even when its parent row is not done, as Exercise History reads it (#2103).
     const loads = (e.sets || []).filter(s => !isWarmupRow(s)).flatMap(s => (isSideSet(s) ? [s.sides.L, s.sides.R].filter(x => x?.done).map(x => x!.w ?? s.w) : s.done ? [s.w] : [])).filter((w): w is number => w! > 0)
     const mx = loads.length ? loads.reduce((a, b) => betterWeight(e.id, a, b)) : 0

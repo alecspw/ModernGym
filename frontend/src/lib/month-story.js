@@ -67,7 +67,7 @@ function weeksOfMonth(ym, wkStart) {
 /** The records a workout set: its saved `prs`, or sessionPrs against the history before it. */
 function recordsOf(w, before, S) {
   if (Array.isArray(w.prs)) return w.prs.filter(id => typeof id === 'string')
-  return sessionPrs({ ...S, workouts: before }, w.entries || []).prs
+  return sessionPrs({ ...S, workouts: before }, w.entries || [], { workout: w }).prs
 }
 
 /**
