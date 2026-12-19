@@ -26,7 +26,8 @@ for (let r = 0; r < RUNS; r++) {
   // Always pick from the list: the hero's Start button is gone when today's workout is already
   // done (it depends on the clock's time zone), and the nav tab is also called Start.
   await p.getByRole('button', { name: 'Choose a different workout' }).first().click()
-  await p.getByText('Push Day').first().click()
+  // Inside the sheet: on some days Home's own card behind it also reads Push Day.
+  await p.locator('#modal-root').getByText('Push Day').first().click()
   // With a weigh-in already logged today the preview sheet opens instead.
   await p.getByRole('button', { name: /^Start Push Day/ }).click({ timeout: 3000 }).catch(() => {})
   // The weigh-in prompt only shows in some states; skip it when absent.
