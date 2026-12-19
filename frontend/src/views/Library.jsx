@@ -4,6 +4,7 @@ import { useUI } from '../store/useUI.js'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { searchWithBrands } from '../lib/brand-search.js'
+import EquipIcon from '../components/EquipIcon.jsx'
 import { EXDB, BODYPARTS, allExercises, byCategories, byEquipment, togglePick, warmSearch, similarExercises } from '../lib/exercises.ts'
 import { MUSCLE_NAME } from '../lib/muscles.ts'
 import { activeProfile, exAvailable } from '../lib/equipment.js'
@@ -206,7 +207,7 @@ function LibraryFilters({ close, cat, eq, filtersFor, onChange }) {
       <h4 className="sec">{t('Equipment')}</h4>
       <div className="chips wrap">
         <button type="button" className={'chip nocap' + (!eqOn.length ? ' on' : '')} aria-pressed={!eqOn.length} onClick={() => set(c, [])}>{t('Any equipment')}</button>
-        {eqOpts.map(x => <button type="button" key={x} className={'chip' + (eqOn.includes(x) ? ' on' : '')} aria-pressed={eqOn.includes(x)} onClick={() => set(c, togglePick(e, x))}>{capFirst(t(x))}</button>)}
+        {eqOpts.map(x => <button type="button" key={x} className={'chip' + (eqOn.includes(x) ? ' on' : '')} aria-pressed={eqOn.includes(x)} onClick={() => set(c, togglePick(e, x))}><EquipIcon eq={x} />{capFirst(t(x))}</button>)}
       </div>
     </>}
     <div style={{ height: 16 }} />

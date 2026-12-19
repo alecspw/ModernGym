@@ -5272,3 +5272,6 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .bs-bar{height:8px;border-radius:4px;background:var(--fill-3, rgba(127,127,127,.15));overflow:hidden}
 .bs-bar span{display:block;height:100%;background:var(--acc);border-radius:4px}
 .bs-v{font-variant-numeric:tabular-nums;font-weight:600}
+/* equipment drawings on the filter chips (#2143) */
+.chip>.eqi{flex:none;margin:-2px 6px -2px -2px;vertical-align:-3px;opacity:.85}
+.chip.on>.eqi{opacity:1}

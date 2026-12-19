@@ -15,6 +15,7 @@ import { useUI } from './store/useUI.js'
 import { weighInOff } from './lib/weigh-in-check.js'
 import { EXIDX, BODYPARTS, isBodyweightEq, allExercises, smOf, exOr, beatsWeight, isCustomEx } from './lib/exercises.ts'
 import { exerciseCopy } from './lib/exercise-copy.ts'
+import EquipIcon from './components/EquipIcon.jsx'
 import { activeProfile, ALL_EQUIPMENT, newProfile, profileEquipment, ACC_V, kitOf, knownKit } from './lib/equipment.js'
 import { MACHINE_EQ, profileMachines, machinesOf, machineFields, machinesSummary } from './lib/machine-kinds.js'
 import { machinePickerSheet } from './components/MachinePicker.jsx'
@@ -1523,7 +1524,7 @@ function CustomExForm({ existing, prefill, onDone, close, copy = false }) {
       {BODYPARTS.map(b => <button key={b} className={'chip' + (bp === b ? ' on' : '')} onClick={() => setBp(b)}>{capFirst(t(b))}</button>)}
     </div>
     <div className="chips" data-tour="cx-eq" style={{ margin: '12px 0' }}>
-      {ALL_EQUIPMENT.map(k => (<button key={k} className={'chip' + (eq === k ? ' on' : '')} onClick={() => setEq(k)}>{capFirst(t(k))}</button>))}
+      {ALL_EQUIPMENT.map(k => (<button key={k} className={'chip' + (eq === k ? ' on' : '')} onClick={() => setEq(k)}><EquipIcon eq={k} />{capFirst(t(k))}</button>))}
       {/* An imported exercise can carry equipment the list does not have (`custom` from a CSV or
           Hevy import). It stays a chip of its own, picked, so Save does not stop on "Pick equipment". */}
       {storedEq && <button key={storedEq} className={'chip' + (eq === storedEq ? ' on' : '')} onClick={() => setEq(storedEq)}>{capFirst(t(storedEq))}</button>}
@@ -1813,7 +1814,7 @@ function EquipmentProfileSheet({ profile, close }) {
     <div style={{ height: 12 }} />
     <div className="chips">
       {ALL_EQUIPMENT.filter(k => !MACHINE_EQ.includes(k)).map(k => (
-        <button key={k} className={'chip' + (checked.has(k) ? ' on' : '')} onClick={() => toggle(k)}>{capFirst(t(k))}</button>
+        <button key={k} className={'chip' + (checked.has(k) ? ' on' : '')} onClick={() => toggle(k)}><EquipIcon eq={k} />{capFirst(t(k))}</button>
       ))}
     </div>
     <div className="sect-b" style={{ marginTop: 14 }}>
