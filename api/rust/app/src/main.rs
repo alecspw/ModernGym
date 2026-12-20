@@ -104,22 +104,33 @@ fn bind(port: u16) -> std::io::Result<TcpListener> {
 }
 
 
-async fn signal() {
+#[cfg(unix)]
+type Term = tokio::signal::unix::Signal;
+#[cfg(not(unix))]
+type Term = ();
+
+/// The SIGTERM listener, made once and first: tokio hands a signal only to listeners that existed when
+/// it arrived, so a second listener made later would miss a stop sent right after the boot line.
+fn term_listener() -> Result<Term, String> {
     #[cfg(unix)]
-    {
-        let mut term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).expect("SIGTERM handler");
-        tokio::select! { _ = tokio::signal::ctrl_c() => {}, _ = term.recv() => {} }
-    }
+    return tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).map_err(|e| format!("SIGTERM handler: {e}"));
     #[cfg(not(unix))]
-    let _ = tokio::signal::ctrl_c().await;
+    Ok(())
+}
+
+async fn signal(term: &mut Term) {
+    #[cfg(unix)]
+    tokio::select! { _ = tokio::signal::ctrl_c() => {}, _ = term.recv() => {} }
+    #[cfg(not(unix))]
+    {
+        let () = *term;
+        let _ = tokio::signal::ctrl_c().await;
+    }
 }
 
 /// Core mode: no Node child; the server answers by itself. A route not ported yet is a 501, never proxied.
 async fn run_core(cfg: env::Config) -> Result<u8, String> {
-    // Install the SIGTERM handler before anything else: tokio keeps it for the life of the process, so
-    // a stop that arrives right after the "gym-api on" line is a graceful stop and not the default kill.
-    #[cfg(unix)]
-    let _term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).map_err(|e| format!("SIGTERM handler: {e}"))?;
+    let mut term = term_listener()?;
     let rp_id = std::env::var("RP_ID").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| "localhost".into());
     let origin = std::env::var("ORIGIN").ok().filter(|v| !v.is_empty()).unwrap_or_else(|| "http://localhost:8080".into());
     let listener = match std::env::var("LISTEN_HOST").ok().filter(|v| !v.is_empty()) {
@@ -152,7 +163,7 @@ async fn run_core(cfg: env::Config) -> Result<u8, String> {
     let (done_tx, mut done_rx) = tokio::sync::mpsc::channel::<()>(1);
     tokio::spawn(serve_core(listener, sh, stop_rx, done_tx));
     println!("gym-api on :{port} (rpID={rp_id}, origin={origin})");
-    signal().await;
+    signal(&mut term).await;
     // shutdown.js: stop taking connections, let the requests in flight finish, close idle keep-alive
     // sockets at once; what is still open after the grace period, or at a second signal, is cut.
     println!("gym-api: stopping, finishing the requests in flight");
@@ -160,7 +171,7 @@ async fn run_core(cfg: env::Config) -> Result<u8, String> {
     tokio::select! {
         _ = done_rx.recv() => {}
         () = tokio::time::sleep(CORE_GRACE) => {}
-        () = signal() => {}
+        () = signal(&mut term) => {}
     }
     println!("gym-api stopped");
     Ok(0)
@@ -174,9 +185,7 @@ async fn run() -> Result<u8, String> {
     if cfg.core {
         return run_core(cfg).await;
     }
-    // As in run_core: the handler goes in before the "gym-api on" line, or a stop right after it is the default kill.
-    #[cfg(unix)]
-    let _term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).map_err(|e| format!("SIGTERM handler: {e}"))?;
+    let mut term = term_listener()?;
     let secret = env::secret();
     let mut booted = child::spawn(&cfg, &secret).await?;
     let listener = bind(cfg.port).map_err(|e| format!("cannot listen on port {}: {e}", cfg.port))?;
@@ -189,13 +198,13 @@ async fn run() -> Result<u8, String> {
     tokio::spawn(child::pump(booted.rest));
     let status = tokio::select! {
         s = booted.child.wait() => s.map_err(|e| e.to_string())?,
-        () = signal() => {
+        () = signal(&mut term) => {
             child::terminate(&mut booted.child);
             loop {
                 tokio::select! {
                     s = booted.child.wait() => break s.map_err(|e| e.to_string())?,
                     // a second signal is passed on too: Node cuts the grace short on it
-                    () = signal() => child::terminate(&mut booted.child),
+                    () = signal(&mut term) => child::terminate(&mut booted.child),
                     () = tokio::time::sleep(child::GRACE) => {
                         let _ = booted.child.kill().await;
                     }
