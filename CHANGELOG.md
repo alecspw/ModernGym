@@ -6,6 +6,16 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.4.5 (2026-12-20)
+
+- A new welcome screen: what the app does at a glance, the sign-in button at your thumb, and a new logo.
+- A popup tells you when a newer version is out, with what's new. Later hides that version, and a setting turns it off. Store builds update through the store instead.
+- Plateaus in Stats explain themselves: why a lift is listed, its best, how long it has been flat, a small trend line and one clear next step.
+- 3D: ropes, cables and bands run from the hands, battle ropes wave from the hands, and bars fit wide grips.
+- 3D: every exercise now moves in its own way, with about 75 new movements for leg raises, kicks, push-ups, planks, squats, crunches, bridges, dips, drills and stretches.
+- 3D: boxes, benches, seats, stability balls, bars and walls are drawn where an exercise needs them, and the body sits, stands or leans on them instead of passing through.
+- 3D: wrists stay within natural angles and turn smoothly.
+
 ## v1.4.4 (2026-12-20)
 
 - A new Flow layout for workouts, the default with the Modern theme. Every exercise sits in one list with only the current one open. One button per set starts a timer, finishes the set and shows how long it took. The rest timer appears right under the set, folded exercises show their rest countdown, and supersets are marked A1, A2. Pick another layout any time in the workout menu.
