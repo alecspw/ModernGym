@@ -1,5 +1,6 @@
 // The day plan: which routines a date holds (the override, the coach week's next session, the
 // weekday's own routines), and the next day with something to train.
+import { loopIdsOn } from '../loops.js'
 import { todayISO, isoOf } from '../format.ts'
 import { queueNext, pinState, queueLiveOn, loopIds } from '../queue.ts'
 import { dayPick, dayPickList } from '../day-pick.ts'
@@ -51,7 +52,10 @@ export function effectiveRoutineIds(S: State, iso: ISODate, today: ISODate = tod
   // The planner's weekday pointers stay hidden on the queue's day even when it has no session for
   // it (every remaining one pinned to another day): those sessions have their days.
   const own = q || queueLiveOn(S, iso, today) ? weekday.filter(id => !S.queue!.ids.includes(id)) : weekday
-  return q ? [q, ...own] : own
+  const base = q ? [q, ...own] : own
+  // More loops (lib/loops.js): each loop's routine on its days rides along after the plan's own.
+  const extra = (loopIdsOn(S, iso, today) as string[]).filter(id => !base.includes(id))
+  return extra.length ? [...base, ...extra] : base
 }
 /**
  * Whether a date's own pick is in force (the "changed for this day" / "rescheduled" marks): a

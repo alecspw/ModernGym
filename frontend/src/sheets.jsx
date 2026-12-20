@@ -1,3 +1,4 @@
+import { advanceLoops } from './lib/loops.js'
 import { useCircuit } from './store/useCircuit.js'
 import { cycleLength, weekdayIdsAt, setWeekdayAt } from './lib/week-cycle.js'
 import { CircuitResults } from './components/CircuitCard.jsx'
@@ -3432,6 +3433,8 @@ function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
     // A session redone first starts the pass over from it.
     restartOnRedo(s, w)
     refillAfter(s, w)
+    // More loops (lib/loops.js) move on past what this session trained. A past workout does not.
+    if (!past) advanceLoops(s, w)
   })
   useStore.getState().autoBackupNow()
   useUI.getState().stopRest()

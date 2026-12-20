@@ -4317,6 +4317,15 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* Home's week countdown under the strip (#753) */
 .wkleft{margin:6px 0 2px;text-align:center}
 .wkleft.done{color:var(--green-ink)}
+/* More loops (components/ExtraLoops.jsx) */
+.home-loops{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--sep)}
+.home-loop{gap:10px;align-items:center}
+.home-loop>.lrow-i{flex:none;width:28px;display:flex;justify-content:center}
+.home-loop .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loop-edit{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.loop-edit .loop-lbl{margin-top:8px}
+.loop-days{display:flex;gap:4px}
+.loop-days .chip{flex:1;min-width:0;padding-inline:0;justify-content:center;text-align:center}
 
 /* ------------------------------------------------------ stats redesign -- */
 /* The headline numbers as one divided card (app screens: KPIs are type, not tiles): three across,

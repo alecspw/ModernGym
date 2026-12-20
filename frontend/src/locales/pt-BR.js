@@ -4853,6 +4853,12 @@ export const PT_BR_OVERRIDES = {
   "Took {0}": "Levou {0}",
   "Tell me about new versions": "Me avisar sobre novas versões",
   "A popup when a newer version is out, checked once a day": "Um aviso quando sai uma versão mais nova, verificado uma vez por dia",
+  "A second loop runs beside your plan and moves on by itself, for example conditioning or a skill.": "Um segundo ciclo roda ao lado do seu plano e avança sozinho, por exemplo condicionamento ou uma técnica.",
+  "Delete loop": "Excluir ciclo",
+  "Delete this loop?": "Excluir este ciclo?",
+  "No days picked: Home shows what is next, and you start it when you like.": "Nenhum dia escolhido: o Início mostra o que vem a seguir e você começa quando quiser.",
+  "Your routines stay. Only the loop goes.": "Suas rotinas ficam. Só o ciclo sai.",
+  "Days it runs": "Dias em que roda",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

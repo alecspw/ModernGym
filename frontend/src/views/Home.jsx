@@ -19,6 +19,7 @@ import ClockButton from '../components/ClockButton.jsx'
 import SyncIcon from '../components/SyncIcon.jsx'
 import CardHead from '../components/CardHead.jsx'
 import QueueRow from '../components/QueueRow.jsx'
+import { ExtraLoopsHome } from '../components/ExtraLoops.jsx'
 import MiniBodyMap from '../components/MiniBodyMap.jsx'
 import { queueOf, queueView, weekTally } from '../lib/queue.ts'
 import { BRAND } from '../lib/brand.js'
@@ -191,6 +192,8 @@ export default function Home() {
         </div>
         <div className="week">{strip}</div>
       </>}
+      {/* More loops (#2157): what is next in each, with its own Start. */}
+      <ExtraLoopsHome S={S} onStart={onQueueStart} />
       {/* The week's plan as a countdown (#753, lib/week-left.js): "2 of 4 left this week". */}
       {left && <div className={'small dim wkleft' + (left.left > 0 ? '' : ' done')}>
         {left.left > 0 ? tn('{0} of {1} left this week', '{0} of {1} left this week', left.left, left.of) : t('All done this week. Nice.')}

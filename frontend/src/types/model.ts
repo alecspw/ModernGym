@@ -180,6 +180,8 @@ export interface State {
   barDefaults?: Partial<Record<WeightUnit, Record<string, number>>>
   /** The floating coach week (lib/queue.ts queueOf): its sessions in order, from when it applies. */
   queue?: { ids: string[]; since?: Millis; startsOn?: ISODate; label?: string; strict?: boolean; rotationId?: string; [key: string]: unknown } | null
+  /** More loops beside the plan, each moving on by itself (lib/loops.js). */
+  loops?: { id: string; name: string; ids: string[]; days: number[]; at: number; lastOn?: ISODate; lastId?: string }[] | null
   /** The in-app rotation's saved loop (lib/rotation.js). */
   rotation?: { sequence?: string[]; [key: string]: unknown } | null
   /** The plates you own per unit: { [size]: pairs, _ts } (lib/plates.ts inventoryFor). */

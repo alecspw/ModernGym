@@ -43,6 +43,7 @@ import { previewRoutine } from '../lib/context-preview.js'
 import { rightClick } from '../lib/right-click.js'
 import { routineSources } from '../lib/session-routines.js'
 import SavedSchedules from '../components/SavedSchedules.jsx'
+import { ExtraLoopsPlan } from '../components/ExtraLoops.jsx'
 
 // Plan has two views (v1.3.11): Schedule (how you train, and when) and Routines (what you
 // train). The last one you looked at comes back: a per-device convenience, never synced, so it
@@ -447,6 +448,9 @@ function Schedule({ S, update, nav, mode }) {
         <p className="sect-f">{t('These count on top of the loop. Tap a day to change or clear it.')}</p>
       </>}
     </div>}
+
+    {/* More loops beside the plan (#2157, lib/loops.js), whichever way the plan runs. */}
+    {S.routines.length > 0 && <ExtraLoopsPlan S={S} update={update} />}
 
     {/* Weekly muscle volume is analysis: it moved to Stats, next to Muscle balance. Stats only
         shows that card once there is a routine, so the link waits for one too. */}
