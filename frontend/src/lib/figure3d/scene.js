@@ -7,6 +7,7 @@ import { PATTERNS, VIEW } from './patterns.js'
 import { addGlow } from './glow.js'
 import { lineEnds, nodePos as propNode, swapNode, flipX } from './props.js'
 import { acquireGL } from './shared-gl.js'
+import { fitSupports } from './supports.js'
 import { parseTempo } from '../tempo.js'
 
 // The 3D exercise figure: a toon mannequin doing one movement pattern on its equipment, with real
@@ -62,7 +63,7 @@ function groundTexture() {
  */
 // How the hands look for an exercise: a fist round whatever they hold, a hook on a hang bar, otherwise left
 // to poseAt (flat on the floor, else relaxed); and the forearm rotation of the grip.
-function handsFor(pattern, params, spec) {
+export function handsFor(pattern, params, spec) {
   const shape = { L: null, R: null }, put = (n, v) => { if (n === 'hands') shape.L = shape.R = v; else if (/^hand[LR]$/.test(n)) shape[n.slice(-1)] = v }
   for (const h of spec.held || []) put(h.node, 'fist')
   for (const l of spec.lines || []) { if (typeof l.to === 'string') put(l.to, 'fist'); if (typeof l.from === 'string') put(l.from, 'fist') }
@@ -221,8 +222,8 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     dtNow = dt
     track.sample(u, cur)
     shape(u, dt)
-    for (const s of ['L', 'R']) rig.handShape[s] = hands.shape[flipped ? (s === 'L' ? 'R' : 'L') : s] // a free hand drops flat once it reaches the floor (previous frame's height)
-      || (rig.hand[s].y > 0 && rig.hand[s].y < 0.14 ? 'flat' : 'open')
+    for (const s of ['L', 'R']) rig.handShape[s] = hands.shape[flipped ? (s === 'L' ? 'R' : 'L') : s] || 'auto' // a free hand settles flat as it nears the floor (rig.js shapeHand)
+    rig.dt = dt
     rig.apply(cur, spec.frames, time, idle)
     if (dt > 0) {
       rig.neck.getWorldPosition(tmpP)
@@ -285,7 +286,7 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   }
 
   const fn = PATTERNS[pattern] || PATTERNS.stretch_static
-  spec = fn(params || {})
+  spec = fitSupports(fn(params || {}), params || {})
   spec.frames = { hL: 'c', hR: 'c', fL: 'w', fR: 'w', ...spec.frames }
   track = new Track(spec.keys)
   const hands = handsFor(pattern, params || {}, spec)

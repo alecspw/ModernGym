@@ -940,8 +940,9 @@ const CRUNCH_VARIANTS = {
   },
   // lying back over a stability ball, feet flat; the trunk curls up from an arch over the ball
   ball() {
-    const f = (s) => ({ root: [0, 0.48, 0.1], rot: [lerp(-104, -66, s), 0, 0], spine: [lerp(-10, 22, s), 0, 0], neck: [lerp(4, 22, s), 0, 0], fL: [0.17, 0.075, 0.5], kL: [0.2, 0.3, 1], ...NAPE });
-    return { keys: arc(f, { ecc: 'BA' }), cam: { az: 75 }, props: [['ball', { c: [0, 0.3, -0.12], r: 0.3 }]] };
+    // the hips sit on the ball's front, the lower back over its top
+    const f = (s) => ({ root: [0, 0.65, 0.2], rot: [lerp(-80, -40, s), 0, 0], spine: [lerp(0, 22, s), 0, 0], neck: [lerp(4, 22, s), 0, 0], fL: [0.17, 0.075, 0.62], kL: [0.2, 0.3, 1], ...NAPE });
+    return { keys: arc(f, { ecc: 'BA' }), cam: { az: 75 }, props: [['ball', { c: [0, 0.3, -0.1], r: 0.3 }]] };
   },
 };
 
@@ -1601,11 +1602,11 @@ const DEADLIFT_V = {
   // hips and rises until it lines up with the legs
   hyper(params) {
     const k = kind(params.equipment), ball = k === 'ball';
-    const F = ball ? [0.12, 0.075, -0.42] : [0.12, 0.32, -0.46], R = ball ? [0, 0.66, 0.02] : [0, 0.82, 0];
+    const F = ball ? [0.12, 0.075, -0.3] : [0.12, 0.32, -0.46], R = ball ? [0, 0.65, 0.08] : [0, 0.82, 0];
     const d = unit([0, F[1] - R[1] + 0.05, F[2] - R[2]]), kn = [0.15, d[2], -d[1]];
     const top = 90 - Math.atan2(-d[1], -d[2]) / D;
     const f = (s) => { const p = lerp(ball ? 120 : 128, top - 2, s); return { root: R, rot: [p, 0, 0], spine: [lerp(14, 0, s), 0, 0], neck: [lerp(-6, -22, s), 0, 0], fL: poleP([F[0], F[1] - R[1], F[2] - R[2]], p), kL: poleP(kn, p), ground: 0, pitch: ball ? 20 : -10, hL: [-0.08, 0.2, 0.17], eL: [0.4, -1, 0.3] }; };
-    const props = ball ? [['ball', { c: [0, 0.3, 0.12], r: 0.3 }]]
+    const props = ball ? [['ball', { c: [0, 0.25, -0.08], r: 0.25 }]]
       : [['slab', { a: [0, 0.73, 0.06], c: [0, 0.53, -0.1], w: 0.48, t: 0.08 }], ['box', { h: 0.24, z: -0.46, w: 0.5, d: 0.26, k: 'frame' }], ['rod', { a: [0, 0.05, -0.36], c: [0, 0.6, -0.02] }], ['box', { h: 0.05, w: 0.6, d: 0.9, z: -0.2, k: 'frame' }]];
     return { keys: arc(f, { ecc: 'BA' }), frames: { fL: 'p', fR: 'p' }, cam: { az: 85 }, props, ...(k === 'plate' || k === 'medball' || SIDES(k) ? hold(k, { both: true }) : {}) };
   },
@@ -1645,7 +1646,7 @@ const RDL_V = {
   // Jefferson curl: the spine rolls down one vertebra at a time, the weight sliding down the legs, and rolls back up
   jefferson(params) {
     const k = kind(params.equipment);
-    const f = (s) => { const P = { root: [0, lerp(0.835, 0.81, s), -0.1 * s], rot: [lerp(0, 38, s), 0, 0], spine: [lerp(0, 72, s), 0, 0], neck: [lerp(0, 32, s), 0, 0], fL: [0.11, 0.075, 0], kL: [0.12, 0, 1], eL: [0.3, 0, -1] }; P.hL = hangW(P, 0.24, 0); return P; };
+    const f = (s) => { const P = { root: [0, lerp(0.835, 0.81, s), -0.1 * s], rot: [lerp(0, 38, s), 0, 0], spine: [lerp(0, 72, s), 0, 0], neck: [lerp(0, 32, s), 0, 0], fL: [0.11, 0.075, 0], kL: [0.12, 0, 1], eL: [1, 0, -0.3] }; P.hL = hangW(P, 0.24, 0); return P; };
     return { keys: arc(f, { ecc: 'AB', holdB: 0.2 }), frames: { hL: 'w', hR: 'w' }, period: 4.6, cam: { az: 80 }, ...(k === 'none' ? {} : hold(HEAVY(k) ? 'barbell' : SIDES(k) ? k : 'dumbbell', SIDES(k) ? { both: true } : {})) };
   },
 };
@@ -1718,7 +1719,7 @@ const JUMP_V = {
     const top = { ...STAND, root: [0, H + 0.835, Z], fL: [0.11, H + 0.075, Z], ...DOWN };
     const step = { root: [0, 0.78, 0.25], rot: [12, 0, 0], fL: [0.11, H + 0.075, Z], fR: [-0.11, 0.075, 0.02], kL: [0.15, 0, 1], ...DOWN };
     return { keys: [K[0], { t: 0.08, p: K[1].p }, { t: 0.2, p: K[2].p }, { t: 0.23, p: K[3].p }, { t: 0.28, stop: false, p: K[4].p }, { t: 0.33, stop: false, p: K[5].p },
-      { t: 0.4, stop: false, p: air }, { t: 0.48, p: land }, { t: 0.52, p: land }, { t: 0.62, p: top }, { t: 0.7, p: top }, { t: 0.82, p: step }, { t: 0.92, p: K[0].p }],
+      { t: 0.4, stop: false, p: air }, { t: 0.48, p: land }, { t: 0.52, p: land }, { t: 0.62, p: top }, { t: 0.7, p: top }, { t: 0.76, stop: false, p: { ...top, root: [0, H + 0.8, Z - 0.06], fR: [-0.11, H + 0.14, Z - 0.32], ground: [1, 0] } }, { t: 0.82, p: step }, { t: 0.87, stop: false, p: { ...step, root: [0, 0.8, 0.2], fL: [0.11, H + 0.14, Z - 0.32], ground: [0, 1] } }, { t: 0.92, p: K[0].p }],
     period: 4, cam: { az: 80 }, props: [['box', { h: H, z: Z, w: 0.6, d: 0.45 }]] };
   },
   // side to side over a line: a low hop each way, landing soft
@@ -2171,7 +2172,7 @@ const STEP_V = {
   lateral(params) {
     const k = kind(params.equipment), arms = HEAVY(k) ? ON_BACK : SIDES(k) ? arm(2, 9, 8) : DOWN;
     const A = { root: [0.14, 0.8, 0], fL: [0.4, 0.475, 0], fR: [-0.06, 0.075, 0], kL: [0.15, 0, 1], ...arms };
-    const Mid = { root: [0.3, 1.0, 0], rot: [0, 0, -6], fL: [0.4, 0.475, 0], fR: [0.12, 0.3, 0.02], ground: [1, 0.3], pitch: [0, 20], kL: [0.15, 0, 1], ...arms };
+    const Mid = { root: [0.3, 1.0, 0], rot: [0, 0, -6], fL: [0.4, 0.475, 0], fR: [0.14, 0.52, 0.02], ground: [1, 0.3], pitch: [0, 20], kL: [0.15, 0, 1], ...arms };
     const B = { root: [0.4, 1.21, 0], fL: [0.5, 0.475, 0], fR: [0.3, 0.475, 0], kL: [0.15, 0, 1], ...arms };
     return { keys: [{ t: 0, p: A }, { t: 0.1, p: A }, { t: 0.3, stop: false, p: Mid }, { t: 0.46, p: B }, { t: 0.56, p: B }, { t: 0.78, stop: false, p: Mid }], props: [['box', { h: 0.4, x: 0.45, z: 0, w: 0.45, d: 0.55 }]],
       period: 3.6, cam: { az: 10, el: 8 }, ...hold(HEAVY(k) ? 'barbell' : SIDES(k) ? k : 'none', { axis: 'z' }) };
@@ -2789,6 +2790,7 @@ export const PATTERNS = {
   bent_over_row(params) {
     if (ROW_VARIANTS[params.variant]) return ROW_VARIANTS[params.variant](params);
     const k = kind(params.equipment);
+    if (params.position === 'seated' && (k === 'cable' || k === 'machine' || k === 'band')) return PATTERNS.seated_row(params); // sat on its seat, not bent over in mid-air
     if (params.unilateral && !HEAVY(k)) { // one-arm row: right knee and hand on a bench, left arm rows
       const by = 0.4, p = 78;
       const base = { root: [0, 0.74, 0], rot: [p, 0, 0], neck: [-30, 0, 0], fL: [0.2, 0.075, -0.06], kL: [0.2, 0, 1],
@@ -3497,8 +3499,9 @@ Object.assign(SQUAT_VARIANTS, {
   },
   // step-down: standing on a box on one leg, the free heel lowers to tap the floor in front, then back up
   step_down() {
-    const f = (s) => ({ root: [0, lerp(1.05, 0.88, s), lerp(0, -0.08, s)], rot: [lerp(2, 22, s), 0, 0], neck: [lerp(-2, -12, s), 0, 0], fL: [0.08, 0.275, 0], kL: [0.1, 0, 1], ...legR(leg(lerp(6, 34, s), lerp(6, 4, s))), ground: [1, 0], ...arm(lerp(10, 70, s), 6, 10) });
-    return { keys: arc(f, { ecc: 'AB' }), frames: { fR: 'p' }, cam: { az: 75 }, props: [['box', { h: 0.2, w: 0.45, d: 0.4, z: 0 }]] };
+    // the free foot hangs just clear of the box's front edge and reaches down past it to the floor
+    const f = (s) => ({ root: [0, lerp(1.0, 0.75, s), lerp(0, -0.08, s)], rot: [lerp(2, 26, s), 0, 0], neck: [lerp(-2, -12, s), 0, 0], fL: [0.08, 0.225, 0], kL: [0.1, 0, 1], fR: lerp3([-0.1, 0.26, 0.12], [-0.1, 0.075, 0.22], s), kR: [-0.1, 0, 1], ground: [1, 0], ...arm(lerp(10, 70, s), 6, 10) });
+    return { keys: arc(f, { ecc: 'AB' }), cam: { az: 75 }, props: [['box', { h: 0.15, w: 0.45, d: 0.34, z: -0.13 }]] };
   },
 });
 

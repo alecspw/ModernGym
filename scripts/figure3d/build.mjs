@@ -202,6 +202,14 @@ function inferParams(n, e, textLow, pattern) {
     else if (['push_up', 'plank', 'side_plank', 'mountain_climber', 'burpee'].includes(pattern)) p.position = 'prone';
     else if (!['stretch_static', 'mobility_circle', 'cardio_machine', 'neck'].includes(pattern)) p.position = 'standing';
   }
+  // what the body rests on that the movement itself does not draw (patterns: supports.js fitSupports)
+  if (/\b(stability|swiss|exercise|physio|gym) ball\b|\bon (a |the )?ball\b/.test(n) && !/\bbosu|\bmedicine|\bwall ball\b/.test(n)) p.support = 'ball';
+  else if (/\bwall (sit|squat)|\bback (on|against) (the )?wall|\bagainst (a |the )?wall\b/.test(n) && ['squat', 'jump'].includes(pattern)) p.support = 'wall';
+  else if (/\bparallel bars?\b|\bdip (bars?|station|stand)\b|\bcaptain'?s chair|\bvertical knee raise|\bvertical leg raise/.test(n)) p.support = 'bars';
+  if (p.support === 'ball' && p.position === 'standing' && /\bsit|seated|on (a |the )?(exercise|stability|swiss) ball|on exercise ball/.test(n)) {
+    if (['biceps_curl', 'overhead_press', 'lateral_raise', 'front_raise', 'triceps_extension', 'shrug', 'rear_delt_fly'].includes(pattern)) p.position = 'seated';
+    else if (['bench_press', 'chest_fly', 'pullover'].includes(pattern)) p.position = 'lying';
+  }
   if (/\bincline\b|\bpike\b|\bfeet elevated/.test(n) && !/decline/.test(n)) p.incline = pattern === 'push_up' && /feet|decline/.test(n) ? 'decline' : 'incline';
   else if (/\bdecline\b|\bfeet elevated|\bfeet on/.test(n)) p.incline = 'decline';
   else if (['bench_press', 'push_up', 'chest_fly', 'crunch', 'sit_up', 'bent_over_row', 'biceps_curl', 'lateral_raise'].includes(pattern)) p.incline = 'flat';
@@ -249,7 +257,7 @@ function legVariant(n, e, text) {
   if (/\bthrust|\bbridge/.test(n)) return null;
   if (/\bdragon flag/.test(n)) return 'dragon_flag';
   if (/\bl[ -]sit|\bseated in out|\bsitting floor leg raise|\bseated leg raise on floor/.test(n)) return 'l_sit';
-  if (/\bcaptains? chair|\bparallel bars? leg raise|\bvertical knee raise/.test(n)) return /\bknee|\bbent/.test(n) ? 'hang_knee' : 'captain';
+  if (/\bcaptains? chair|\bparallel bars? leg raise|\bvertical (knee|leg) raise|\bon parallel bars/.test(n)) return /\bknee|\bbent/.test(n) ? 'hang_knee' : 'captain';
   if (/\bhundred/.test(n)) return 'hundred';
   if (/\bheel touch|\bheel tap|\btoe tap leg/.test(n)) return 'heel_tap';
   if (/\brollover|\broll over|\brocker/.test(n)) return 'rollover';
@@ -428,7 +436,7 @@ const FAMILY_V = {
   ],
   jump: [
     [/\bjump rope|\bskip rope|\bdouble under|\bskipping/, 'rope'], [/\bpogo|\btoe jump|\brepeated small jumps|\belastic bed|\bsquare hop/, 'pogo'], [/\btuck jump/, 'tuck'],
-    [/\bbox jump(?! down)|\bjump box|\bjump on fit box|\bjump step box|\bstair jump|\bsplit jump to box/, 'box'], [/\bskater/, 'skater'], [/\bsplit jump|\bjump split|\bscissor jumps/, 'split'],
+    [/\bbox jump|\bdepth jump|\bjump box|\bjump on fit box|\bjump step box|\bstair jump|\bsplit jump to box/, 'box'], [/\bskater/, 'skater'], [/\bsplit jump|\bjump split|\bscissor jumps/, 'split'],
     [/\bbroad jump|\blong jump|\bforward jump/, 'broad'], [/\blateral (box |hurdle )?(jump|hop|bound)|\bside to side (hop|jump)|\bside jump|\bzigzag/, 'lateral'],
     [/\bsingle leg (hop|hopping|pogo|vertical)|\bsingle leg lateral hop|\b4 way single leg hop/, 'single_leg'], [/\bjump(ing)? squat|\bsquat jump|\bplyo squat|\bjumping pistol/, 'squat'],
   ],

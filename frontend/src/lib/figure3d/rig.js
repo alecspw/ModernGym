@@ -90,6 +90,34 @@ const AX = new THREE.Vector3(1, 0, 0);
 
 function basisQ(q, X, Y, Z) { _m.makeBasis(X, Y, Z); return q.setFromRotationMatrix(_m); }
 
+// Wrist limits. The hand turns on the forearm by a swing (flexion / extension and side bend, the hand's long
+// axis leaving the forearm's) and a twist about the forearm. A palm flat on the floor under a forearm leaning
+// over it is the most a wrist goes (push-ups, planks); past it the hand would fold back unnaturally.
+export const WRIST_SWING = 85, WRIST_SOFT = 65, WRIST_BEND = 70, WRIST_LAG = 0.06; // LAG: seconds the hand takes to follow a turn // degrees; BEND: the keyed flexion channel
+const FLAT_FROM = 0.36, FLAT_SPAN = 0.28; // a free hand lies flat by the time its wrist is FLAT_FROM - FLAT_SPAN above the floor
+const smooth01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const _w = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
+// Swing and twist of hand orientation q relative to forearm foreQ (degrees)
+export function wristAngles(foreQ, q) {
+  const rel = _w[0].copy(foreQ).invert().multiply(q);
+  const t = _w[1].set(0, rel.y, 0, rel.w); const tl = Math.hypot(t.y, t.w) || 1; t.y /= tl; t.w /= tl;
+  const sw = _w[2].copy(rel).multiply(_w[1].clone().invert());
+  return { swing: 2 * Math.acos(Math.min(1, Math.abs(sw.w))) / D2R, twist: Math.abs(2 * Math.atan2(t.y, t.w) / D2R) % 360 };
+}
+function clampWrist(foreQ, q) {
+  // the swing eases into its limit (soft from WRIST_SOFT on) so a hand pressed toward it never stops dead;
+  // the twist is the forearm's own pronation and supination (the forearm mesh does not turn) and is left as it is
+  const rel = _w[0].copy(foreQ).invert().multiply(q);
+  const t = _w[1].set(0, rel.y, 0, rel.w); const tl = Math.hypot(t.y, t.w) || 1; t.y /= tl; t.w /= tl;
+  const sw = _w[2].copy(rel).multiply(_q[3].copy(t).invert());
+  if (sw.w < 0) { sw.x = -sw.x; sw.y = -sw.y; sw.z = -sw.z; sw.w = -sw.w; }
+  const sa = 2 * Math.acos(Math.min(1, sw.w)) / D2R;
+  if (sa <= WRIST_SOFT) return q;
+  const to = WRIST_SOFT + (WRIST_SWING - WRIST_SOFT) * Math.tanh((sa - WRIST_SOFT) / (WRIST_SWING - WRIST_SOFT));
+  _q[3].copy(sw); sw.copy(QI).slerp(_q[3], to / sa);
+  return q.copy(foreQ).multiply(sw).multiply(t);
+}
+
 export class Mannequin {
   constructor() {
     this.root = new THREE.Group();
@@ -112,6 +140,9 @@ export class Mannequin {
     add('neck', this.neck, PROF.neck, COL.upper, [1, 1, 0.95]);
     add('head', this.head, PROF.head, COL.head, [1, 1, 0.97]);
     this.limb = {}; this.grip = {}; this.fing = {}; this.thumb = {}; this.toe = {};
+    this.dt = 0; // seconds since the last pose (scene.js), 0 for a still pose
+    this.wristRel = { L: new THREE.Quaternion(), R: new THREE.Quaternion() }; this.wristWarm = { L: false, R: false }; // the hand's last world turn
+    this.flatDir = { L: new THREE.Vector3(0, 0, 1), R: new THREE.Vector3(0, 0, 1) }; // last way a flat hand's fingers pointed
     this.handShape = { L: 'open', R: 'open' }; this.handGrip = { L: 'neutral', R: 'neutral' }; // set by scene.js per exercise
     for (const s of ['L', 'R']) {
       const limb = s === 'L' ? COL.lower : COL.light; // near and far limbs read apart, as in a drawing
@@ -195,9 +226,9 @@ export class Mannequin {
     const H = L.hand;
     H.position.copy(_v[4]);
     H.quaternion.copy(L.fore.quaternion);
-    if (wrist) { _q[1].setFromAxisAngle(AX, wrist * D2R); H.quaternion.multiply(_q[1]); }
+    if (wrist) { _q[1].setFromAxisAngle(AX, Math.max(-WRIST_BEND, Math.min(WRIST_BEND, wrist)) * D2R); H.quaternion.multiply(_q[1]); }
     this.hand[s].copy(_v[4]);
-    this.shapeHand(s, sx, H);
+    this.shapeHand(s, sx, H, L.fore.quaternion);
   }
 
   leg(s, sx, c, ti, pi, frame, pitch, ground, turnout) { // turnout: toes out, degrees (aux[1])
@@ -238,24 +269,48 @@ export class Mannequin {
   // Hand shape and forearm rotation. Hand-local axes: +Y toward the elbow, +Z the side the elbow bends to,
   // so a supinated palm faces +Z, a pronated one -Z, a neutral one the body's midline. 'flat' lays the
   // palm on the floor with the fingers pointing the way the body faces (push-ups, planks).
-  shapeHand(s, sx, H) {
+  shapeHand(s, sx, H, foreQ) {
     const shape = this.handShape[s], G = this.grip[s], th = this.thumb[s];
-    if (shape === 'flat') {
+    // how flat the hand lies: 'flat' always, 'auto' (a free hand) as it nears the floor, so it settles onto it
+    // over a few centimetres instead of snapping open -> flat
+    // (only a hand that comes down onto the floor: under its elbow, the forearm leaning over it)
+    const k = shape === 'flat' ? 1 : shape === 'auto' ? smooth01((FLAT_FROM - H.position.y) / FLAT_SPAN) * smooth01((-_v[5].set(0, -1, 0).applyQuaternion(foreQ).y - 0.15) / 0.35) : 0;
+    const g = this.handGrip[s];
+    G.quaternion.setFromAxisAngle(UP, g === 'underhand' ? 0 : g === 'overhand' ? Math.PI : -sx * Math.PI / 2);
+    if (k > 0) {
+      // the fingers point the way the body faces: square to the shoulders' line, so a planted hand holds still
+      // while the body pikes, dips or rocks over it; with the shoulders tipped up (side plank) the chest's own
+      // forward takes over, then the forearm's lean
       this.chest.getWorldQuaternion(_q[1]);
-      const F = _v[5].set(0, 0, 1).applyQuaternion(_q[1]); F.y = 0;
-      const U = _v[6].set(0, 1, 0).applyQuaternion(_q[1]); U.y = 0; F.add(U);
+      const A = _v[5].set(1, 0, 0).applyQuaternion(_q[1]); A.y = 0;
+      const a = A.length(), F = _v[5].set(-A.z, 0, A.x); // A x UP
+      if (a < 0.7) {
+        const C = _v[6].set(0, 0, 1).applyQuaternion(_q[1]); C.y = 0; const U = _v[7].set(0, 1, 0).applyQuaternion(_q[1]); U.y = 0; C.add(U);
+        if (C.lengthSq() > 1e-6) F.addScaledVector(C.normalize(), 0.7 - a);
+      }
+      const fl = F.length();
+      if (fl < 0.3) { const P = _v[6].set(0, -1, 0).applyQuaternion(foreQ); P.y = 0; if (P.lengthSq() > 1e-6) F.addScaledVector(P.normalize(), 0.3 - fl); }
+      // and where even that is unclear, the way the fingers pointed last keeps them from flipping round
+      const last = this.flatDir[s], fn = F.length()
+      if (fn < 0.5) F.addScaledVector(last, (0.5 - fn) * 2)
       if (F.lengthSq() < 1e-6) F.set(0, 0, 1);
-      const Y = F.normalize().negate(), Z = _v[6].set(0, -1, 0), X = _v[7].crossVectors(Y, Z);
-      basisQ(H.quaternion, X, Y, Z);
-      G.quaternion.identity(); G.position.set(0, -0.03, 0);
-    } else {
-      const g = this.handGrip[s];
-      G.quaternion.setFromAxisAngle(UP, g === 'underhand' ? 0 : g === 'overhand' ? Math.PI : -sx * Math.PI / 2);
-      G.position.set(0, 0, 0);
-    }
-    this.fing[s].rotation.x = -(HAND_CURL[shape] ?? 0.4);
+      last.copy(F.normalize());
+      const Y = F.negate(), Z = _v[6].set(0, -1, 0), X = _v[7].crossVectors(Y, Z);
+      basisQ(_q[2], X, Y, Z);
+      H.quaternion.slerp(_q[2], k);
+      G.quaternion.slerp(QI, k); G.position.set(0, -0.03 * k, 0);
+    } else G.position.set(0, 0, 0);
+    clampWrist(foreQ, H.quaternion);
+    // over time (dt > 0: the scene animating) the hand eases into its turn instead of jumping to it, a quick spin of
+    // the forearm included (the IK can roll it about its own axis); the wrist limits still hold
+    const hw = this.wristRel[s], tq = H.quaternion;
+    if (this.dt > 0 && this.wristWarm[s]) { if (hw.dot(tq) < 0) hw.set(-hw.x, -hw.y, -hw.z, -hw.w); hw.slerp(tq, 1 - Math.exp(-this.dt / WRIST_LAG)); clampWrist(foreQ, H.quaternion.copy(hw)); }
+    hw.copy(H.quaternion);
+    this.wristWarm[s] = true;
+    const curl = HAND_CURL[shape === 'auto' ? 'open' : shape] ?? 0.4;
+    this.fing[s].rotation.x = -(curl + (HAND_CURL.flat - curl) * k);
     if (shape === 'fist') { th.position.set(sx * 0.02, -0.012, 0.034); th.rotation.set(0, 0, -sx * 1.25); }
-    else { th.position.set(sx * 0.042, 0.004, shape === 'flat' ? 0 : 0.012); th.rotation.set(0, 0, sx * (shape === 'flat' ? 0.8 : 0.55)); }
+    else { th.position.set(sx * 0.042, 0.004, 0.012 * (1 - k)); th.rotation.set(0, 0, sx * (0.55 + 0.25 * k)); }
   }
 
   // Two-bone IK. side -1: segment front faces away from pole (arm), +1: toward pole (leg).
