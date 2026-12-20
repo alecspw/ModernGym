@@ -1,8 +1,9 @@
 // The "new version available" popup. Loaded lazily from components/WhatsNew.jsx, so startup only
 // carries the import call. Asks GitHub at most once a day (the answer is kept in localStorage),
 // on start and when the app comes back to the front; the logic is in lib/update-prompt.js.
-//   sideloaded APK: Update goes to Settings → About, whose updater downloads the APK and checks
-//                   it against its SHA-256 before the installer opens
+//   sideloaded APK: Update starts the same download as Settings → About (components/ApkUpdate.jsx):
+//                   progress sheet, SHA-256 check, then the installer. If that can't start or
+//                   fails, it says why and opens About, where the update row can be tried again
 //   web:            Update reloads when the server already serves a newer build, else opens
 //                   the release page (the server owner installs updates there)
 //   Play, App Store, F-Droid, Offline: never shown, those builds are updated for you
@@ -52,6 +53,20 @@ async function webUpdate(pageUrl) {
   open(pageUrl)
 }
 
+/** Sideloaded APK: download, verify and install right away; About if that can't be done. */
+export async function apkUpdate(goAbout) {
+  try {
+    const { checkForUpdate } = await import('../lib/update.js')
+    const info = await checkForUpdate()
+    if (!info?.apkUrl) { goAbout?.(); return }
+    const { installApkUpdate } = await import('./ApkUpdate.jsx')
+    await installApkUpdate(info)
+  } catch (e) {
+    try { useUI.getState().toast?.(t('Update failed: {0}', e?.message || '')) } catch { /* no toast */ }
+    goAbout?.()
+  }
+}
+
 let showing = false
 /** Shows the sheet for a looked-up release, if this build and these settings want it. */
 export function showIfWanted(entry, { channel, goAbout, S = useStore.getState().S } = {}) {
@@ -65,7 +80,7 @@ export function showIfWanted(entry, { channel, goAbout, S = useStore.getState().
       onLater={() => { dismissVersion(version); done() }}
       onUpdate={() => {
         done()
-        if (updateAction(channel) === 'apk') goAbout?.()
+        if (updateAction(channel) === 'apk') apkUpdate(goAbout)
         else webUpdate(entry.pageUrl)
       }} />
   })

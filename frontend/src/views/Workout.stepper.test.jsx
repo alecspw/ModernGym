@@ -205,3 +205,29 @@ describe('superset stepper — one tap moves one step', () => {
     expect(mocks.S.active.entries[0].sets[0].w).toBe(57.5)
   })
 })
+
+// Upstream #2156: a set the − button steps past must not start following the edited one.
+describe('weight stepper keeps the first tap\'s followers (#2156)', () => {
+  const weights = () => mocks.S.active.entries[0].sets.map(s => s.w)
+  const plan = ws => ({ id: 'press', target: { mode: 'reps', reps: 5, weight: ws[0], bodyweight: false }, sets: ws.map(w => ({ w, r: 5, done: false })), sg: 'group' })
+
+  it('100 / 95 / 85 stepped down past 95 leaves set 2 alone', async () => {
+    await mount([plan([100, 95, 85]), exercise('row', [false], { sg: 'group' })])
+    for (let n = 0; n < 4; n++) await tap(stepperButton(0, 0, 0, 'Decrease'))
+    expect(weights()).toEqual([90, 95, 85])
+  })
+
+  it('down to 95 and back to 100 leaves set 2 at 95', async () => {
+    await mount([plan([100, 95, 85]), exercise('row', [false], { sg: 'group' })])
+    for (let n = 0; n < 2; n++) await tap(stepperButton(0, 0, 0, 'Decrease'))
+    for (let n = 0; n < 2; n++) await tap(stepperButton(0, 0, 0, 'Increase'))
+    expect(weights()).toEqual([100, 95, 85])
+  })
+
+  it('a flat plan still moves together', async () => {
+    await mount([plan([75, 75, 75]), exercise('row', [false], { sg: 'group' })])
+    await tap(stepperButton(0, 0, 0, 'Increase'))
+    await tap(stepperButton(0, 0, 0, 'Increase'))
+    expect(weights()).toEqual([80, 80, 80])
+  })
+})

@@ -2244,8 +2244,13 @@ function ActiveWorkout() {
   const flowProps = idx => {
     const base = blockProps(idx)
     const stamp = i => update(s => { stampSetDuration(s.active?.entries[idx]?.sets[i]) })
+    // Pairing from the exercise menu, as the other layouts have it: Flow had no way to make a
+    // superset. Only for an exercise not already in one (unpair it first, as elsewhere).
+    const lone = !units.some(u => u.length > 1 && u.includes(idx))
     return {
       ...base,
+      onPairPrev: lone && idx > 0 ? () => pairAt(idx - 1, idx) : null,
+      onPairNext: lone && idx < A.entries.length - 1 ? () => pairAt(idx, idx + 1) : null,
       onToggle: (i, f) => { stamp(i); base.onToggle(i, f) },
       clockFor: (s, i, say) => <SetClock set={s} say={say}
         onStart={() => update(st => {

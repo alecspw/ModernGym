@@ -28,14 +28,21 @@ type Tick = { at: number; len: number }
 //
 // Rows that carry neither are passed through by reference, so an ordinary session is the shape
 // it always was.
+//
+// wLead / wFollow (#2156) are the cascade's follower marks, and t0 is a Flow set timer still
+// running when Finish was tapped (lib/workout-flow.js): both mean nothing once the session is
+// over. A finished timer's `dur` stays.
+const SIDE_KEYS = ['weightOrigin', 'wLead', 'wFollow'] as const
+const sideHasMarks = (side: SetRow | null | undefined): boolean => !!side && SIDE_KEYS.some(k => side[k] != null)
 function finishedRow(set: SetRow): SetRow {
   if (!set) return set
-  const sideMarked = isSideSet(set) && (set.sides.L.weightOrigin != null || set.sides.R.weightOrigin != null)
+  const sideMarked = isSideSet(set) && (sideHasMarks(set.sides.L) || sideHasMarks(set.sides.R))
   // A set's own rest (#609) was for this session only, so it isn't kept with the workout.
-  if (set.planSec == null && set.weightOrigin == null && set.restSec === undefined && !sideMarked) return set
-  const { planSec, weightOrigin, restSec: _ownRest, ...rest } = set
+  if (set.planSec == null && set.weightOrigin == null && set.restSec === undefined && set.t0 === undefined &&
+    set.wLead === undefined && set.wFollow === undefined && !sideMarked) return set
+  const { planSec, weightOrigin, restSec: _ownRest, t0: _timer, wLead: _lead, wFollow: _follow, ...rest } = set
   if (sideMarked) {
-    const side = ({ weightOrigin: _, ...kept }: SetRow) => kept
+    const side = ({ weightOrigin: _, wLead: _l, wFollow: _f, ...kept }: SetRow) => kept
     rest.sides = { ...rest.sides, L: side(rest.sides!.L!), R: side(rest.sides!.R!) }
   }
   return planSec == null || rest.done ? rest : { ...rest, sec: planSec as number }

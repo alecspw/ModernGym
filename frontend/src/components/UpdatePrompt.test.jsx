@@ -15,7 +15,10 @@ const byText = txt => [...host.querySelectorAll('*')].find(e => e.children.lengt
 const screen = { getByText: txt => { const e = byText(txt); if (!e) throw new Error('no ' + txt); return e } }
 const fireEvent = { click: el => act(() => { el.closest('button').click() }) }
 
-const mocks = vi.hoisted(() => ({ channel: 'sideload', info: null, fetches: 0, sheet: null, S: {} }))
+const mocks = vi.hoisted(() => ({ channel: 'sideload', info: null, fetches: 0, sheet: null, S: {}, installs: [], installFails: null, toasts: [] }))
+vi.mock('./ApkUpdate.jsx', () => ({
+  installApkUpdate: async info => { mocks.installs.push(info); if (mocks.installFails) throw new Error(mocks.installFails) },
+}))
 vi.mock('../lib/demo.js', () => ({ DEMO: false }))
 vi.mock('../lib/channel.js', () => ({ getChannel: async () => mocks.channel }))
 vi.mock('../lib/update.js', () => ({
@@ -23,23 +26,25 @@ vi.mock('../lib/update.js', () => ({
   checkForUpdate: async () => { mocks.fetches++; if (!mocks.info) throw new Error('offline'); return mocks.info },
 }))
 vi.mock('../store/useStore.js', () => ({ useStore: { getState: () => ({ S: mocks.S }) } }))
-vi.mock('../store/useUI.js', () => ({ useUI: { getState: () => ({ openSheet: fn => { mocks.sheet = fn } }) } }))
+vi.mock('../store/useUI.js', () => ({ useUI: { getState: () => ({ openSheet: fn => { mocks.sheet = fn }, toast: m => mocks.toasts.push(m) }) } }))
 globalThis.__APP_VERSION__ = '1.4.4'
 globalThis.__UPDATE_PROMPT_TEST__ = true
 
-const { lookForUpdate, _resetForTests } = await import('./UpdatePrompt.jsx')
+const { lookForUpdate, apkUpdate, _resetForTests } = await import('./UpdatePrompt.jsx')
 const NOTES = '## What changed\n- Smoother ropes\n- Better sign in\n'
 
 beforeEach(() => {
   localStorage.clear()
   _resetForTests()
   mocks.channel = 'sideload'; mocks.fetches = 0; mocks.sheet = null; mocks.S = {}
+  mocks.installs = []; mocks.installFails = null; mocks.toasts = []
   mocks.info = { latestVersion: '1.4.5', notes: NOTES, pageUrl: 'https://github.com/alecspw/ModernGym/releases/tag/moderngym-v1.4.5' }
 })
 
 describe('update popup', () => {
-  it('shows version and notes; Update on the APK goes to the verified updater', async () => {
+  it('shows version and notes; Update on the APK starts the verified download right away', async () => {
     const go = vi.fn()
+    mocks.info = { ...mocks.info, apkUrl: 'https://example.test/a.apk', hashUrl: 'https://example.test/a.apk.sha256' }
     await lookForUpdate({ goAbout: go, now: 1e12 })
     const close = vi.fn()
     render(mocks.sheet(close))
@@ -47,6 +52,24 @@ describe('update popup', () => {
     expect(screen.getByText('Smoother ropes')).toBeTruthy()
     fireEvent.click(screen.getByText('Update'))
     expect(close).toHaveBeenCalled()
+    await vi.waitFor(() => expect(mocks.installs).toHaveLength(1))
+    expect(mocks.installs[0].apkUrl).toBe('https://example.test/a.apk')
+    expect(go).not.toHaveBeenCalled()
+  })
+
+  it('a failed download says so and opens About', async () => {
+    const go = vi.fn()
+    mocks.info = { ...mocks.info, apkUrl: 'https://example.test/a.apk' }
+    mocks.installFails = 'Checksum not available, so not installing'
+    await apkUpdate(go)
+    expect(mocks.toasts[0]).toMatch(/Checksum not available/)
+    expect(go).toHaveBeenCalled()
+  })
+
+  it('a release with no APK of this kind opens About', async () => {
+    const go = vi.fn()
+    await apkUpdate(go)
+    expect(mocks.installs).toHaveLength(0)
     expect(go).toHaveBeenCalled()
   })
 

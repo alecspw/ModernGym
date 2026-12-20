@@ -29,7 +29,15 @@ import type { Side } from '../../types/training.ts'
  *
  * `opts.carry` false (#2156, Settings > Workout > Changing a weight updates later sets, off): the
  * edit stays on its own set and nothing below it follows.
+ *
+ * Followers are decided once, on a set's first edit (#2156): the edited row (or limb) gets a
+ * `wLead` mark and every row that followed it a matching `wFollow`. Later edits of the same row
+ * move only those rows. Without it, stepping 100 / 95 / 85 down with the − button made the 95 set
+ * match on the way past and follow from then on (90 / 90 / 85). Both marks are session
+ * bookkeeping and are dropped when the workout is finished (lib/finish-workout.ts).
  */
+let leadSeq = Math.floor(Math.random() * 1e6)
+
 export function cascadeWeight(rows: SetRow[], from: number, value: number | null | undefined, side?: Side | null, backoffStep: number = 0, opts: { prev?: unknown, carry?: boolean } | null = {}): SetRow[] {
   const source = rows[from]
   if (!source || isWarmupRow(source) || opts?.carry === false) return rows.slice()
@@ -38,8 +46,17 @@ export function cascadeWeight(rows: SetRow[], from: number, value: number | null
   const stepDown = backoffStep > 0 && value != null
   const byPrev = !stepDown && opts != null && Object.prototype.hasOwnProperty.call(opts, 'prev')
   const sameW = (a: unknown, b: unknown): boolean => (a == null || a === '' ? b == null || b === '' : Number(a) === Number(b))
-  const inherits = (w: unknown): boolean => !byPrev || sameW(w, opts!.prev)
+  // A set edited before keeps the followers it had then; a first edit picks them by weight.
+  const leadOf = (row: SetRow | null | undefined): unknown => row?.wLead
+  const newLead = () => ++leadSeq
   let k = 0
+  const sourceLead = sides ? null : leadOf(source)
+  const lead = sides ? null : (sourceLead ?? newLead())
+  const inherits = (row: SetRow, was: unknown): boolean => {
+    if (!byPrev) return true
+    if (was != null) return row.wFollow === was
+    return sameW(row.w, opts!.prev)
+  }
   const setWeight = (row: SetRow): SetRow => {
     const out = { ...row }
     if (value == null) delete out.w
@@ -48,9 +65,22 @@ export function cascadeWeight(rows: SetRow[], from: number, value: number | null
   }
   const setSideWeight = (row: SetRow, key: Side): SetRow => {
     const current = row.sides?.[key]
-    if (!current || current.done === true || current.weightOrigin === WEIGHT_ORIGIN_MANUAL || !inherits(current.w)) return row
-    const nextSide = setWeight(current)
+    if (!current || current.done === true || current.weightOrigin === WEIGHT_ORIGIN_MANUAL || !inherits(current, sideLeads[key]!.was)) return row
+    const nextSide = { ...setWeight(current), wFollow: sideLeads[key]!.lead }
     return syncSideAggregate({ ...row, sides: { ...row.sides, [key]: nextSide } })
+  }
+  const sideLeads: Partial<Record<Side, { was: unknown, lead: number | unknown }>> = {}
+  if (sides) {
+    let src: SetRow = source
+    for (const key of sides) {
+      const was = leadOf(source.sides?.[key])
+      const l = was ?? newLead()
+      sideLeads[key] = { was, lead: l }
+      if (src.sides?.[key]) src = { ...src, sides: { ...src.sides, [key]: { ...src.sides[key], wLead: l } } }
+    }
+    next[from] = src
+  } else {
+    next[from] = { ...source, wLead: lead }
   }
   for (let j = from + 1; j < next.length; j++) {
     const row = next[j]!
@@ -63,8 +93,8 @@ export function cascadeWeight(rows: SetRow[], from: number, value: number | null
       let out: SetRow = row
       for (const key of sides) out = setSideWeight(out, key)
       next[j] = out
-    } else if (!isSideSet(row) && !row.done && row.weightOrigin !== WEIGHT_ORIGIN_MANUAL && inherits(row.w)) {
-      next[j] = setWeight(row)
+    } else if (!isSideSet(row) && !row.done && row.weightOrigin !== WEIGHT_ORIGIN_MANUAL && inherits(row, sourceLead)) {
+      next[j] = { ...setWeight(row), wFollow: lead }
     }
   }
   return next
