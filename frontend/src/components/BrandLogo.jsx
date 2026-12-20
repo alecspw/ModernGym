@@ -1,15 +1,17 @@
-// The openGym logo, as in assets/logo: the mark (five plain rectangles on a 352×174 grid, square
-// corners, brand green) and the lockup (mark, then "open" plus "Gym" in brand green). Brand colours,
-// not the accent: the accent is the user's, the logo is not. Never mirrored in RTL.
+// The ModernGym logo: the dumbbell (five rounded rects on the tile's 64 grid, the same shapes as
+// frontend/resources/icon.svg, which draws every app icon), the tile that holds it, and the lockup.
+// Brand colours, not the accent: the accent is the user's, the logo is not. Never mirrored in RTL.
 
-const RECTS = [[80, 242, 352, 28], [80, 199, 36, 114], [131, 169, 47, 174], [334, 169, 47, 174], [396, 199, 36, 114]]
+const BELL = [[9, 24, 6, 16, 2.5], [16, 18, 8, 28, 3], [24, 29, 16, 6, 2], [40, 18, 8, 28, 3], [49, 24, 6, 16, 2.5]]
+const bell = BELL.map(([x, y, width, height, rx]) => <rect key={x} x={x} y={y} width={width} height={height} rx={rx} />)
 
-/** The mark alone, `height` px high (width follows, 352:174). `color` only for a one-colour use. */
+/** The dumbbell alone, `height` px high (width follows, 46:28), in one colour (brand green unless
+ * `color` says otherwise). */
 export function BrandMark({ height = 24, color = '#a3e635', className, style }) {
   return (
-    <svg className={className} viewBox="80 169 352 174" width={height * 352 / 174} height={height}
+    <svg className={className} viewBox="9 18 46 28" width={height * 46 / 28} height={height}
       fill={color} aria-hidden="true" focusable="false" style={{ flex: 'none', ...style }}>
-      {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
+      {bell}
     </svg>
   )
 }
@@ -32,13 +34,7 @@ export function BrandTile({ size = 40, className = '' }) {
       </defs>
       <rect width="64" height="64" rx="15" fill="url(#bt-g)" />
       <path d="M15 1h34a14 14 0 0 1 14 14v6H1v-6A14 14 0 0 1 15 1z" fill="url(#bt-s)" opacity=".5" />
-      <g fill="#10160a">
-        <rect x="9" y="24" width="6" height="16" rx="2.5" />
-        <rect x="16" y="18" width="8" height="28" rx="3" />
-        <rect x="24" y="29" width="16" height="6" rx="2" />
-        <rect x="40" y="18" width="8" height="28" rx="3" />
-        <rect x="49" y="24" width="6" height="16" rx="2.5" />
-      </g>
+      <g fill="#10160a">{bell}</g>
       <rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#fff" strokeOpacity=".18" />
     </svg>
   )

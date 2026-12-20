@@ -201,6 +201,10 @@ describe('passkeyError', () => {
     expect(passkeyError(refused(undefined, 'credential already registered'), 'Sign-in failed')).toBe('credential already registered')
     expect(passkeyError({}, 'Sign-in failed')).toBe('Sign-in failed')
   })
+  it('a 404 is not openGym answering, so its bare "not found" is not shown', () => {
+    const notFound = Object.assign(new Error('not found'), { status: 404, data: { error: 'not found' } })
+    expect(passkeyError(notFound, 'Sign-in failed')).toBe('The server answered with something other than ModernGym data.')
+  })
 })
 
 // Self-hosting (Discord tcmac 10-21): an api service whose ORIGIN is not the address in the

@@ -44,12 +44,12 @@ export function probeMarks(probe) {
   return { s: id => mark('s', id), e: id => mark('e', id), h: id => mark('h', id) }
 }
 
-// The logo's mark (assets/logo/opengym-mark.svg): five plain rectangles in brand green, beside "open"
-// plus "Gym" in brand green, the light lockup of assets/logo/opengym-logo-light.svg.
-export const LOGO_SVG = '<svg class="logo-mark" viewBox="80 169 352 174" aria-hidden="true">'
-  + '<g fill="#a3e635"><rect x="80" y="242" width="352" height="28"/><rect x="80" y="199" width="36" height="114"/>'
-  + '<rect x="131" y="169" width="47" height="174"/><rect x="334" y="169" width="47" height="174"/>'
-  + '<rect x="396" y="199" width="36" height="114"/></g></svg>'
+// The logo's mark (components/BrandLogo.jsx BrandMark): the dumbbell in brand green, beside
+// "modern" plus "Gym" in brand green.
+export const LOGO_SVG = '<svg class="logo-mark" viewBox="9 18 46 28" aria-hidden="true">'
+  + '<g fill="#a3e635"><rect x="9" y="24" width="6" height="16" rx="2.5"/><rect x="16" y="18" width="8" height="28" rx="3"/>'
+  + '<rect x="24" y="29" width="16" height="6" rx="2"/><rect x="40" y="18" width="8" height="28" rx="3"/>'
+  + '<rect x="49" y="24" width="6" height="16" rx="2.5"/></g></svg>'
 
 // "Page {0} of {1}" in the reader's language, as the content of an @page margin box: the text
 // around the two numbers comes from the translation, the numbers from CSS counters.
@@ -100,7 +100,7 @@ export const PRINT_CSS = `
   .mast-top { display: flex; align-items: center; justify-content: space-between; gap: 12pt; margin-bottom: 11pt; }
   .brand { display: flex; align-items: center; gap: .2em; font-weight: 700; font-size: 12pt; letter-spacing: -.036em; color: #12151b; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
   .brand .g { color: #a3e635; }
-  .logo-mark { height: 1.07em; width: calc(1.07em * 352 / 174); flex: none; }
+  .logo-mark { height: 1.07em; width: calc(1.07em * 46 / 28); flex: none; }
   .mast-meta { font-size: 8pt; color: var(--muted); text-align: end; line-height: 1.35; }
   .mast-meta b { color: var(--ink-2); font-weight: 600; }
   .kicker { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--lime-ink); font-weight: 700; margin-bottom: 2pt; }

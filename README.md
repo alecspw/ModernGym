@@ -177,7 +177,7 @@ To switch back, run `docker compose up -d --build` without the second file. Noth
 <tr>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/goals-dark.png"><img src="assets/screenshots/goals-light.png" alt="Lift goals" width="200"></picture><br><sub>Lift goals</sub></td>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/hr-chart-dark.png"><img src="assets/screenshots/hr-chart-light.png" alt="Past workout with heart-rate chart" width="200"></picture><br><sub>Heart rate after a workout</sub></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/stats-charts-dark.png"><img src="assets/screenshots/stats-charts-light.png" alt="Training load chart" width="200"></picture><br><sub>Stats</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/stats-charts-dark.png"><img src="assets/screenshots/stats-charts-light.png" alt="Stats overview: workouts, total lifted and the week streak" width="200"></picture><br><sub>Stats</sub></td>
 </tr>
 <tr>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-dark.png"><img src="assets/screenshots/home-light.png" alt="Home" width="200"></picture><br><sub>Home</sub></td>

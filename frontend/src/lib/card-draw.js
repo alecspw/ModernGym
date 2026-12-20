@@ -69,20 +69,20 @@ export function cardPalette(style, acc = BRAND.green) {
     : { bg: '#000000', surface: '#1c1c1e', tile: '#2c2c2e', label: '#ffffff', label2: '#98989f', acc: a, accText: a, sep: '#38383a', light: false }
 }
 
-// The brand mark (assets/logo/opengym-mark.svg) on its own 352×174 grid, centred on 0,0. Square
-// corners and these exact proportions: the logo is not ours to restyle per card.
-const MARK = [[-176, -14, 352, 28], [-176, -57, 36, 114], [-125, -87, 47, 174], [78, -87, 47, 174], [140, -57, 36, 114]]
-export const MARK_ASPECT = 352 / 174
+// The brand dumbbell (components/BrandLogo.jsx BrandMark) on its 46×28 box, centred on 0,0, as
+// [x, y, w, h, corner radius]. These exact proportions: the logo is not ours to restyle per card.
+const MARK = [[-23, -8, 6, 16, 2.5], [-16, -14, 8, 28, 3], [-8, -3, 16, 6, 2], [8, -14, 8, 28, 3], [17, -8, 6, 16, 2.5]]
+export const MARK_ASPECT = 46 / 28
 export const BRAND = { green: '#a3e635', ink: '#0c0e12', light: '#eef1f6', dark: '#12151b' }
 
 /** The logo mark, `h` high, its left edge at x, centred on y. */
 export function drawMark(ctx, x, y, h, color = BRAND.green) {
-  const s = h / 174
+  const s = h / 28
   ctx.save()
-  ctx.translate(x + 176 * s, y)
+  ctx.translate(x + 23 * s, y)
   ctx.scale(s, s)
   ctx.fillStyle = color
-  for (const [rx, ry, rw, rh] of MARK) ctx.fillRect(rx, ry, rw, rh)
+  for (const [rx, ry, rw, rh, r] of MARK) { roundRect(ctx, rx, ry, rw, rh, r); ctx.fill() }
   ctx.restore()
 }
 
@@ -112,14 +112,14 @@ export function brandNeedsBadge(bg) {
 
 /**
  * The footer every card ends with: the official lockup (brand-green mark, "open" plus "Gym" in
- * brand green, as in assets/logo) and the site at the other end. `y` is the text's baseline.
+ * brand green, as in components/BrandLogo.jsx) and the site at the other end. `y` is the text's baseline.
  * Drawn left to right whatever the language: it is a logo, and a logo does not mirror.
  */
 // `badge`: the lockup on its dark badge whatever the paper, for a card that has no paper of its
 // own: a photo behind it, or a see-through PNG laid over one later (TestFlight 11-08: the logo
 // on a photo read as see-through). The badge is solid BRAND.ink, never a tint.
 export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: forceBadge = false }) {
-  // Proportions of assets/logo/opengym-logo-dark.svg: the mark 1.07× the type, a gap of 0.2×.
+  // The lockup's proportions: the mark 1.07× the type, a gap of 0.2×.
   const markH = size * 1.07
   const gap = size * 0.2
   const badge = forceBadge || !colors.bg || brandNeedsBadge(colors.bg)

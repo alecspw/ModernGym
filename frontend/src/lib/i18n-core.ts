@@ -86,7 +86,7 @@ export const getVersion = (): number => version
 // Translate a source string; {0},{1}… are replaced with args (also on the English fallback).
 // The locale packs still say "openGym"; the user sees the fork's name. Applied to the looked-up
 // string only (a Documents/openGym folder keeps its real name), before {n} substitution, so arguments and user content are never rewritten.
-const brandize = (s: string): string => s?.includes?.('openGym') ? s.replaceAll('an openGym', 'a ' + BRAND).replace(/(?<!Documents\/)openGym/g, BRAND) : s
+const brandize = (s: string): string => s?.includes?.('openGym') ? s.replace(/\b([Aa])n openGym/g, '$1 ' + BRAND).replace(/(?<!Documents\/)openGym/g, BRAND) : s
 
 export function t(s: string, ...args: unknown[]): string {
   let v: string | PluralForms = dict[s] || s

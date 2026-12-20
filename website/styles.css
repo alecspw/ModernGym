@@ -154,7 +154,7 @@ nav {
 .brand-word { white-space: nowrap; }
 .brand-word span { color: #a3e635; }
 .brand-mark {
-  height: 1.07em; width: calc(1.07em * 352 / 174); flex: none; fill: #a3e635;
+  height: 1.07em; width: calc(1.07em * 46 / 28); flex: none; fill: #a3e635;
   margin-right: .2em;
 }
 

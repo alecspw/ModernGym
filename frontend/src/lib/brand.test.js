@@ -13,6 +13,10 @@ describe('brand substitution in t()', () => {
   it('never rewrites arguments or user content', () => {
     expect(t('openGym: {0}', 'my openGym plan')).toBe('ModernGym: my openGym plan')
   })
+  it('fixes the article before the name, and only as a whole word', () => {
+    expect(t('Start an openGym plan')).toBe('Start a ModernGym plan')
+    expect(t('something other than openGym data')).toBe('something other than ModernGym data')
+  })
   it('covers tn and tnf', () => {
     expect(tn('{0} openGym set', '{0} openGym sets', 2)).toBe('2 ModernGym sets')
     expect(tnf('{0} openGym set', '{0} openGym sets', 1, '1')).toBe('1 ModernGym set')

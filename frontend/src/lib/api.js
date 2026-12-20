@@ -480,6 +480,9 @@ export function passkeyError(e, fallback) {
     case 'challenge-expired': return t('That took a little too long. Give it another go.')
     case 'origin-mismatch': return refusal(e.status, e.data)
   }
+  // Every passkey route exists on an openGym server: a 404 is something else answering at this
+  // address (another app, a proxy rule), and its bare "not found" told the user nothing.
+  if (e?.status === 404) return t('The server answered with something other than openGym data.')
   return e?.message || fallback
 }
 export async function passkeyRegister(name, code) {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The logo mark (assets/logo/opengym-mark.svg) in brand green, inside the round icon's safe circle. -->
+<!-- The logo dumbbell (frontend/resources/icon.svg) in brand green, inside the round icon's safe circle. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -7,5 +7,5 @@
     android:viewportHeight="108">
     <path
         android:fillColor="@color/brand"
-        android:pathData="M25.00,51.69h58.00v4.61h-58.00zM25.00,44.61h5.93v18.78h-5.93zM33.40,39.66h7.74v28.67h-7.74zM66.85,39.66h7.74v28.67h-7.74zM77.07,44.61h5.93v18.78h-5.93z" />
+        android:pathData="M28.15,43.91h1.26a3.15,3.15 0 0 1 3.15,3.15v13.87a3.15,3.15 0 0 1 -3.15,3.15h-1.26a3.15,3.15 0 0 1 -3.15,-3.15v-13.87a3.15,3.15 0 0 1 3.15,-3.15zM37.61,36.35h2.52a3.78,3.78 0 0 1 3.78,3.78v27.74a3.78,3.78 0 0 1 -3.78,3.78h-2.52a3.78,3.78 0 0 1 -3.78,-3.78v-27.74a3.78,3.78 0 0 1 3.78,-3.78zM46.43,50.22h15.13a2.52,2.52 0 0 1 2.52,2.52v2.52a2.52,2.52 0 0 1 -2.52,2.52h-15.13a2.52,2.52 0 0 1 -2.52,-2.52v-2.52a2.52,2.52 0 0 1 2.52,-2.52zM67.87,36.35h2.52a3.78,3.78 0 0 1 3.78,3.78v27.74a3.78,3.78 0 0 1 -3.78,3.78h-2.52a3.78,3.78 0 0 1 -3.78,-3.78v-27.74a3.78,3.78 0 0 1 3.78,-3.78zM78.59,43.91h1.26a3.15,3.15 0 0 1 3.15,3.15v13.87a3.15,3.15 0 0 1 -3.15,3.15h-1.26a3.15,3.15 0 0 1 -3.15,-3.15v-13.87a3.15,3.15 0 0 1 3.15,-3.15z" />
 </vector>
