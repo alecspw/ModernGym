@@ -169,6 +169,8 @@ export const SEARCH = [
   { page: 'workout', title: 'Compare sets with last time', icon: 'arrowUp', tint: 'var(--green)', kw: 'arrow trend last time previous better worse same set compare up down' },
   { page: 'workout', title: 'Record trophies', icon: 'trophy', tint: 'var(--yellow)', kw: 'record pr personal best trophy heaviest e1rm volume' },
   { page: 'workout', title: 'Cheer on a record', icon: 'bell', tint: 'var(--orange)', kw: 'record sound beep notes pr' },
+  { page: 'workout', title: 'Celebration sounds', icon: 'speaker', tint: 'var(--pink)', kw: 'record finish sound chime preview' },
+  { page: 'workout', title: 'Encouraging words', icon: 'sparkles', tint: 'var(--purple)', kw: 'motivation cheer message line finish' },
   { page: 'workout', title: 'How close to a record', icon: 'target', tint: 'var(--blue)', kw: 'record hint percent e1rm reps close pr' },
   { page: 'workout', title: 'New exercises start with', icon: 'plus', tint: 'var(--green)', kw: 'new exercise default sets reps weight start added 3x10 2x8' },
   { page: 'workout', title: 'Your warm-up ramp', icon: 'sunrise', tint: 'var(--orange)', mod: 'plates', kw: 'warm-up warmup ramp own default scheme percent my own' },

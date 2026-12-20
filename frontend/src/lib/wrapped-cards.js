@@ -237,6 +237,8 @@ export function layoutWrappedCard(card, { measure, format = 'story', rtl = false
 
   const words = []
   const add = (text, size, weight, color, gapAfter = 0) => words.push({ text, size, weight, color, gapAfter })
+  // A record's medal (lib/workout-story.js): the trophy above the number, in the accent.
+  if (card.medal) words.push({ medal: true, size: square ? 96 : 150, gapAfter: square ? 10 : 24 })
   if (card.bigKind === 'number' && card.big) {
     const unitSize = Math.round((square ? 64 : 96))
     const unitW = card.unit ? measure(' ' + card.unit, 700, unitSize) : 0
@@ -256,11 +258,12 @@ export function layoutWrappedCard(card, { measure, format = 'story', rtl = false
     const size = Math.round(40 * s + 4)
     wrapText(line, inner, x => measure(x, 400, size), square ? 2 : 3).forEach((l, i, a) => add(l, size, 400, 'label2', i === a.length - 1 ? 14 : 0))
   }
-  const lineH = w => Math.round(w.size * (w.big ? 1.0 : 1.22)) + w.gapAfter
+  const lineH = w => (w.medal ? w.size : Math.round(w.size * (w.big ? 1.0 : 1.22))) + w.gapAfter
   const wordsH = words.reduce((n, w) => n + lineH(w), 0)
   const room = footY - footRoom - y - extraH - (extraH ? (square ? 24 : 56) : 0)
   let wy = y + Math.max(0, (room - wordsH) * (extraH ? 0.5 : 0.42))
   for (const w of words) {
+    if (w.medal) { items.push({ kind: 'trophy', x: rtl ? start - w.size : start, y: wy, size: w.size }); wy += w.size + w.gapAfter; continue }
     items.push({ kind: 'text', text: w.text, x: start, y: wy + w.size * (w.big ? 0.86 : 0.92), size: w.size, weight: w.weight, color: w.color })
     if (w.unit) {
       const bw = measure(w.text, 800, w.size)

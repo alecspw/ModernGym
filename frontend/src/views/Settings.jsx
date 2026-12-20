@@ -32,7 +32,7 @@ import WarmupRampSheet, { rampLine } from '../components/WarmupRampSheet.jsx'
 import { languageOptions } from '../components/LanguageChip.jsx'
 import { figureOf } from '../lib/exercises.ts'
 import { hapticsSupported } from '../lib/haptics.js'
-import { unlock, chime, playOnSilentSupported, vibrateSupported, appleTouchDevice } from '../lib/sound.js'
+import { unlock, chime, celebrationSound, playOnSilentSupported, vibrateSupported, appleTouchDevice } from '../lib/sound.js'
 import { REST_SOUND_IDS, restSoundOf } from '../lib/rest-sounds.js'
 import { setSlot, slotChoice, slotSound, toneFor, kindChoice, setKindSound, soundsOf, REST_KINDS } from '../lib/user-sounds.js'
 import OwnSounds from '../components/OwnSounds.jsx'
@@ -740,9 +740,21 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <Switch aria-label={t('Record trophies')} checked={S.liveRecords !== false} onChange={v => update(s => { s.liveRecords = v })} />
         </Row>
         {S.liveRecords !== false && <Row icon="bell" iconTint="var(--orange)" title={t('Cheer on a record')}
-          subtitle={t('Two happy notes after the tick, when sounds are on.')}>
+          subtitle={t('A bright chime after the tick, when sounds are on.')}>
           <Switch aria-label={t('Cheer on a record')} checked={S.recordSound !== false} onChange={v => update(s => { s.recordSound = v })} />
         </Row>}
+        {/* Hear them first (1.5, lib/sound.js celebrationSound): the record chime and the finish. */}
+        <Row icon="speaker" iconTint="var(--pink)" title={t('Celebration sounds')} subtitle={t('Hear what a record and a finished workout sound like.')}>
+          <div className="row" style={{ gap: 6 }}>
+            <Button size="sm" variant="tinted" onClick={() => { unlock(true); celebrationSound(true, 'record') }}>{t('Record')}</Button>
+            <Button size="sm" variant="tinted" onClick={() => { unlock(true); celebrationSound(true, 'finish') }}>{t('Finish')}</Button>
+          </div>
+        </Row>
+        {/* A line on the finish summary, the record banner and the recap cards (lib/encourage.js). */}
+        <Row icon="sparkles" iconTint="var(--purple)" title={t('Encouraging words')}
+          subtitle={t('A short line when you finish a workout or set a record.')}>
+          <Switch aria-label={t('Encouraging words')} checked={S.encourage !== false} onChange={v => update(s => { s.encourage = v })} />
+        </Row>
         <Row icon="target" iconTint="var(--blue)" title={t('How close to a record')}
           subtitle={t('Under the next set: its share of your best e1RM and the reps a record needs.')}>
           <Switch aria-label={t('How close to a record')} checked={S.recordHints !== false} onChange={v => update(s => { s.recordHints = v })} />

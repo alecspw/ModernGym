@@ -13,6 +13,12 @@ import { useUI } from '../store/useUI.js'
 import { useWrappedUI } from '../lib/wrapped-ui.js'
 import { yearStats, withYear, wrappedOf } from '../lib/wrapped.js'
 import { wrappedCards, layoutWrappedCard, drawWrappedCard } from '../lib/wrapped-cards.js'
+import { workoutStoryCards } from '../lib/workout-story.js'
+import { streakInfo } from '../lib/streak.ts'
+import { workoutInsight } from '../lib/workout-insight.js'
+import { workoutDay } from '../lib/history.ts'
+import { recentLines, rememberLine, encourageOn } from '../lib/encourage.js'
+import { fmtDate } from '../lib/format.ts'
 import { monthStats, monthCards, monthLabel, monthExtras, monthRange } from '../lib/month-story.js'
 import { useNutritionLink } from './SisterApps.jsx'
 import { daysIn } from '../lib/sister-nutrition.js'
@@ -73,6 +79,7 @@ function Card({ card, index, total, still, st, body, onHideBody }) {
   return <div className={'wr-card wr-' + card.id} role="group" aria-roledescription={t('Card')} aria-label={t('{0} of {1}', index + 1, total)}>
     <div className="wr-kicker" style={{ '--d': 0 }}>{card.kicker}</div>
     <div className="wr-body">
+      {card.medal && <div className="wr-medal" style={{ '--d': 1 }} aria-hidden="true"><Icon name="trophy" /></div>}
       {card.bigKind === 'number' && card.big && <div className="wr-big" style={{ '--d': 1 }}>
         <span className="wr-num" aria-hidden={count != null ? 'true' : undefined}>{count != null ? nfmt(count) : card.big}</span>
         {count != null && <span className="vh">{card.big}</span>}
@@ -81,7 +88,7 @@ function Card({ card, index, total, still, st, body, onHideBody }) {
       {card.bigKind === 'text' && card.big && <div className="wr-bigtext" style={{ '--d': 1 }}>{card.big}</div>}
       {card.title && <div className={card.bigKind === 'none' ? 'wr-title wr-title-lg' : 'wr-title'} style={{ '--d': 2 }}>{card.title}</div>}
       {(card.lines || []).map((line, i) => <div key={i} className="wr-line" style={{ '--d': 3 + i }}>{line}</div>)}
-      {card.map && <div className="wr-map" style={{ '--d': 4 }} aria-hidden="true"><BodyMap load={st.load} body={body} /></div>}
+      {card.map && <div className="wr-map" style={{ '--d': 4 }} aria-hidden="true"><BodyMap load={card.load || st.load} body={body} /></div>}
       {card.zones && <div className="wr-zones" style={{ '--d': 4 }}><RepZones amounts={card.zones.sets} total={card.zones.total} /></div>}
       {card.radar && <div className="wr-radar" style={{ '--d': 4 }}><MuscleRadar groups={card.radar} /></div>}
       {card.bars && <div className="wr-bars" style={{ '--d': 4 }} aria-hidden="true">
@@ -105,23 +112,36 @@ function Card({ card, index, total, still, st, body, onHideBody }) {
   </div>
 }
 
+const S0 = id => useStore.getState().S.workouts.find(x => x.id === id) || null
+
 export default function Wrapped() {
   const year = useWrappedUI(s => s.year)
   // Your month (v1.4.5, lib/month-story.js): the same stories for one calendar month.
   const month = useWrappedUI(s => s.month)
+  // One workout's recap (1.5, lib/workout-story.js).
+  const wid = useWrappedUI(s => s.workout)
+  const w = wid != null ? S0(wid) : null
   const close = useWrappedUI(s => s.close)
   const S = useStore(s => s.S)
   const update = useStore(s => s.update)
   const lang = useLang()
-  const st = useMemo(() => (month ? monthStats(S, month, todayISO()) : year ? yearStats(S, year) : null), [year, month, S.workouts, S.bodyweight, S.unit, S.weekStart, S.wrappedBody, S.exUnit]) // eslint-disable-line react-hooks/exhaustive-deps
+  const st = useMemo(() => (w ? { load: null } : month ? monthStats(S, month, todayISO()) : year ? yearStats(S, year) : null), [year, month, S.workouts, S.bodyweight, S.unit, S.weekStart, S.wrappedBody, S.exUnit]) // eslint-disable-line react-hooks/exhaustive-deps
   // The month's runs and matches, and openNutrition's days when this device is linked (gm-hooks).
   const mRange = month ? monthRange(month, todayISO()) : null
   const food = useNutritionLink(mRange)
   const foodDays = mRange && food && food.show.story !== false ? daysIn(food, mRange.from, mRange.to) : null
   const extras = useMemo(() => (month ? monthExtras(S, month, foodDays) : null), [month, S.activities, S.unit, food?.at, food?.show?.story]) // eslint-disable-line react-hooks/exhaustive-deps
-  const cards = useMemo(() => (month ? monthCards(st, S, extras) : wrappedCards(st, S)), [st, lang, extras]) // eslint-disable-line react-hooks/exhaustive-deps
-  const open = month || year
-  const label = month ? monthLabel(month) : String(year)
+  const wcards = useMemo(() => {
+    if (!w) return null
+    const ins = workoutInsight(S, w)
+    const seed = (Number(w.start) % 9973) / 9973
+    return workoutStoryCards(S, w, { streak: streakInfo(S, workoutDay(w) || todayISO()).current, volPct: ins.vol?.pct ?? null, seed, recent: recentLines(), encourage: encourageOn(S) })
+  }, [wid, lang, S.workouts]) // eslint-disable-line react-hooks/exhaustive-deps
+  // The last card's line is remembered, so the next recap says something else.
+  useEffect(() => { const l = wcards?.find(c => c.id === 'words'); if (l?.lineId) rememberLine(l.lineId) }, [wid]) // eslint-disable-line react-hooks/exhaustive-deps
+  const cards = useMemo(() => (wcards || (month ? monthCards(st, S, extras) : wrappedCards(st, S))), [st, lang, extras, wcards]) // eslint-disable-line react-hooks/exhaustive-deps
+  const open = month || year || (w ? 'w' + wid : null)
+  const label = w ? (workoutDay(w) ? fmtDate(workoutDay(w), false) : '') : month ? monthLabel(month) : String(year)
   const [i, setI] = useState(0)
   const [dir, setDir] = useState(1)
   const still = useMemo(() => reducedMotion(), [])
@@ -140,7 +160,7 @@ export default function Wrapped() {
     if (!year || !st || month) return
     if (!wrappedOf(S).opened.includes(year)) update(s => { s.wrapped = withYear(s, 'opened', year) })
   }, [year, !!st]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { setI(0) }, [year, month])
+  useEffect(() => { setI(0) }, [year, month, wid])
   // Focus moves in, the page under it stops scrolling, and focus goes back where it was after.
   useEffect(() => {
     if (!open) return
@@ -215,7 +235,7 @@ export default function Wrapped() {
   const share = c => {
     const body = S.body
     useUI.getState().openSheet(closeSheet => <ShareCardSheet title={t('Share this card')} close={closeSheet} toast={m => useUI.getState().toast(m)}
-      name={`opengym-${month || year}-${c.id}.png`} shareTitle={t('Your {0} in openGym', month ? monthLabel(month) : String(year))}
+      name={`opengym-${w ? 'workout-' + (workoutDay(w) || '') : month || year}-${c.id}.png`} shareTitle={w ? (w.name || t('Workout complete')) : t('Your {0} in openGym', month ? monthLabel(month) : String(year))}
       render={pref => wrappedCardImage(c, { ...pref, year: label, body })} />)
   }
   // Left out for good, but never one way: Undo here, and Settings → Notifications has the switch
@@ -225,7 +245,7 @@ export default function Wrapped() {
     useUI.getState().toast(t('Body weight is out of your year.'), { action: t('Undo'), onAction: () => useStore.getState().update(s => { s.wrappedBody = true }) })
   }
   const last = idx === cards.length - 1
-  return <div className={'wrapped' + (still ? ' still' : '') + (covered ? ' covered' : '')} ref={root} role="dialog" aria-modal="true" aria-label={t('Your {0} in openGym', label)}>
+  return <div className={'wrapped' + (still ? ' still' : '') + (covered ? ' covered' : '')} ref={root} role="dialog" aria-modal="true" aria-label={w ? t('Your workout recap') : t('Your {0} in openGym', label)}>
     <div className="wr-top">
       <div className="wr-progress" aria-hidden="true">
         {cards.map((c, n) => <span key={c.id} className={n < idx ? 'done' : n === idx ? 'on' : ''} />)}
@@ -244,7 +264,7 @@ export default function Wrapped() {
     <div className="wr-foot">
       <button type="button" className="wr-nav" onClick={prev} disabled={idx === 0} aria-label={t('Previous card')}><Icon name={rtl ? 'chevronRight' : 'chevronLeft'} /></button>
       {last
-        ? <button type="button" className="wr-cta" onClick={() => share(card)}><Icon name="share" /><span>{month ? t('Share my month') : t('Share my year')}</span></button>
+        ? <button type="button" className="wr-cta" onClick={() => share(card)}><Icon name="share" /><span>{w ? t('Share') : month ? t('Share my month') : t('Share my year')}</span></button>
         : <button type="button" className="wr-cta ghost" onClick={() => share(card)}><Icon name="share" /><span>{t('Share')}</span></button>}
       {last
         ? <button type="button" className="wr-nav" onClick={close} aria-label={t('Done')}><Icon name="check" /></button>

@@ -30,7 +30,7 @@ import { fmtSec, bestWeightForEntry, effectiveRoutineIds, dayOverridden, workout
 import { usesBar, hasBarOverride, isNoBar, barTypeWeight, ownBarDefault, barPicks, withBarDefault, withStandardBars, defaultBarWeight, BAR_TYPES } from './lib/bar.ts'
 import { plateSizesFor, isPlateSize, isStandardPlate, withoutPlateSize, DEFAULT_PAIRS, pairsOf, ownsPlates, withPlatePairs, withStandardPlates, withLoadKind, loadKindFor, baseWeightFor } from './lib/plates.ts'
 import { toScale, rirOf, EFFORT_PRESETS, effortColor } from './lib/effort.ts'
-import { beep } from './lib/sound.js'
+import { beep, celebrationSound } from './lib/sound.js'
 import { haptic } from './lib/haptics.js'
 import { Burst } from './components/Streak.jsx'
 import { reducedMotion } from './lib/display-prefs.js'
@@ -112,6 +112,9 @@ import { isFav, toggleFav } from './lib/favourites.js'
 import { buildSessionEntries, buildPlannedEntry, buildSessionEntry, plannedConfigOf, startsFromLast } from './lib/session-start.js'
 import { finishCompare, finishCardio } from './lib/finish-compare.js'
 import { workoutInsight } from './lib/workout-insight.js'
+import { lineFor, finishFacts, finishContext } from './lib/encourage.js'
+import { streakInfo as streakNow } from './lib/streak.ts'
+import { openWorkoutStory } from './lib/wrapped-ui.js'
 import { joinSessionNoProg } from './lib/session-noprog.js'
 import { buildCombinedEntries, deriveSessionName } from './lib/session-merge.js'
 import { leadEntries } from './lib/leftovers.js'
@@ -3280,6 +3283,11 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
   // The moment it is saved: the trophy pops in on a burst of confetti and the phone taps once.
   const [still] = useState(() => reducedMotion())
   useEffect(() => { haptic('success') }, [])
+  // A line about what just happened (lib/encourage.js), picked once; Settings can turn it off.
+  const [cheer] = useState(() => {
+    const ins = workoutInsight(st, w)
+    return lineFor(st, finishContext(finishFacts(st, w, { streak: streakNow(st).current, volPct: ins.vol?.pct ?? null })))
+  })
   return <div style={{ textAlign: 'center', padding: '8px 0' }}>
     {/* Sticky, so the summary can be left from the top however far it has been scrolled. */}
     <div className="fin-x"><button type="button" className="iconbtn" aria-label={t('Close')} onClick={() => closeThenNav(close, '/home')}><Icon name="xmark" /></button></div>
@@ -3287,6 +3295,7 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
       <span className="fin-trophy-art"><Icon name="trophy" /></span>{!still && <span className="fin-burst"><Burst /></span>}
     </div>
     <h3 style={{ margin: '8px 0' }}>{t('Workout complete')}</h3>
+    {cheer && <p className="fin-cheer" data-fin-cheer>{cheer.text}</p>}
     <FinishInsight w={live} st={st} />
     <AutoEndedNote w={w} />
     <div className="tiles fin" style={{ textAlign: 'start' }}>
@@ -3319,6 +3328,8 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
           card History's Share as image makes. */}
       {isOn(st, 'motivation') && <Button variant="tinted" icon="share" data-fin-share onClick={() => shareWorkoutSheet(S().workouts.find(x => x.id === w.id) || w)}>{t('Share')}</Button>}
     </div>
+    {/* The workout as story cards to swipe through and share (lib/workout-story.js). */}
+    {isOn(st, 'motivation') && w.id != null && <div className="fin-recap"><Button variant="ghost" icon="sparkles" data-fin-recap onClick={() => { closeThenNav(close, '/home'); openWorkoutStory(w.id) }}>{t('See your recap')}</Button></div>}
     <div style={{ height: 14 }} />
     <h4 className="sec" style={{ textAlign: 'start' }}>{t('What you just trained')}</h4>
     <BodyMap load={trained} body={st.body} hits={rankOf(trained).worked} />
@@ -3442,7 +3453,7 @@ function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
   // on Discard: its bar is app-wide and would chime over the summary, and its callback writes
   // into s.active, which is gone. What it held is not logged, like any set left unchecked.
   useUI.getState().stopWork()
-  beep(snd(), 880, 0.15); beep(snd(), 1100, 0.15, 0.18); beep(snd(), 1320, 0.3, 0.36)
+  celebrationSound(snd(), 'finish')
   // The workout is saved: a sheet still open about it (the watch's Finish lands while "That's the
   // whole workout!" shows) would ask to finish it again once the summary closes.
   useUI.getState().closeAll()

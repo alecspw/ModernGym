@@ -10,10 +10,10 @@ import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { beep } from '../lib/sound.js'
 import { celebrate as vibrate } from '../lib/haptics.js'
-import { badgeBuzz } from '../lib/sound.js'
+import { badgeBuzz, celebrationSound } from '../lib/sound.js'
 
 vi.mock('../lib/haptics.js', () => ({ haptic: vi.fn(), celebrate: vi.fn() }))
-vi.mock('../lib/sound.js', () => ({ badgeBuzz: vi.fn(), prepareAudio: vi.fn(), beep: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn(), restOver: vi.fn() }))
+vi.mock('../lib/sound.js', () => ({ badgeBuzz: vi.fn(), prepareAudio: vi.fn(), beep: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn(), restOver: vi.fn(), celebrationSound: vi.fn() }))
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const clone = value => JSON.parse(JSON.stringify(value))
@@ -63,7 +63,7 @@ describe('records on the set in the workout', () => {
     expect(rec.textContent).toContain('Biggest set')
     expect(vibrate).toHaveBeenCalled()
     expect(badgeBuzz).toHaveBeenCalled()
-    expect(vi.mocked(beep).mock.calls.some(c => c[1] === 1760)).toBe(true)
+    expect(vi.mocked(celebrationSound).mock.calls.some(c => c[1] === 'record')).toBe(true)
     // The hint moved to the next open set: 70 × 6, under the 8 reps done at 80.
     const next = container.querySelector('.setrec-hint')
     expect(next.textContent).toMatch(/more reps? for a record/)

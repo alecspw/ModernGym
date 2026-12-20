@@ -23,7 +23,8 @@ import { cleanNum, fmtNum, fmtPlate, fmtVol, fmtWeight, exerciseNameText, fmtDat
 import { speedUnitOf, toSpeed, fromSpeed } from '../lib/speed.js'
 import { byDistance, withCardioBy, distUnitOf, distLabel, toDist, fromDist, distanceKmOf, settleSpeed } from '../lib/distance.js'
 import { clampIncline, inclineFrom, INCLINE_STEP, clampLevel, levelFrom, cardioCol } from '../lib/incline.js'
-import { beep, unlock, prepareAudio, badgeBuzz } from '../lib/sound.js'
+import { lineFor } from '../lib/encourage.js'
+import { beep, celebrationSound, unlock, prepareAudio, badgeBuzz } from '../lib/sound.js'
 import { haptic, celebrate } from '../lib/haptics.js'
 import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { nameIn, said } from '../lib/a11y-name.js'
@@ -2760,10 +2761,10 @@ function ActiveWorkout() {
     if (!kinds.length) return
     // The banner at the top (components/PrBanner.jsx, loaded on first use): the lift, the set and
     // what it beat. Tapping it opens the PR timeline.
-    showPrBanner({ name: EXIDX[e.id] ? exerciseNameText(EXIDX[e.id]) : (e.n || String(e.id)), unit: st.unit, assisted: base.assisted, entry: e, base, formula, row: i })
+    showPrBanner({ name: EXIDX[e.id] ? exerciseNameText(EXIDX[e.id]) : (e.n || String(e.id)), unit: st.unit, assisted: base.assisted, entry: e, base, formula, row: i, cheer: lineFor(st, 'banner')?.text })
     // Felt in a pocket, Reduce Motion or not (lib/haptics.js celebrate).
     celebrate(); badgeBuzz()
-    if (recordSoundOn(st)) { beep(st.sound, 1320, 0.1, 0.14); beep(st.sound, 1760, 0.22, 0.26) }
+    if (recordSoundOn(st)) celebrationSound(st.sound, 'record')
     // Spoken cues (Settings → Timer alerts → Voice): the style's line for a record, or a clip.
     cues.record()
   }

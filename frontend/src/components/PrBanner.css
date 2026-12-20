@@ -15,5 +15,6 @@
 .pr-banner-tx{display:flex;flex-direction:column;min-width:0}
 .pr-banner-t{font-weight:600;font-size:var(--fs-subhead);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pr-banner-d{font-size:var(--fs-footnote);color:var(--label-2);font-variant-numeric:tabular-nums}
+.pr-banner-c{font-size:var(--fs-footnote);font-weight:600;color:var(--acc-ink);margin-top:1px}
 @keyframes pr-banner-in{from{opacity:0;transform:translateX(-50%) translateY(-12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 @media (prefers-reduced-motion:reduce){.pr-banner{animation:none}}

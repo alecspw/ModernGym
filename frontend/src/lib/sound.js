@@ -305,3 +305,108 @@ export function alertBuzz(p) {
   try { asked = Promise.resolve(native(p)) } catch (e) { asked = Promise.resolve(false) }
   asked.then(ok => { if (!ok) vibrate(p) }, () => vibrate(p))
 }
+
+// The two moments worth celebrating (1.5): a set that beats a record (the banner, components/
+// PrBanner.jsx) and a saved workout (the finish summary). They used to be two and three plain
+// beeps. Each is now a short score of notes played through a small room: soft bells for the
+// record, a warm chord that swells and settles with a sparkle on top for the finish.
+//  - bell: a sine with a little FM (the modulator at twice the pitch, its depth dying away
+//    faster than the note) and a quiet octave partial: struck and glassy, never buzzy.
+//  - pad: a sine and a quieter octave that swell in over `attack` instead of being struck.
+// The room is two feedback delays filtered dark, a few percent of the sound, so the notes ring
+// on for a moment without a reverb file. Peaks are low enough that every note ringing at once
+// stays under 1. The record's notes land on lib/haptics.js celebrate()'s three taps (0, 180 and
+// 330 ms), so sound and buzz arrive together. Pure data, so the tests read the timing.
+export const CELEBRATIONS = {
+  // C6 E6 G6 C7: a bright major arpeggio, up and out, about 0.9 s.
+  record: [
+    { f: 1046.5, at: 0, dur: 0.42, peak: 0.2, kind: 'bell' },
+    { f: 1318.5, at: 0.09, dur: 0.42, peak: 0.18, kind: 'bell' },
+    { f: 1568.0, at: 0.18, dur: 0.48, peak: 0.18, kind: 'bell' },
+    { f: 2093.0, at: 0.33, dur: 0.56, peak: 0.16, kind: 'bell' },
+  ],
+  // C major: a low C and a G under C5 E5 G5, swelling in and settling, then C7 E7 G7 C8 sparkle
+  // over it. About 1.5 s.
+  finish: [
+    { f: 130.81, at: 0, dur: 1.45, peak: 0.1, kind: 'pad', attack: 0.14 },
+    { f: 196.0, at: 0, dur: 1.4, peak: 0.08, kind: 'pad', attack: 0.16 },
+    { f: 523.25, at: 0.02, dur: 1.35, peak: 0.08, kind: 'pad', attack: 0.18 },
+    { f: 659.25, at: 0.05, dur: 1.3, peak: 0.07, kind: 'pad', attack: 0.2 },
+    { f: 783.99, at: 0.08, dur: 1.25, peak: 0.07, kind: 'pad', attack: 0.22 },
+    { f: 2093.0, at: 0.32, dur: 0.5, peak: 0.07, kind: 'bell' },
+    { f: 2637.0, at: 0.4, dur: 0.5, peak: 0.06, kind: 'bell' },
+    { f: 3136.0, at: 0.48, dur: 0.55, peak: 0.06, kind: 'bell' },
+    { f: 4186.0, at: 0.6, dur: 0.75, peak: 0.05, kind: 'bell' },
+  ],
+}
+/** How long a celebration rings, in seconds, its last note's end. */
+export const celebrationLength = id => (CELEBRATIONS[id] || []).reduce((n, x) => Math.max(n, x.at + x.dur), 0)
+
+// The room: dry straight out, and a dark echo of two delays feeding back into themselves.
+function room(ctx) {
+  const bus = ctx.createGain()
+  bus.connect(ctx.destination)
+  if (typeof ctx.createDelay !== 'function') return bus
+  try {
+    const wet = ctx.createGain()
+    wet.gain.value = 0.22
+    let into = wet
+    if (typeof ctx.createBiquadFilter === 'function') {
+      const lp = ctx.createBiquadFilter()
+      lp.type = 'lowpass'; lp.frequency.value = 3200
+      wet.connect(lp); into = lp
+    }
+    into.connect(ctx.destination)
+    for (const [time, fb] of [[0.083, 0.34], [0.131, 0.28]]) {
+      const d = ctx.createDelay(0.5), g = ctx.createGain()
+      d.delayTime.value = time; g.gain.value = fb
+      bus.connect(d); d.connect(g); g.connect(d); d.connect(wet)
+    }
+  } catch (e) { /* the dry sound is enough */ }
+  return bus
+}
+
+function note(ctx, dest, n, t0) {
+  const start = t0 + n.at, end = start + n.dur
+  const g = ctx.createGain()
+  g.connect(dest)
+  const attack = n.kind === 'pad' ? (n.attack || 0.15) : 0.006
+  g.gain.setValueAtTime(0.0001, start)
+  g.gain.exponentialRampToValueAtTime(n.peak, start + attack)
+  if (n.kind === 'pad') g.gain.setValueAtTime(n.peak, start + n.dur * 0.45)
+  g.gain.exponentialRampToValueAtTime(0.0001, end)
+  const osc = (freq, level) => {
+    const o = ctx.createOscillator()
+    o.type = 'sine'
+    o.frequency.value = freq
+    if (level === 1) o.connect(g)
+    else { const lg = ctx.createGain(); lg.gain.value = level; o.connect(lg); lg.connect(g) }
+    o.start(start); o.stop(end + 0.05)
+    return o
+  }
+  const main = osc(n.f, 1)
+  osc(n.f * 2, n.kind === 'pad' ? 0.18 : 0.12)
+  if (n.kind === 'bell') {
+    // The strike: a modulator at twice the pitch, its depth gone in a fifth of the note.
+    const m = ctx.createOscillator(), mg = ctx.createGain()
+    m.type = 'sine'; m.frequency.value = n.f * 2
+    mg.gain.setValueAtTime(n.f * 0.9, start)
+    mg.gain.exponentialRampToValueAtTime(1, start + Math.max(0.05, n.dur * 0.2))
+    m.connect(mg); mg.connect(main.frequency)
+    m.start(start); m.stop(end + 0.05)
+  }
+}
+
+/** Plays 'record' or 'finish' when `enabled` (the app's Sounds switch). Nothing when off. */
+export function celebrationSound(enabled, id) {
+  const score = CELEBRATIONS[id]
+  if (!enabled || !score) return
+  try {
+    const ctx = wake()
+    const bus = room(ctx)
+    const t0 = ctx.currentTime + 0.01
+    for (const n of score) note(ctx, bus, n, t0)
+    // The echo rings on a little past the last note.
+    sleepAfter(celebrationLength(id) + 0.6)
+  } catch (e) { /* */ }
+}

@@ -80,3 +80,8 @@
 /* On light paper the bright accent is too faint for text: the darker step of it (index.css --acc-2). */
 :root[data-theme="light"] .wr-kicker, :root[data-theme="light"] .wr-big, :root[data-theme="light"] .wr-bigtext,
 :root[data-theme="light"] .wr-bar.peak span, :root[data-theme="light"] .wr-cta.ghost{color:var(--acc-2)}
+/* A record's medal on a workout recap card (lib/workout-story.js). */
+.wr-medal{font-size:clamp(56px,18vw,96px);line-height:1;color:var(--acc-ink);margin-bottom:12px;animation:wr-medal-in .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d,0)*80ms)}
+@keyframes wr-medal-in{from{opacity:0;transform:scale(.4) rotate(-14deg)}to{opacity:1;transform:none}}
+.wrapped.still .wr-medal{animation:none}
+.wr-card.wr-words .wr-bigtext{font-size:clamp(34px,10vw,60px)}

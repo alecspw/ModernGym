@@ -32,14 +32,14 @@ function Banner() {
   const b = useSyncExternalStore(subscribe, () => cur)
   const words = b ? bannerText(b) : null
   return <>
-    <div className="vh" role="status" aria-live="polite">{words ? words.title + '. ' + words.detail : ''}</div>
+    <div className="vh" role="status" aria-live="polite">{words ? words.title + '. ' + words.detail + (b.cheer ? ' ' + b.cheer : '') : ''}</div>
     {words && <button key={b.id} type="button" className="pr-banner" aria-hidden="true" tabIndex={-1}
       onClick={() => { dismiss(); openPrTimeline() }}>
       <span className="pr-banner-ic"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         {/* the trophy of the icon set, inline so this chunk does not split Icon.jsx off the startup one */}
         <path d="M7.6 4h8.8v4.6a4.4 4.4 0 0 1-8.8 0Z" /><path d="M7.6 5.6H4.9v1.5a3 3 0 0 0 2.9 3M16.4 5.6h2.7v1.5a3 3 0 0 1-2.9 3M12 13v3.4M8.6 20.4h6.8l-.7-4H9.3Z" />
       </svg></span>
-      <span className="pr-banner-tx"><span className="pr-banner-t">{words.title}</span><span className="pr-banner-d">{words.detail}</span></span>
+      <span className="pr-banner-tx"><span className="pr-banner-t">{words.title}</span><span className="pr-banner-d">{words.detail}</span>{b.cheer && <span className="pr-banner-c">{b.cheer}</span>}</span>
     </button>}
   </>
 }
@@ -57,6 +57,6 @@ export function showPrBanner(info) {
     root.render(<Banner />)
   }
   clearTimeout(tm)
-  emit({ name: info.name, unit: info.unit, assisted: info.assisted, details, id: ++seq })
+  emit({ name: info.name, unit: info.unit, assisted: info.assisted, details, cheer: info.cheer || null, id: ++seq })
   tm = setTimeout(dismiss, BANNER_MS)
 }

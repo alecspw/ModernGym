@@ -45,6 +45,9 @@ import HrChart from './components/HrChart.jsx'
 import { velLabel } from './lib/bar-speed.js'
 import { workoutText } from './lib/workout-text.js'
 import { copyText } from './lib/clipboard.js'
+import { openWorkoutStory } from './lib/wrapped-ui.js'
+import { isOn } from './lib/modules.js'
+import { useUI } from './store/useUI.js'
 import { toast, menuSheet, confirmSheet, exerciseDetailSheet, exerciseHistorySheet, workoutDateSheet, workoutDurationSheet, ShareWorkout, shareWorkoutSheet, saveFitFile, repeatWorkout, stepsOf, AutoEndedNote } from './sheets.jsx'
 
 const update = (...a) => useStore.getState().update(...a)
@@ -224,6 +227,8 @@ export default function WorkoutDetail({ w, close, again }) {
           // A picture of the workout is a way to share it like the others, not Motivation's
           // (Discord): it stays with the module off, only its streak line goes (ShareWorkout).
           { icon: 'share', label: t('Share as image'), onClick: shareAsImage },
+          // The recap cards (1.5, lib/workout-story.js), the stories the finish summary opens.
+          ...(isOn(st, 'motivation') && w.id != null ? [{ icon: 'sparkles', label: t('Recap cards'), onClick: () => { flushNote(); useUI.getState().closeAll(); openWorkoutStory(w.id) } }] : []),
           { icon: 'copy', label: t('Copy as text'), onClick: copyAsText },
           { icon: 'note', label: t('Save as PDF'), onClick: saveAsPdf },
           { icon: 'download', label: t('Export as .fit file'), onClick: exportFit },
