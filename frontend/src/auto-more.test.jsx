@@ -9,7 +9,7 @@ import { createRoot } from 'react-dom/client'
 import { DEF, useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { exercisePicker } from './sheets.jsx'
-import Library from './views/Library.jsx'
+import Library, { resetLibraryFilters } from './views/Library.jsx'
 import MuscleExplorer from './components/MuscleExplorer.jsx'
 import { BODYPARTS, EXDB } from './lib/exercises.ts'
 
@@ -42,6 +42,7 @@ const rows = host => host.querySelectorAll('.list > .item').length   // Create y
 const showMore = host => [...host.querySelectorAll('button')].find(b => b.textContent === 'Show more')
 
 beforeEach(() => {
+  resetLibraryFilters()
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
   vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver)
   observers.length = 0

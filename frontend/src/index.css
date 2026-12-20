@@ -5292,5 +5292,5 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .lib-fsheet .chip>.icn{margin:-2px 5px -2px -2px;font-size:.95em}
 .lib-fmore{color:var(--acc-ink)}
 .lib-fsheet .chip{display:inline-flex;align-items:center}
-.lib-ffoot{position:sticky;bottom:0;display:flex;flex-direction:column;gap:4px;margin:16px -4px 0;padding:12px 4px calc(4px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg-el) 28%)}
+.lib-ffoot{position:sticky;bottom:0;display:flex;flex-direction:column;gap:4px;margin:16px -4px 0;padding:12px 4px calc(4px + var(--sab));background:linear-gradient(transparent,var(--bg-el) 28%)}
 .lib-ffoot>*{width:100%}
