@@ -6617,4 +6617,9 @@ export default {
   "Next step": "הצעד הבא",
   "Your recent sessions, the dot marks your best": "האימונים האחרונים שלך, הנקודה מסמנת את השיא",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: המקסימום המשוער שלך לחזרה אחת, מחושב מהסט הכי טוב שלך.",
+  "New here?": "חדשים כאן?",
+  "Plans that progress for you": "תוכניות שמתקדמות איתך",
+  "Every exercise shown in 3D": "כל תרגיל מוצג בתלת־ממד",
+  "No ads, no tracking. Your data stays yours.": "בלי פרסומות ובלי מעקב. הנתונים שלך שייכים לך.",
+  "Plan, log and track every workout.": "תכננו, תעדו ועקבו אחרי כל אימון.",
 }

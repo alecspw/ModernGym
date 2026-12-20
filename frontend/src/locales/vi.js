@@ -6676,4 +6676,9 @@ export default {
   "Next step": "Bước tiếp theo",
   "Your recent sessions, the dot marks your best": "Các buổi gần đây, dấu chấm đánh dấu kết quả tốt nhất",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: mức tối đa ước tính cho một lần lặp, tính từ hiệp tốt nhất của bạn.",
+  "New here?": "Bạn mới đến?",
+  "Plans that progress for you": "Giáo án tiến bộ cùng bạn",
+  "Every exercise shown in 3D": "Mọi bài tập đều hiển thị 3D",
+  "No ads, no tracking. Your data stays yours.": "Không quảng cáo, không theo dõi. Dữ liệu là của bạn.",
+  "Plan, log and track every workout.": "Lên kế hoạch, ghi lại và theo dõi mọi buổi tập.",
 };

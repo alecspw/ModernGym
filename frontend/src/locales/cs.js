@@ -6676,4 +6676,9 @@ export default {
   "Next step": "Další krok",
   "Your recent sessions, the dot marks your best": "Tvé poslední tréninky, tečka značí tvůj nejlepší",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: tvé odhadované maximum na jedno opakování, spočítané z tvé nejlepší série.",
+  "New here?": "Jste tu poprvé?",
+  "Plans that progress for you": "Plány, které rostou s vámi",
+  "Every exercise shown in 3D": "Každý cvik ve 3D",
+  "No ads, no tracking. Your data stays yours.": "Žádné reklamy ani sledování. Vaše data patří vám.",
+  "Plan, log and track every workout.": "Plánujte, zapisujte a sledujte každý trénink.",
 }

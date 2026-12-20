@@ -6707,4 +6707,9 @@ export default {
   "Next step": "Наступний крок",
   "Your recent sessions, the dot marks your best": "Твої останні тренування, крапка позначає найкращий результат",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: твій розрахунковий максимум на одне повторення, за найкращим підходом.",
+  "New here?": "Вперше тут?",
+  "Plans that progress for you": "Плани, що зростають разом із вами",
+  "Every exercise shown in 3D": "Кожна вправа у 3D",
+  "No ads, no tracking. Your data stays yours.": "Без реклами та стеження. Ваші дані належать вам.",
+  "Plan, log and track every workout.": "Плануйте, записуйте й відстежуйте кожне тренування.",
 }

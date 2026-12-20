@@ -6789,4 +6789,9 @@ export default {
   "Next step": "পরের ধাপ",
   "Your recent sessions, the dot marks your best": "আপনার সাম্প্রতিক সেশন, বিন্দুটি আপনার সেরা দেখায়",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: আপনার সেরা সেট থেকে হিসাব করা এক রেপের আনুমানিক সর্বোচ্চ ওজন।",
+  "New here?": "এখানে নতুন?",
+  "Plans that progress for you": "যে পরিকল্পনা আপনার সাথে এগিয়ে যায়",
+  "Every exercise shown in 3D": "প্রতিটি ব্যায়াম 3D-তে দেখানো",
+  "No ads, no tracking. Your data stays yours.": "কোনো বিজ্ঞাপন নেই, কোনো ট্র্যাকিং নেই। আপনার ডেটা আপনারই।",
+  "Plan, log and track every workout.": "প্রতিটি ওয়ার্কআউট পরিকল্পনা, লগ ও ট্র্যাক করুন।",
 }

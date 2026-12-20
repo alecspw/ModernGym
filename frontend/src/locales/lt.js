@@ -6706,4 +6706,9 @@ export default {
   "Next step": "Kitas žingsnis",
   "Your recent sessions, the dot marks your best": "Tavo paskutinės treniruotės, taškas žymi geriausią",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: tavo apskaičiuotas vieno pakartojimo maksimumas pagal geriausią seriją.",
+  "New here?": "Čia pirmą kartą?",
+  "Plans that progress for you": "Planai, kurie tobulėja kartu su jumis",
+  "Every exercise shown in 3D": "Kiekvienas pratimas 3D",
+  "No ads, no tracking. Your data stays yours.": "Jokių reklamų ir sekimo. Jūsų duomenys priklauso jums.",
+  "Plan, log and track every workout.": "Planuokite, registruokite ir sekite kiekvieną treniruotę.",
 }

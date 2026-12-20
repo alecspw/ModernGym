@@ -7,6 +7,9 @@ export const PT_BR_OVERRIDES = {
   // --- Stats: plateaus in plain words ---
   "Your recent sessions, the dot marks your best": "Suas últimas sessões, o ponto marca seu melhor",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: seu máximo estimado para uma repetição, calculado a partir da sua melhor série.",
+  "Plans that progress for you": "Planos que evoluem com você",
+  "No ads, no tracking. Your data stays yours.": "Sem anúncios nem rastreamento. Seus dados são seus.",
+  "Plan, log and track every workout.": "Planeje, registre e acompanhe cada treino.",
   "Saved with today’s workout.": "Salva com o treino de hoje.",
   "Shown every time you do this exercise.": "Mostrada sempre que você faz este exercício.",
   "Used by every exercise that has no choice of its own. Each exercise can still override it in its settings.": "Usadas por todos os exercícios sem escolha própria. Cada exercício ainda pode substituí-las nas configurações dele.",

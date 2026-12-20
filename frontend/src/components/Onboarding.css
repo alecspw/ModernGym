@@ -1,19 +1,19 @@
 /* Welcome / sign-in (views/Login.jsx, views/MobileOnboarding.jsx) and the first-run setup
    (FirstRun/): a plain card on a plain page, one primary, everything else tucked away. The card is
    content, so it is a surface with a hairline, not glass (HIG: no Liquid Glass in the content layer). */
-.ob{display:flex;flex-direction:column;justify-content:center;min-height:78vh;padding-top:56px;text-align:center}
-.ob-brand{margin:0 0 20px;display:flex;justify-content:center}
+.ob{display:flex;flex-direction:column;justify-content:center;min-height:86vh;padding-top:calc(56px + var(--sat,0px));padding-bottom:calc(24px + var(--sab,0px));text-align:center}
+.ob-brand{margin:0 0 28px;display:flex;justify-content:center}
 .ob-card{
-  border:1px solid var(--raised-line);border-radius:24px;padding:24px var(--pad);
+  border:1px solid var(--raised-line);border-radius:26px;padding:28px var(--pad) 18px;
   background:var(--surface);
 }
 :root[data-theme="light"] .ob-card{border-color:rgba(0,0,0,.06);box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.ob-tag{margin:0 0 24px;font-size:var(--fs-title2);line-height:var(--lh-title);font-weight:600;letter-spacing:-.015em;color:var(--label)}
+.ob-tag{margin:0 0 26px;font-size:var(--fs-title1,28px);line-height:1.15;font-weight:700;letter-spacing:-.022em;text-wrap:balance;color:var(--label)}
 .ob-card .btn{min-height:50px}
 .ob-card .btn+.btn{margin-top:10px}
 .ob-card .btn.ghost{margin-top:6px}
 .ob-note{margin:0 0 16px;text-align:start}
-.ob-foot{margin-top:20px;line-height:1.5}
+.ob-foot{margin-top:20px;line-height:1.5;text-align:center}
 .ob-more{margin-top:6px}
 .ob-more-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;
@@ -23,3 +23,51 @@
 .ob-more-btn[aria-expanded="true"] .icn{transform:rotate(180deg)}
 .ob-more-list{padding-top:4px}
 .ob-more-list .btn.ghost{color:var(--label-2)}
+.ob-pk{margin:12px 4px 0;font-size:var(--fs-footnote,13px);line-height:1.45;color:var(--label-2)}
+.ob-sep{display:flex;align-items:center;gap:12px;margin:22px 0 14px;font-size:var(--fs-footnote,13px);color:var(--label-dim)}
+.ob-sep::before,.ob-sep::after{content:"";flex:1;height:1px;background:var(--raised-line)}
+.ob-card .ob-sep+.btn{margin-top:0}
+.ob-foot.ob-fine{display:block;position:static;padding:0;background:none}
+.btn.tonal{background:rgba(52,199,89,.16);background:var(--acc-soft);color:var(--acc-ink)}
+
+/* The welcome screen (Login, MobileOnboarding): the hero fills the top, the actions sit at the
+   bottom within thumb reach. No floating card on a phone; a centred column on a wide screen. */
+.ob-w{min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px);justify-content:space-between;gap:28px;padding-top:calc(52px + var(--sat,0px));padding-bottom:calc(16px + var(--sab,0px));position:relative;isolation:isolate}
+.ob-w::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:calc(var(--sat,0px) - 60px);width:520px;height:420px;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 26%,transparent),transparent);
+}
+@supports not (color: color-mix(in srgb, red 50%, blue)){
+  .ob-w::before{background:radial-gradient(closest-side,rgba(132,204,22,.22),rgba(132,204,22,0))}
+}
+.ob-w .wl-hero{display:flex;flex-direction:column;align-items:center;flex:1;justify-content:center}
+.ob-w .ob-brand{margin:0 0 22px}
+.ob-w .ob-tag{margin:0;font-size:2.125rem;line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:12ch}
+.wl-sub{margin:12px 0 0;font-size:var(--fs-body);line-height:1.4;color:var(--label-2)}
+.wl-feats{list-style:none;margin:32px auto 0;padding:0;display:grid;gap:16px;text-align:start;width:100%;max-width:340px}
+.wl-feats li{display:flex;align-items:center;gap:14px;font-size:var(--fs-subhead,15px);font-weight:500;line-height:1.3;color:var(--label)}
+.wl-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;font-size:1.25rem;background:rgba(132,204,22,.16);background:var(--acc-soft);color:var(--acc-ink)}
+.ob-w .ob-card,:root[data-theme="light"] .ob-w .ob-card{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.ob-w .ob-card .btn.primary{min-height:56px;font-size:1.0625rem;border-radius:16px}
+.ob-w .ob-card .btn.tonal{border-radius:16px}
+.ob-w .ob-card .btn.ghost{min-height:44px}
+.ob-w .ob-sep{display:none}
+.ob-w .ob-pk{margin:10px 8px 18px}
+.ob-w .ob-foot.ob-fine{margin-top:10px}
+.ob-w [role="alert"]{border:1px solid rgba(255,69,58,.35)}
+@media (min-width:700px){
+  .narrow.ob-w{max-width:420px}
+  .ob-w .ob-card,:root[data-theme="light"] .ob-w .ob-card{background:var(--surface);border:1px solid var(--raised-line);border-radius:26px;padding:24px var(--pad) 14px}
+}
+/* Arrival: logo and headline, then the reasons one by one, then the actions. */
+/* Specific enough to win over the generic page entrance in motion.css. */
+.page-in>.ob-w.ob-w>*{animation:none}
+@media (prefers-reduced-motion:no-preference){
+  .ob-w.ob-w .ob-brand,.ob-w.ob-w .ob-tag,.ob-w.ob-w .wl-sub,.ob-w.ob-w .wl-feats li,.page-in>.ob-w.ob-w>.ob-card,.page-in>.ob-w.ob-w>.ob-foot{animation:ob-in .6s var(--ease) both}
+  .ob-w.ob-w .ob-tag{animation-delay:.05s}
+  .ob-w.ob-w .wl-sub{animation-delay:.1s}
+  .ob-w.ob-w .wl-feats li{animation-delay:calc(.18s + var(--i,0) * .07s)}
+  .page-in>.ob-w.ob-w>.ob-card{animation-delay:.42s}
+  .page-in>.ob-w.ob-w>.ob-foot{animation-delay:.5s}
+}
+@keyframes ob-in{from{opacity:0;transform:translateY(12px)}}

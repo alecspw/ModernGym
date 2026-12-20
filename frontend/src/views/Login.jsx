@@ -6,8 +6,7 @@ import { t } from '../lib/i18n.js'
 import { DEMO, REPO } from '../lib/demo.js'
 import { guestAllowed } from '../lib/guest.js'
 import { useState, useRef, useEffect } from 'react'
-import BrandLogo from '../components/BrandLogo.jsx'
-import LanguageChip from '../components/LanguageChip.jsx'
+import WelcomeHero from '../components/WelcomeHero.jsx'
 import { Button, Segmented } from '../components/ui.jsx'
 import OtherWays from '../components/OtherWays.jsx'
 import '../components/Onboarding.css'
@@ -98,23 +97,16 @@ export default function Login() {
     try { const u = await passkeyLogin(); setUser(u, { adopt: true }); await adoptProfile(askAddDeviceData); useUI.getState().toast(t('Welcome back, {0}', u.name)) }
     catch (e) { if (e.name !== 'NotAllowedError' && e.name !== 'AbortError') useUI.getState().toast(passkeyError(e, t('Sign-in failed'))) }
   }
-  const head = <>
-    {/* #1037: the language before anything else, in the corner where it stays out of the way. */}
-    <LanguageChip />
-    {/* The official lockup (assets/logo), not an icon from the app's set. */}
-    <h1 className="ob-brand"><BrandLogo size={36} /></h1>
-  </>
+  const head = <WelcomeHero />
   // The server ended this browser's session: say so where the way back in is, not in a banner.
   const authLine = sync?.status === 'auth' && <div className="muted small" role="status" style={{ marginBottom: 14 }}>{connectionView(sync).banner}</div>
   const guestButton = canGuest && <Button variant="ghost" className="dim" onClick={() => setGuest(true)}>{t('Continue as guest')}</Button>
-  const tag = <p className="ob-tag">{t('Your training log. Your data.')}</p>
 
   // Demo build: no backend to sign in against — the only way in is the local guest profile.
   if (DEMO) return (
-    <div className="narrow ob">
+    <div className="narrow ob ob-w">
       {head}
       <div className="ob-card">
-        {tag}
         <Button variant="primary" icon="play" onClick={() => setGuest(true)}>{t('Start the demo')}</Button>
         <div className="card small muted ob-note" style={{ marginTop: 16 }}>
           {t('This demo runs entirely in your browser on example data. Nothing is sent anywhere. Passkey sign-in and sync across your devices come with the openGym server, which you get by self-hosting it.')}
@@ -147,10 +139,9 @@ export default function Login() {
     ]
 
   return (
-    <div className="narrow ob">
+    <div className="narrow ob ob-w">
       {head}
       <div className="ob-card">
-        {tag}
         {ssoNote}
         {authLine}
         {!ssoOnly && !canPk && pwOn && <div className="card small muted ob-note">{t("This browser doesn't support passkeys. Sign in with your name and password instead.")}</div>}
@@ -160,13 +151,16 @@ export default function Login() {
           // so say that plainly instead of offering a local profile that cannot be created.
           : t("This browser doesn't support passkeys, and this instance requires an account. Try a browser or device with passkey support.")}</div>}
         {primary}
-        {!ssoOnly && hasAccounts && <Button icon="plusCircle" onClick={register}>{t('Create a profile')}</Button>}
+        {/* What a passkey is, in one line, right under the button that uses it. */}
+        {!ssoOnly && canPk && <p className="ob-pk">{pwOn ? t('Passkeys use {0}. A password works too, where passkeys do not.', bio()) : t('Passkeys use {0}. No passwords to remember.', bio())}</p>}
+        {!ssoOnly && hasAccounts && <div className="ob-sep" role="presentation"><span>{t('New here?')}</span></div>}
+        {!ssoOnly && hasAccounts && <Button variant="tonal" icon="plusCircle" onClick={register}>{t('Create a profile')}</Button>}
         {guestButton}
         <OtherWays>{other}</OtherWays>
       </div>
-      <div className="dim small ob-foot">
+      <div className="dim small ob-foot ob-fine">
         {ssoOnly ? t('This server signs everyone in with {0}. New here? Signing in makes your profile.', label)
-          : <>{pwOn ? t('Passkeys use {0}. A password works too, where passkeys do not.', bio()) : t('Passkeys use {0}. No passwords to remember.', bio())}<br />{t('Each profile keeps its own plan, workouts & body weight.')}</>}
+          : <>{!canPk && (pwOn ? t('Passkeys use {0}. A password works too, where passkeys do not.', bio()) : t('Passkeys use {0}. No passwords to remember.', bio()))}{!canPk && <br />}{t('Each profile keeps its own plan, workouts & body weight.')}</>}
       </div>
     </div>
   )

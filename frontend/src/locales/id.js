@@ -6675,4 +6675,9 @@ export default {
   "Next step": "Langkah berikutnya",
   "Your recent sessions, the dot marks your best": "Sesi terakhirmu, titik menandai yang terbaik",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: perkiraan maksimal satu repetisimu, dihitung dari set terbaikmu.",
+  "New here?": "Baru di sini?",
+  "Plans that progress for you": "Program yang berkembang bersamamu",
+  "Every exercise shown in 3D": "Setiap latihan ditampilkan dalam 3D",
+  "No ads, no tracking. Your data stays yours.": "Tanpa iklan, tanpa pelacakan. Datamu milikmu.",
+  "Plan, log and track every workout.": "Rencanakan, catat, dan pantau setiap latihan.",
 };

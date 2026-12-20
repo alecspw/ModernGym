@@ -6710,4 +6710,9 @@ export default {
   "Next step": "다음 단계",
   "Your recent sessions, the dot marks your best": "최근 세션, 점이 최고 기록입니다",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: 최고 세트로 계산한 1회 최대 추정 중량입니다.",
+  "New here?": "처음이신가요?",
+  "Plans that progress for you": "함께 성장하는 플랜",
+  "Every exercise shown in 3D": "모든 운동을 3D로",
+  "No ads, no tracking. Your data stays yours.": "광고도 추적도 없습니다. 데이터는 당신의 것입니다.",
+  "Plan, log and track every workout.": "모든 운동을 계획하고 기록하고 추적하세요.",
 }

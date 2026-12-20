@@ -6703,4 +6703,9 @@ export default {
   "Next step": "下一步",
   "Your recent sessions, the dot marks your best": "最近的訓練，圓點標出最佳成績",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM：根據你最好的一組推算出的單次最大重量。",
+  "New here?": "第一次使用？",
+  "Plans that progress for you": "隨你進步的訓練計畫",
+  "Every exercise shown in 3D": "每個動作都有 3D 示範",
+  "No ads, no tracking. Your data stays yours.": "沒有廣告，沒有追蹤。你的資料屬於你。",
+  "Plan, log and track every workout.": "規劃、記錄並追蹤每一次訓練。",
 }

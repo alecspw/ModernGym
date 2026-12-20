@@ -6617,4 +6617,9 @@ export default {
   "Next step": "Seuraava askel",
   "Your recent sessions, the dot marks your best": "Viimeisimmät treenisi, piste näyttää parhaasi",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: arvioitu yhden toiston maksimisi, laskettu parhaasta sarjastasi.",
+  "New here?": "Uusi täällä?",
+  "Plans that progress for you": "Ohjelmat, jotka kehittyvät kanssasi",
+  "Every exercise shown in 3D": "Jokainen liike 3D:nä",
+  "No ads, no tracking. Your data stays yours.": "Ei mainoksia, ei seurantaa. Tietosi ovat sinun.",
+  "Plan, log and track every workout.": "Suunnittele, kirjaa ja seuraa jokaista treeniä.",
 }

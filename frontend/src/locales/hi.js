@@ -6710,4 +6710,9 @@ export default {
   "Next step": "अगला कदम",
   "Your recent sessions, the dot marks your best": "आपके हाल के सेशन, बिंदु आपका सबसे अच्छा दिखाता है",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: आपके सबसे अच्छे सेट से निकाला गया एक रेप का अनुमानित अधिकतम वज़न।",
+  "New here?": "यहाँ नए हैं?",
+  "Plans that progress for you": "योजनाएँ जो आपके साथ आगे बढ़ती हैं",
+  "Every exercise shown in 3D": "हर व्यायाम 3D में",
+  "No ads, no tracking. Your data stays yours.": "कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं। आपका डेटा आपका है।",
+  "Plan, log and track every workout.": "हर वर्कआउट की योजना बनाएं, लॉग करें और ट्रैक करें।",
 }

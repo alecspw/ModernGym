@@ -6710,4 +6710,9 @@ export default {
   "Next step": "下一步",
   "Your recent sessions, the dot marks your best": "最近的训练，圆点标出最好成绩",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM：根据你最好的一组推算出的单次最大重量。",
+  "New here?": "第一次使用？",
+  "Plans that progress for you": "随你进步的训练计划",
+  "Every exercise shown in 3D": "每个动作都有 3D 演示",
+  "No ads, no tracking. Your data stays yours.": "没有广告，没有追踪。你的数据属于你。",
+  "Plan, log and track every workout.": "规划、记录并追踪每一次训练。",
 }

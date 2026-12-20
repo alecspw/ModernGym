@@ -6642,4 +6642,9 @@ export default {
   "Next step": "次の一歩",
   "Your recent sessions, the dot marks your best": "最近のセッション。点がベストです",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: ベストセットから計算した、1回だけ挙げられる推定重量です。",
+  "New here?": "はじめての方",
+  "Plans that progress for you": "あなたに合わせて進化するプラン",
+  "Every exercise shown in 3D": "すべての種目を3Dで表示",
+  "No ads, no tracking. Your data stays yours.": "広告なし、トラッキングなし。データはあなたのもの。",
+  "Plan, log and track every workout.": "すべてのワークアウトを計画、記録、追跡。",
 }

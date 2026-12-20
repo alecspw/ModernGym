@@ -6765,4 +6765,9 @@ export default {
   "Next step": "الخطوة التالية",
   "Your recent sessions, the dot marks your best": "جلساتك الأخيرة، والنقطة تحدد أفضل نتيجة",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: الحد الأقصى المقدّر لتكرار واحد، محسوب من أفضل مجموعة لديك.",
+  "New here?": "جديد هنا؟",
+  "Plans that progress for you": "خطط تتطور معك",
+  "Every exercise shown in 3D": "كل تمرين معروض بتقنية ثلاثية الأبعاد",
+  "No ads, no tracking. Your data stays yours.": "بلا إعلانات ولا تتبع. بياناتك ملكك.",
+  "Plan, log and track every workout.": "خطّط وسجّل وتابع كل تمرين.",
 }

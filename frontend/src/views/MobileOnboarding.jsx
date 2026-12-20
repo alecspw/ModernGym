@@ -6,8 +6,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { openLostAccess } from '../components/LostAccess.jsx'
 import { t } from '../lib/i18n.js'
-import BrandLogo from '../components/BrandLogo.jsx'
-import LanguageChip from '../components/LanguageChip.jsx'
+import WelcomeHero from '../components/WelcomeHero.jsx'
 import { Button } from '../components/ui.jsx'
 import OtherWays from '../components/OtherWays.jsx'
 import '../components/Onboarding.css'
@@ -183,23 +182,19 @@ export default function MobileOnboarding() {
   // openGym Offline (lib/build-caps.js): there is no server to connect to, so one way in.
   const offline = useOfflineBuild()
   return (
-    <div className="narrow ob">
-      {/* #1037: the language before anything else, in the corner where it stays out of the way. */}
-      <LanguageChip />
-      {/* The official lockup (assets/logo), not an icon from the app's set. */}
-      <h1 className="ob-brand"><BrandLogo size={36} /></h1>
+    <div className="narrow ob ob-w">
+      <WelcomeHero />
       <div className="ob-card">
-        <p className="ob-tag">{t('Your training log. Your data.')}</p>
         {offline ? <>
           <div className="muted small ob-note" style={{ textAlign: 'center' }}>{t('openGym Offline has no internet permission. Your training stays on this phone, full stop.')}</div>
           <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Let’s go')}</Button>
         </> : <>
           <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Start on this device')}</Button>
-          <Button icon="cloud" onClick={() => useUI.getState().openSheet(close => <ConnectSheet close={close} />)}>{t('Connect my server')}</Button>
+          <Button variant="tonal" icon="cloud" onClick={() => useUI.getState().openSheet(close => <ConnectSheet close={close} />)}>{t('Connect my server')}</Button>
           <OtherWays><Button variant="ghost" icon="gear" onClick={() => openCfAccess()}>{t('Connection settings')}</Button></OtherWays>
         </>}
       </div>
-      <div className="dim small ob-foot">
+      <div className="dim small ob-foot ob-fine">
         {offline ? t('Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.')
           : t('Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.')}
       </div>

@@ -6757,4 +6757,9 @@ export default {
   "Next step": "Nästa steg",
   "Your recent sessions, the dot marks your best": "Dina senaste pass, pricken visar ditt bästa",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: ditt uppskattade max för en repetition, räknat från ditt bästa set.",
+  "New here?": "Ny här?",
+  "Plans that progress for you": "Program som utvecklas med dig",
+  "Every exercise shown in 3D": "Varje övning i 3D",
+  "No ads, no tracking. Your data stays yours.": "Ingen reklam, ingen spårning. Din data är din.",
+  "Plan, log and track every workout.": "Planera, logga och följ varje pass.",
 }

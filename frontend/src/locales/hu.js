@@ -6713,4 +6713,9 @@ export default {
   "Next step": "Következő lépés",
   "Your recent sessions, the dot marks your best": "A legutóbbi edzéseid, a pont jelöli a legjobbat",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: a becsült egyismétléses maximumod, a legjobb sorozatodból számolva.",
+  "New here?": "Új vagy itt?",
+  "Plans that progress for you": "Veled fejlődő tervek",
+  "Every exercise shown in 3D": "Minden gyakorlat 3D-ben",
+  "No ads, no tracking. Your data stays yours.": "Nincs reklám, nincs követés. Az adataid a tieid.",
+  "Plan, log and track every workout.": "Tervezz, naplózz és kövess minden edzést.",
 }

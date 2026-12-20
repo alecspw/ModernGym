@@ -6710,4 +6710,9 @@ export default {
   "Next step": "Sonraki adım",
   "Your recent sessions, the dot marks your best": "Son antrenmanların, nokta en iyini gösterir",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: en iyi setinden hesaplanan tahmini tek tekrar maksimumun.",
+  "New here?": "Burada yeni misin?",
+  "Plans that progress for you": "Seninle birlikte ilerleyen planlar",
+  "Every exercise shown in 3D": "Her egzersiz 3D olarak",
+  "No ads, no tracking. Your data stays yours.": "Reklam yok, takip yok. Verilerin sana ait.",
+  "Plan, log and track every workout.": "Her antrenmanı planla, kaydet ve takip et.",
 }

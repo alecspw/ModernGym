@@ -6650,4 +6650,9 @@ export default {
   "Next step": "Næste skridt",
   "Your recent sessions, the dot marks your best": "Dine seneste træninger, prikken viser din bedste",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: dit anslåede maksimum for én gentagelse, regnet ud fra dit bedste sæt.",
+  "New here?": "Ny her?",
+  "Plans that progress for you": "Planer der udvikler sig med dig",
+  "Every exercise shown in 3D": "Hver øvelse vist i 3D",
+  "No ads, no tracking. Your data stays yours.": "Ingen reklamer, ingen sporing. Dine data er dine.",
+  "Plan, log and track every workout.": "Planlæg, log og følg hver træning.",
 }

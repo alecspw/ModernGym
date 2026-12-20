@@ -6721,4 +6721,9 @@ export default {
   "Next step": "ขั้นต่อไป",
   "Your recent sessions, the dot marks your best": "การฝึกครั้งล่าสุด จุดคือผลดีที่สุด",
   "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: ค่าประมาณน้ำหนักสูงสุดที่ยกได้ 1 ครั้ง คำนวณจากเซ็ตที่ดีที่สุดของคุณ",
+  "New here?": "มาใหม่ใช่ไหม",
+  "Plans that progress for you": "แผนที่พัฒนาไปพร้อมกับคุณ",
+  "Every exercise shown in 3D": "ทุกท่าแสดงเป็น 3D",
+  "No ads, no tracking. Your data stays yours.": "ไม่มีโฆษณา ไม่มีการติดตาม ข้อมูลเป็นของคุณ",
+  "Plan, log and track every workout.": "วางแผน บันทึก และติดตามทุกการฝึก",
 }
