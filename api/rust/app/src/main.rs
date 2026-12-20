@@ -174,6 +174,9 @@ async fn run() -> Result<u8, String> {
     if cfg.core {
         return run_core(cfg).await;
     }
+    // As in run_core: the handler goes in before the "gym-api on" line, or a stop right after it is the default kill.
+    #[cfg(unix)]
+    let _term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).map_err(|e| format!("SIGTERM handler: {e}"))?;
     let secret = env::secret();
     let mut booted = child::spawn(&cfg, &secret).await?;
     let listener = bind(cfg.port).map_err(|e| format!("cannot listen on port {}: {e}", cfg.port))?;

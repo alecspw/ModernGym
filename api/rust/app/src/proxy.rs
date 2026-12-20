@@ -1,5 +1,6 @@
 //! Streaming reverse proxy to the Node child. Bodies are never buffered (a 30-minute video upload
 //! streams through) and no timeout is shorter than Node's own.
+use axum::http::Method;
 use std::net::{IpAddr, SocketAddr};
 use std::sync::Arc;
 use std::time::Duration;
@@ -91,7 +92,23 @@ pub async fn proxy(State(f): State<Front>, ConnectInfo(peer): ConnectInfo<Socket
         Ok(u) => u,
         Err(_) => return StatusCode::BAD_REQUEST.into_response(),
     };
-    match f.client.request(Request::from_parts(parts, body)).await {
+    // A GET or HEAD has no body to lose, so one that fails on a pooled socket Node has just cut
+    // (after it refused an oversized upload, say) is sent once more on a fresh one.
+    let again = (parts.method == Method::GET || parts.method == Method::HEAD).then(|| {
+        let mut r = Request::new(Body::empty());
+        *r.method_mut() = parts.method.clone();
+        *r.uri_mut() = parts.uri.clone();
+        *r.version_mut() = parts.version;
+        *r.headers_mut() = parts.headers.clone();
+        r
+    });
+    let mut res = f.client.request(Request::from_parts(parts, body)).await;
+    if res.is_err()
+        && let Some(r) = again
+    {
+        res = f.client.request(r).await;
+    }
+    match res {
         Ok(resp) => {
             let (mut p, b) = resp.into_parts();
             drop_hop(&mut p.headers);
