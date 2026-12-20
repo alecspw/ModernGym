@@ -6681,4 +6681,8 @@ export default {
   "Every exercise shown in 3D": "هر تمرین به‌صورت سه‌بعدی",
   "No ads, no tracking. Your data stays yours.": "بدون تبلیغ و بدون ردیابی. داده‌های شما مال خودتان است.",
   "Plan, log and track every workout.": "هر تمرین را برنامه‌ریزی، ثبت و دنبال کنید.",
+  "Version {0} is available": "نسخه {0} در دسترس است",
+  "What’s new": "چه چیزهایی جدید است",
+  "Tell me about new versions": "نسخه‌های جدید را به من خبر بده",
+  "A popup when a newer version is out, checked once a day": "یک پنجره هنگام انتشار نسخه جدیدتر، روزی یک بار بررسی می‌شود",
 }

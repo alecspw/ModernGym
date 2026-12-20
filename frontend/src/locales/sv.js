@@ -6762,4 +6762,8 @@ export default {
   "Every exercise shown in 3D": "Varje övning i 3D",
   "No ads, no tracking. Your data stays yours.": "Ingen reklam, ingen spårning. Din data är din.",
   "Plan, log and track every workout.": "Planera, logga och följ varje pass.",
+  "Version {0} is available": "Version {0} finns",
+  "What’s new": "Nyheter",
+  "Tell me about new versions": "Berätta om nya versioner",
+  "A popup when a newer version is out, checked once a day": "En popup när en nyare version finns, kontrolleras en gång om dagen",
 }

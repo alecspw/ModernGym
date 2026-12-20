@@ -498,7 +498,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   const nfcOK = useNfcSupported()
   const canVibrate = vibrateSupported()
   const ctx = {
-    user, mobile: MOBILE, offline, android, ios: MOBILE && ios, appIcons: MOBILE && !!platformNow(), demo: DEMO, wakeOK, hasMedia, pwOn, webauthn: webauthnOK(),
+    user, mobile: MOBILE, offline, android, selfUpdate, ios: MOBILE && ios, appIcons: MOBILE && !!platformNow(), demo: DEMO, wakeOK, hasMedia, pwOn, webauthn: webauthnOK(),
     sound: !!S.sound, playOnSilent: playOnSilentSupported(), canVibrate, haptics: hapticsSupported(), vibrate: S.vibrate !== false,
     recordHints: recordHintsOn(S), effortScale: effortOf(S) !== 'none',
     profiles: (S.equipProfiles || []).length > 0, nameLang: EXERCISE_NAME_LANGS.includes(baseLang(lang)),
@@ -1427,6 +1427,14 @@ export default function Settings({ page = null, find = null, via = null, entryKe
               subtitle={t('Download the APK from GitHub')} accessory="chevron"
               onClick={() => window.open(SOURCE_URL + '/releases', '_blank', 'noopener')} />}
       </Section>
+      {/* The popup that says a newer version is out (components/UpdatePrompt.jsx). Store builds
+          are updated by their store and never show it, so no switch there. */}
+      {(!MOBILE || selfUpdate) && <Section>
+        <Row icon="bell" iconTint="var(--green)" title={t('Tell me about new versions')} subtitle={t('A popup when a newer version is out, checked once a day')}>
+          <Switch aria-label={t('Tell me about new versions')} checked={S.updatePopup !== false}
+            onChange={v => update(s => { s.updatePopup = v })} />
+        </Row>
+      </Section>}
       {/* The notes the app showed once after this update (components/WhatsNew.jsx), to read again. */}
       <Section>
         <Row icon="sparkles" iconTint="var(--orange)" title={t('What’s new in this version')} accessory="chevron"

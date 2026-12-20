@@ -6715,4 +6715,8 @@ export default {
   "Every exercise shown in 3D": "हर व्यायाम 3D में",
   "No ads, no tracking. Your data stays yours.": "कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं। आपका डेटा आपका है।",
   "Plan, log and track every workout.": "हर वर्कआउट की योजना बनाएं, लॉग करें और ट्रैक करें।",
+  "Version {0} is available": "संस्करण {0} उपलब्ध है",
+  "What’s new": "क्या नया है",
+  "Tell me about new versions": "नए संस्करणों के बारे में बताएं",
+  "A popup when a newer version is out, checked once a day": "नया संस्करण आने पर एक पॉपअप, दिन में एक बार जांचा जाता है",
 }

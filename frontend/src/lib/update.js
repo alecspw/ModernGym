@@ -75,7 +75,9 @@ async function fetchLatest() {
   const { apk, hash, sums } = pickApk(latest.assets || [])
   return { hasUpdate, latestVersion, apkUrl: apk?.browser_download_url || null, hashUrl: hash?.browser_download_url || null,
     apkApiUrl: apk?.url || null, hashApiUrl: hash?.url || null,
-    apkName: apk?.name || null, sumsUrl: sums?.browser_download_url || null, sumsApiUrl: sums?.url || null }
+    apkName: apk?.name || null, sumsUrl: sums?.browser_download_url || null, sumsApiUrl: sums?.url || null,
+    // For the update popup (components/UpdatePrompt.jsx): the notes and the release's own page
+    notes: typeof latest.body === 'string' ? latest.body : '', pageUrl: /^https:\/\/github\.com\//.test(latest.html_url || '') ? latest.html_url : RELEASES_PAGE }
 }
 // The API's link to an asset (assets[].url) answers with the file itself when asked for
 // octet-stream. It is the fallback for when github.com's download link fails: on 2026-11-09 the

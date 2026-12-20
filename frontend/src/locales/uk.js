@@ -6712,4 +6712,8 @@ export default {
   "Every exercise shown in 3D": "Кожна вправа у 3D",
   "No ads, no tracking. Your data stays yours.": "Без реклами та стеження. Ваші дані належать вам.",
   "Plan, log and track every workout.": "Плануйте, записуйте й відстежуйте кожне тренування.",
+  "Version {0} is available": "Доступна версія {0}",
+  "What’s new": "Що нового",
+  "Tell me about new versions": "Повідомляти про нові версії",
+  "A popup when a newer version is out, checked once a day": "Вікно, коли виходить новіша версія, перевірка раз на день",
 }

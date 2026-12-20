@@ -6622,4 +6622,8 @@ export default {
   "Every exercise shown in 3D": "כל תרגיל מוצג בתלת־ממד",
   "No ads, no tracking. Your data stays yours.": "בלי פרסומות ובלי מעקב. הנתונים שלך שייכים לך.",
   "Plan, log and track every workout.": "תכננו, תעדו ועקבו אחרי כל אימון.",
+  "Version {0} is available": "גרסה {0} זמינה",
+  "What’s new": "מה חדש",
+  "Tell me about new versions": "עדכן אותי על גרסאות חדשות",
+  "A popup when a newer version is out, checked once a day": "חלון קופץ כשיוצאת גרסה חדשה יותר, נבדק פעם ביום",
 }

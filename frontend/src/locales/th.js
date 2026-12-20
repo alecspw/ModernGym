@@ -6726,4 +6726,8 @@ export default {
   "Every exercise shown in 3D": "ทุกท่าแสดงเป็น 3D",
   "No ads, no tracking. Your data stays yours.": "ไม่มีโฆษณา ไม่มีการติดตาม ข้อมูลเป็นของคุณ",
   "Plan, log and track every workout.": "วางแผน บันทึก และติดตามทุกการฝึก",
+  "Version {0} is available": "เวอร์ชัน {0} พร้อมให้ใช้งาน",
+  "What’s new": "มีอะไรใหม่",
+  "Tell me about new versions": "แจ้งเตือนเวอร์ชันใหม่",
+  "A popup when a newer version is out, checked once a day": "ป๊อปอัปเมื่อมีเวอร์ชันใหม่กว่า ตรวจสอบวันละครั้ง",
 }

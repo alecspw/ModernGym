@@ -6715,4 +6715,8 @@ export default {
   "Every exercise shown in 3D": "Chaque exercice en 3D",
   "No ads, no tracking. Your data stays yours.": "Ni pub ni pistage. Vos données restent à vous.",
   "Plan, log and track every workout.": "Planifiez, notez et suivez chaque séance.",
+  "Version {0} is available": "La version {0} est disponible",
+  "What’s new": "Nouveautés",
+  "Tell me about new versions": "Me prévenir des nouvelles versions",
+  "A popup when a newer version is out, checked once a day": "Une fenêtre quand une version plus récente sort, vérifiée une fois par jour",
 }

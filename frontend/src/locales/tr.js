@@ -6715,4 +6715,8 @@ export default {
   "Every exercise shown in 3D": "Her egzersiz 3D olarak",
   "No ads, no tracking. Your data stays yours.": "Reklam yok, takip yok. Verilerin sana ait.",
   "Plan, log and track every workout.": "Her antrenmanı planla, kaydet ve takip et.",
+  "Version {0} is available": "{0} sürümü mevcut",
+  "What’s new": "Yenilikler",
+  "Tell me about new versions": "Yeni sürümleri bildir",
+  "A popup when a newer version is out, checked once a day": "Daha yeni bir sürüm çıktığında açılır pencere, günde bir kez kontrol edilir",
 }

@@ -6680,4 +6680,8 @@ export default {
   "Every exercise shown in 3D": "Setiap latihan ditampilkan dalam 3D",
   "No ads, no tracking. Your data stays yours.": "Tanpa iklan, tanpa pelacakan. Datamu milikmu.",
   "Plan, log and track every workout.": "Rencanakan, catat, dan pantau setiap latihan.",
+  "Version {0} is available": "Versi {0} tersedia",
+  "What’s new": "Yang baru",
+  "Tell me about new versions": "Beri tahu saya versi baru",
+  "A popup when a newer version is out, checked once a day": "Popup saat versi lebih baru tersedia, dicek sekali sehari",
 };

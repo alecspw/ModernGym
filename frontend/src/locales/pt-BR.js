@@ -4851,6 +4851,8 @@ export const PT_BR_OVERRIDES = {
   "Finish the current set before switching exercises.": "Termine a série atual antes de trocar de exercício.",
   "Finish set": "Terminar série",
   "Took {0}": "Levou {0}",
+  "Tell me about new versions": "Me avisar sobre novas versões",
+  "A popup when a newer version is out, checked once a day": "Um aviso quando sai uma versão mais nova, verificado uma vez por dia",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

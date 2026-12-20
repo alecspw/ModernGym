@@ -6647,4 +6647,8 @@ export default {
   "Every exercise shown in 3D": "すべての種目を3Dで表示",
   "No ads, no tracking. Your data stays yours.": "広告なし、トラッキングなし。データはあなたのもの。",
   "Plan, log and track every workout.": "すべてのワークアウトを計画、記録、追跡。",
+  "Version {0} is available": "バージョン {0} が利用可能です",
+  "What’s new": "新機能",
+  "Tell me about new versions": "新しいバージョンを知らせる",
+  "A popup when a newer version is out, checked once a day": "新しいバージョンが出たときにポップアップを表示（1日1回確認）",
 }

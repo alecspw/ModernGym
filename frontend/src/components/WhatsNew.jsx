@@ -2,8 +2,7 @@
 // time from Settings → About.
 import { useUI } from '../store/useUI.js'
 import { t } from '../lib/i18n.js'
-import { notesFor, latestNoted, takeWhatsNew, takeUpdateNudge } from '../lib/whats-new.js'
-import { MOBILE } from '../lib/mobile.js'
+import { notesFor, latestNoted, takeWhatsNew } from '../lib/whats-new.js'
 import { DEMO } from '../lib/demo.js'
 import Icon from './Icon.jsx'
 import { Button } from './ui.jsx'
@@ -34,22 +33,15 @@ export function openWhatsNew(version = latestNoted(__APP_VERSION__)) {
 
 let looked = false
 /**
- * Home's one look per app start: What's new after an update, else, on the APK that installs its
- * own updates, a word that a newer version is out. Never in the demo or during a workout.
+ * Home's one look per app start: What's new after an update, else the check for a newer version. Never in the demo or during a workout.
  */
 export async function lookOnStart(S, goAbout) {
   if (looked || DEMO) return
   looked = true
   if (S?.active) return
   if (takeWhatsNew(S, __APP_VERSION__)) { openWhatsNew(); return }
-  if (!MOBILE) return
-  try {
-    const { getChannel } = await import('../lib/channel.js')
-    if (await getChannel() !== 'sideload') return
-    const { checkForUpdate } = await import('../lib/update.js')
-    const info = await checkForUpdate()
-    if (!info?.hasUpdate || !takeUpdateNudge(info.latestVersion, __APP_VERSION__)) return
-    useUI.getState().toast(t('openGym {0} is out', info.latestVersion), { action: t('Update'), onAction: goAbout, ms: 8000 })
-  } catch { /* offline: next start */ }
+  // Else the "new version available" popup, loaded only now (components/UpdatePrompt.jsx): the
+  // sideloaded APK and the web; store builds are updated by their store and never see it.
+  import('./UpdatePrompt.jsx').then(m => m.startUpdatePrompt(goAbout)).catch(() => {})
 }
 export const _resetLookForTests = () => { looked = false }

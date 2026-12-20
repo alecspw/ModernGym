@@ -6681,4 +6681,8 @@ export default {
   "Every exercise shown in 3D": "Každý cvik ve 3D",
   "No ads, no tracking. Your data stays yours.": "Žádné reklamy ani sledování. Vaše data patří vám.",
   "Plan, log and track every workout.": "Plánujte, zapisujte a sledujte každý trénink.",
+  "Version {0} is available": "Je dostupná verze {0}",
+  "What’s new": "Co je nového",
+  "Tell me about new versions": "Upozorňovat na nové verze",
+  "A popup when a newer version is out, checked once a day": "Okno, když vyjde novější verze, kontroluje se jednou denně",
 }

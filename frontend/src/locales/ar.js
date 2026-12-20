@@ -6770,4 +6770,8 @@ export default {
   "Every exercise shown in 3D": "كل تمرين معروض بتقنية ثلاثية الأبعاد",
   "No ads, no tracking. Your data stays yours.": "بلا إعلانات ولا تتبع. بياناتك ملكك.",
   "Plan, log and track every workout.": "خطّط وسجّل وتابع كل تمرين.",
+  "Version {0} is available": "الإصدار {0} متاح",
+  "What’s new": "ما الجديد",
+  "Tell me about new versions": "أخبرني بالإصدارات الجديدة",
+  "A popup when a newer version is out, checked once a day": "نافذة عند صدور إصدار أحدث، يتم التحقق مرة يوميًا",
 }

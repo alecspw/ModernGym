@@ -6622,4 +6622,8 @@ export default {
   "Every exercise shown in 3D": "Jokainen liike 3D:nä",
   "No ads, no tracking. Your data stays yours.": "Ei mainoksia, ei seurantaa. Tietosi ovat sinun.",
   "Plan, log and track every workout.": "Suunnittele, kirjaa ja seuraa jokaista treeniä.",
+  "Version {0} is available": "Versio {0} on saatavilla",
+  "What’s new": "Uutta",
+  "Tell me about new versions": "Kerro uusista versioista",
+  "A popup when a newer version is out, checked once a day": "Ponnahdusikkuna, kun uudempi versio julkaistaan, tarkistetaan kerran päivässä",
 }

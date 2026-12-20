@@ -6794,4 +6794,8 @@ export default {
   "Every exercise shown in 3D": "প্রতিটি ব্যায়াম 3D-তে দেখানো",
   "No ads, no tracking. Your data stays yours.": "কোনো বিজ্ঞাপন নেই, কোনো ট্র্যাকিং নেই। আপনার ডেটা আপনারই।",
   "Plan, log and track every workout.": "প্রতিটি ওয়ার্কআউট পরিকল্পনা, লগ ও ট্র্যাক করুন।",
+  "Version {0} is available": "সংস্করণ {0} উপলব্ধ",
+  "What’s new": "নতুন কী আছে",
+  "Tell me about new versions": "নতুন সংস্করণের কথা জানাও",
+  "A popup when a newer version is out, checked once a day": "নতুন সংস্করণ এলে একটি পপআপ, দিনে একবার দেখা হয়",
 }

@@ -6681,4 +6681,8 @@ export default {
   "Every exercise shown in 3D": "Mọi bài tập đều hiển thị 3D",
   "No ads, no tracking. Your data stays yours.": "Không quảng cáo, không theo dõi. Dữ liệu là của bạn.",
   "Plan, log and track every workout.": "Lên kế hoạch, ghi lại và theo dõi mọi buổi tập.",
+  "Version {0} is available": "Đã có phiên bản {0}",
+  "What’s new": "Có gì mới",
+  "Tell me about new versions": "Báo cho tôi về phiên bản mới",
+  "A popup when a newer version is out, checked once a day": "Cửa sổ bật lên khi có phiên bản mới hơn, kiểm tra mỗi ngày một lần",
 };

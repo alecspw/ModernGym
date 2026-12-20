@@ -6715,4 +6715,8 @@ export default {
   "Every exercise shown in 3D": "每个动作都有 3D 演示",
   "No ads, no tracking. Your data stays yours.": "没有广告，没有追踪。你的数据属于你。",
   "Plan, log and track every workout.": "规划、记录并追踪每一次训练。",
+  "Version {0} is available": "{0} 版本已发布",
+  "What’s new": "新功能",
+  "Tell me about new versions": "提醒我新版本",
+  "A popup when a newer version is out, checked once a day": "有新版本时弹出提示，每天检查一次",
 }

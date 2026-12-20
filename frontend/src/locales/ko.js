@@ -6715,4 +6715,8 @@ export default {
   "Every exercise shown in 3D": "모든 운동을 3D로",
   "No ads, no tracking. Your data stays yours.": "광고도 추적도 없습니다. 데이터는 당신의 것입니다.",
   "Plan, log and track every workout.": "모든 운동을 계획하고 기록하고 추적하세요.",
+  "Version {0} is available": "버전 {0} 사용 가능",
+  "What’s new": "새로운 기능",
+  "Tell me about new versions": "새 버전 알림",
+  "A popup when a newer version is out, checked once a day": "새 버전이 나오면 팝업으로 알림, 하루에 한 번 확인",
 }

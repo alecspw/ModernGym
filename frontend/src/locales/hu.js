@@ -6718,4 +6718,8 @@ export default {
   "Every exercise shown in 3D": "Minden gyakorlat 3D-ben",
   "No ads, no tracking. Your data stays yours.": "Nincs reklám, nincs követés. Az adataid a tieid.",
   "Plan, log and track every workout.": "Tervezz, naplózz és kövess minden edzést.",
+  "Version {0} is available": "Elérhető a(z) {0} verzió",
+  "What’s new": "Újdonságok",
+  "Tell me about new versions": "Szólj az új verziókról",
+  "A popup when a newer version is out, checked once a day": "Felugró ablak, ha újabb verzió jelenik meg, naponta egyszer ellenőrizve",
 }

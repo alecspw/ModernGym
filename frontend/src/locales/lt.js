@@ -6711,4 +6711,8 @@ export default {
   "Every exercise shown in 3D": "Kiekvienas pratimas 3D",
   "No ads, no tracking. Your data stays yours.": "Jokių reklamų ir sekimo. Jūsų duomenys priklauso jums.",
   "Plan, log and track every workout.": "Planuokite, registruokite ir sekite kiekvieną treniruotę.",
+  "Version {0} is available": "Galima versija {0}",
+  "What’s new": "Kas naujo",
+  "Tell me about new versions": "Pranešti apie naujas versijas",
+  "A popup when a newer version is out, checked once a day": "Iššokantis langas, kai išleidžiama naujesnė versija, tikrinama kartą per dieną",
 }
