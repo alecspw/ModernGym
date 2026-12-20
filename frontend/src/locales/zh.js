@@ -1,6 +1,10 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "外观",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "自重与弹力带",
+  "Free weights": "自由重量",
+  "Balls & recovery": "球类与恢复",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社区中的某位用户制作，而非教练。请在自己的能力范围内训练。",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5953,7 +5957,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "显示常用的，折叠很少打开的，隐藏其余的。长按卡片即可移动。",
   "Shows up when there is something to show": "有内容时才会显示",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "已停滞 {0} 次训练。保持 {1} {2}，做 {3} 次。",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "已停滞 {0} 次训练。按 Epley 减载到 {1} {2}，做 {3} 次。",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "已停滞 {0} 次训练。降到 {1} {2}，做 {3} 次。",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access 拒绝了该请求",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "服务器前面的 Cloudflare Access 拒绝了这部手机。请检查 Cloudflare Access 下的服务令牌。你的更改保存在这里。",

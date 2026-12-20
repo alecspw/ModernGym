@@ -1,6 +1,10 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Megjelenés",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Saját testsúly és gumiszalagok",
+  "Free weights": "Szabadsúlyok",
+  "Balls & recovery": "Labdák és regeneráció",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "A közösség egyik tagja készítette, nem edző. Edz a saját határaidon belül.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5956,7 +5960,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Mutasd, amit használsz, csukd össze, amit ritkán nyitsz meg, a többit rejtsd el. Tarts lenyomva egy kártyát az áthelyezéshez.",
   "Shows up when there is something to show": "Akkor jelenik meg, ha van mit mutatnia",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "{0} edzés óta elakadtál. Maradj {1} {2}-nál, és csinálj {3} ismétlést.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "{0} edzés óta elakadtál. Epley szerinti tehermentesítés {1} {2}-ra, {3} ismétléssel.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "{0} edzés óta elakadtál. Könnyíts {1} {2}-ra, {3} ismétléssel.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "A Cloudflare Access elutasította a kérést",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "A szervered előtti Cloudflare Access elutasította ezt a telefont. Ellenőrizd a szolgáltatási tokent a Cloudflare Access alatt. A változtatásaid itt megmaradnak.",

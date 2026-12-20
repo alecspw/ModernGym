@@ -3,6 +3,10 @@ export const metadata = { description: 'Diario personale di allenamento e peso c
 
 export default {
   "Appearance": "Aspetto",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Corpo libero ed elastici",
+  "Free weights": "Pesi liberi",
+  "Balls & recovery": "Palle e recupero",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Creato da qualcuno della community, non da un coach. Allenati entro i tuoi limiti.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5963,7 +5967,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Mostra quello che usi, comprimi quello che apri di rado e nascondi il resto. Tieni premuta una scheda per spostarla.",
   "Shows up when there is something to show": "Compare quando c’è qualcosa da mostrare",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Fermo da {0} sedute. Resta a {1} {2} e fai {3} ripetizioni.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Fermo da {0} sedute. Scarico secondo Epley a {1} {2} per {3} ripetizioni.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Fermo da {0} sedute. Alleggerisci a {1} {2} per {3} ripetizioni.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access ha rifiutato la richiesta",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access davanti al tuo server ha rifiutato questo telefono. Controlla il token di servizio in Cloudflare Access. Le tue modifiche restano salvate qui.",

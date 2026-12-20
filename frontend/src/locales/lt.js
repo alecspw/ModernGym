@@ -1,6 +1,10 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Išvaizda",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Kūno svoris ir gumos",
+  "Free weights": "Laisvieji svoriai",
+  "Balls & recovery": "Kamuoliai ir atsigavimas",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Sukūrė kažkas iš bendruomenės, ne treneris. Treniruokis neperžengdamas savo ribų.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5949,7 +5953,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Rodyk, ką naudoji, suskleisk, ką atidarai retai, o kitką paslėpk. Palaikyk kortelę, kad ją perkeltum.",
   "Shows up when there is something to show": "Atsiras, kai bus ką rodyti",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Jau {0} treniruotes be pažangos. Likite ties {1} {2} ir darykite {3} pakartojimus.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Jau {0} treniruotes be pažangos. Iškrova pagal Epley iki {1} {2}, {3} pakartojimai.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Jau {0} treniruotes be pažangos. Sumažink iki {1} {2}, {3} pakartojimai.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access atmetė užklausą",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access prieš jūsų serverį atmetė šį telefoną. Patikrinkite paslaugos raktą skiltyje Cloudflare Access. Jūsų pakeitimai išsaugoti čia.",

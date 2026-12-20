@@ -1,6 +1,10 @@
 // Finnish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Ulkoasu",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Kehonpaino ja kuminauhat",
+  "Free weights": "Vapaat painot",
+  "Balls & recovery": "Pallot ja palautuminen",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Tämän on tehnyt joku yhteisöstä, ei valmentaja. Treenaa omissa rajoissasi.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5876,7 +5880,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Näytä käyttämäsi, pienennä harvoin avaamasi ja piilota loput. Siirrä korttia pitämällä sitä pohjassa.",
   "Shows up when there is something to show": "Näkyy, kun on jotain näytettävää",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Jumissa {0} treenikertaa. Pidä paino {1} {2}, toistoja {3}.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Jumissa {0} treenikertaa. Epley-kevennys painoon {1} {2}, toistoja {3}.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Jumissa {0} treenikertaa. Kevennä painoon {1} {2}, toistoja {3}.",
   "Cloudflare Access refused the request": "Cloudflare Access hylkäsi pyynnön",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Palvelimesi edessä oleva Cloudflare Access hylkäsi tämän puhelimen. Tarkista palvelutunnus (service token) kohdasta Cloudflare Access. Muutoksesi säilyvät täällä.",
   "Cloudflare Access in front of your server refused this browser. Reload the page to sign in again. Your changes are kept here.": "Palvelimesi edessä oleva Cloudflare Access hylkäsi tämän selaimen. Lataa sivu uudelleen ja kirjaudu sisään. Muutoksesi säilyvät täällä.",

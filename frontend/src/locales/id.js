@@ -1,6 +1,10 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Tampilan",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Berat badan & band",
+  "Free weights": "Beban bebas",
+  "Balls & recovery": "Bola & pemulihan",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Dibuat oleh seseorang dari komunitas, bukan pelatih. Berlatihlah sesuai batas kemampuanmu.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5918,7 +5922,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Tampilkan yang kamu pakai, ciutkan yang jarang kamu buka, dan sembunyikan sisanya. Tahan kartu untuk memindahkannya.",
   "Shows up when there is something to show": "Muncul saat ada yang bisa ditampilkan",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Mandek selama {0} sesi. Tetap di {1} {2} dan lakukan {3} repetisi.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Mandek selama {0} sesi. Deload Epley ke {1} {2} untuk {3} repetisi.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Mandek selama {0} sesi. Turunkan ke {1} {2} untuk {3} repetisi.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access menolak permintaan",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access di depan server Anda menolak ponsel ini. Periksa token layanan di bagian Cloudflare Access. Perubahan Anda tetap tersimpan di sini.",

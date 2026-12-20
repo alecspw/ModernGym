@@ -266,8 +266,10 @@ const monthOf = w => {
   return MON[k] || MON[k.slice(0, 4)] || MON[k.slice(0, 3)] || null
 }
 
-/** "2020-12-30 18:51:52" · "2024-03-07" · "2024/03/07" · "2024.03.07" · "22 Dec 2025, 08:00" · "21 août 2024, 18:00" · "07/03/2024" -> { d, t } */
-export function parseWhen(s) {
+/** "2020-12-30 18:51:52" · "2024-03-07" · "2024/03/07" · "2024.03.07" · "22 Dec 2025, 08:00" · "21 août 2024, 18:00" · "07/03/2024" · "07/03/24" -> { d, t }
+ *  `order` settles a numeric date both ways readable ("03/04/24"): 'dmy' or 'mdy', as
+ *  dateOrderOf() worked it out for the whole file. Without it, day-first. */
+export function parseWhen(s, order) {
   const v = String(s || '').trim()
   let m = v.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*([AaPp])\.?[Mm]\.?)?)?/)
   if (m) return calendarDay(m[1], m[2], m[3], m[4], m[5], m[6], m[7])
@@ -279,15 +281,34 @@ export function parseWhen(s) {
   mon = m && monthOf(m[1])
   if (mon) return calendarDay(m[3], mon, m[2], m[4], m[5], m[6], m[7])
   // Day-first when ambiguous: FitNotes/Strong/Hevy all write unambiguous dates, so a
-  // bare numeric one came through a spreadsheet, and those are usually European.
-  m = v.match(/^(\d{1,2})[/.](\d{1,2})[/.](\d{4})(?:[, ]+(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*([AaPp])\.?[Mm]\.?)?)?/)
+  // bare numeric one came through a spreadsheet, and those are usually European. A
+  // two-digit year (dd/mm/yy, #2188) is this century unless that would be in the future.
+  m = v.match(NUMERIC_DATE)
   if (m) {
-    const [, a, b, y] = m
-    const day = +a > 12 ? a : +b > 12 ? b : a
+    const [, a, b, yy] = m
+    const day = +a > 12 ? a : +b > 12 ? b : order === 'mdy' ? b : a
     const mon = day === a ? b : a
-    return calendarDay(y, mon, day, m[4], m[5], m[6], m[7])
+    return calendarDay(fullYear(yy), mon, day, m[4], m[5], m[6], m[7])
   }
   return null
+}
+const NUMERIC_DATE = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?![\d])(?:[, ]+(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*([AaPp])\.?[Mm]\.?)?)?/
+const fullYear = yy => {
+  if (yy.length === 4) return yy
+  const y = 2000 + +yy
+  return y > new Date().getFullYear() ? y - 100 : y
+}
+/** Which way round a file writes its numeric dates: 'mdy' when some date only reads month
+ *  first (03/25/24) and none only day first, else 'dmy'. */
+export function dateOrderOf(values) {
+  let dmy = false, mdy = false
+  for (const s of values) {
+    const m = String(s || '').trim().match(NUMERIC_DATE)
+    if (!m) continue
+    if (+m[1] > 12 && +m[2] <= 12) dmy = true
+    else if (+m[2] > 12 && +m[1] <= 12) mdy = true
+  }
+  return mdy && !dmy ? 'mdy' : 'dmy'
 }
 /** Whole calendar days from one "YYYY-MM-DD" to another (0 when either is unreadable). */
 export const daysBetween = (a, b) => {
@@ -430,10 +451,12 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
     ? when.d + '|' + when.t + '|' + (cell(r, 'workoutName') || '')
     : when.d
 
+  // A numeric date reads both ways until some row settles it: the whole file is one order.
+  const dateOrder = dateOrderOf(rows.slice(1).map(r => cell(r, dateCol)))
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i]
     const name = cell(r, 'exercise')
-    let when = parseWhen(cell(r, dateCol))
+    let when = parseWhen(cell(r, dateCol), dateOrder)
     if (!name || !when) { skipped++; continue }
     // Ours writes the day and the start apart, so a session that ran past midnight keeps its day.
     if (own && map.startTime !== undefined) {

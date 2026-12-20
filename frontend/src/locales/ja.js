@@ -1,6 +1,10 @@
 // Japanese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "外観",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "自重・バンド",
+  "Free weights": "フリーウェイト",
+  "Balls & recovery": "ボール・リカバリー",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "コミュニティの誰かが作ったもので、コーチではありません。無理のない範囲でトレーニングしてください。",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5864,7 +5868,7 @@ export default {
   "Shows up when there is something to show": "表示する内容があるときに現れます",
   // progression reasons that reached t() as a variable (#1318)
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "{0}回のトレーニングで停滞しています。{1} {2}を維持して{3}回にします。",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "{0}回のトレーニングで停滞しています。Epleyの式で{1} {2}に下げ、{3}回にします。",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "{0}回のトレーニングで停滞しています。{1} {2}に下げ、{3}回にします。",
   // --- workout detail: estimated calories (#1368) ---
   "≈ {0} kcal": "≈ {0} kcal",
   "≈ {0} kcal ({1})": "≈ {0} kcal（{1}）",

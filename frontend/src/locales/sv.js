@@ -1,6 +1,10 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Utseende",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Kroppsvikt och band",
+  "Free weights": "Fria vikter",
+  "Balls & recovery": "Bollar och återhämtning",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Gjort av någon i communityn, inte av en tränare. Träna inom dina gränser.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6000,7 +6004,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Visa det du använder, fäll ihop det du sällan öppnar och dölj resten. Håll in ett kort för att flytta det.",
   "Shows up when there is something to show": "Visas när det finns något att visa",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Stått still i {0} pass. Stanna på {1} {2} och kör {3} reps.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Stått still i {0} pass. Deload enligt Epley till {1} {2} för {3} reps.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Stått still i {0} pass. Gå ner till {1} {2} för {3} reps.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access nekade begäran",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access framför din server nekade den här telefonen. Kontrollera tjänsttoken under Cloudflare Access. Dina ändringar sparas här.",

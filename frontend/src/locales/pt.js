@@ -1,6 +1,10 @@
 // Portuguese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Aparência",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Peso corporal e elásticos",
+  "Free weights": "Pesos livres",
+  "Balls & recovery": "Bolas e recuperação",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Feito por alguém da comunidade, não por um treinador. Treina dentro dos teus limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5953,7 +5957,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Mostra o que usas, recolhe o que abres raramente e oculta o resto. Mantém um cartão premido para o mover.",
   "Shows up when there is something to show": "Aparece quando houver algo para mostrar",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Parado há {0} sessões. Mantém {1} {2} e faz {3} repetições.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Parado há {0} sessões. Descarga segundo Epley para {1} {2} com {3} repetições.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Parado há {0} sessões. Baixa para {1} {2} com {3} repetições.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "O Cloudflare Access recusou o pedido",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "O Cloudflare Access à frente do teu servidor recusou este telemóvel. Verifica o token de serviço em Cloudflare Access. As tuas alterações ficam guardadas aqui.",

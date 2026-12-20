@@ -1,6 +1,10 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
   "Appearance": "Giao diện",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Trọng lượng cơ thể & dây kháng lực",
+  "Free weights": "Tạ tự do",
+  "Balls & recovery": "Bóng & phục hồi",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Do một người trong cộng đồng tạo, không phải huấn luyện viên. Hãy tập trong giới hạn của bạn.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5919,7 +5923,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Hiện những gì bạn dùng, thu gọn những gì ít mở và ẩn phần còn lại. Nhấn giữ một thẻ để di chuyển.",
   "Shows up when there is something to show": "Sẽ hiện khi có nội dung để hiển thị",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Chững lại {0} buổi. Giữ {1} {2} và tập {3} lần.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Chững lại {0} buổi. Giảm tải theo Epley xuống {1} {2} với {3} lần.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Chững lại {0} buổi. Giảm xuống {1} {2} với {3} lần.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access đã từ chối yêu cầu",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access phía trước máy chủ của bạn đã từ chối điện thoại này. Hãy kiểm tra service token trong mục Cloudflare Access. Thay đổi của bạn vẫn được giữ ở đây.",

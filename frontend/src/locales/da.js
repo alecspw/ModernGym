@@ -2,6 +2,10 @@
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
   "Appearance": "Udseende",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Kropsvægt og elastikker",
+  "Free weights": "Frie vægte",
+  "Balls & recovery": "Bolde og restitution",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Lavet af en fra fællesskabet, ikke af en træner. Træn inden for dine grænser.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5893,7 +5897,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Vis det, du bruger, fold det sammen, du sjældent åbner, og skjul resten. Hold på et kort for at flytte det.",
   "Shows up when there is something to show": "Vises, når der er noget at vise",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Gået i stå i {0} pas. Bliv på {1} {2} og tag {3} gentagelser.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Gået i stå i {0} pas. Epley-deload til {1} {2} med {3} gentagelser.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Gået i stå i {0} pas. Gå ned til {1} {2} med {3} gentagelser.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access afviste forespørgslen",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access foran din server afviste denne telefon. Tjek service-tokenet under Cloudflare Access. Dine ændringer gemmes her.",

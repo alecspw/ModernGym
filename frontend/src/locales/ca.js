@@ -1,6 +1,10 @@
 // Catalan UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Aparença",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Pes corporal i gomes",
+  "Free weights": "Pesos lliures",
+  "Balls & recovery": "Pilotes i recuperació",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Ho ha fet algú de la comunitat, no un entrenador. Entrena dins dels teus límits.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5998,7 +6002,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Mostra el que fas servir, plega el que obres poc i amaga la resta. Mantén premuda una targeta per moure-la.",
   "Shows up when there is something to show": "Es mostra quan hi ha contingut disponible",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Estancat des de fa {0} sessions. Mantén {1} {2} i fes {3} repeticions.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Estancat des de fa {0} sessions. Descàrrega d'Epley a {1} {2} per a {3} repeticions.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Estancat des de fa {0} sessions. Baixa a {1} {2} per a {3} repeticions.",
   "Cloudflare Access refused the request": "Cloudflare Access ha rebutjat la petició",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access, davant del servidor, ha rebutjat aquest telèfon. Revisa el testimoni de servei a Cloudflare Access. Els canvis es conserven aquí.",
   "Cloudflare Access in front of your server refused this browser. Reload the page to sign in again. Your changes are kept here.": "Cloudflare Access, davant del servidor, ha rebutjat aquest navegador. Torna a carregar la pàgina per iniciar sessió de nou. Els canvis es conserven aquí.",

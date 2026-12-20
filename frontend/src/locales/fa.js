@@ -1,6 +1,10 @@
 // Persian UI strings. Keys are the English source strings.
 export default {
   "Appearance": "ظاهر",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "وزن بدن و کش‌ها",
+  "Free weights": "وزنه‌های آزاد",
+  "Balls & recovery": "توپ‌ها و ریکاوری",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "این را کسی از جامعه ساخته، نه یک مربی. در حد توانت تمرین کن.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5919,7 +5923,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "آنچه استفاده می‌کنی را نشان بده، آنچه کم باز می‌کنی را جمع کن و بقیه را پنهان کن. برای جابه‌جایی، یک کارت را نگه دار.",
   "Shows up when there is something to show": "وقتی چیزی برای نشان دادن باشد ظاهر می\u200cشود",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "{0} جلسه درجا زده‌اید. روی {1} {2} بمانید و {3} تکرار بزنید.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "{0} جلسه درجا زده‌اید. کاهش بار به روش اپلی تا {1} {2} برای {3} تکرار.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "{0} جلسه درجا زده‌اید. بار را تا {1} {2} برای {3} تکرار کم کنید.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access درخواست را رد کرد",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access که جلوی سرور شماست این گوشی را رد کرد. توکن سرویس را در بخش Cloudflare Access بررسی کنید. تغییرات شما اینجا نگه داشته می‌شود.",

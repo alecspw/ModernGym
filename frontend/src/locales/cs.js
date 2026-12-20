@@ -1,6 +1,10 @@
 // Czech UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Vzhled",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Vlastní váha a gumy",
+  "Free weights": "Volné váhy",
+  "Balls & recovery": "Míče a regenerace",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Vytvořil to někdo z komunity, ne trenér. Cvič v rámci svých možností.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5919,7 +5923,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Zobraz, co používáš, sbal, co otevíráš málokdy, a zbytek skryj. Podrž kartu a přesuň ji.",
   "Shows up when there is something to show": "Objeví se, až bude co ukázat",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "{0} tréninků bez posunu. Zůstaň na {1} {2} a dělej {3} opakování.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "{0} tréninků bez posunu. Odlehčení podle Epleyho na {1} {2} na {3} opakování.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "{0} tréninků bez posunu. Odlehči na {1} {2} na {3} opakování.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access požadavek odmítl",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access před vaším serverem tento telefon odmítl. Zkontrolujte servisní token v části Cloudflare Access. Vaše změny zůstávají zde.",

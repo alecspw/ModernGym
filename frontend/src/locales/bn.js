@@ -1,6 +1,10 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "চেহারা",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "শরীরের ওজন ও ব্যান্ড",
+  "Free weights": "ফ্রি ওয়েট",
+  "Balls & recovery": "বল ও রিকভারি",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "কমিউনিটির কেউ এটা বানিয়েছেন, কোনো কোচ নন। নিজের সীমার মধ্যে থেকে ট্রেন করুন।",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6032,7 +6036,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "যা ব্যবহার করেন তা দেখান, যা কম খোলেন তা গুটিয়ে রাখুন, বাকিটা লুকান। সরাতে একটি কার্ড চেপে ধরুন।",
   "Shows up when there is something to show": "দেখানোর মতো কিছু থাকলে দেখা যাবে",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "{0} সেশন ধরে আটকে আছেন। {1} {2} রাখুন আর {3}টি রেপ করুন।",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "{0} সেশন ধরে আটকে আছেন। এপলি অনুযায়ী {1} {2}-এ নামিয়ে {3}টি রেপ।",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "{0} সেশন ধরে আটকে আছেন। {1} {2}-এ নামিয়ে {3}টি রেপ।",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access অনুরোধটি প্রত্যাখ্যান করেছে",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "আপনার সার্ভারের সামনে থাকা Cloudflare Access এই ফোনটি প্রত্যাখ্যান করেছে। Cloudflare Access-এর অধীনে সার্ভিস টোকেনটি দেখুন। আপনার পরিবর্তনগুলো এখানে রাখা আছে।",

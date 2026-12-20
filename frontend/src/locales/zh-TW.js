@@ -1,5 +1,9 @@
 export default {
   "Appearance": "外觀",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "自身體重與彈力帶",
+  "Free weights": "自由重量",
+  "Balls & recovery": "球類與恢復",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社群中的某位使用者製作，而非教練。請在自己的能力範圍內訓練。",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5946,7 +5950,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "顯示常用的，摺疊很少打開的，隱藏其餘的。長按卡片即可移動。",
   "Shows up when there is something to show": "有內容時才會顯示",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "已停滯 {0} 次訓練。維持 {1} {2}，做 {3} 下。",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "已停滯 {0} 次訓練。依 Epley 減量到 {1} {2}，做 {3} 下。",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "已停滯 {0} 次訓練。降到 {1} {2}，做 {3} 下。",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access 拒絕了這個請求",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "伺服器前面的 Cloudflare Access 拒絕了這支手機。請檢查 Cloudflare Access 下的服務權杖。你的變更保存在這裡。",

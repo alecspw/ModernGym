@@ -1,6 +1,10 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Görünüm",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Vücut ağırlığı ve bantlar",
+  "Free weights": "Serbest ağırlıklar",
+  "Balls & recovery": "Toplar ve toparlanma",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Bir koç değil, topluluktan biri hazırladı. Sınırlarını zorlamadan antrenman yap.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5953,7 +5957,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Kullandığını göster, nadiren açtığını daralt, gerisini gizle. Taşımak için bir karta basılı tut.",
   "Shows up when there is something to show": "Gösterecek bir şey olduğunda görünür",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "{0} antrenmandır yerinde sayıyorsun. {1} {2} ile kal ve {3} tekrar yap.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "{0} antrenmandır yerinde sayıyorsun. Epley’e göre {1} {2}’ye deload, {3} tekrar.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "{0} antrenmandır yerinde sayıyorsun. {1} {2}’ye düşür, {3} tekrar.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access isteği reddetti",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Sunucunun önündeki Cloudflare Access bu telefonu reddetti. Cloudflare Access altındaki hizmet belirtecini kontrol et. Değişikliklerin burada saklanıyor.",

@@ -1,6 +1,10 @@
 // French UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Apparence",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Poids du corps et élastiques",
+  "Free weights": "Poids libres",
+  "Balls & recovery": "Ballons et récupération",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Fait par quelqu’un de la communauté, pas par un coach. Entraîne-toi dans tes limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5953,7 +5957,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Affiche ce que tu utilises, replie ce que tu ouvres rarement et masque le reste. Maintiens une carte pour la déplacer.",
   "Shows up when there is something to show": "Apparaît quand il y a quelque chose à montrer",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Bloqué depuis {0} séances. Garde {1} {2} et fais {3} répétitions.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Bloqué depuis {0} séances. Décharge selon Epley à {1} {2} pour {3} répétitions.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Bloqué depuis {0} séances. Allège à {1} {2} pour {3} répétitions.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access a refusé la requête",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access, devant ton serveur, a refusé ce téléphone. Vérifie le jeton de service sous Cloudflare Access. Tes modifications sont conservées ici.",

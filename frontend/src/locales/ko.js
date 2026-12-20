@@ -1,6 +1,10 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "모양",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "맨몸·밴드",
+  "Free weights": "프리 웨이트",
+  "Balls & recovery": "볼·회복",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "코치가 아닌 커뮤니티의 누군가가 만들었어요. 무리하지 말고 자신의 한계 안에서 운동하세요.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5953,7 +5957,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "자주 쓰는 것은 보이고, 가끔 여는 것은 접고, 나머지는 숨기세요. 카드를 길게 눌러 옮기세요.",
   "Shows up when there is something to show": "보여줄 내용이 있을 때 나타납니다",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "{0}회 동안 정체 중이에요. {1} {2}을(를) 유지하고 {3}회로 하세요.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "{0}회 동안 정체 중이에요. Epley 기준으로 {1} {2}까지 디로드, {3}회.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "{0}회 동안 정체 중이에요. {1} {2}까지 낮춰서 {3}회.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access가 요청을 거부했습니다",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "서버 앞의 Cloudflare Access가 이 휴대폰을 거부했습니다. Cloudflare Access에서 서비스 토큰을 확인하세요. 변경 사항은 여기에 보관됩니다.",

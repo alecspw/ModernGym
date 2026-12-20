@@ -1,6 +1,10 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "المظهر",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "وزن الجسم والأحزمة المطاطية",
+  "Free weights": "الأوزان الحرة",
+  "Balls & recovery": "الكرات والاستشفاء",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "صنعه شخص من المجتمع، وليس مدربًا. تمرّن في حدود قدرتك.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -6008,7 +6012,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "أظهر ما تستخدمه، واطوِ ما تفتحه نادراً، وأخفِ الباقي. اضغط مطولاً على بطاقة لنقلها.",
   "Shows up when there is something to show": "تظهر عندما يكون فيها ما تعرضه",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "متوقف منذ {0} جلسات. ابقَ على {1} {2} وأدِّ {3} تكرارات.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "متوقف منذ {0} جلسات. تخفيف حسب إيبلي إلى {1} {2} لـ {3} تكرارات.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "متوقف منذ {0} جلسات. خفّف إلى {1} {2} لـ {3} تكرارات.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "رفض Cloudflare Access الطلب",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "رفض Cloudflare Access الموجود أمام خادمك هذا الهاتف. تحقّق من رمز الخدمة ضمن Cloudflare Access. تغييراتك محفوظة هنا.",

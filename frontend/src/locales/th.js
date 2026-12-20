@@ -1,6 +1,10 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "ลักษณะที่ปรากฏ",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "น้ำหนักตัวและยางยืด",
+  "Free weights": "ฟรีเวท",
+  "Balls & recovery": "ลูกบอลและการฟื้นฟู",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "สร้างโดยคนในคอมมูนิตี้ ไม่ใช่โค้ช ฝึกให้อยู่ในขีดจำกัดของตัวเอง",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5964,7 +5968,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "แสดงสิ่งที่คุณใช้ ย่อสิ่งที่ไม่ค่อยเปิด และซ่อนที่เหลือ กดค้างที่การ์ดเพื่อย้าย",
   "Shows up when there is something to show": "จะแสดงเมื่อมีข้อมูลให้ดู",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "ติดอยู่ {0} ครั้งแล้ว คงน้ำหนัก {1} {2} และทำ {3} ครั้ง",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "ติดอยู่ {0} ครั้งแล้ว ลดน้ำหนักตามสูตร Epley เป็น {1} {2} ทำ {3} ครั้ง",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "ติดอยู่ {0} ครั้งแล้ว ลดน้ำหนักเป็น {1} {2} ทำ {3} ครั้ง",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access ปฏิเสธคำขอ",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access ที่อยู่หน้าเซิร์ฟเวอร์ของคุณปฏิเสธโทรศัพท์เครื่องนี้ ตรวจสอบโทเค็นบริการในส่วน Cloudflare Access การเปลี่ยนแปลงของคุณยังเก็บไว้ที่นี่",

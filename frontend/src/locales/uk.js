@@ -1,6 +1,10 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
   "Appearance": "Вигляд",
+  // --- Exercises: Filters group the equipment by kind ---
+  "Body weight & bands": "Власна вага та гумки",
+  "Free weights": "Вільні ваги",
+  "Balls & recovery": "М’ячі та відновлення",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Це зробив хтось зі спільноти, а не тренер. Тренуйся в межах своїх можливостей.",
   // --- Home: change today's plan in rotation mode (#1974) ---
@@ -5950,7 +5954,7 @@ export default {
   "Show what you use, collapse what you rarely open and hide the rest. Hold a card to move it.": "Покажіть те, чим користуєтеся, згорніть те, що відкриваєте рідко, і сховайте решту. Утримуйте картку, щоб перемістити її.",
   "Shows up when there is something to show": "З’явиться, коли буде що показати",
   "Stuck for {0} sessions. Hold {1} {2} and use {3} reps.": "Застій уже {0} тренувань. Залиште {1} {2} і робіть {3} повторень.",
-  "Stuck for {0} sessions. Epley deload to {1} {2} for {3} reps.": "Застій уже {0} тренувань. Розвантаження за Еплі до {1} {2} на {3} повторень.",
+  "Stuck for {0} sessions. Lighten to {1} {2} for {3} reps.": "Застій уже {0} тренувань. Зменш до {1} {2} на {3} повторень.",
   // --- Cloudflare Access refusals (#1529) ---
   "Cloudflare Access refused the request": "Cloudflare Access відхилив запит",
   "Cloudflare Access in front of your server refused this phone. Check the service token under Cloudflare Access. Your changes are kept here.": "Cloudflare Access перед вашим сервером відхилив цей телефон. Перевірте сервісний токен у розділі Cloudflare Access. Ваші зміни збережено тут.",
