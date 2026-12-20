@@ -91,10 +91,13 @@ export default function FirstRun() {
       </div>
       {step === 0 && <>
         <h2 id="fr-h" ref={headRef} tabIndex={-1}>{t('Your basics')}</h2>
-        <div className="fr-lbl" id="fr-u">{t('Weight')}</div>
-        <div className="fr-row" role="radiogroup" aria-labelledby="fr-u">
-          {['kg', 'lb'].map(u => <button key={u} type="button" role="radio" aria-checked={(S.unit || 'kg') === u} className="fr-opt" onClick={() => pickUnit(u)}>{u}</button>)}
-        </div>
+        {/* Units already picked on the unit screen (views/UnitSetup.jsx) are not asked twice. */}
+        {!S.unitSet && <>
+          <div className="fr-lbl" id="fr-u">{t('Weight')}</div>
+          <div className="fr-row" role="radiogroup" aria-labelledby="fr-u">
+            {['kg', 'lb'].map(u => <button key={u} type="button" role="radio" aria-checked={(S.unit || 'kg') === u} className="fr-opt" onClick={() => pickUnit(u)}>{u}</button>)}
+          </div>
+        </>}
         <div className="fr-lbl" id="fr-w">{t('Week starts on')}</div>
         <div className="fr-row" role="radiogroup" aria-labelledby="fr-w">
           {[[MONDAY, t('Monday')], [SUNDAY, t('Sunday')], [SATURDAY, t('Saturday')]].map(([v, n]) =>
