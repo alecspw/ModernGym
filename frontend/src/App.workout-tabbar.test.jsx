@@ -14,6 +14,10 @@ vi.mock('./lib/api.js', async importOriginal => ({
   ...await importOriginal(), api: vi.fn(() => Promise.resolve({})), beacon: vi.fn(),
 }))
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
+// happy-dom's page is http://localhost:3000, so the exercise media (still and clip) went to the
+// network and, with no server there, ECONNREFUSED. Hermetic: nothing leaves the test.
+beforeEach(() => { vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 404 }))) })
+afterEach(() => { vi.unstubAllGlobals() })
 let host, root, original
 
 beforeEach(() => {
@@ -46,7 +50,7 @@ afterEach(() => {
 // undone). The running workout has the whole screen again; Finish lives in its header.
 it('a running workout has no tab bar and no bottom action; minimized, the tabs and Resume are back', async () => {
   await act(async () => root.render(<App />))
-  await vi.waitFor(() => expect(host.querySelector('.whdr')).not.toBeNull()) // Workout is its own chunk
+  await vi.waitFor(() => expect(host.querySelector('.whdr')).not.toBeNull(), { timeout: 8000 }) // Workout is its own chunk: a cold transform can take seconds
   expect(host.querySelector('#tabbar')).toBeNull()
   expect(document.body.classList.contains('no-tabbar')).toBe(true)
   await act(async () => host.querySelector('.whdr button[aria-label="Minimize"]').click())

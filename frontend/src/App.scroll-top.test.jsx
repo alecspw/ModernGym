@@ -16,6 +16,10 @@ vi.mock('./lib/api.js', async importOriginal => {
 })
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
+// happy-dom's page is http://localhost:3000, so the exercise media (still and clip) went to the
+// network and, with no server there, ECONNREFUSED. Hermetic: nothing leaves the test.
+beforeEach(() => { vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 404 }))) })
+afterEach(() => { vi.unstubAllGlobals() })
 
 let host, root, originalS, scrolls
 const scrolledTo = async y => {
