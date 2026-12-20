@@ -6,6 +6,12 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.4.6 (2026-12-20)
+
+- 3D: push-ups with hands or feet on a ball, front levers and hanging L-sits from a bar, roman chair sit-ups, ring rows and flys on real rings, twists on a stability ball and depth jumps all have their own movement now.
+- 3D: face pulls bring a rope to the face with the elbows high, shown from the side.
+- 3D: hanging moves that were drawn on the floor now hang from a bar, and prone Y, T and W raises, lying cable flys and standing lever machines are in the right position.
+
 ## v1.4.5 (2026-12-20)
 
 - A new welcome screen: what the app does at a glance, the sign-in button at your thumb, and a new logo.
