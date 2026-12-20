@@ -6,6 +6,32 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.5.0 (2026-12-20)
+
+ModernGym 1.5 brings together everything since 1.4: a new way to train, a 3D figure for every exercise, and a fresh look.
+
+### Highlights
+
+- **Flow workouts.** Every exercise sits in one list with only the current one open. One button per set starts a timer, finishes the set and shows how long it took, and the rest timer appears right under the set. Supersets are marked A1, A2. Flow is the default with the Modern theme; the other layouts are still in the workout menu.
+- **A 3D figure for every exercise.** All 5,632 exercises move in their own way. Ropes, cables and bands stay in the hands, boxes, benches, balls, bars, rings and walls are drawn where an exercise needs them, and the body sits, kneels, lies or hangs on them as the exercise says. Wrists stay natural.
+- **Recap cards.** After a workout, swipe through cards with your numbers, records, muscles worked, best sets and streak, and share any of them as an image.
+- **Celebrations that feel like one.** New sounds and a stronger vibration when you set a record or finish, and short encouraging words that fit what you just did.
+- **More loops.** Run a second plan beside your main one, like conditioning or skill work, each moving on by itself. Plans can also repeat over 2 to 5 weeks.
+- **A new look.** A new logo and app icon, a full-screen welcome, clearer plateaus in Stats, and better exercise filters with counts.
+- **Update alerts.** A popup tells you when a new version is out, and on Android Update downloads and checks it right away. Store builds update through the store.
+
+### Also in 1.5.0
+
+- Finishing a workout no longer saves a set timer that was still running.
+- Flow can pair exercises into a superset from the exercise menu, and its labels are easier to read in light mode.
+- The workout header in the Modern theme is solid, so sets no longer show through it while you scroll.
+- A set the minus or plus button steps past no longer starts following the edited weight (#2156).
+- Deleting a routine also takes it off every week of a multi-week schedule, and Undo puts it back.
+- A failed passkey sign-in on a server that is not ModernGym now says so plainly.
+- 3D: rotating, cross, clock, spiderman and staggered push-ups, the frog stand and crow, leg-up hamstring stretches, kneeling stretches, and many floor stretches have their own movement.
+- Android release builds keep their build tools between runs and retry when a download server is busy.
+- About 5,000 lines of unused code and 182 unused texts were removed.
+
 ## v1.4.6 (2026-12-20)
 
 - 3D: push-ups with hands or feet on a ball, front levers and hanging L-sits from a bar, roman chair sit-ups, ring rows and flys on real rings, twists on a stability ball and depth jumps all have their own movement now.
