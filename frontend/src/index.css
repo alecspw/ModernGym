@@ -5112,11 +5112,13 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* ---------------------------------------------------------- brand lockup -- */
 /* The openGym logo (components/BrandLogo.jsx, assets/logo): brand colours whatever the accent, the
    type 700 with tight tracking, the mark 1.07em high with its middle 0.36em over the baseline. */
-.brand-lockup{display:inline-block;font-weight:600;letter-spacing:-.036em;line-height:1.1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+.brand-lockup{display:inline-flex;align-items:center;font-weight:800;letter-spacing:-.045em;line-height:1.1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+.brand-lockup-tile{width:1.3em;height:1.3em;margin-inline-end:.3em;flex:none;border-radius:.3em;box-shadow:0 .12em .5em rgba(132,204,22,.35),0 1px 2px rgba(0,0,0,.3)}
 .brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 352 / 174);vertical-align:-.175em;margin-inline-end:.2em;fill:#a3e635}
 .brand-lockup-open{color:#eef1f6}
 .brand-lockup-gym{color:#a3e635}
 :root[data-theme="light"] .brand-lockup-open{color:#12151b}
+:root[data-theme="light"] .brand-lockup-gym{color:#4d7c0f}
 
 /* Add set / Warm-up / Remove: 44px tall, the leading glyph on the card's content edge; wrapped siblings share the same edge */
 .wk-add{min-height:44px;margin-inline-start:-14px}
