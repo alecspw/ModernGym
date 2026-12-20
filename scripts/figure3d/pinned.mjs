@@ -114,7 +114,7 @@ export const PINNED = {
   "1241": ["plank", "bird dog"],
   "0463": ["plank", "front plank"],
   "2135": ["plank", "weighted front plank"],
-  "0017": ["pull_up", "assisted pull-up"],
+  "0017": ["pull_up", "assisted pull-up (kneeling)"],
   "1326": ["pull_up", "chin-up"],
   "1327": ["pull_up", "close grip chin-up"],
   "0631": ["pull_up", "muscle up"],
