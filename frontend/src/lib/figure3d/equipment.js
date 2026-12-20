@@ -92,6 +92,7 @@ export const HELD = {
   },
   plate(b) { rod(b, 'blue', [0, 0, -0.025], [0, 0, 0.025], 0.17); rod(b, 'frame', [0, 0, -0.03], [0, 0, 0.03], 0.03); },
   medball(b) { ball(b, 'blue', [0, 0, 0], 0.12); },
+  swissball(b) { ball(b, 'blue', [0, 0, 0], 0.22); }, // a stability ball carried between the legs
   handle(b) { rod(b, 'dark', [-0.06, 0, 0], [0.06, 0, 0], 0.016, 10); },
   rope(b) { for (const s of [1, -1]) rod(b, 'dark', [0, 0.04, 0], [s * 0.1, -0.02, 0], 0.016, 10); },
   ring(b) { ring(b, 'blue', [0, 0.055, 0], 0.075, 0.014); }, // gymnastic ring: the hand goes through it and grips the bottom
