@@ -78,12 +78,6 @@ export function removeSound (s, id) {
   }
 }
 
-export function renameSound (s, id, name) {
-  const n = cleanName(name)
-  if (!n) return
-  s.sounds = (Array.isArray(s.sounds) ? s.sounds : []).map(e => (e?.id === id ? { ...e, name: n } : e))
-}
-
 /** What a slot is set to: a built-in id or 'u:<id>' (a hold without its own follows the rest). */
 export function slotChoice (S, slot = 'rest') {
   const raw = S?.[SLOT_KEY[slot] || 'restSound']

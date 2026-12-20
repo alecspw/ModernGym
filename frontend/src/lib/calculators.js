@@ -2,7 +2,7 @@
 // app for. Pure and unit-free in, kilograms and centimetres inside; the page converts lb and in at
 // its edges. Every formula names where it comes from, and the tests check each against published
 // values.
-import { estimate1RM, DEFAULT_FORMULA } from './onerm.ts'
+import { DEFAULT_FORMULA } from './onerm.ts'
 import { repFactor } from './set-records.js'
 import { snapDown } from './warmup-snap.js'
 
@@ -175,9 +175,6 @@ export function parseClock(text) {
 }
 
 // ── helpers ────────────────────────────────────────────────────────────────────
-
-/** A set's 1RM the way the rest of the app estimates it, for the page's own "from a set" field. */
-export const oneRmOf = (w, r, formula = DEFAULT_FORMULA) => estimate1RM(w, r, formula)
 
 function round1(v) { return Math.round(v * 10) / 10 }
 function round2(v) { return Math.round(v * 100) / 100 }

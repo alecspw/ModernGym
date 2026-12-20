@@ -31,4 +31,3 @@ export function shownNameOf(ex, map = shown, aliasMap = overrides) {
   const key = pick.trim().toLocaleLowerCase()
   return exerciseAliases(ex, aliasMap).find(a => a.toLocaleLowerCase() === key) || null
 }
-export const shownNameSnapshot = () => shown

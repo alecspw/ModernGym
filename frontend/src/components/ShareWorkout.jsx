@@ -398,15 +398,3 @@ export default function ShareWorkout({ w, close }) {
     </div>
   </div>
 }
-
-// Kept for a test that wants a picture without the sheet: the card for a template as a PNG blob.
-export async function shareCardPng(model, { template, format, look, show, photo = null, body = null, acc = '#a3e635', bg = 'auto', ink = 'auto', hi = 'auto', full = null }) {
-  const probe = makeCanvas(1, 1, CARD_FONT)
-  if (!probe) return null
-  const shape = body && model.levels ? body : null
-  const layout = layoutShareCard(model, { template, format, show, measure: probe.measure, rtl: isRtl(), map: shape ? { aspect: viewAspect(shape.front) } : null, photo: !!photo, full })
-  const c = makeCanvas(layout.width, layout.height, CARD_FONT)
-  if (!c) return null
-  drawShareCard(c.ctx, layout, paletteOf({ template, look, bg, ink, hi }, acc), { map: shape ? { body: shape, levels: model.levels } : null, photo })
-  return toPng(c.canvas)
-}

@@ -113,13 +113,6 @@ export function setWeekdayAt(S, i, wd, ids) {
   return S
 }
 
-/** Every routine id on any weekday of any week of the cycle (week 1 included). */
-export function cycleRoutineIds(S) {
-  const out = new Set()
-  for (let i = 0; i < cycleLength(S); i++) for (const ids of Object.values(weekAt(S, i))) [].concat(ids || []).forEach(id => out.add(id))
-  return out
-}
-
 /** Takes a routine off every week of the cycle (mutates S; week 1 is the caller's to clean). */
 export function dropFromCycle(S, id) {
   const cur = cleanWeekCycle(S.weekCycle)

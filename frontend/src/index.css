@@ -1640,9 +1640,6 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .exhd{align-items:center}
 .wprog{height:4px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:16px}
 .wprog i{display:block;height:100%;background:var(--acc);box-shadow:inset 0 0 0 1px var(--acc-edge);border-radius:99px;transition:width var(--med) var(--ease)}
-/* The bar with the session's volume at its end (#774): 12 px tall where the bar is 4, so it takes
-   8 px less margin and the header keeps the exact height it has without it. */
-.wprog-row{display:flex;align-items:center;gap:8px;height:12px;margin-bottom:8px}
 /* The explorer's muscle groups (#900): the chevron says the chip opens into its muscles below. */
 .mx-groups .chip{display:inline-flex;align-items:center;gap:4px}
 .mx-groups .chip .mx-chev{display:inline-block;font-size:.78em;opacity:.7}
@@ -1653,9 +1650,6 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .wpause-m{flex:1;min-width:0}
 .wpause-t{font-weight:600}
 .whdr-paused{color:var(--orange);font-weight:600}
-.wprog-row .wprog,.whdr.stick .wprog-row .wprog{flex:1;min-width:0;margin-bottom:0}
-.whdr.stick .wprog-row{margin-bottom:2px}
-.wvol{flex:none;font-size:var(--fs-caption);line-height:12px;color:var(--label-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 /* Exercise detail: Movement (3D figure) | Muscles (body map) in one fixed box (components/ExerciseViews.jsx) */
 .figbox{margin-bottom:12px}
 .fig-seg{margin-bottom:8px}
@@ -1665,10 +1659,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .fig-size{position:absolute;inset-inline-end:8px;top:8px;z-index:2;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#3a3f47;box-shadow:0 1px 4px rgba(0,0,0,.14)}
 /* long-press quick look (sheets.jsx ExercisePeek) */
 [data-peek]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.peek-card{border-radius:var(--r-lg);overflow:hidden}
 .peek-stage{height:300px}
-.peek-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
-.peek-menu{display:flex;flex-direction:column;gap:8px}
 @media (prefers-reduced-motion:reduce){.fig-stage{transition:none}}
 .fig-layer{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 200ms var(--ease),visibility 0s linear 200ms}
 .fig-layer.on{opacity:1;visibility:visible;transition-delay:0s}
@@ -3154,7 +3145,6 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .frz .icn{font-size:1.05em}
 .frz.on{color:var(--frost);background:var(--frost-soft);box-shadow:none;--icon-stroke:2}
 .streak-freezes.big{font-size:.875rem;gap:4px}
-.tile-freezes{margin-inline-start:8px;font-size:var(--fs-caption2)}
 
 /* The medals: one per milestone, tiers bronze to legend; one still to earn is a dashed outline. */
 .medal{display:inline-block;flex:none;overflow:visible}
@@ -4917,7 +4907,6 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .focus-bands{margin:10px 0 2px}
 .banddot{width:10px;height:10px;border-radius:50%;background:var(--band);flex:none;box-shadow:inset 0 0 0 1px var(--sep);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--label) 18%,transparent)}
 .banddot.big{width:16px;height:16px}
-.banddots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:4px}
 .bandrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 8px;border-bottom:1px solid var(--sep);background:var(--surface)}
 .bandrow:last-child{border-bottom:0}
 .bandrow-main{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;min-width:0}

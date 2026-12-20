@@ -44,8 +44,6 @@ const SHAPES = {
   'pull-up bar': ['M2 5h20', 'M5 5v4', 'M19 5v4', 'M9 5v3', 'M15 5v3'],
 }
 
-export const hasEquipIcon = eq => Object.prototype.hasOwnProperty.call(SHAPES, eq)
-
 export default function EquipIcon({ eq, size = 16 }) {
   const d = SHAPES[eq]
   if (!d) return null

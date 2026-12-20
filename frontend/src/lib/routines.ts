@@ -7,6 +7,7 @@ import { ownExerciseRest } from './supersetFlow.js'
 import { warmupModeOf, ownRowsOf, ownRowsFromSession, sameOwnRows } from './warmup-ramp.js'
 import { isRungRow } from './warmup-snap.js'
 import { dayPick, dayPickList, setDayPick, tidyDayPlanIds } from './day-pick.ts'
+import { dropFromCycle } from './week-cycle.js'
 import type { Entry, ISODate, Routine, RoutineSlot, State } from '../types/model.ts'
 import type { ExerciseCfg } from '../types/training.ts'
 import type { OwnWarmupRow, RoutineChange, RoutineSnapshot, WeekKey } from '../types/library.ts'
@@ -56,6 +57,8 @@ export function deleteRoutine(s: State, id: string): Record<ISODate, string> {
     if (s.dayPlan![iso] === id) { dropped[iso] = id; delete s.dayPlan![iso] }
   })
   tidyDayPlanIds(s)
+  // Weeks 2 to 5 of a multi-week schedule hold it too (week 1 is s.week, above).
+  dropFromCycle(s, id)
   return dropped
 }
 
@@ -81,7 +84,8 @@ export function routineSnapshot(S: State, id: string): RoutineSnapshot | null {
   Object.keys(S.dayPlan || {}).forEach(iso => { const list = dayPickList(S, iso); if (list?.includes(id)) dayPlanIds[iso] = list })
   const seqAt = Array.isArray(S.rotation?.sequence) ? S.rotation.sequence.indexOf(id) : -1
   const queueAt = Array.isArray(S.queue?.ids) ? S.queue.ids.indexOf(id) : -1
-  return { routine: structuredClone(S.routines[index]!), index, week, dayPlan, ...(Object.keys(dayPlanIds).length ? { dayPlanIds } : {}), seqAt, queueAt }
+  const inCycle = JSON.stringify(S.weekCycle?.weeks || []).includes(JSON.stringify(id))
+  return { routine: structuredClone(S.routines[index]!), index, week, dayPlan, ...(Object.keys(dayPlanIds).length ? { dayPlanIds } : {}), seqAt, queueAt, ...(inCycle ? { weekCycle: structuredClone(S.weekCycle) } : {}) }
 }
 
 const putBack = (list: string[], at: number, id: string): string[] => {
@@ -102,6 +106,7 @@ export function restoreRoutine(s: State, snap: RoutineSnapshot | null | undefine
   const id = snap.routine.id
   if (s.routines.some(r => r.id === id)) return false
   s.routines.splice(Math.min(snap.index, s.routines.length), 0, structuredClone(snap.routine))
+  if (snap.weekCycle) s.weekCycle = structuredClone(snap.weekCycle) as State['weekCycle']
   if (Object.keys(snap.week).length) s.week = s.week || {}
   ;(Object.entries(snap.week) as [WeekKey, number][]).forEach(([d, at]) => {
     s.week![d] = putBack(s.week![d] == null ? [] : ([] as string[]).concat(s.week![d]!), at, id)

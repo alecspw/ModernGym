@@ -5,7 +5,7 @@
 import { t, tn } from './i18n.js'
 import { streakInfo, FREEZE_EVERY, FREEZE_MAX } from './streak.ts'
 import { todayISO, fmtDate } from './format.ts'
-import { STREAK_RULES, streakRuleOf } from './streak-rule.js'
+import { streakRuleOf } from './streak-rule.js'
 
 /** A rule's name and what it does, for the pickers and the how-to. */
 export const ruleLabel = r => ({ off: t('No freezes'), gentle: t('Gentle'), generous: t('Generous') }[r] || t('Generous'))
@@ -34,9 +34,6 @@ export function streakWeeks (S, today = todayISO()) {
   const info = streakInfo(S, today, log)
   return { info, log }
 }
-
-/** A week's mark in the calendar: 'on' | 'excused' | 'frozen' | 'broke' | 'missed' | 'open', or null (none). */
-export const markOf = entry => (entry ? entry.s : null)
 
 /** The sentence a tapped week gets. `entry` is the log's record for that week. */
 export function explainWeek (entry) {

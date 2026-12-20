@@ -101,3 +101,15 @@ describe('week cycle sync', async () => {
     })
   }
 })
+
+describe('deleting a routine', () => {
+  it('takes it off every week of the schedule, and Undo puts the schedule back', async () => {
+    const { deleteRoutine, routineSnapshot, restoreRoutine } = await import('./routines.ts')
+    const S = { routines: [{ id: 'a', name: 'A', ex: [] }, { id: 'b', name: 'B', ex: [] }], week: { mon: ['a'] }, weekCycle: { start: '2026-12-14', weeks: [{ mon: ['a'] }, { tue: ['a', 'b'] }] } }
+    const snap = routineSnapshot(S, 'a')
+    deleteRoutine(S, 'a')
+    expect(JSON.stringify(S.weekCycle)).not.toContain('"a"')
+    expect(restoreRoutine(S, snap)).toBe(true)
+    expect(JSON.stringify(S.weekCycle)).toContain('"a"')
+  })
+})

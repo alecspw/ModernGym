@@ -123,6 +123,8 @@ export interface RoutineSnapshot {
   dayPlanIds?: Record<ISODate, string[]>
   seqAt: number
   queueAt: number
+  /** The multi-week schedule as it was (lib/week-cycle.js), when the routine was in it. */
+  weekCycle?: unknown
 }
 
 /** A warm-up row of a slot's own block (lib/warmup-ramp.js ownRowsOf). */

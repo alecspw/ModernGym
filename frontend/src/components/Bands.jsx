@@ -6,7 +6,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t } from '../lib/i18n.js'
 import { fmtNum } from '../lib/format.ts'
-import { bandsOf, cleanBands, starterBands, newBandId, setBandsOf, bandLabel, BAND_COLORS, BAND_PALETTE, inBandPalette, bandColourName, BAND_NAME_MAX, BAND_LEVEL_MAX, MAX_BANDS } from '../lib/bands.js'
+import { bandsOf, cleanBands, starterBands, newBandId, bandLabel, BAND_COLORS, BAND_PALETTE, inBandPalette, bandColourName, BAND_NAME_MAX, BAND_LEVEL_MAX, MAX_BANDS } from '../lib/bands.js'
 import { Button, TextField, NumberField } from './ui.jsx'
 import Icon from './Icon.jsx'
 import { useListReorder, moved } from '../lib/use-list-reorder.js'
@@ -139,12 +139,3 @@ function BandColorInput({ value, onPick }) {
 }
 
 export const bandsSheet = () => useUI.getState().openSheet(close => <BandsSheet close={close} />)
-
-/** "Red + Yellow" as dots, for a plan line or a summary. */
-export function BandDots({ ids }) {
-  const list = useStore(s => s.S.bands)
-  const m = new Map(bandsOf({ bands: list }).map(b => [b.id, b]))
-  const picked = setBandsOf({ bands: ids })
-  if (!picked.length) return null
-  return <span className="banddots" aria-hidden="true">{picked.map(id => <span key={id} className="banddot" style={{ '--band': m.get(id)?.color || '#8d8d8d' }} />)}</span>
-}
