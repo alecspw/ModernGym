@@ -3,7 +3,7 @@ import { PATTERNS } from './patterns.js'
 import data from './exercise-patterns.json'
 import { everySpec, specIn } from './spec.js'
 import fs from 'node:fs'
-import { fitSupports, poseSamples, surfaces, gap, RADIUS } from './supports.js'
+import { fitSupports, poseSamples, surfaces, gap, RADIUS, R_FOOT } from './supports.js'
 
 const SPECS = everySpec(data)
 const SEATS = new Set(['bench', 'crossBench', 'ball', 'box', 'bike', 'slab', 'treadmill'])
@@ -237,9 +237,23 @@ describe('figure3d supports', () => {
       }
     })
     it('keeps the raised leg straight on the box for the leg-up hamstring stretch, bent for the bent-knee one', () => {
-      for (const f of poseSamples(byId('1910').spec, 16)) expect(f.footL.distanceTo(f.pelvis)).toBeGreaterThan(0.72)
-      for (const f of poseSamples(byId('1912').spec, 16)) expect(f.footL.distanceTo(f.pelvis)).toBeLessThan(0.62)
-      for (const id of ['1910', '1912']) expect(names(byId(id).spec), id).toContain('box')
+      // the raised heel rests on the box top in every frame, in front of the planted standing foot (the old check
+      // looked only at hip-to-ankle distance and the box's presence, so a heel off the box or a hidden leg passed)
+      for (const id of ['1910', '1912']) {
+        const { spec } = byId(id), box = (spec.props || []).find((p) => p[0] === 'box')
+        expect(box, id).toBeTruthy()
+        const { h, x = 0, z, w, d } = box[1]
+        for (const f of poseSamples(spec, 32)) {
+          const heel = f.footL.y - R_FOOT
+          expect(Math.abs(heel - h), `${id} heel to box top`).toBeLessThan(0.05)
+          expect(Math.abs(f.footL.x - x) < w / 2 && Math.abs(f.footL.z - z) < d / 2, `${id} heel over the box`).toBe(true)
+          expect(f.footR.y, `${id} standing foot planted`).toBeLessThan(0.1)
+          expect(f.footR.z, `${id} box in front of the standing foot`).toBeLessThan(z - d / 2)
+          const knee = f.hipL.clone().sub(f.kneeL).angleTo(f.footL.clone().sub(f.kneeL)) * 180 / Math.PI
+          if (id === '1910') expect(knee, `${id} knee straight`).toBeGreaterThan(170)
+          else expect(knee, `${id} knee bent`).toBeLessThan(140)
+        }
+      }
     })
     it('lies face down on a flat bench for the cable supine reverse fly', () => {
       const { o, spec } = byId('0240')

@@ -3398,7 +3398,10 @@ Object.assign(RUN_V, {
 });
 
 // standing stretches named for what they stretch
-const HAM_BOX = ['box', { h: 0.45, w: 0.4, d: 0.3, z: 0.68 }];
+// both hands resting on top of the raised left leg's shin (world y, z), elbows out: the arms frame the leg, not hide it
+const shinHands = (y, z) => ({ hL: [0.17, y, z], hR: [0.03, y, z], eL: [1, -0.4, 0], eR: [-1, -0.4, 0] });
+const SHIN_FR = { hL: 'w', hR: 'w' };
+const HAM_BOX = ['box', { h: 0.45, w: 0.4, d: 0.3, z: 0.66 }];
 Object.assign(STRETCH_KINDS, {
   // standing, one arm overhead: the trunk bends sideways away from it
   side_bend() {
@@ -3432,8 +3435,8 @@ Object.assign(STRETCH_KINDS, {
   },
   // one heel up on a box, leg straight: the chest folds forward over it
   leg_up_ham() {
-    const A = { ...STAND, fL: [0.1, 0.5, 0.68], kL: [0, 1, 0.4], ...SUPPORT_R, ground: [0, 1], pitch: [-20, 0], rot: [6, 0, 0], ...armsBoth(arm(40, 8, 10)) };
-    return { ...ease(A, { ...A, root: [0, 0.83, 0.04], rot: [28, 0, 0], spine: [14, 0, 0], neck: [-6, 0, 0], ...armsBoth(arm(70, 8, 6)) }), cam: { az: 45, el: 12 }, props: [HAM_BOX] };
+    const A = { ...STAND, fL: [0.1, 0.51, 0.67], kL: [0, 1, 0.4], ...SUPPORT_R, ground: [0, 1], pitch: [-20, 0], rot: [10, 0, 0], ...shinHands(0.86, 0.26) };
+    return { ...ease(A, { ...A, root: [0, 0.83, 0.03], rot: [44, 0, 0], spine: [18, 0, 0], neck: [-8, 0, 0], ...shinHands(0.72, 0.46) }), frames: SHIN_FR, cam: { az: -45, el: 12 }, props: [HAM_BOX] };
   },
   // one foot forward, heel down and toes up, back knee bent: the hips hinge back over the straight front leg
   heel_ham() {
@@ -4294,8 +4297,8 @@ Object.assign(PUSH_VARIANTS, {
 Object.assign(STRETCH_KINDS, {
   // one foot up on a high box, that knee bent: the chest eases forward over the thigh
   leg_up_bent() {
-    const A = { ...STAND, fL: [0.1, 0.68, 0.46], kL: [0, 1, 0.3], ...SUPPORT_R, ground: [0.6, 1], pitch: [0, 0], rot: [4, 0, 0], ...armsBoth(arm(30, 8, 20)) };
-    return { ...ease(A, { ...A, rot: [26, 0, 0], spine: [16, 0, 0], neck: [-4, 0, 0], ...armsBoth(arm(56, 8, 24)) }), cam: { az: 50, el: 12 }, props: [['box', { h: 0.62, w: 0.4, d: 0.3, z: 0.5 }]] };
+    const A = { ...STAND, fL: [0.1, 0.68, 0.6], kL: [0, 1, 0.2], ...SUPPORT_R, ground: [0, 1], pitch: [-20, 0], rot: [8, 0, 0], ...shinHands(1.0, 0.34) };
+    return { ...ease(A, { ...A, root: [0, 0.83, 0.03], rot: [34, 0, 0], spine: [14, 0, 0], neck: [-6, 0, 0], ...shinHands(0.86, 0.48) }), frames: SHIN_FR, cam: { az: -50, el: 12 }, props: [['box', { h: 0.61, w: 0.4, d: 0.3, z: 0.62 }]] };
   },
   // kneeling in front of a bench, elbows on it and palms together: the hips sit back and the chest sinks toward the floor
   kneel_lat() {

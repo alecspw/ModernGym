@@ -38,13 +38,13 @@ export function gap(s, p, r) {
   return p.y - s.top(p.x, p.z) - r
 }
 
-// Body points over one cycle: [{ pelvis, back, footL, footR, handL, handR }] (world, figure on its first side).
+// Body points over one cycle: [{ pelvis, back, footL, footR, handL, handR, hipL, kneeL }] (world, figure on its first side).
 export function poseSamples(spec, n = 16) {
   const rig = new Mannequin(), cur = new Float32Array(N), tr = new Track(spec.keys), out = []
   const fr = { hL: 'c', hR: 'c', fL: 'w', fR: 'w', ...spec.frames }
   for (let i = 0; i < n; i++) {
     tr.sample(i / n, cur); rig.apply(cur, fr, 0, 0)
-    out.push({ pelvis: rig.pelvis.getWorldPosition(new THREE.Vector3()), back: rig.chest.localToWorld(new THREE.Vector3(0, 0.12, 0)), footL: rig.ankle.L.clone(), footR: rig.ankle.R.clone(), handL: rig.hand.L.clone(), handR: rig.hand.R.clone() })
+    out.push({ pelvis: rig.pelvis.getWorldPosition(new THREE.Vector3()), back: rig.chest.localToWorld(new THREE.Vector3(0, 0.12, 0)), footL: rig.ankle.L.clone(), footR: rig.ankle.R.clone(), handL: rig.hand.L.clone(), handR: rig.hand.R.clone(), hipL: rig.limb.thighL.position.clone(), kneeL: rig.limb.shinL.position.clone() })
   }
   return out
 }
