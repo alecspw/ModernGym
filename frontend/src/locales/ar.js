@@ -6753,4 +6753,16 @@ export default {
   "Finish the current set before switching exercises.": "أنهِ المجموعة الحالية قبل تبديل التمارين.",
   "Finish set": "إنهاء المجموعة",
   "Took {0}": "استغرقت {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "الثبات هو تمرين لم تتحسن أفضل نتيجة فيه منذ 3 أسابيع أو أكثر.",
+  "Nothing has stalled. Nice.": "لا يوجد أي ثبات. رائع.",
+  "No new best in {0} session since {1}": "لا رقم قياسي جديد في {0} جلسة منذ {1}",
+  "No new best in {0} sessions since {1}": "لا رقم قياسي جديد في {0} جلسات منذ {1}",
+  "Best e1RM {0}": "أفضل e1RM {0}",
+  "Best hold {0}": "أطول ثبات {0}",
+  "Least assistance {0}": "أقل مساعدة {0}",
+  "Most reps {0}": "أكثر تكرارات {0}",
+  "Next step": "الخطوة التالية",
+  "Your recent sessions, the dot marks your best": "جلساتك الأخيرة، والنقطة تحدد أفضل نتيجة",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: الحد الأقصى المقدّر لتكرار واحد، محسوب من أفضل مجموعة لديك.",
 }

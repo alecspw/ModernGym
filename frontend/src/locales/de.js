@@ -6718,4 +6718,16 @@ export default {
   "Finish the current set before switching exercises.": "Beende den aktuellen Satz, bevor du die Übung wechselst.",
   "Finish set": "Satz beenden",
   "Took {0}": "Dauer {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Ein Plateau ist eine Übung, deren Bestwert seit 3 Wochen oder länger nicht gestiegen ist.",
+  "Nothing has stalled. Nice.": "Nichts stagniert. Stark.",
+  "No new best in {0} session since {1}": "Kein neuer Bestwert in {0} Training seit {1}",
+  "No new best in {0} sessions since {1}": "Kein neuer Bestwert in {0} Trainings seit {1}",
+  "Best e1RM {0}": "Bestes e1RM {0}",
+  "Best hold {0}": "Längstes Halten {0}",
+  "Least assistance {0}": "Wenigste Unterstützung {0}",
+  "Most reps {0}": "Meiste Wdh. {0}",
+  "Next step": "Nächster Schritt",
+  "Your recent sessions, the dot marks your best": "Deine letzten Trainings, der Punkt zeigt deinen Bestwert",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: dein geschätztes Maximum für eine Wiederholung, berechnet aus deinem besten Satz.",
 }

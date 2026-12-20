@@ -6701,4 +6701,16 @@ export default {
   "Finish the current set before switching exercises.": "Gyakorlatváltás előtt fejezd be az aktuális sorozatot.",
   "Finish set": "Sorozat befejezése",
   "Took {0}": "Időtartam {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "A plató olyan gyakorlat, amelyben a legjobb eredményed 3 hete vagy régebben nem javult.",
+  "Nothing has stalled. Nice.": "Semmi sem akadt el. Szép.",
+  "No new best in {0} session since {1}": "{1} óta {0} edzésen nincs új csúcs",
+  "No new best in {0} sessions since {1}": "{1} óta {0} edzésen nincs új csúcs",
+  "Best e1RM {0}": "Legjobb e1RM {0}",
+  "Best hold {0}": "Leghosszabb tartás {0}",
+  "Least assistance {0}": "Legkevesebb segítség {0}",
+  "Most reps {0}": "Legtöbb ismétlés {0}",
+  "Next step": "Következő lépés",
+  "Your recent sessions, the dot marks your best": "A legutóbbi edzéseid, a pont jelöli a legjobbat",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: a becsült egyismétléses maximumod, a legjobb sorozatodból számolva.",
 }

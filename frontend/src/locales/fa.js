@@ -6664,4 +6664,16 @@ export default {
   "Finish the current set before switching exercises.": "پیش از عوض کردن حرکت، ست فعلی را تمام کن.",
   "Finish set": "پایان ست",
   "Took {0}": "طول کشید {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "فلات تمرینی است که بهترین رکوردش ۳ هفته یا بیشتر بالا نرفته است.",
+  "Nothing has stalled. Nice.": "هیچ تمرینی متوقف نشده. عالی.",
+  "No new best in {0} session since {1}": "از {1} در {0} جلسه رکورد تازه‌ای نیست",
+  "No new best in {0} sessions since {1}": "از {1} در {0} جلسه رکورد تازه‌ای نیست",
+  "Best e1RM {0}": "بهترین e1RM {0}",
+  "Best hold {0}": "طولانی‌ترین نگه‌داشتن {0}",
+  "Least assistance {0}": "کمترین کمک {0}",
+  "Most reps {0}": "بیشترین تکرار {0}",
+  "Next step": "قدم بعدی",
+  "Your recent sessions, the dot marks your best": "جلسه‌های اخیر تو، نقطه بهترینت را نشان می‌دهد",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: حداکثر تخمینی تو برای یک تکرار، حساب‌شده از بهترین ستت.",
 }

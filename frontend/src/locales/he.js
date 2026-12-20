@@ -6605,4 +6605,16 @@ export default {
   "Finish the current set before switching exercises.": "סיים את הסט הנוכחי לפני החלפת תרגיל.",
   "Finish set": "סיום סט",
   "Took {0}": "נמשך {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "קיפאון הוא תרגיל שהשיא שלו לא עלה כבר 3 שבועות או יותר.",
+  "Nothing has stalled. Nice.": "שום דבר לא תקוע. יפה.",
+  "No new best in {0} session since {1}": "אין שיא חדש באימון {0} מאז {1}",
+  "No new best in {0} sessions since {1}": "אין שיא חדש ב־{0} אימונים מאז {1}",
+  "Best e1RM {0}": "e1RM הכי טוב {0}",
+  "Best hold {0}": "החזקה הכי ארוכה {0}",
+  "Least assistance {0}": "הכי מעט עזרה {0}",
+  "Most reps {0}": "הכי הרבה חזרות {0}",
+  "Next step": "הצעד הבא",
+  "Your recent sessions, the dot marks your best": "האימונים האחרונים שלך, הנקודה מסמנת את השיא",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: המקסימום המשוער שלך לחזרה אחת, מחושב מהסט הכי טוב שלך.",
 }

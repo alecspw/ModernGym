@@ -6727,4 +6727,16 @@ export default {
   "Finish the current set before switching exercises.": "Acaba la sèrie actual abans de canviar d’exercici.",
   "Finish set": "Acaba la sèrie",
   "Took {0}": "Ha durat {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Un estancament és un exercici on el millor resultat no ha pujat en 3 setmanes o més.",
+  "Nothing has stalled. Nice.": "Res no s’ha estancat. Molt bé.",
+  "No new best in {0} session since {1}": "Cap rècord nou en {0} sessió des del {1}",
+  "No new best in {0} sessions since {1}": "Cap rècord nou en {0} sessions des del {1}",
+  "Best e1RM {0}": "Millor e1RM {0}",
+  "Best hold {0}": "Millor aguant {0}",
+  "Least assistance {0}": "Menys assistència {0}",
+  "Most reps {0}": "Més repeticions {0}",
+  "Next step": "Següent pas",
+  "Your recent sessions, the dot marks your best": "Les teves darreres sessions, el punt marca el teu millor",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: el teu màxim estimat a una repetició, calculat a partir de la teva millor sèrie.",
 }

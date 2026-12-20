@@ -3,11 +3,12 @@
 // The Stats card, one row inside a lift's history sheet, and a one-line note on Home.
 import { useMemo } from 'react'
 import { useStore } from '../store/useStore.js'
-import { t } from '../lib/i18n.js'
+import { t, tn } from '../lib/i18n.js'
+import '../plateau.css'
 import { EXIDX } from '../lib/exercises.ts'
 import { activePlateaus, snoozePlateau } from '../lib/plateau.js'
 import { addDeload, plusWeeks } from '../lib/deload-cycle.js'
-import { weekKey, weekStartOf, todayISO, exerciseNameText } from '../lib/format.ts'
+import { weekKey, weekStartOf, todayISO, exerciseNameText, fmtDate, fmtDur, fmtNum, fmtWeight } from '../lib/format.ts'
 import { coachAvailable } from '../lib/coach.js'
 import { DEMO } from '../lib/demo.js'
 import { MOBILE } from '../lib/mobile.js'
@@ -45,7 +46,40 @@ function useCoachOn(S) {
   return isOn(S, 'coach') && coachAvailable(config, user, { demo: DEMO, mobile: MOBILE, coachMode })
 }
 
-/** One stalled lift: what, how long, the fixes, and its actions. `open` adds the history button. */
+/** The lift's best in plain words: "Best e1RM 112 kg", "Best hold 1m 30s", and so on. */
+export function plateauBest(p, unit) {
+  if (p.metric === 'time') return t('Best hold {0}', fmtDur(p.best * 1000))
+  if (p.metric === 'assisted') return t('Least assistance {0}', fmtWeight(p.best, unit))
+  if (p.metric === 'reps') return t('Most reps {0}', fmtNum(p.best))
+  return t('Best e1RM {0}', fmtWeight(Math.round(p.best), unit))
+}
+
+/** Why it is listed: "No new best in 4 sessions since 12 Nov". */
+export const plateauWhy = p => p.since
+  ? tn('No new best in {0} session since {1}', 'No new best in {0} sessions since {1}', p.after, fmtDate(p.since))
+  : t('{0} weeks without progress', p.weeks)
+
+/** The recent sessions as a small line: the dashed line is the best, the dot marks where it was set. */
+export function PlateauSpark({ p }) {
+  const pts = p.series || []
+  if (pts.length < 2) return null
+  const W = 88, H = 30, pad = 4
+  const ys = pts.map(q => q.y), lo = Math.min(...ys), hi = Math.max(...ys)
+  const span = hi - lo || Math.abs(hi) * 0.1 || 1
+  // A flat run sits in the middle, not on the floor, so it still reads as a line.
+  const mid = hi === lo ? (H / 2) : null
+  const x = i => pad + (i * (W - 2 * pad)) / (pts.length - 1)
+  const y = v => (mid ?? (H - pad - ((v - lo) / span) * (H - 2 * pad)))
+  const line = pts.map((q, i) => `${x(i).toFixed(1)},${y(q.y).toFixed(1)}`).join(' ')
+  const b = Math.min(Math.max(p.bestAt ?? 0, 0), pts.length - 1)
+  return <svg className="plat-spark" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={t('Your recent sessions, the dot marks your best')}>
+    <line className="plat-spark-best" x1={pad} x2={W - pad} y1={y(pts[b].y)} y2={y(pts[b].y)} />
+    <polyline className="plat-spark-line" points={line} />
+    <circle className="plat-spark-dot" cx={x(b)} cy={y(pts[b].y)} r="3.2" />
+  </svg>
+}
+
+/** One stalled lift: what, why, the best, a small trend, the next step and its actions. `open` adds the history button. */
 export function PlateauRow({ S, p, open = false, onAction }) {
   const update = useStore(s => s.update)
   const coach = useCoachOn(S)
@@ -57,13 +91,23 @@ export function PlateauRow({ S, p, open = false, onAction }) {
     onAction?.()
     nav('/coach', { ...(replace ? { replace: true } : {}), state: { draft: t('My {0} has not improved for {1} weeks. What should I change?', name, p.weeks) } })
   }
-  return <div data-plateau={p.exId} style={{ marginBottom: 10 }}>
-    <div className="row between"><b>{name}</b><span className="muted small">{t('{0} weeks without progress', p.weeks)}</span></div>
-    <div className="muted small">{plateauHint(p)}</div>
-    {plateauOthers(p).map(x => <div key={x} className="muted small">{t('Or: {0}', x)}</div>)}
-    <div className="row" style={{ gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
-      {open && <Button size="sm" variant="ghost" onClick={() => exerciseHistorySheet(p.exId)}>{t('Open')}</Button>}
+  return <div className="plat-row" data-plateau={p.exId}>
+    <div className="plat-top">
+      <div className="plat-head">
+        <b className="plat-name">{name}</b>
+        <div className="plat-why">{plateauWhy(p)}</div>
+        <div className="plat-best">{plateauBest(p, S.unit)}<span className="plat-weeks">{t('{0} weeks without progress', p.weeks)}</span></div>
+      </div>
+      <PlateauSpark p={p} />
+    </div>
+    <div className="plat-next">
+      <span className="plat-next-k">{t('Next step')}</span>
+      <span className="plat-next-v">{plateauHint(p)}</span>
+      {plateauOthers(p).map(x => <span key={x} className="plat-or">{t('Or: {0}', x)}</span>)}
+    </div>
+    <div className="plat-acts">
       {p.suggestion.kind === 'deload' && <Button size="sm" variant="tinted" onClick={deload}>{t('Make next week a deload')}</Button>}
+      {open && <Button size="sm" variant="ghost" onClick={() => exerciseHistorySheet(p.exId)}>{t('Open')}</Button>}
       {coach && <Button size="sm" variant="tinted" icon="sparkles" onClick={ask}>{t('Ask the Coach')}</Button>}
       <Button size="sm" variant="ghost" onClick={snooze} aria-label={t('Hide {0} until it improves', name)}>{t('Hide until it improves')}</Button>
     </div>
@@ -72,10 +116,14 @@ export function PlateauRow({ S, p, open = false, onAction }) {
 
 export default function PlateauCard({ S }) {
   const list = useActive(S)
-  if (!list.length) return null
+  if (!list.length && !S?.workouts?.length) return null
   return <div className="card" data-plateaus>
     <h2>{t('Plateaus')}</h2>
-    {list.slice(0, 5).map(p => <PlateauRow key={p.exId} S={S} p={p} open />)}
+    <p className="plat-intro">{t('A plateau is a lift whose best has not gone up for 3 weeks or more.')}</p>
+    {list.length
+      ? <div className="plat-list">{list.slice(0, 5).map(p => <PlateauRow key={p.exId} S={S} p={p} open />)}</div>
+      : <p className="plat-none" data-plateaus-none>{t('Nothing has stalled. Nice.')}</p>}
+    {list.slice(0, 5).some(p => p.metric === 'e1rm') && <p className="plat-foot">{t('e1RM: your estimated best single rep, worked out from your best set.')}</p>}
   </div>
 }
 
@@ -88,6 +136,7 @@ export function PlateauForExercise({ exId, close }) {
   return <div className="card" data-plateau-ex style={{ marginTop: 12 }}>
     <h2>{t('Plateau')}</h2>
     <PlateauRow S={S} p={p} onAction={close} />
+    {p.metric === 'e1rm' && <p className="plat-foot">{t('e1RM: your estimated best single rep, worked out from your best set.')}</p>}
   </div>
 }
 

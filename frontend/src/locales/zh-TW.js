@@ -6691,4 +6691,16 @@ export default {
   "Finish the current set before switching exercises.": "請先完成目前這組再切換動作。",
   "Finish set": "完成本組",
   "Took {0}": "用時 {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "停滯期是指某個動作的最佳成績 3 週或更久沒有提升。",
+  "Nothing has stalled. Nice.": "沒有停滯的動作。很好。",
+  "No new best in {0} session since {1}": "自 {1} 起 {0} 次訓練沒有新紀錄",
+  "No new best in {0} sessions since {1}": "自 {1} 起 {0} 次訓練沒有新紀錄",
+  "Best e1RM {0}": "最佳 e1RM {0}",
+  "Best hold {0}": "最長維持 {0}",
+  "Least assistance {0}": "最少輔助 {0}",
+  "Most reps {0}": "最多次數 {0}",
+  "Next step": "下一步",
+  "Your recent sessions, the dot marks your best": "最近的訓練，圓點標出最佳成績",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM：根據你最好的一組推算出的單次最大重量。",
 }

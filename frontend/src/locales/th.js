@@ -6709,4 +6709,16 @@ export default {
   "Finish the current set before switching exercises.": "ทำเซ็ตปัจจุบันให้เสร็จก่อนเปลี่ยนท่า",
   "Finish set": "จบเซ็ต",
   "Took {0}": "ใช้เวลา {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "ช่วงคงที่คือท่าที่ผลดีที่สุดไม่เพิ่มขึ้นมา 3 สัปดาห์หรือนานกว่า",
+  "Nothing has stalled. Nice.": "ไม่มีท่าไหนติดอยู่ ยอดเยี่ยม",
+  "No new best in {0} session since {1}": "ไม่มีสถิติใหม่ใน {0} ครั้งตั้งแต่ {1}",
+  "No new best in {0} sessions since {1}": "ไม่มีสถิติใหม่ใน {0} ครั้งตั้งแต่ {1}",
+  "Best e1RM {0}": "e1RM ดีที่สุด {0}",
+  "Best hold {0}": "ค้างได้นานที่สุด {0}",
+  "Least assistance {0}": "ใช้ตัวช่วยน้อยที่สุด {0}",
+  "Most reps {0}": "จำนวนครั้งมากที่สุด {0}",
+  "Next step": "ขั้นต่อไป",
+  "Your recent sessions, the dot marks your best": "การฝึกครั้งล่าสุด จุดคือผลดีที่สุด",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: ค่าประมาณน้ำหนักสูงสุดที่ยกได้ 1 ครั้ง คำนวณจากเซ็ตที่ดีที่สุดของคุณ",
 }

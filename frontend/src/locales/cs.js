@@ -6664,4 +6664,16 @@ export default {
   "Finish the current set before switching exercises.": "Před přepnutím cviku dokonči aktuální sérii.",
   "Finish set": "Dokončit sérii",
   "Took {0}": "Trvalo {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Stagnace je cvik, u kterého se tvůj nejlepší výkon nezlepšil 3 týdny nebo déle.",
+  "Nothing has stalled. Nice.": "Nic nestagnuje. Paráda.",
+  "No new best in {0} session since {1}": "Žádný nový rekord za {0} trénink od {1}",
+  "No new best in {0} sessions since {1}": {"one":"Žádný nový rekord za {0} trénink od {1}","few":"Žádný nový rekord za {0} tréninky od {1}","many":"Žádný nový rekord za {0} tréninku od {1}","other":"Žádný nový rekord za {0} tréninků od {1}"},
+  "Best e1RM {0}": "Nejlepší e1RM {0}",
+  "Best hold {0}": "Nejdelší výdrž {0}",
+  "Least assistance {0}": "Nejmenší dopomoc {0}",
+  "Most reps {0}": "Nejvíc opakování {0}",
+  "Next step": "Další krok",
+  "Your recent sessions, the dot marks your best": "Tvé poslední tréninky, tečka značí tvůj nejlepší",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: tvé odhadované maximum na jedno opakování, spočítané z tvé nejlepší série.",
 }

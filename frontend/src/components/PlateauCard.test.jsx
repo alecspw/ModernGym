@@ -23,6 +23,11 @@ describe('PlateauCard', () => {
     const S = { unit: 'kg', workouts: [40, 30, 15, 8, 2].map(n => ({ id: 'w' + n, d: day(n), entries: [{ id: 'bench', sets: [{ w: 100, r: 5, done: true }] }] })) }
     const host = document.createElement('div'); act(() => createRoot(host).render(<PlateauCard S={S} />))
     expect(host.querySelector('[data-plateau="bench"]')).toBeTruthy()
+    expect(host.textContent).toMatch(/No new best in 3 sessions since/)
+    expect(host.textContent).toMatch(/Best e1RM \d+ kg/)
+    expect(host.textContent).toContain('Next step')
+    expect(host.textContent).toContain('e1RM: your estimated')
+    expect(host.querySelectorAll('.plat-spark polyline, .plat-spark circle')).toHaveLength(2)
   })
   const flat = () => {
     const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10)
@@ -38,7 +43,8 @@ describe('PlateauCard', () => {
     act(() => btn(host, 'Hide until it improves').click())
     expect(useStore.getState().S.plateauSnooze.bench).toBeGreaterThan(0)
     act(() => root.render(<PlateauCard S={useStore.getState().S} />))
-    expect(host.innerHTML).toBe('')
+    expect(host.querySelector('[data-plateau]')).toBeNull()
+    expect(host.querySelector('[data-plateaus-none]').textContent).toBe('Nothing has stalled. Nice.')
   })
   it('asks the Coach with a prefilled question when it is available', () => {
     coach.on = true

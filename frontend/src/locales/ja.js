@@ -6630,4 +6630,16 @@ export default {
   "Finish the current set before switching exercises.": "種目を切り替える前に、今のセットを終えてください。",
   "Finish set": "セットを終了",
   "Took {0}": "所要 {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "停滞とは、ベストが3週間以上伸びていない種目のことです。",
+  "Nothing has stalled. Nice.": "停滞している種目はありません。いい調子です。",
+  "No new best in {0} session since {1}": "{1}以降の{0}回のセッションで新記録なし",
+  "No new best in {0} sessions since {1}": "{1}以降の{0}回のセッションで新記録なし",
+  "Best e1RM {0}": "ベスト e1RM {0}",
+  "Best hold {0}": "最長ホールド {0}",
+  "Least assistance {0}": "最小アシスト {0}",
+  "Most reps {0}": "最多レップ {0}",
+  "Next step": "次の一歩",
+  "Your recent sessions, the dot marks your best": "最近のセッション。点がベストです",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: ベストセットから計算した、1回だけ挙げられる推定重量です。",
 }

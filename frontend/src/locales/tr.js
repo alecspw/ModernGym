@@ -6698,4 +6698,16 @@ export default {
   "Finish the current set before switching exercises.": "Egzersiz değiştirmeden önce mevcut seti bitir.",
   "Finish set": "Seti bitir",
   "Took {0}": "Süre {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Plato, en iyi sonucunun 3 hafta veya daha uzun süredir artmadığı bir harekettir.",
+  "Nothing has stalled. Nice.": "Hiçbir şey durmadı. Harika.",
+  "No new best in {0} session since {1}": "{1} tarihinden beri {0} antrenmanda yeni rekor yok",
+  "No new best in {0} sessions since {1}": "{1} tarihinden beri {0} antrenmanda yeni rekor yok",
+  "Best e1RM {0}": "En iyi e1RM {0}",
+  "Best hold {0}": "En uzun tutuş {0}",
+  "Least assistance {0}": "En az destek {0}",
+  "Most reps {0}": "En çok tekrar {0}",
+  "Next step": "Sonraki adım",
+  "Your recent sessions, the dot marks your best": "Son antrenmanların, nokta en iyini gösterir",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: en iyi setinden hesaplanan tahmini tek tekrar maksimumun.",
 }

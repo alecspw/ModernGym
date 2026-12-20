@@ -6663,4 +6663,16 @@ export default {
   "Finish the current set before switching exercises.": "Selesaikan set saat ini sebelum ganti latihan.",
   "Finish set": "Selesaikan set",
   "Took {0}": "Durasi {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Plateau adalah latihan yang hasil terbaiknya tidak naik selama 3 minggu atau lebih.",
+  "Nothing has stalled. Nice.": "Tidak ada yang mandek. Mantap.",
+  "No new best in {0} session since {1}": "Tidak ada rekor baru dalam {0} sesi sejak {1}",
+  "No new best in {0} sessions since {1}": "Tidak ada rekor baru dalam {0} sesi sejak {1}",
+  "Best e1RM {0}": "e1RM terbaik {0}",
+  "Best hold {0}": "Tahan terlama {0}",
+  "Least assistance {0}": "Bantuan paling sedikit {0}",
+  "Most reps {0}": "Repetisi terbanyak {0}",
+  "Next step": "Langkah berikutnya",
+  "Your recent sessions, the dot marks your best": "Sesi terakhirmu, titik menandai yang terbaik",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: perkiraan maksimal satu repetisimu, dihitung dari set terbaikmu.",
 };

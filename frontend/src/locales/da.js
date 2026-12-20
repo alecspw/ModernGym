@@ -6638,4 +6638,16 @@ export default {
   "Finish the current set before switching exercises.": "Gør det aktuelle sæt færdigt, før du skifter øvelse.",
   "Finish set": "Afslut sæt",
   "Took {0}": "Tog {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Et plateau er en øvelse, hvor din bedste ikke er steget i 3 uger eller mere.",
+  "Nothing has stalled. Nice.": "Intet står stille. Flot.",
+  "No new best in {0} session since {1}": "Ingen ny rekord i {0} træning siden {1}",
+  "No new best in {0} sessions since {1}": "Ingen ny rekord i {0} træninger siden {1}",
+  "Best e1RM {0}": "Bedste e1RM {0}",
+  "Best hold {0}": "Længste hold {0}",
+  "Least assistance {0}": "Mindst assistance {0}",
+  "Most reps {0}": "Flest gentagelser {0}",
+  "Next step": "Næste skridt",
+  "Your recent sessions, the dot marks your best": "Dine seneste træninger, prikken viser din bedste",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: dit anslåede maksimum for én gentagelse, regnet ud fra dit bedste sæt.",
 }

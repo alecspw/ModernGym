@@ -6698,4 +6698,16 @@ export default {
   "Finish the current set before switching exercises.": "Termine la série en cours avant de changer d’exercice.",
   "Finish set": "Terminer la série",
   "Took {0}": "Durée {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Un plateau, c’est un exercice dont le record n’a pas progressé depuis 3 semaines ou plus.",
+  "Nothing has stalled. Nice.": "Rien ne stagne. Bravo.",
+  "No new best in {0} session since {1}": "Pas de nouveau record en {0} séance depuis le {1}",
+  "No new best in {0} sessions since {1}": "Pas de nouveau record en {0} séances depuis le {1}",
+  "Best e1RM {0}": "Meilleur e1RM {0}",
+  "Best hold {0}": "Meilleur maintien {0}",
+  "Least assistance {0}": "Moins d’assistance {0}",
+  "Most reps {0}": "Plus de répétitions {0}",
+  "Next step": "Prochaine étape",
+  "Your recent sessions, the dot marks your best": "Tes dernières séances, le point marque ton record",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM : ton maximum estimé sur une répétition, calculé à partir de ta meilleure série.",
 }

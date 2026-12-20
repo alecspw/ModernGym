@@ -19,20 +19,23 @@ const at = d => Date.parse(d + 'T12:00:00Z')
 function scoreOf(S, exId, entry) {
   if (metricRowsForEntry(entry, 'time').length) {
     const h = holdBest({ workouts: [{ entries: [entry] }] }, exId)
-    return h ? { y: h.sec } : null
+    return h ? { y: h.sec, m: 'time' } : null
   }
   const rows = metricRowsForEntry(entry, 'reps').filter(s => s?.done === true)
   if (isAssisted(exId)) {
     const ws = rows.map(s => Number(s.w) || 0)
-    return ws.length ? { y: -Math.min(...ws) } : null
+    return ws.length ? { y: -Math.min(...ws), m: 'assisted' } : null
   }
   const b = bestSetOf(entry, S.oneRmFormula)
-  if (b) return { y: b.est, r: b.r }
+  if (b) return { y: b.est, r: b.r, m: 'e1rm' }
   const reps = rows.map(s => Number(s.r) || 0).filter(n => n > 0)
-  return reps.length ? { y: Math.max(...reps), r: Math.max(...reps) } : null
+  return reps.length ? { y: Math.max(...reps), r: Math.max(...reps), m: 'reps' } : null
 }
 
-/** [{ exId, weeks, best, score (signed, higher is better), suggestion: { kind: 'range'|'deload'|'variation', ... } }] */
+/** [{ exId, weeks, best, score (signed, higher is better), metric ('e1rm'|'time'|'assisted'|'reps'),
+ *     since (ISO date of the best), after (sessions since it without a new best),
+ *     series ([{ d, y }] the last sessions, oldest first, y signed like score), bestAt (index of the best in series),
+ *     suggestion: { kind: 'range'|'deload'|'variation', ... } }], longest stall first */
 export function plateaus(S, opts = {}) {
   // S is replaced, never edited in place, so the answer holds for it (Stats asks twice per render).
   const cacheable = !opts.now && S && typeof S === 'object'
@@ -57,18 +60,23 @@ function plateausOf(S, { today, now }) {
     for (const en of w.entries || []) {
       if (!en?.id) continue
       const sc = scoreOf(S, en.id, en)
-      if (sc) { if (!per.has(en.id)) per.set(en.id, []); per.get(en.id).push({ t, ...sc }) }
+      if (sc) { if (!per.has(en.id)) per.set(en.id, []); per.get(en.id).push({ t, d: w.d, ...sc }) }
     }
   }
   const out = []
   for (const [exId, pts] of per) {
     if (pts.length < MIN_SESSIONS) continue
+    pts.sort((a, b) => a.t - b.t)
     const cut = t0 - 21 * DAY
     const before = pts.filter(p => p.t < cut), recent = pts.filter(p => p.t >= cut)
     if (!before.length || !recent.length) continue
     const bb = Math.max(...before.map(p => p.y)), rb = Math.max(...recent.map(p => p.y))
     if (rb > bb + Math.abs(bb) * TOL) continue // improved
-    const weeks = Math.max(3, Math.floor((t0 - Math.max(...before.filter(p => p.y >= bb - Math.abs(bb) * TOL).map(p => p.t))) / (7 * DAY)))
+    const bestT = Math.max(...before.filter(p => p.y >= bb - Math.abs(bb) * TOL).map(p => p.t))
+    const weeks = Math.max(3, Math.floor((t0 - bestT) / (7 * DAY)))
+    const bi = pts.map(p => p.t).lastIndexOf(bestT)
+    const from = Math.max(0, Math.min(bi, pts.length - 8))
+    const series = pts.slice(from).map(p => ({ d: p.d, y: p.y }))
     const reps = pts.slice(-4).map(p => p.r).filter(Boolean)
     const same = reps.length >= 3 && Math.max(...reps) - Math.min(...reps) <= 1
     let suggestion
@@ -79,9 +87,9 @@ function plateausOf(S, { today, now }) {
       const alts = ex ? sameMuscleFirst(allExercises(S), ex).filter(e => exAvailable(S, e)).slice(0, 2).map(e => e.id) : []
       suggestion = { kind: 'variation', alts }
     }
-    out.push({ exId, weeks, best: Math.abs(bb), score: bb, suggestion })
+    out.push({ exId, weeks, best: Math.abs(bb), score: bb, metric: pts[bi].m, since: pts[bi].d, after: pts.length - 1 - bi, series, bestAt: bi - from, suggestion })
   }
-  return out.sort((a, b) => b.weeks - a.weeks)
+  return out.sort((a, b) => b.weeks - a.weeks || b.after - a.after)
 }
 
 // Snooze per lift: S.plateauSnooze = { [exId]: score when hidden }. A snoozed lift stays hidden

@@ -6664,4 +6664,16 @@ export default {
   "Finish the current set before switching exercises.": "Hoàn thành hiệp hiện tại trước khi đổi bài tập.",
   "Finish set": "Kết thúc hiệp",
   "Took {0}": "Mất {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Chững lại là khi một bài tập không có kết quả tốt hơn trong 3 tuần trở lên.",
+  "Nothing has stalled. Nice.": "Không có bài nào chững lại. Tốt lắm.",
+  "No new best in {0} session since {1}": "Không có kỷ lục mới trong {0} buổi kể từ {1}",
+  "No new best in {0} sessions since {1}": "Không có kỷ lục mới trong {0} buổi kể từ {1}",
+  "Best e1RM {0}": "e1RM tốt nhất {0}",
+  "Best hold {0}": "Giữ lâu nhất {0}",
+  "Least assistance {0}": "Hỗ trợ ít nhất {0}",
+  "Most reps {0}": "Nhiều lần lặp nhất {0}",
+  "Next step": "Bước tiếp theo",
+  "Your recent sessions, the dot marks your best": "Các buổi gần đây, dấu chấm đánh dấu kết quả tốt nhất",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: mức tối đa ước tính cho một lần lặp, tính từ hiệp tốt nhất của bạn.",
 };

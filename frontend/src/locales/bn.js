@@ -6777,4 +6777,16 @@ export default {
   "Finish the current set before switching exercises.": "ব্যায়াম বদলানোর আগে বর্তমান সেট শেষ করুন।",
   "Finish set": "সেট শেষ করুন",
   "Took {0}": "সময় লেগেছে {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "প্লেটো হলো এমন ব্যায়াম যার সেরা ফল ৩ সপ্তাহ বা তার বেশি সময় ধরে বাড়েনি।",
+  "Nothing has stalled. Nice.": "কিছুই আটকে নেই। দারুণ।",
+  "No new best in {0} session since {1}": "{1} থেকে {0}টি সেশনে নতুন রেকর্ড নেই",
+  "No new best in {0} sessions since {1}": "{1} থেকে {0}টি সেশনে নতুন রেকর্ড নেই",
+  "Best e1RM {0}": "সেরা e1RM {0}",
+  "Best hold {0}": "সবচেয়ে লম্বা হোল্ড {0}",
+  "Least assistance {0}": "সবচেয়ে কম সহায়তা {0}",
+  "Most reps {0}": "সবচেয়ে বেশি রেপ {0}",
+  "Next step": "পরের ধাপ",
+  "Your recent sessions, the dot marks your best": "আপনার সাম্প্রতিক সেশন, বিন্দুটি আপনার সেরা দেখায়",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: আপনার সেরা সেট থেকে হিসাব করা এক রেপের আনুমানিক সর্বোচ্চ ওজন।",
 }

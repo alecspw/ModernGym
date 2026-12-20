@@ -6698,4 +6698,16 @@ export default {
   "Finish the current set before switching exercises.": "व्यायाम बदलने से पहले मौजूदा सेट पूरा करें।",
   "Finish set": "सेट पूरा करें",
   "Took {0}": "लगा {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "प्लेटो वह एक्सरसाइज़ है जिसमें आपका सबसे अच्छा नतीजा 3 हफ़्ते या उससे ज़्यादा से नहीं बढ़ा।",
+  "Nothing has stalled. Nice.": "कुछ भी अटका नहीं है। बढ़िया।",
+  "No new best in {0} session since {1}": "{1} से {0} सेशन में कोई नया रिकॉर्ड नहीं",
+  "No new best in {0} sessions since {1}": "{1} से {0} सेशन में कोई नया रिकॉर्ड नहीं",
+  "Best e1RM {0}": "सबसे अच्छा e1RM {0}",
+  "Best hold {0}": "सबसे लंबा होल्ड {0}",
+  "Least assistance {0}": "सबसे कम सहायता {0}",
+  "Most reps {0}": "सबसे ज़्यादा रेप्स {0}",
+  "Next step": "अगला कदम",
+  "Your recent sessions, the dot marks your best": "आपके हाल के सेशन, बिंदु आपका सबसे अच्छा दिखाता है",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: आपके सबसे अच्छे सेट से निकाला गया एक रेप का अनुमानित अधिकतम वज़न।",
 }

@@ -6698,4 +6698,16 @@ export default {
   "Finish the current set before switching exercises.": "운동을 바꾸기 전에 지금 세트를 끝내세요.",
   "Finish set": "세트 끝내기",
   "Took {0}": "소요 {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "정체란 최고 기록이 3주 이상 오르지 않은 운동을 말합니다.",
+  "Nothing has stalled. Nice.": "정체된 운동이 없어요. 좋아요.",
+  "No new best in {0} session since {1}": "{1} 이후 {0}회 동안 새 기록 없음",
+  "No new best in {0} sessions since {1}": "{1} 이후 {0}회 동안 새 기록 없음",
+  "Best e1RM {0}": "최고 e1RM {0}",
+  "Best hold {0}": "최장 버티기 {0}",
+  "Least assistance {0}": "최소 보조 {0}",
+  "Most reps {0}": "최다 반복 {0}",
+  "Next step": "다음 단계",
+  "Your recent sessions, the dot marks your best": "최근 세션, 점이 최고 기록입니다",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: 최고 세트로 계산한 1회 최대 추정 중량입니다.",
 }

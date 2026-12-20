@@ -6694,4 +6694,16 @@ export default {
   "Finish the current set before switching exercises.": "Prieš keisdamas pratimą, užbaik dabartinę seriją.",
   "Finish set": "Baigti seriją",
   "Took {0}": "Truko {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Plokščiakalnis: pratimas, kurio geriausias rezultatas negerėjo 3 savaites ar ilgiau.",
+  "Nothing has stalled. Nice.": "Niekas nestovi vietoje. Puiku.",
+  "No new best in {0} session since {1}": "Jokio naujo rekordo per {0} treniruotę nuo {1}",
+  "No new best in {0} sessions since {1}": {"one":"Jokio naujo rekordo per {0} treniruotę nuo {1}","few":"Jokio naujo rekordo per {0} treniruotes nuo {1}","many":"Jokio naujo rekordo per {0} treniruotės nuo {1}","other":"Jokio naujo rekordo per {0} treniruočių nuo {1}"},
+  "Best e1RM {0}": "Geriausias e1RM {0}",
+  "Best hold {0}": "Ilgiausias išlaikymas {0}",
+  "Least assistance {0}": "Mažiausia pagalba {0}",
+  "Most reps {0}": "Daugiausia pakartojimų {0}",
+  "Next step": "Kitas žingsnis",
+  "Your recent sessions, the dot marks your best": "Tavo paskutinės treniruotės, taškas žymi geriausią",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: tavo apskaičiuotas vieno pakartojimo maksimumas pagal geriausią seriją.",
 }

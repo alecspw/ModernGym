@@ -6605,4 +6605,16 @@ export default {
   "Finish the current set before switching exercises.": "Viimeistele nykyinen sarja ennen kuin vaihdat liikettä.",
   "Finish set": "Lopeta sarja",
   "Took {0}": "Kesto {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Tasanne on liike, jonka paras tulos ei ole noussut 3 viikkoon tai pidempään.",
+  "Nothing has stalled. Nice.": "Mikään ei ole jumissa. Hienoa.",
+  "No new best in {0} session since {1}": "Ei uutta ennätystä {0} treenissä {1} jälkeen",
+  "No new best in {0} sessions since {1}": "Ei uutta ennätystä {0} treenissä {1} jälkeen",
+  "Best e1RM {0}": "Paras e1RM {0}",
+  "Best hold {0}": "Pisin pito {0}",
+  "Least assistance {0}": "Vähiten avustusta {0}",
+  "Most reps {0}": "Eniten toistoja {0}",
+  "Next step": "Seuraava askel",
+  "Your recent sessions, the dot marks your best": "Viimeisimmät treenisi, piste näyttää parhaasi",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: arvioitu yhden toiston maksimisi, laskettu parhaasta sarjastasi.",
 }

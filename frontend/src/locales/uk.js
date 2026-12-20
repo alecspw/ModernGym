@@ -6695,4 +6695,16 @@ export default {
   "Finish the current set before switching exercises.": "Заверши поточний підхід, перш ніж змінювати вправу.",
   "Finish set": "Завершити підхід",
   "Took {0}": "Тривало {0}",
+  // --- Stats: plateaus in plain words ---
+  "A plateau is a lift whose best has not gone up for 3 weeks or more.": "Плато: вправа, у якій твій найкращий результат не зростає 3 тижні або довше.",
+  "Nothing has stalled. Nice.": "Нічого не застрягло. Чудово.",
+  "No new best in {0} session since {1}": "Немає нового рекорду за {0} тренування з {1}",
+  "No new best in {0} sessions since {1}": {"one":"Немає нового рекорду за {0} тренування з {1}","few":"Немає нового рекорду за {0} тренування з {1}","many":"Немає нового рекорду за {0} тренувань з {1}"},
+  "Best e1RM {0}": "Найкращий e1RM {0}",
+  "Best hold {0}": "Найкраще утримання {0}",
+  "Least assistance {0}": "Найменше допомоги {0}",
+  "Most reps {0}": "Найбільше повторень {0}",
+  "Next step": "Наступний крок",
+  "Your recent sessions, the dot marks your best": "Твої останні тренування, крапка позначає найкращий результат",
+  "e1RM: your estimated best single rep, worked out from your best set.": "e1RM: твій розрахунковий максимум на одне повторення, за найкращим підходом.",
 }
