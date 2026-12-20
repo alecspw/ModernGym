@@ -45,6 +45,8 @@ export const NAME_RULES = [
   R(/\b(glute ham developer|ghd) (hip|back) extension/, 'deadlift', { variant: 'hyper' }),
   // face down on the floor, the straight arms lift into a Y, T, W or A: a superman with the arms moving
   R(/\b(lying )?prone [ytwa]s?\b( (to|raise))?|\bprone (y|t|w) raise|\blying prone [ytwa]\b/, 'deadlift', { variant: 'superman_row' }, (n) => !/trap raise|bench|incline|dumbbell|band/.test(n)),
+  R(/\bthread (the )?needle|\bthread through/, 'stretch_static'),
+  R(/\blying (lat )?pull ?down/, 'pullover'),
   R(/\bstretch(es)?\b|\bbreathing|\bmeditation|\brelaxation/, 'stretch_static'),
   R(/\bneck\b/, 'neck', null, (n) => !/behind (the )?neck|pulldown|press|row|snatch|curl/.test(n)),
   // rotator cuff work: the forearm swings about the upper arm, not an arm circle
@@ -79,6 +81,7 @@ export const NAME_RULES = [
   R(/\bmountain climbers?\b|\bspider climb|\bcrawl(ing)?\b|\bbear crawl/, 'mountain_climber'),
   R(/\bburpee|\bsquat thrust|\bsprawl/, 'burpee'),
   R(/\bkicks?\b/, 'leg_raise', null, (n, e) => e.category === 'combat'),
+  R(/\blying hip flexion/, 'leg_raise'),
   R(/\bleg hip\b|\bhanging (straight |bent )?(legs?|knees?)|\bleg pull in|\bknee (up|in)\b/, 'leg_raise'),
   R(/\bside plank|\bplank\b.*\bside\b|\bside bridge|\bvasisthasana|\bcopenhagen/, 'side_plank'),
   R(/\bplanks?\b|\bhollow|\bab (wheel|roller|rollout)|\broller ?outs?\b|\brollouts?\b|\bbird dog|\bbear hold|\bhover|\bboat\b|\bnavasana|\bdolphin|\bchaturanga|\bdownward|\bupward dog|\bcobra|\b(back|front) lever|\bplanche|\bhuman flag/, 'plank', null, (n) => !/(push ?ups?|pushups?)\b(?! position)/.test(n)),
@@ -105,7 +108,7 @@ export const NAME_RULES = [
   R(/\bsquat (to|and|with) (an )?(overhead |shoulder )?press|\bfull squat with overhead press|\bsquat to shoulder press/, 'thruster'),
   R(/\bwall sit|\bsquats?\b|\bhack squat|\bthruster|\bpistol|\bsissy|\bchair (pose|sit)|\bwide stance|\bsit squat|\bgoblet|\bfrog (squat|pose)|\bgarland|\bmalasana/, 'squat', null, (n) => !/\bsquat (cage|rack)\b|\broman chair/.test(n)),
   R(/\bchest (pass|push|throw)/, 'bench_press'),
-  R(/\b(throws?|toss)\b/, 'overhead_press'),
+  R(/\b(throws?|toss)\b/, 'overhead_press', null, (n) => !/leg raise/.test(n)),
   R(/\bjerk\b|\bclean and press|\bpush press/, 'overhead_press'),
   R(/\bkettlebell (swing|snatch)|\bswing\b|\bpull through/, 'romanian_deadlift', null, (n) => !/arm swing|leg swing/.test(n)),
   R(/\bdeadlift|\bdead lift|\brack pull|\bclean\b|\bsnatch|\bpull from|\bhip hinge|\bhyperextension|\breverse extension|\bback extension|\bsuperman|\breverse hyper/, 'deadlift'),
@@ -157,10 +160,11 @@ const rulesPlain = NAME_RULES.filter((r) => r.pattern);
 function inferParams(n, e, textLow, pattern) {
   const p = { equipment: e.equipment };
   const t = `${n} ${textLow}`;
-  if (/\b(lying|supine|floor|flat on (the )?(floor|bench|back)|on your back|decline|reverse crunch|skull)/.test(n) || /\blie (flat|on|down|face)/.test(textLow) && /bench|floor|back/.test(textLow)) p.position = 'lying';
+  if (/\b(lying|supine(?! grip)|floor|flat on (the )?(floor|bench|back)|on your back|decline|reverse crunch|skull)/.test(n) || /\blie (flat|on|down|face)/.test(textLow) && /bench|floor|back/.test(textLow)) p.position = 'lying';
+  if (pattern === 'calf_raise' && p.position === 'lying' && !/\b(lying|supine)\b/.test(n)) delete p.position; // a 'floor' calf raise is stood on the floor
   // 'lever'/'machine' only mean seated for seat-based patterns: a lever hack/belt squat or deadlift is stood
   const STOOD = ['squat', 'split_squat', 'lunge', 'deadlift', 'romanian_deadlift', 'good_morning', 'calf_raise'].includes(pattern);
-  if (/\b(seated|sitting|preacher|concentration)\b/.test(n) || !STOOD && /\b(machine|lever|leverage)\b/.test(n) && !/\bstanding\b/.test(n)) { if (p.position !== 'lying') p.position = 'seated'; }
+  if (/\b(seated|sitting)\b/.test(n) || /\b(preacher|concentration)\b/.test(n) && !/\bstanding\b/.test(n) || !STOOD && /\b(machine|lever|leverage)\b/.test(n) && !/\bstanding\b/.test(n)) { if (p.position !== 'lying') p.position = 'seated'; }
   // movement variants patterns.js draws on their own (classifier contract: params.variant)
   const variant = pattern === 'biceps_curl' && /\bconcentration/.test(n) ? 'concentration'
     : pattern === 'biceps_curl' && /\bpreacher|\bscott curl/.test(n) ? 'preacher'
@@ -186,7 +190,6 @@ function inferParams(n, e, textLow, pattern) {
     : pattern === 'handstand' && /\bpush|\bpress/.test(n) ? 'press' : null;
   if (variant) p.variant = variant;
   else if (FAMILY_V[pattern]) { const v = pickBy(n, FAMILY_V[pattern]); if (v) p.variant = v; }
-  if (pattern === 'stretch_static') { const sk = stretchKind(n); if (sk && !(STANDING_KINDS.has(sk) && /\b(seated|sitting|lying|kneeling|supine|prone|on (the )?floor)\b/.test(n))) p.kind = sk; }
   if (pattern === 'lunge') { // where the load rides (patterns.js lungeLoad)
     const a = /\boverhead|\bhands overhead|\boverhead reach/.test(n) ? 'overhead' : /\bfront rack/.test(n) ? 'rack' : /\bgoblet/.test(n) ? 'goblet' : null;
     if (a) p.arms = a;
@@ -199,7 +202,7 @@ function inferParams(n, e, textLow, pattern) {
     if (m) p.machine = m;
   }
   if (/\bkneeling|\bhalf kneeling|\bon (your )?knees|\ball fours|\bquadruped/.test(n)) p.position = 'kneeling';
-  if (/\b(hanging|hang|pull ?up|chin ?up|toes to bar|muscle up)\b/.test(n) && !/hanging band|\bhang (position|squat|clean|snatch|power)|from the hang/.test(n)) p.position = 'hanging';
+  if (/\b(hanging|hang|pull ?up|chin ?up|toes to bar|muscle up)\b/.test(n) && !/hanging band|\bhang (position|squat|clean|snatch|power)|from the hang/.test(n) && !(['stretch_static', 'mobility_circle'].includes(pattern) && /\b(lying|supine|seated|sitting|kneeling)\b/.test(n))) p.position = 'hanging';
   if (/\b(front|back) lever/.test(n) && pattern === 'plank') p.position = 'hanging'; // a lever hangs from a bar
   if (/\b(prone|face down|superman|incline (dumbbell )?(row|curl)|chest supported)\b/.test(n) || /\blie (face down|prone)|\bon your (stomach|belly)/.test(textLow) && /prone|stomach|belly|face down/.test(n + textLow.slice(0, 200))) p.position = p.position || 'prone';
   if (!p.position && /\bstanding|\bstand\b/.test(n + ' ' + textLow.slice(0, 160))) p.position = 'standing';
@@ -211,8 +214,18 @@ function inferParams(n, e, textLow, pattern) {
     else if (['push_up', 'plank', 'side_plank', 'mountain_climber', 'burpee'].includes(pattern)) p.position = 'prone';
     else if (!['stretch_static', 'mobility_circle', 'cardio_machine', 'neck'].includes(pattern)) p.position = 'standing';
   }
+  // a named stretch held sitting, lying, face down or kneeling gets a floor pose of its own (patterns.js STRETCH_KINDS);
+  // an arm or neck stretch keeps its own kind and is set down on that base (patterns.js settle)
+  const DOWN = ['seated', 'lying', 'kneeling', 'prone'].includes(p.position);
+  if (pattern === 'stretch_static') {
+    const sk = stretchKind(n), k = DOWN ? floorKind(n, regionOf(n, e), p.position, sk) : sk;
+    if (k) p.kind = k;
+  }
+  if (DOWN && /\bchair\b/.test(n)) p.base = 'chair';
+  else if (DOWN && /\b(on (the )?floor|floor|mat)\b/.test(n)) p.base = 'floor';
   // what the body rests on that the movement itself does not draw (patterns: supports.js fitSupports)
-  if (/\b(stability|swiss|exercise|physio|gym) ball\b|\bon (a |the )?ball\b/.test(n) && !/\bbosu|\bmedicine|\bwall ball\b/.test(n)) p.support = 'ball';
+  if (/\b(stability|swiss|exercise|physio|gym) ball\b/.test(n) && /\bwall\b/.test(n) && ['squat', 'calf_raise'].includes(pattern)) p.support = 'wallball'; // the ball between the lower back and a wall
+  else if (/\b(stability|swiss|exercise|physio|gym) ball\b|\bon (a |the )?ball\b/.test(n) && !/\bbosu|\bmedicine|\bwall ball\b/.test(n)) p.support = 'ball';
   else if (/\bwall (sit|squat)|\bback (on|against) (the )?wall|\bagainst (a |the )?wall\b/.test(n) && ['squat', 'jump'].includes(pattern)) p.support = 'wall';
   else if (/\bparallel bars?\b|\bdip (bars?|station|stand)\b|\bcaptain'?s chair|\bvertical knee raise|\bvertical leg raise/.test(n)) p.support = 'bars';
   if (p.support === 'ball' && p.position === 'standing' && /\bsit|seated|on (a |the )?(exercise|stability|swiss) ball|on exercise ball/.test(n)) {
@@ -260,6 +273,7 @@ function legVariant(n, e, text) {
   if (/\babduct|\bside (leg )?(raise|lift)|\blateral (leg )?(raise|lift)|\bhip raise lateral/.test(n)) return machine && !standing ? 'seated_abduction' : standing ? 'standing_abduction' : 'side_abduction';
   if (/\bkick ?backs?|\b(glute|hip|rear|reverse|back) (leg )?(kick|extension)|\b(rear|reverse|glute) leg (raise|lift)|\bkicks?\b/.test(n)) {
     if (kneel) return /\bbent/.test(n) ? 'donkey_kick' : 'straight_kickback';
+    if (/\blying/.test(n)) return /\bside/.test(n) ? 'side_abduction' : 'straight_kickback';
     if (standing || /\bcable|\bband/.test(e.equipment || '')) return 'standing_kickback';
     return /\bbent/.test(n) ? 'donkey_kick' : 'straight_kickback';
   }
@@ -567,7 +581,7 @@ function chopVariant(n) {
     [/\bslam/, 'slam', /sit up/],
     [/\bbattl(e|ing) ropes?/, 'ropes'],
     [/\bvertical pallof/, 'pallof_v'],
-    [/\bpallof|\bpress out/, 'pallof', /lying|glute bridge/],
+    [/\bpallof|\bpress out/, 'pallof', /glute bridge/], // lying: the standing press laid on the bench (patterns.js settle)
     [/\bright uppercut/, 'uppercut_rear', /sitting|seated/],
     [/\buppercut/, 'uppercut', /sitting|seated/],
     [/\bright hook/, 'hook_rear'],
@@ -603,6 +617,7 @@ const REAR_V = [
   [/\bface pull/, 'face_pull', /bent over/],
   [/\brear delt (horizontal )?row/, 'rear_row'],
   [/\by[ -]raise|\by elevation/, 'y_raise'],
+  [/\bcable supine reverse fly/, 'incline'], // the catalogue has it face down on a flat bench
   [/\bincline|\bchest support|\blying (rear|one arm rear)|\bprone|\bsupport head|\bt[ -]raise|\blying on floor/, 'incline', /\bcable|\bsupine/],
 ];
 const FLY_V = [
@@ -624,6 +639,7 @@ const LEG_CURL_V = [
 // stretch_static by name (patterns.js STRETCH_KINDS); null keeps the region's own pose.
 function stretchKind(n) {
   for (const [re, k] of [
+    [/\bthread (the )?needle|\bthread through/, 'thread_needle'],
     [/\bcat\b|\bcow\b|\btiger/, 'cat_cow'],
     [/\bdown(ward)?[ -]?(facing )?dog|\bpike stretch/, 'down_dog'],
     [/\bbutterfly|\bbound angle|\bcobbler/, 'butterfly'],
@@ -657,7 +673,51 @@ function stretchKind(n) {
   ]) if (re.test(n)) return k;
   return null;
 }
-const STANDING_KINDS = new Set(['side_bend', 'stand_twist', 'stand_backbend', 'reach_forward', 'leg_up_ham', 'heel_ham', 'crossed_fold']);
+// standing-only kinds: a stretch named sitting, lying or kneeling never keeps these (floorKind picks a floor pose)
+const STANDING_KINDS = new Set(['leg_up_ham', 'heel_ham', 'crossed_fold', 'forward_fold', 'tree', 'triangle']);
+// The floor pose for a stretch whose name says seated, lying, prone or kneeling: by name, then the body region.
+// null: an arm, shoulder or neck stretch, drawn as the standing one set down on that base (patterns.js settle).
+function floorKind(n, r, pos, k) {
+  if (/\bthread (the )?needle|\bthread through/.test(n)) return 'thread_needle';
+  if (/\b90 ?90\b/.test(n)) return 'ninety';
+  if (k && !STANDING_KINDS.has(k)) return k;
+  const twist = /\btwist|\brotat|\bcross ?over|\bpretzel/.test(n), side = /\blateral|\bside\b/.test(n);
+  if (pos === 'lying' && /\bprone|\bface down/.test(n)) pos = 'prone';
+  if (pos === 'seated') {
+    if (twist && !/hip|piriformis|rotator|glute/.test(n)) return 'seated_twist';
+    if (/hamstring|calf|calves|ankle|achilles|shin|knee flexor/.test(n) || /^(hamstrings|lower legs|calves|shins)$/.test(r)) return 'seated_fold';
+    if (/adductor|groin|inner thigh|sumo|wide|straddle/.test(n) || r === 'adductors') return /wide|straddle|sumo|v sit/.test(n) ? 'wide_fold' : 'butterfly';
+    if (/^(hips|glutes|abductors)$/.test(r)) return 'seated_figure4';
+    if (r === 'quads') return 'kneel_sit';
+    if (side || /^(waist|abs|obliques)$/.test(r)) return 'side_bend';
+    if (/^(back|spine)$/.test(r)) return 'seated_fold';
+    return null;
+  }
+  if (pos === 'prone') return r === 'quads' ? 'prone_quad' : 'cobra';
+  if (pos === 'lying') {
+    if (r === 'quads') return 'prone_quad';
+    if (/^(hamstrings|lower legs|calves)$/.test(r)) return 'lying_hamstring';
+    if (r === 'adductors') return 'supine_butterfly';
+    if (/hip flexor|psoas/.test(n) || r === 'hip flexors') return 'knee_hug';
+    if (/^(hips|glutes|abductors)$/.test(r)) return twist ? 'lying_twist' : 'figure4';
+    if (/^(back|spine)$/.test(r)) return twist ? 'lying_twist' : 'knee_hug';
+    if (/^(waist|abs|obliques)$/.test(r)) return side ? 'lying_twist' : 'cobra';
+    if (r === 'chest' || /whole body/.test(n)) return 'lying_twist';
+    return null;
+  }
+  if (pos === 'kneeling') {
+    if (/hamstring/.test(n) || r === 'hamstrings') return 'kneel_ham';
+    if (/hip|quad|sartorius|psoas/.test(n) || /^(hips|quads|hip flexors)$/.test(r)) return 'kneel_lunge';
+    if (/^(lower legs|calves|shins)$/.test(r)) return 'kneel_sit';
+    if (r === 'adductors') return 'kneel_adductor';
+    if (r === 'lower arms') return 'kneel_wrist';
+    if (/^(back|lats|upper back|chest)$/.test(r) && !side && !twist) return 'child';
+    if (/^(waist|abs)$/.test(r) && !side) return 'backbend';
+    if (side || r === 'obliques') return 'side_bend';
+    return null;
+  }
+  return null;
+}
 function regionOf(n, e) {
   for (const [re, r] of [[/neck/, 'neck'], [/shoulder|deltoid/, 'shoulders'], [/wrist|forearm|finger/, 'lower arms'], [/hip|groin|glute|piriformis/, 'hips'], [/hamstring/, 'hamstrings'], [/quad/, 'quads'], [/calf|ankle|achilles/, 'lower legs'], [/chest|pec/, 'chest'], [/tricep|bicep|\barm\b|elbow/, 'upper arms'], [/back|lat\b|spine|spinal/, 'back'], [/abdom|\bab\b|waist|oblique/, 'waist']]) if (re.test(n)) return r;
   return e.target === 'cardiovascular system' || !e.target ? e.bodyPart : e.target;

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { PATTERNS } from './patterns.js'
 import data from './exercise-patterns.json'
 import { everySpec, specIn } from './spec.js'
+import fs from 'node:fs'
 import { fitSupports, poseSamples, surfaces, gap, RADIUS } from './supports.js'
 
 const SPECS = everySpec(data)
@@ -161,5 +162,77 @@ describe('figure3d supports', () => {
       }
       for (const id of ['0200', '5033']) { const { spec } = byId(id); const rope = (spec.lines || []).some((l) => l.kind === 'rope') || (spec.held || []).some((h) => h.name === 'handle'); expect(rope, id).toBe(true) }
     })
+    it('pins a stability ball between the lower back and the wall for wall squats and calf raises', () => {
+      for (const id of ['0412', '0435', '1562', '1603', '1382', '3240', '3241']) {
+        const { o, spec } = byId(id)
+        expect(o.support, id).toBe('wallball')
+        const ball = (spec.held || []).find((h) => h.name === 'wallball'), wall = surfaces(spec.props).find((x) => x.kind === 'wall')
+        expect(ball && wall, id).toBeTruthy()
+        const P = poseSamples(spec, 16), r = 0.3
+        for (const f of P) {
+          const c = f.pelvis.clone().add({ x: ball.off[0], y: ball.off[1], z: ball.off[2] })
+          expect(Math.abs(c.z - r - wall.z), id).toBeLessThan(0.035) // on the wall (the pelvis turns a little with the lift)
+          expect(c.distanceTo(f.pelvis) - r - RADIUS.pelvis, id).toBeLessThan(0.035) // on the lower back
+          expect(Math.max(f.footL.y, f.footR.y) < 0.3, id).toBe(true)
+        }
+      }
+      for (const id of ['0412', '1562']) { const y = poseSamples(byId(id).spec, 16).map((f) => f.pelvis.y); expect(Math.max(...y) - Math.min(...y), id).toBeGreaterThan(0.2) }
+    })
+    it('dips with the hands or the feet on the ball, and rows a renegade with the feet on it', () => {
+      { const { spec } = byId('1744'); expect(names(spec)).toContain('ball'); expect(names(spec)).not.toContain('dipBars'); expect(near(spec, 'handL', 'ball').every(Boolean)).toBe(true); expect(near(spec, 'handR', 'ball').every(Boolean)).toBe(true) }
+      { const { spec } = byId('5513'); expect(names(spec)).toContain('crossBench'); expect(near(spec, 'footL', 'ball').every(Boolean)).toBe(true); expect(near(spec, 'footR', 'ball').every(Boolean)).toBe(true) }
+      { const { spec } = byId('8223'); expect(near(spec, 'footL', 'ball').every(Boolean)).toBe(true); expect(near(spec, 'footR', 'ball').every(Boolean)).toBe(true) }
+    })
+    it('curls standing for the standing concentration and preacher curls', () => {
+      for (const id of ['0418', '0421', '2414', '0428', '2293', '2900']) {
+        const { o, spec } = byId(id), P = poseSamples(spec, 16)
+        expect(o.position, id).toBe('standing')
+        expect(Math.min(...P.map((f) => f.pelvis.y)), id).toBeGreaterThan(0.65)
+        for (const f of P) { expect(f.footL.y, id).toBeLessThan(0.12); expect(f.footR.y, id).toBeLessThan(0.12) }
+        expect(surfaces(spec.props).some((x) => x.kind === 'seat'), id).toBe(false)
+      }
+      for (const id of ['0428', '2293', '2900']) expect(names(byId(id).spec), id).toContain('slab') // the tall preacher pad
+    })
+    it('lies on the bench for the lying cable raises, rows and shrugs, the cable running to the hands', () => {
+      for (const id of ['4013', '9872', '9873', '9874', '4225', '4226', '9492', '4224']) {
+        const { spec } = byId(id), P = poseSamples(spec, 16)
+        for (const f of P) { expect(f.back.y, id).toBeLessThan(0.75); expect(Math.abs(f.back.y - f.pelvis.y), id).toBeLessThan(0.15) }
+        expect(near(spec, 'back', 'pad', 0.08).every(Boolean), id).toBe(true)
+        expect((spec.lines || []).some((l) => l.kind === 'cable'), id).toBe(true)
+        expect((spec.held || []).some((h) => h.name === 'handle' || h.name === 'bar' || h.name === 'rope'), id).toBe(true)
+      }
+    })
+    it('holds the seated, lying and kneeling stretches on the floor, easing in and out', () => {
+      const KIND = { '0693': 'seated_fold', 1169: 'butterfly', 1902: 'wide_fold', 1424: 'seated_figure4', 1056: 'figure4', 4299: 'prone_quad', 1053: 'kneel_lunge', 1913: 'kneel_ham', 1785: 'child', 5904: 'thread_needle', 1168: 'cobra', '0561': 'kneel_wrist', 1898: 'kneel_adductor', 1803: 'seated_fold' }
+      for (const [id, k] of Object.entries(KIND)) {
+        const { o, spec } = byId(id.padStart(4, '0')), P = poseSamples(spec, 16)
+        expect(o.kind, id).toBe(k)
+        expect(Math.min(...P.map((f) => f.pelvis.y)), id).toBeLessThan(0.55)
+        const moved = Math.max(...['back', 'handL', 'footL', 'pelvis'].map((q) => Math.max(...P.map((f) => f[q].distanceTo(P[0][q])))))
+        expect(moved, id).toBeGreaterThan(0.03) // a visible loop into the stretch and back
+      }
+      // an arm stretch named seated is drawn sitting, one named kneeling kneeling
+      for (const id of ['1745', '1835', '1975', '1988']) expect(Math.max(...poseSamples(byId(id).spec, 8).map((f) => f.pelvis.y)), id).toBeLessThan(0.6)
+    })
   })
+})
+
+// An exercise whose name says sitting, lying, kneeling or face down is never drawn standing up (pelvis at
+// standing height, both feet on the floor, trunk upright), whatever pattern it falls into.
+describe('figure3d positions by name', () => {
+  // [id]: why it may stand
+  const EXCEPT = {}
+  it('never stands an exercise named seated, lying, kneeling, supine or prone', () => {
+    const dir = new URL('../../../../catalogue/exercises/', import.meta.url), bad = []
+    for (const f of fs.readdirSync(dir)) {
+      const e = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))
+      if (e.variantOf || !e.name || EXCEPT[e.id]) continue
+      const n = e.name.toLowerCase().replace(/[-–_/]/g, ' ')
+      if (!/\b(seated|sitting|lying|kneeling|supine|prone)\b/.test(n) || /\bstanding\b|supine grip/.test(n)) continue
+      const s = specIn(data, e.id); if (!s) continue
+      const spec = fitSupports(PATTERNS[s.pattern](s.params), s.params), P = poseSamples(spec, 8)
+      if (P.every((q) => q.pelvis.y > 0.72 && q.footL.y < 0.2 && q.footR.y < 0.2 && q.back.y > q.pelvis.y + 0.25)) bad.push(`${e.id} ${e.name}`)
+    }
+    expect(bad).toEqual([])
+  }, 300_000)
 })

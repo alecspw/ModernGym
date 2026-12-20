@@ -261,7 +261,13 @@ function heelCurl(params) {
 
 // Concentration curl: sat on a bench end, leaning in, the working elbow braced on the inside of the thigh.
 function concentrationCurl(params) {
-  const k = kind(params.equipment), p = 32;
+  const k = kind(params.equipment);
+  if (params.position === 'standing') { // stood, feet wide, bent over from the hips: the free hand on its knee, the working arm hangs and curls
+    const p = 50, base = { root: [0, 0.74, -0.08], rot: [p, 0, 0], neck: [-22, 0, 0], fL: [0.25, 0.075, 0.06], fR: [-0.25, 0.075, 0.06], kL: [0.5, 0, 1], kR: [-0.5, 0, 1], hR: [-0.22, 0.52, 0.15], eR: [-1, 0, -0.3] };
+    const f = (s) => ({ ...base, ...arm(p - 2, 2, lerp(10, 135, s), [0, 0.4, 1]) });
+    return { keys: arc(f, { ecc: 'BA' }), frames: { hR: 'w' }, cam: { az: 40, el: 12 }, ...hold(k === 'cable' || k === 'band' ? k : 'dumbbell', { uni: true, axis: 'x' }) };
+  }
+  const p = 32;
   const base = { root: [0, SEAT_Y + 0.135, 0], rot: [p, 0, 0], neck: [-16, 0, 0], aux: [0, 32], fL: [0.3, 0.075, 0.38], fR: [-0.3, 0.075, 0.38], kL: [0.7, 0.1, 1], kR: [-0.7, 0.1, 1],
     hR: [-0.24, 0.56, 0.36], eR: [-1, 0, -0.3] };
   const f = (s) => ({ ...base, ...arm(p - 6, -12, lerp(12, 135, s), [0, 0.4, 1]) });
@@ -271,12 +277,13 @@ function concentrationCurl(params) {
 // Preacher curl: the upper arms lie down a 45 degree pad in front of the chest; only the forearms move.
 function preacherCurl(params) {
   const k = kind(params.equipment), uni = SIDES(k) && params.unilateral;
-  const base = { root: [0, SEAT_Y + 0.135, 0.02], rot: [10, 0, 0], neck: [-8, 0, 0], fL: [0.14, 0.075, 0.38], kL: [0.2, 0.2, 1] };
+  const stood = params.position === 'standing'; // standing behind a tall pad: no seat
+  const base = stood ? { root: [0, 0.835, -0.04], rot: [14, 0, 0], neck: [-8, 0, 0], fL: [0.14, 0.075, -0.02], kL: [0.2, 0, 1] } : { root: [0, SEAT_Y + 0.135, 0.02], rot: [10, 0, 0], neck: [-8, 0, 0], fL: [0.14, 0.075, 0.38], kL: [0.2, 0.2, 1] };
   const fl = 42, a = fl - base.rot[0], sh = chestW(base, SH), d = [0, -cos(a), sin(a)], n = [0, -sin(a), -cos(a)]; // a: the upper arm's angle from vertical in the world (a forward lean tips a hanging arm back)
   const at = (t, o) => add(add([0, sh[1], sh[2]], mul(d, t)), mul(n, o));
   // a pad under each upper arm (they wrap the torso's sides), joined by a bar beyond the elbows and a post to the floor
   const bar = at(0.33, 0.14), postZ = bar[2] + 0.06;
-  const props = [['bench', { y: SEAT_Y, pz: 0, back: 0, z1: 0.18, len: 0.2 }],
+  const props = [...(stood ? [] : [['bench', { y: SEAT_Y, pz: 0, back: 0, z1: 0.18, len: 0.2 }]]),
     ...[1, -1].map((sx) => ['slab', { a: at(0.06, 0.09), c: at(0.33, 0.09), w: 0.15, t: 0.06, x: sx * 0.26 }]),
     ['rod', { a: [-0.26, bar[1], bar[2]], c: [0.26, bar[1], bar[2]], r: 0.03 }], ['rod', { a: [0, 0.05, postZ], c: [0, bar[1], bar[2]], r: 0.035 }],
     ['box', { h: 0.05, w: 0.5, d: 0.08, z: postZ, k: 'frame' }]];
@@ -856,11 +863,12 @@ const ROW_VARIANTS = {
   },
   // high plank on a pair of dumbbells: one arm rows while the other holds the floor, then the other side
   renegade(params) {
-    const P = { ...plankAt(21.5), fL: [0.2, 0.11, -0.63] };
+    // feet up on a stability ball (params.support): the body runs level from the ball to the dumbbells
+    const ball = params.support === 'ball', P = ball ? { root: [0, 0.6, 0.14], rot: [88, 0, 0], neck: [-14, 0, 0], fL: [0.1, 0.63, -0.63], ground: 0, kL: [0, 0, 1] } : { ...plankAt(21.5), fL: [0.2, 0.11, -0.63] };
     const flat = { ...P, hL: [0.24, 0.12, 0.52], eL: [0.7, -0.3, -0.7] };
     const S = (s) => { const top = { ...P, rot: [P.rot[0], 0, lerp(0, 10, s)], hL: lerp3([0.24, 0.12, 0.52], add(chestW(P, [0.26, -0.06, 0.08]), [0, 0.04, 0]), s), eL: [0.4, 1, -0.3] }; return top; };
     const k = kind(params.equipment);
-    return { ...bothSides(flat, S, { period: 4 }), frames: { hL: 'w', hR: 'w' }, cam: { az: 60, el: 14 }, ...hold(k === 'kettlebell' ? 'kettlebell' : 'dumbbell', { axis: 'z' }) };
+    return { ...bothSides(flat, S, { period: 4 }), frames: { hL: 'w', hR: 'w' }, cam: { az: 60, el: 14 }, ...hold(k === 'kettlebell' ? 'kettlebell' : 'dumbbell', { axis: 'z' }), ...(ball ? { props: [['ball', { c: [0, 0.28, -0.63], r: 0.28 }]] } : {}) };
   },
   // standing tall, pulling a cable or band from in front at chest height to the ribs
   standing(params) {
@@ -2400,7 +2408,7 @@ const SPLIT_V = {
 // ---------- more stretches and yoga poses (STRETCH_KINDS) ----------
 Object.assign(STRETCH_KINDS, {
   // child's pose (and puppy): hips back on the heels, chest to the floor, arms long
-  child() { const A = { root: [0, 0.2, -0.42], rot: [84, 0, 0], neck: [10, 0, 0], fL: [0.11, 0.08, -0.49], ground: 0, pitch: 90, kL: [0.2, 0.8, 0.7], hL: [0.2, 0.05, 0.52], eL: [0.4, -0.2, -0.8] }; return { ...ease(A, { ...A, root: [0, 0.19, -0.43] }), frames: { hL: 'w', hR: 'w' }, cam: { az: 55, el: 22 }, props: FLOOR_MAT }; },
+  child() { const A = { root: [0, 0.2, -0.42], rot: [84, 0, 0], neck: [10, 0, 0], fL: [0.11, 0.08, -0.49], ground: 0, pitch: 90, kL: [0.2, 0.8, 0.7], hL: [0.2, 0.05, 0.52], eL: [0.4, -0.2, -0.8] }; return { ...ease({ ...A, root: [0, 0.27, -0.33], rot: [74, 0, 0] }, { ...A, root: [0, 0.19, -0.43] }), frames: { hL: 'w', hR: 'w' }, cam: { az: 55, el: 22 }, props: FLOOR_MAT }; },
   // standing forward fold: legs long, the chest hangs over them, hands toward the floor
   forward_fold() { const f = (s) => { const P = { ...STAND, root: [0, 0.8, -0.12 * s], rot: [lerp(8, 74, s), 0, 0], spine: [34 * s, 0, 0], neck: [10 * s, 0, 0], fL: [0.11, 0.075, 0], kL: [0.12, 0, 1], eL: [0.3, 0, -1] }; P.hL = hangW(P, 0.2, 0.02); return P; }; return { keys: arc(f, { holdA: 0.2, holdB: 0.3 }), frames: { hL: 'w', hR: 'w' }, period: 5, cam: { az: 85 } }; },
   // triangle / side angle: legs wide, the trunk tips sideways over the front leg, one arm down, one up
@@ -3920,6 +3928,197 @@ export function tuneSpec(spec, tune) {
   if (spec.keys.tempo) { const m = spec.keys.tempo; keys.tempo = { ...m, a: warp(m.a), b: warp(m.b), c: warp(m.c) }; }
   return { ...spec, keys, period: Math.round((spec.period || 3.2) * per * 10) / 10000 };
 }
+
+// ---------- floor stretches the named position asks for ----------
+// Each one eases into the stretch and back out (A: the way in, B: the deepest point), so the stretch reads.
+Object.assign(STRETCH_KINDS, {
+  // on the back, one ankle crossed over the other knee, both hands round the thigh drawing it in
+  figure4() {
+    const A = { ...LIE, spine: [34, 0, 0], neck: [22, 0, 0], fR: [-0.1, 0.075, 0.3], fL: [-0.05, 0.35, 0.26], ground: [0, 1], kL: [1, 0.2, 0.3], kR: [-0.1, 0, 1], hL: [0.0, 0.31, 0.08], hR: [-0.18, 0.31, 0.08], eL: [0.6, 0, -0.4], eR: [-0.6, 0, -0.4] };
+    const B = { ...A, spine: [52, 0, 0], neck: [28, 0, 0], fR: [-0.1, 0.075, 0.22], fL: [-0.05, 0.38, 0.18], hL: [-0.02, 0.34, 0.08], hR: [-0.2, 0.34, 0.08] };
+    return { ...ease(A, B), frames: { hL: 'w', hR: 'w' }, cam: { az: 55, el: 28 }, props: LIE_MAT };
+  },
+  // face down, one heel drawn to the buttock by the hand on that side, the other forearm on the floor
+  prone_quad() {
+    const base = { root: [0, 0.13, 0], rot: [90, 0, 0], spine: [-12, 0, 0], neck: [-12, 0, 0], fR: [-0.11, 0.08, -0.78], kR: [0, 0, -1], kL: [0.1, 0, 1], ground: [1, 0], pitch: [0, 90], hR: [-0.2, 0.05, 0.36], eR: [-0.4, -0.2, -1] };
+    const at = (f) => ({ ...base, fL: f, hL: [f[0] + 0.04, f[1] + 0.03, f[2]], eL: [0.6, 0.6, 0] });
+    return { ...ease({ ...at([0.11, 0.3, -0.05]), spine: [-6, 0, 0] }, at([0.11, 0.26, -0.02])), frames: { hL: 'w', hR: 'w' }, cam: { az: 75, el: 22 }, props: LIE_MAT };
+  },
+  // on the back, soles together, the knees fall open toward the floor
+  supine_butterfly() {
+    const A = { ...LIE, fL: [0.05, 0.08, 0.36], kL: [0.5, 1, 0.2], ground: 0, pitch: -40, hL: [0.32, 0.05, -0.12], eL: [1, 0, 0] };
+    const B = { ...A, fL: [0.05, 0.08, 0.32], kL: [1, 0.25, 0.2] };
+    return { ...ease(A, B), frames: { hL: 'w', hR: 'w' }, cam: { az: 20, el: 40 }, props: LIE_MAT };
+  },
+  // half kneeling, back knee down: the hips glide forward over the front foot, the front of the back hip opens
+  kneel_lunge() {
+    const A = { root: [0, 0.5, 0.0], rot: [-2, 0, 0], neck: [-4, 0, 0], fL: [0.12, 0.075, 0.5], kL: [0.1, 0, 1], fR: [-0.12, 0.08, -0.38], kR: [-0.1, -0.2, 1], ground: [1, 0], pitch: [0, 90], hL: [0.15, 0.6, 0.36], eL: [0.4, -1, 0] };
+    const B = { ...A, root: [0, 0.46, 0.13], rot: [-8, 0, 0], neck: [-8, 0, 0], hL: [0.15, 0.56, 0.46] };
+    return { ...ease(A, B), frames: { hL: 'w', hR: 'w' }, cam: { az: 80, el: 10 }, props: FLOOR_MAT };
+  },
+  // half kneeling, the front leg straight with the heel down and toes up: fold forward over it
+  kneel_ham() {
+    const A = { root: [0, 0.5, -0.2], rot: [8, 0, 0], neck: [-6, 0, 0], fL: [0.12, 0.075, 0.36], kL: [0.1, 0, 1], fR: [-0.12, 0.08, -0.58], kR: [-0.1, -0.2, 1], ground: [0.3, 0], pitch: [-25, 90], ...arm(30, 10, 10) };
+    const B = { ...A, root: [0, 0.49, -0.2], rot: [46, 0, 0], spine: [14, 0, 0], neck: [6, 0, 0], ...arm(70, 10, 6) };
+    return { ...ease(A, B), cam: { az: 80, el: 10 }, props: FLOOR_MAT };
+  },
+  // on all fours, one straight leg out to the side: the hips rock back toward the bent knee
+  kneel_adductor() {
+    const A = { ...QUAD, fL: [0.66, 0.075, -0.04], kL: [0, 1, 0.2], ground: 0, pitch: [0, 90] };
+    const B = { ...A, root: [0, 0.45, -0.1], rot: [80, 0, 0] };
+    return { ...ease(A, B), frames: { ...QUAD_FR, fL: 'w' }, cam: { az: 20, el: 30 }, props: QUAD_MAT };
+  },
+  // on all fours, hands flat with the arms straight: the hips rock back to load the wrists and forearms
+  kneel_wrist() {
+    const A = { ...QUAD, hL: [0.17, 0.05, 0.44] }, B = { ...A, root: [0, 0.46, -0.07], rot: [80, 0, 0] };
+    return { ...ease(A, B), frames: QUAD_FR, cam: { az: 70, el: 14 }, props: QUAD_MAT };
+  },
+  // on all fours: one arm threads under the other, the shoulder and the side of the head sink to the floor
+  thread_needle() {
+    const A = { ...QUAD, hR: [-0.19, 0.05, 0.5], eR: [-0.4, 0.2, -1] };
+    const B = { ...A, root: [0, 0.44, -0.04], spine: [6, 30, 34], neck: [0, 20, 10], hR: [0.17, 0.09, 0.42], eR: [0, 1, 0] };
+    return { ...ease(A, B), frames: QUAD_FR, cam: { az: 25, el: 25 }, props: QUAD_MAT };
+  },
+  // sitting, the front leg bent 90 degrees across the front, the back leg bent 90 degrees to the side: lean over the front shin
+  ninety() {
+    const A = { ...SITF, root: [0, 0.15, -0.02], rot: [0, 0, 0], fL: [-0.12, 0.07, 0.45], kL: [1, 0.3, 0.3], fR: [-0.45, 0.07, -0.32], kR: [-1, 0.2, 0.2], ...arm(40, 20, 10) };
+    const B = { ...A, rot: [30, 0, 0], spine: [10, 0, 0], ...arm(75, 16, 8) };
+    return { ...ease(A, B), cam: { az: 30, el: 24 }, props: FLOOR_MAT };
+  },
+  // sitting, one foot flat, the other ankle across that knee, arms round the shins: the chest leans in to the shin
+  seated_figure4() {
+    const A = { ...SITF, root: [0, 0.15, -0.05], rot: [-8, 0, 0], fR: [-0.12, 0.075, 0.42], kR: [-0.1, 0, 1], fL: [-0.06, 0.4, 0.34], kL: [1, 0.3, 0.3], ground: 0, pitch: [0, 30], ...armsBoth(arm(40, 14, 40)) };
+    const B = { ...A, rot: [10, 0, 0], spine: [14, 0, 0], neck: [6, 0, 0], ...armsBoth(arm(62, 12, 36)) };
+    return { ...ease(A, B), cam: { az: 50, el: 18 }, props: FLOOR_MAT };
+  },
+
+  // face down, hands under the shoulders: the chest lifts off the floor into a cobra and lowers again
+  cobra() {
+    const A = { root: [0, 0.13, 0], rot: [90, 0, 0], spine: [-12, 0, 0], neck: [-6, 0, 0], fL: [0.12, 0.08, -0.75], kL: [0, 0, -1], ground: 0, pitch: 90, hL: [0.24, 0.05, 0.36], eL: [0.2, -0.5, -1] };
+    const B = { ...A, root: [0, 0.14, 0], spine: [-45, 0, 0], neck: [-15, 0, 0] };
+    return { ...ease(A, B), frames: { hL: 'w', hR: 'w' }, cam: { az: 70 }, props: [['mat', { z0: -0.85, z1: 0.9 }]] };
+  },
+});
+
+// ---------- the base the name asks for ----------
+// A movement written standing that the exercise does sitting, lying, face down or kneeling: the same arm (or
+// head) work, moved onto that base. Lying turns the whole picture a quarter turn (what was in front points at
+// the ceiling, the pulley follows), sitting and kneeling lower it. Only when the pattern drew the body standing.
+function drawnStanding(spec, pos, name) {
+  const fr = { fL: 'w', fR: 'w', ...spec.frames };
+  // a mobility drill may swing one leg from the hip (pelvis frame) while the other stands: on a seat or lying down it keeps swinging
+  if (fr.fL !== 'w' && fr.fR !== 'w' || (fr.fL !== 'w' || fr.fR !== 'w') && !(['seated', 'lying'].includes(pos) && FLOORISH.has(name))) return false;
+  return spec.keys.every(({ p }) => {
+    const r = p.root || [0, 0.83, 0], f = fr.fL === 'w' ? p.fL || [0.11, 0.075, 0] : [0, 1, 0], g = fr.fR === 'w' ? p.fR || (fr.fL === 'w' ? f : [0, 1, 0]) : [0, 1, 0];
+    return r[1] > 0.7 && Math.abs((p.rot || [0])[0]) < 35 && Math.min(f[1], g[1]) < 0.2; // one foot may lift (an ankle circle)
+  });
+}
+const FLOORISH = new Set(['stretch_static', 'mobility_circle', 'neck']);
+const LOWER = ['fL', 'fR', 'kL', 'kR', 'ground', 'pitch'];
+function settle(name, spec, params) {
+  const pos = params.position;
+  if (!['seated', 'lying', 'kneeling', 'prone'].includes(pos) || !spec?.keys?.length || !drawnStanding(spec, pos, name)) return spec;
+  // the legs carry the movement (a kickback, a step): that work has no sitting or lying version here
+  const fr0 = { fL: 'w', fR: 'w', ...spec.frames }, moves = (s) => fr0[s] === 'w' && spec.keys.some((k) => k.p[s] && spec.keys[0].p[s] && Math.hypot(...k.p[s].map((v, i) => v - spec.keys[0].p[s][i])) > 0.05);
+  // (a lying calf raise turns over whole, feet and all: the soles press a platform at the end of the bench)
+  const whole = name === 'calf_raise' && pos === 'lying';
+  if ((moves('fL') || moves('fR')) && !whole) return spec;
+  const swing = ['fL', 'fR'].filter((s) => spec.frames?.[s] === 'p'); // a leg moving from the hip keeps its own path
+  const floor = params.base === 'floor' || (!params.base && FLOORISH.has(name) && !(pos === 'seated' && (params.support === 'ball' || spec.frames?.fL === 'p' || spec.frames?.fR === 'p')));
+  const r0 = spec.keys[0].p.root || [0, 0.835, 0];
+  let map, lower, drot = 0, props, frames = { ...spec.frames }, cam = spec.cam, fixY = null;
+  if (pos === 'lying' || pos === 'prone') {
+    const up = pos === 'lying' ? 1 : -1, ly = pos === 'lying' && !floor ? LIE_BENCH.root[1] + 0.03 : 0.14;
+    map = (v) => [v[0], Math.max(0.06, ly + up * (v[2] - r0[2])), -up * (v[1] - r0[1])];
+    drot = -90 * up;
+    if (pos === 'prone') { lower = { fL: [0.12, 0.08, -0.75], kL: [0, 0, -1], ground: 0, pitch: 90 }; props = [...LIE_MAT]; }
+    else if (floor) { lower = { fL: LIE.fL, kL: LIE.kL }; props = [...LIE_MAT]; }
+    else { lower = { fL: LIE_BENCH.fL, kL: LIE_BENCH.kL }; props = [FLAT_BENCH]; }
+    cam = { az: 75, el: 16 };
+  } else {
+    let base;
+    if (pos === 'kneeling') { base = KNEEL; props = floor ? [...FLOOR_MAT] : []; }
+    else if (floor) { base = { root: [0, 0.15, -0.05], fL: [-0.12, -0.06, 0.2], kL: [1, 0.5, 0.3], fR: [0.12, -0.06, 0.26], kR: [-1, 0.5, 0.3], ground: 0, pitch: 0 }; props = [...FLOOR_MAT]; frames.fL = frames.fR = 'p'; }
+    else if (params.base === 'chair' || FLOORISH.has(name) || params.support === 'ball') { // a chair or a stool (a stability ball: supports.js fits it under the pelvis)
+      base = { root: [0, SEAT_Y + 0.135, 0], fL: [0.13, 0.075, 0.4], kL: [0.12, 0.3, 1] }; props = params.support === 'ball' ? [] : [['bench', { y: SEAT_Y, pz: -0.05, back: 0, z1: 0.2, len: 0.2 }]];
+    }
+    else { base = SEAT; props = [SEAT_PROP]; }
+    for (const s of swing) frames[s] = 'p';
+    const d = [0, base.root[1] - r0[1], base.root[2] - r0[2]];
+    map = (v) => [v[0] + d[0], v[1] + d[1], v[2] + d[2]];
+    fixY = base.root[1]; // sat or knelt: the pelvis stays down on its seat
+    lower = {}; for (const k of LOWER) if (base[k] !== undefined) lower[k] = base[k];
+  }
+  if (lower.fL && !lower.fR) { lower.fR = mir(lower.fL); if (lower.kL) lower.kR = mir(lower.kL); } // both feet set: a swinging leg keeps its own
+  const fr = { hL: 'c', hR: 'c', ...frames };
+  const keys = spec.keys.map((k) => {
+    const p = { ...k.p };
+    for (const s of LOWER) delete p[s];
+    Object.assign(p, lower);
+    // a leg swinging from the hip: sitting, the thigh is already forward (a quarter turn up at the hip)
+    // (turned about the hip joint); lying, the pelvis frame already turned with the body. Never through the floor.
+    const foot = (v) => (pos === 'seated' ? [v[0], Math.max(v[2] - 0.05, 0.09 - p.root[1]), 0.05 + v[1]] : [v[0], v[1], Math.max(v[2], -0.06)]);
+    const pole = (v) => (v && pos === 'seated' ? [v[0], v[2], -v[1]] : v);
+    for (const s of swing) { if (k.p[s]) p[s] = foot(k.p[s]); p['k' + s.slice(1)] = pole(k.p['k' + s.slice(1)]); }
+    if (swing.length) p.ground = [swing.includes('fL') ? 0 : 1, swing.includes('fR') ? 0 : 1]; // a foot off the floor follows its shin
+    p.root = map(k.p.root || r0);
+    if (fixY != null) p.root[1] = fixY;
+    if (drot) { const r = k.p.rot || [0, 0, 0]; p.rot = [r[0] + drot, r[1], r[2]]; }
+    if (whole) { p.fL = map(k.p.fL || [0.11, 0.075, 0]); if (k.p.fR) p.fR = map(k.p.fR); else delete p.fR; p.kL = [0.1, 1, 0]; delete p.kR; p.ground = 0; p.pitch = (k.p.pitch || 0) - 90; }
+    if (fr.hL === 'w' && k.p.hL) p.hL = map(k.p.hL);
+    if (fr.hR === 'w' && k.p.hR) p.hR = map(k.p.hR);
+    return { ...k, p };
+  });
+  if (spec.keys.tempo) keys.tempo = spec.keys.tempo;
+  const mv = (v) => (Array.isArray(v) ? map(v) : v);
+  const lines = (spec.lines || []).map((l) => ({ ...l, from: mv(l.from), to: mv(l.to), ...(l.knot ? { knot: mv(l.knot) } : {}) }));
+  const hprops = [], stacks = [], seen = new Set();
+  for (const l of lines) {
+    if (!Array.isArray(l.from) || seen.has(String(l.from))) continue;
+    seen.add(String(l.from));
+    const an = l.from;
+    if (l.kind === 'cable') { const t = tower(an, l.to === 'knot' ? 'hands' : l.to); hprops.push(t.prop); stacks.push(t.stack); }
+    else if (l.kind === 'strap') hprops.push(['pullupBar', { y: an[1], z: an[2], x: Math.max(0.62, Math.abs(an[0]) + 0.25) }]);
+    else if (l.kind === 'band') hprops.push(['post', { x: an[0], z: an[2] + (an[2] >= 0 ? 0.06 : -0.06), h: an[1] + 0.1 }]);
+  }
+  const held = (spec.held || []).map((h) => (Array.isArray(h.aim) ? { ...h, aim: map(h.aim) } : h));
+  return { ...spec, keys, frames, props, hprops, stacks, lines, held, cam };
+}
+for (const name of Object.keys(PATTERNS)) { const fn = PATTERNS[name]; PATTERNS[name] = (params = {}, ...rest) => settle(name, fn(params, ...rest), params); }
+
+// ---------- a stability ball between the lower back and a wall ----------
+// It rides with the lower back (a held ball on the pelvis), so it stays pinned to the wall as the body slides.
+const WB_R = 0.3;
+function wallBall(spec) {
+  const r0 = spec.keys[0].p.root, off = [0, 0.12, -(0.135 + WB_R + 0.005)];
+  return { ...spec, props: [...(spec.props || []).filter((p) => p[0] !== 'wall'), ['wall', { z: r0[2] + off[2] - WB_R, w: 1.1, h: 1.7 }]], held: [...(spec.held || []), { name: 'wallball', node: 'pelvis', off }], cam: { az: 80, el: 8 } };
+}
+const squatWall = PATTERNS.squat, calfWall = PATTERNS.calf_raise;
+PATTERNS.squat = (params = {}) => {
+  if (params.support !== 'wallball') return squatWall(params);
+  // the back to the ball, feet ahead: slide down to thighs level, the ball rolling down the wall with the back
+  const k = kind(params.equipment), db = SIDES(k), sumo = params.variant === 'sumo', fx = sumo ? 0.24 : 0.13;
+  const f = (s) => {
+    const P = { root: [0, lerp(0.74, 0.5, s), 0], rot: [0, 0, 0], neck: [0, 0, 0], fL: [fx, 0.075, 0.36], kL: [sumo ? 0.6 : 0.15, 0.3, 1], aux: [0, sumo ? 24 : 0], ...(db ? { eL: [0.3, 0, -1] } : arm(lerp(10, 84, s), 8, 6)) };
+    if (db) P.hL = hangW(P, sumo ? 0.32 : 0.29);
+    return P;
+  };
+  return wallBall({ keys: arc(f, { ecc: 'AB' }), frames: db ? { hL: 'w', hR: 'w' } : undefined, ...hold(db ? k : 'none', { axis: 'z' }) });
+};
+PATTERNS.calf_raise = (params = {}) => (params.support === 'wallball' ? wallBall(calfWall({ ...params, support: undefined })) : calfWall(params));
+
+// ---------- dips with a stability ball ----------
+const dipBall = PATTERNS.dip;
+PATTERNS.dip = (params = {}) => {
+  if (params.support !== 'ball') return dipBall(params);
+  if (params.variant === 'bench') { // hands on a bench edge behind, heels up on a stability ball in front
+    const r = 0.22, A = { root: [0, 0.46, 0.13], fL: [0.12, 2 * r + 0.07, 0.8], kL: [0.1, 1, 0.2], ground: 0, pitch: -20, hL: [0.21, 0.45, -0.1], eL: [0.1, -0.2, -1], neck: [-5, 0, 0] };
+    return { keys: rep(A, { ...A, root: [0, 0.28, 0.15] }, { ecc: 'AB' }), frames: { hL: 'w', hR: 'w' }, props: [['crossBench', { y: 0.42, z: -0.2, d: 0.3 }], ['ball', { c: [0, r, 0.82], r }]], cam: { az: 70 } };
+  }
+  // sat on the front of the ball, hands on it beside the hips: the hips slide off and dip in front of it
+  const r = 0.3, A = { root: [0, 0.51, 0.15], fL: [0.13, 0.075, 0.55], kL: [0.1, 0.3, 1], hL: [0.2, 0.54, -0.13], eL: [0.1, -0.2, -1], neck: [-5, 0, 0] };
+  return { keys: rep(A, { ...A, root: [0, 0.36, 0.18] }, { ecc: 'AB' }), frames: { hL: 'w', hR: 'w' }, props: [['ball', { c: [0, r, -0.33], r }]], cam: { az: 70 } };
+};
 
 // Knees of a planted leg point where the toes do. Poles are given in the pelvis frame, so once the torso leans
 // forward a plain "forward" pole points at the floor, nearly along the leg, and the knees splay sideways.
