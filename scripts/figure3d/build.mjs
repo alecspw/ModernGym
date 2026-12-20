@@ -653,6 +653,95 @@ export function classify(e) {
   return out(fallback(e, n), 'fallback');
 }
 
+
+// ---- per-exercise motion tuning ----------------------------------------------
+// Many exercises share a movement and a variant (a dozen dumbbell curls, every lat pulldown machine). Each one
+// still gets its own motion: patterns.js tuneSpec() reads params.tune and changes the range, the speed and rhythm
+// of the rep, the head, the stance and grip width and the turn of the feet. The numbers come from the
+// exercise's own catalogue entry first (range and tempo words, equipment, target, secondary muscles, position,
+// one side or both, grip, stance, incline), and only where two entries would still come out the same does a
+// small, stable nudge (from the name) tell them apart. The numbers stay inside what the movement allows.
+// tune = [range %, period per mille, rhythm, head deg, stance cm, grip cm, turnout deg]
+export const TUNE_LIMITS = [[80, 100], [800, 1400], [-10, 10], [-7, 7], [-3, 5], [-3, 3], [-4, 9]];
+// Fast, ballistic movements are already as quick as they look right: they only ever slow down. A step-up or a
+// jump lands on something, so its range stays whole (the foot would land short of the box).
+const FAST = new Set(['jump', 'run', 'cardio_machine', 'clean', 'snatch', 'burpee', 'jumping_jack', 'thruster', 'upright_row', 'romanian_deadlift', 'overhead_press', 'mountain_climber', 'woodchop']);
+const WHOLE = new Set(['step_up', 'jump', 'burpee']);
+// (A kneeling deadlift cut short leaves the hands short of the floor weight: deadlifts keep most of their range.)
+const limitsFor = (pattern) => TUNE_LIMITS.map(([lo, hi], i) => (i === 2 && FAST.has(pattern) ? [0, 0]
+  : [i === 1 && FAST.has(pattern) ? 1000 : i === 0 && WHOLE.has(pattern) ? 100 : i === 0 && pattern === 'deadlift' ? 90 : lo, hi]));
+const clampT = (t, pattern) => { const L = limitsFor(pattern); return t.map((v, i) => Math.max(L[i][0], Math.min(L[i][1], Math.round(v)))); };
+const BIG = new Set(['glutes', 'quads', 'hamstrings', 'lats', 'pectorals', 'upper back', 'spine']);
+const SMALL = new Set(['biceps', 'triceps', 'forearms', 'calves', 'side delts', 'rear delts', 'front delts', 'shins', 'levator scapulae']);
+const EQ_TEMPO = { barbell: 6, 'trap bar': 6, 'smith machine': 4, 'leverage machine': 3, 'sled machine': 4, cable: 2, 'ez barbell': 3, 'olympic barbell': 6, dumbbell: 0, kettlebell: -4, band: -2, 'resistance band': -2, 'medicine ball': -5, 'stability ball': 2, 'body weight': -1, 'bosu ball': 3, rope: -6, assisted: 2, weighted: 3 };
+export function tuneOf(n, e, params, pattern) {
+  const has = (re) => re.test(n);
+  let rom = 95, per = 100, rh = 0, head = 0, stance = 0, grip = 0, turn = 0;
+  // range: partials and rack work stop short, deficits and deep work go all the way
+  if (has(/\b(partial|half|quarter|top|lockout|rack pull|pin|board|short|pulses?|mini|bottom)\b/)) rom = 84;
+  else if (has(/\b(deficit|deep|full|stretch|extended|long|ass to grass|atg)\b/)) rom = 100;
+  if (/^(strength|olympic)$/.test(e.category)) rom += 2;
+  if (/^(stretching|yoga|mobility|rehab)$/.test(e.category)) rom -= 3;
+  // tempo: slow, paused and held work takes longer, explosive work less
+  if (has(/\b(slow|tempo|eccentric|negative|controlled|isometric|static|hold|holds)\b/)) per += 24;
+  if (has(/\b(paused?|stop)\b/)) { per += 14; rh -= 7; }
+  if (has(/\b(explosive|jump|jumping|power|speed|plyo|plyometric|dynamic|ballistic|quick|fast|clap|throw|toss|swing|push press|kipping|hop)\b/)) per -= 14;
+  per += EQ_TEMPO[e.equipment] ?? 0;
+  if (BIG.has(e.target)) per += 4; else if (SMALL.has(e.target)) per -= 3;
+  per += Math.min(4, (e.secondaryMuscles || []).length) * 1.5;
+  if (/^(stretching|yoga|pilates|rehab)$/.test(e.category)) per += 10;
+  if (e.category === 'plyometrics' || e.category === 'combat') per -= 6;
+  // rhythm: how the rep's time splits between moving and pausing
+  if (params.unilateral || has(/\balternat/)) rh += 5;
+  rh += { lying: 3, seated: 2, kneeling: -2, prone: 1, hanging: -3 }[params.position] || 0;
+  rh += { underhand: 2, neutral: -2, overhand: 1 }[params.grip] || 0;
+  if (params.incline === 'incline') rh += 2; else if (params.incline === 'decline') rh -= 2;
+  // the head: chin tucked over ab work, eyes up for traps and upper-back work, following an incline
+  if (e.target === 'abs' || e.target === 'obliques') head -= 4;
+  else if (e.target === 'traps' || e.target === 'upper back' || e.target === 'levator scapulae') head += 3;
+  else if (e.target === 'lats' || e.target === 'rear delts') head += 1;
+  if (params.incline === 'incline') head += 2; else if (params.incline === 'decline') head -= 2;
+  if (has(/\blook(ing)? up\b|\bchest up\b/)) head += 3;
+  // stance and grip width, the turn of the feet
+  if (has(/\b(wide|sumo|plie|straddle)\b/) && !has(/\bwide grip\b/)) { stance += 4; turn += 7; }
+  if (has(/\b(narrow|close stance|feet together|close feet)\b/)) { stance -= 3; turn -= 2; }
+  if (has(/\bstaggered|\bkickstand|\bb stance/)) stance += 1;
+  if (has(/\bwide grip\b|\bwide\b(?!.*stance)/) && !has(/\bsumo|\bstance/)) grip += 3;
+  if (has(/\b(close grip|narrow grip|close|diamond)\b/)) grip -= 3;
+  if (e.target === 'adductors') turn += 4; else if (e.target === 'abductors') turn -= 2;
+  if (e.target === 'calves') turn += 3;
+  return clampT([rom, per * 10, rh, head, stance, grip, turn], pattern);
+}
+// Two exercises of one movement must differ in what every movement shows: its period (to the thousandth) and
+// the carriage of the head. Stance, grip and turnout do nothing for a movement lying down, range nothing for a
+// hold, and equipment alone may not change the motion, so those do not count toward telling two apart. An
+// exercise whose derived tune is taken moves to the nearest free one: a few thousandths of the period first,
+// a degree of head carriage only when a whole stretch of periods is used.
+export function uniqueTunes(list) { // list: [{ key, pattern, name, tune }] in a stable order; tunes made unique per key
+  const used = new Map(), out = []; // key|head -> periods taken
+  const free = (key, p, h, gap) => !(used.get(key + '|' + h) || []).some((q) => Math.abs(q - p) < gap);
+  for (const x of list) {
+    let t = x.tune;
+    // keep two of a movement at least 2 % of the period apart where there is room (about 60 ms a rep: you can
+    // see it side by side), closer only in the most crowded movements
+    for (const gap of [20, 10, 5, 1]) {
+      if (free(x.key, t[1], t[3], gap)) break;
+      const L = limitsFor(x.pattern);
+      let best = null, bd = Infinity;
+      for (let p = L[1][0]; p <= L[1][1]; p++) for (let h = L[3][0]; h <= L[3][1]; h++) {
+        const d = Math.abs(p - x.tune[1]) + 25 * Math.abs(h - x.tune[3]) + (p < x.tune[1] ? 0.5 : 0); // ties: slower first
+        if (d < bd && free(x.key, p, h, gap)) { bd = d; best = [t[0], p, t[2], h, ...t.slice(4)]; }
+      }
+      if (best) { t = best; break; }
+    }
+    if (!free(x.key, t[1], t[3], 1)) throw new Error(`no unique motion left for ${x.name}`);
+    const k = x.key + '|' + t[3];
+    if (!used.has(k)) used.set(k, []);
+    used.get(k).push(t[1]); out.push(t);
+  }
+  return out;
+}
+
 // ---- main ------------------------------------------------------------------
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const index = [];
@@ -660,15 +749,22 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const e = resolve(id);
     if (!e) continue;
     const { pattern, params, confidence } = classify(e);
-    index.push({ id, name: e.name, equipment: e.equipment, target: e.target, secondaryMuscles: e.secondaryMuscles || [], pattern, params, confidence, ...(raw[id].variantOf ? { variantOf: raw[id].variantOf } : {}) });
+    index.push({ id, n: e.name.toLowerCase().replace(/[-–_/]/g, ' ').replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim(), e, name: e.name, equipment: e.equipment, target: e.target, secondaryMuscles: e.secondaryMuscles || [], pattern, params, confidence, ...(raw[id].variantOf ? { variantOf: raw[id].variantOf } : {}) });
   }
-  // { specs: [[pattern, params], ...], ids: { id: index into specs } }: most exercises share a spec.
-  // A variant is classified from its parent (resolve), so it gets the parent's pattern.
+  // Each exercise gets its own tune (see tuneOf); a variant (variantOf) is the same exercise listed again and
+  // shows its parent's motion.
+  const own = index.filter((x) => !x.variantOf);
+  const tunes = uniqueTunes(own.map((x) => ({ key: x.pattern + ' ' + (x.params.variant || ''), pattern: x.pattern, name: x.name + ' ' + x.id, tune: tuneOf(x.n, x.e, x.params, x.pattern) })));
+  const tuneById = {};
+  own.forEach((x, i) => { tuneById[x.id] = tunes[i]; });
+  const rootOf = (id) => { let c = id; for (let i = 0; i < 20 && raw[c]?.variantOf; i++) c = raw[c].variantOf; return c; };
+  // { specs: [[pattern, params], ...], ids: { id: [index into specs, ...tune] } }: the base movement is shared,
+  // the tune is the exercise's own.
   const specs = [], at = new Map(), ids = {};
   for (const x of index) {
     const spec = JSON.stringify([x.pattern, x.params]);
     if (!at.has(spec)) { at.set(spec, specs.length); specs.push([x.pattern, x.params]); }
-    ids[x.id] = at.get(spec);
+    ids[x.id] = [at.get(spec), ...(tuneById[x.id] || tuneById[rootOf(x.id)])];
   }
   const text = JSON.stringify({ _generated: 'scripts/figure3d/build.mjs, do not edit by hand', specs, ids }) + '\n';
   if (process.argv.includes('--check')) {
@@ -676,7 +772,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log('exercise-patterns.json is up to date');
   } else {
     fs.writeFileSync(outFile, text);
-    console.log(`indexed ${index.length} exercises, ${specs.length} specs`);
+    console.log(`indexed ${index.length} exercises (${own.length} with their own entry), ${specs.length} base movements, ${new Set(own.map((x) => JSON.stringify(ids[x.id]))).size} distinct motions`);
     console.log('cycles', problems.cycles, 'missing parents', problems.missingParents);
   }
 }

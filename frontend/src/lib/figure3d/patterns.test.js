@@ -4,13 +4,16 @@ import { Mannequin } from './rig.js'
 import { Track, N } from './anim.js'
 import { PATTERNS } from './patterns.js'
 import data from './exercise-patterns.json'
+import { everySpec } from './spec.js'
+
+const SPECS = everySpec(data)
 
 // Every catalogue spec must build, stay finite, keep hands and feet within reach of their targets
 // (a missed target shows as a hand floating off its bar) and keep the feet out of the floor.
 describe('figure3d patterns', () => {
   it('poses every catalogue spec within reach', () => {
     const rig = new Mannequin(), cur = new Float32Array(N), bad = []
-    for (const [pattern, params] of data.specs) {
+    for (const [pattern, params] of SPECS) {
       const spec = PATTERNS[pattern](params || {})
       const frames = { hL: 'c', hR: 'c', fL: 'w', fR: 'w', ...spec.frames }
       const track = new Track(spec.keys)
@@ -25,7 +28,7 @@ describe('figure3d patterns', () => {
       if (miss > 0.03 || low < 0.02) bad.push(`${pattern} ${JSON.stringify(params)} miss=${miss.toFixed(3)} ankle=${low.toFixed(3)}`)
     }
     expect(bad).toEqual([])
-  }, 60_000)
+  }, 300_000)
 
   // scene.js stretches a rep to an exercise's tempo from these marks: they must be in order inside the rep
   it('marks the parts of a rep for the tempo', () => {
@@ -40,7 +43,7 @@ describe('figure3d patterns', () => {
   it('moves without flips or twisted feet', () => {
     const rig = new Mannequin(), cur = new Float32Array(N), bad = [], seen = new Set(), STEPS = 96
     const ax = new THREE.Vector3(), bx = new THREE.Vector3()
-    for (const [pattern, params] of data.specs) {
+    for (const [pattern, params] of SPECS) {
       const spec = PATTERNS[pattern](params || {})
       const key = pattern + JSON.stringify([spec.keys, spec.frames])
       if (seen.has(key)) continue
@@ -58,5 +61,5 @@ describe('figure3d patterns', () => {
       if (spin > 1500 || twist > 80) bad.push(`${pattern} ${JSON.stringify(params)} spin=${Math.round(spin)} deg/s twist=${Math.round(twist)}`)
     }
     expect(bad).toEqual([])
-  }, 60_000)
+  }, 300_000)
 })

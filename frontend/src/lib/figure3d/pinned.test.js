@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { PINNED } from '../../../../scripts/figure3d/pinned.mjs'
 import { PATTERNS } from './patterns.js'
 import data from './exercise-patterns.json'
+import { specIn } from './spec.js'
 
 const catalogue = id => JSON.parse(readFileSync(new URL(`../../../../catalogue/exercises/${id}.json`, import.meta.url), 'utf8'))
 
@@ -13,7 +14,7 @@ describe('figure3d pinned exercises', () => {
   it('pins a fair share of the library', () => expect(pins.length).toBeGreaterThanOrEqual(150))
 
   it('shows every pinned exercise with its pinned movement', () => {
-    const wrong = pins.filter(([id, [pattern]]) => data.specs[data.ids[id]]?.[0] !== pattern).map(([id, [p, n]]) => `${id} ${n}: ${p} but ${data.specs[data.ids[id]]?.[0]}`)
+    const wrong = pins.filter(([id, [pattern]]) => specIn(data, id)?.pattern !== pattern).map(([id, [p, n]]) => `${id} ${n}: ${p} but ${specIn(data, id)?.pattern}`)
     expect(wrong).toEqual([])
   })
 

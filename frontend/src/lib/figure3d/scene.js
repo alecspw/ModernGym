@@ -5,6 +5,7 @@ import { Track, N } from './anim.js'
 import { buildStatic, held, lineMesh, setLine, stackMesh, plateRig, PLATED } from './equipment.js'
 import { PATTERNS, VIEW } from './patterns.js'
 import { addGlow } from './glow.js'
+import { lineEnds, nodePos as propNode, swapNode, flipX } from './props.js'
 import { acquireGL } from './shared-gl.js'
 import { parseTempo } from '../tempo.js'
 
@@ -41,9 +42,6 @@ export function mirrorPose(src, out) {
   for (const i of [39, 41, 43]) { out[i] = src[i + 1]; out[i + 1] = src[i] }
   return out
 }
-const SWAP = { handL: 'handR', handR: 'handL', footL: 'footR', footR: 'footL' }
-const swapNode = n => (typeof n === 'string' && SWAP[n]) || n
-const flipX = a => (Array.isArray(a) ? [-a[0], ...a.slice(1)] : a)
 
 function groundTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 512
@@ -127,10 +125,32 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
   const rootP = new THREE.Vector3(), rootV = new THREE.Vector3(), rootT = new THREE.Vector3(), mirBuf = new Float32Array(N)
   const braceQ = new THREE.Quaternion(), qa = new THREE.Quaternion(), braceE = new THREE.Euler()
 
-  const nodePos = (name, out) => {
-    if (name === 'hands') return out.copy(rig.hand.L).add(rig.hand.R).multiplyScalar(0.5)
-    if (name === 'feet') return out.copy(rig.ankle.L).add(rig.ankle.R).multiplyScalar(0.5)
-    rig.nodeFrame(name, out, tmpQ); return out
+  const nodePos = (name, out) => propNode(rig, name, out)
+  // A battle rope: anchored at its far end, the near end in the hand. Each point along it repeats what the hand
+  // did a moment earlier (the further from the hand, the later and the closer to the floor line), so the waves
+  // start in the hand and run out to the anchor. dt = 0 (snapshots, reduced motion): a still rope.
+  function waveLine(l, hand, anchor, dt) {
+    const W = l.wave, n = W.segs.length
+    if (dt > 0) { W.clock += dt; W.hist.push([W.clock, hand.x, hand.y, hand.z]); while (W.hist.length > 2 && W.hist[1][0] < W.clock - W.delay - 0.05) W.hist.shift() } else { W.hist.length = 0 }
+    const at = (ago, out) => { // the hand's position `ago` seconds back (linear between frames)
+      const H = W.hist
+      if (!H.length) return out.copy(hand)
+      const t = W.clock - ago
+      let i = H.length - 1; while (i > 0 && H[i][0] > t) i--
+      const a = H[i], b = H[Math.min(H.length - 1, i + 1)], s = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 0
+      return out.set(a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s, a[3] + (b[3] - a[3]) * s)
+    }
+    let px = hand.x, py = hand.y, pz = hand.z
+    for (let i = 1; i <= n; i++) {
+      const f = i / n, past = at(f * W.delay, W.p)
+      // the point's own place on the straight rope, plus the hand's earlier offset from now, fading toward the anchor
+      const k = (1 - f) * (1 - f * 0.35)
+      const x = hand.x + (anchor.x - hand.x) * f + (past.x - hand.x) * k * 0.2
+      const y = hand.y + (anchor.y - hand.y) * f + (past.y - hand.y) * k
+      const z = hand.z + (anchor.z - hand.z) * f
+      setLine(W.segs[i - 1], W.a.set(px, py, pz), W.b.set(x, Math.max(0.02, y), z))
+      px = x; py = Math.max(0.02, y); pz = z
+    }
   }
 
   function placeHeld(h) {
@@ -219,15 +239,9 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     }
     const F = flipped ? flipX : a => a, Fn = flipped ? swapNode : n => n
     for (const l of lines) {
-      const from = F(Fn(l.from)), to = Fn(l.to)
-      const a = Array.isArray(from) ? tmpW.fromArray(from) : nodePos(from, tmpW)
-      if (l.fromOff) a.add(tmpV.fromArray(F(l.fromOff))) // world offsets: a band leaves from under the sole, not the ankle
-      let c
-      if (l.along) { // a rigid lever arm that turns with a limb (machine arm on the shin or forearm): len metres down it
-        rig.nodeFrame(Fn(l.along), tmpX, tmpQ)
-        c = tmpX.set(0, -1, 0).applyQuaternion(tmpQ).multiplyScalar(l.len).add(a)
-      } else { c = Array.isArray(to) ? tmpX.fromArray(F(to)) : nodePos(to, tmpX); if (l.toOff) c.add(tmpV.fromArray(F(l.toOff))) }
-      setLine(l.mesh, a, c)
+      lineEnds(rig, l, flipped, tmpW, tmpX)
+      if (l.wave) waveLine(l, tmpX, tmpW, dt)
+      else setLine(l.mesh, tmpW, tmpX)
     }
     staticGroup.scale.x = flipped ? -1 : 1
     // a weight stack rises by exactly the cable its handle has drawn out
@@ -312,7 +326,12 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     const obj = held(h.name, h.o); scene.add(obj)
     helds.push({ ...h, node0: h.node, obj, bob: new THREE.Vector3(), vel: new THREE.Vector3(), fixed: h.rot ? new THREE.Quaternion().setFromEuler(new THREE.Euler(...h.rot.map(d => d * Math.PI / 180))) : null })
   }
-  for (const l of spec.lines || []) { const mesh = lineMesh(l.kind || 'cable'); scene.add(mesh); lines.push({ ...l, mesh }) }
+  for (const l of spec.lines || []) {
+    if (l.wave) { // a battle rope bends: one short piece per segment
+      const segs = Array.from({ length: 16 }, () => lineMesh(l.kind || 'rope')); scene.add(...segs)
+      lines.push({ ...l, wave: { segs, hist: [], clock: 0, delay: l.wave.delay || 0.45, p: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3() } })
+    } else { const mesh = lineMesh(l.kind || 'cable'); scene.add(mesh); lines.push({ ...l, mesh }) }
+  }
   for (const s of spec.stacks || []) { const mesh = stackMesh(), wire = lineMesh('cable'); scene.add(mesh, wire); stacks.push({ ...s, mesh, wire, min: 0, len: 0, y: 0, vy: 0 }) }
   for (const s of stacks) { // slack-free length: the shortest the cable gets over one rep
     let m = Infinity

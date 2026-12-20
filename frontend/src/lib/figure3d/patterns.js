@@ -158,7 +158,7 @@ function hold(k, o = {}) {
         // the part under the feet, sticking out each side
         r.lines.push(o.kneel ? { kind: 'band', from: knee('handL'), to: 'footR', toOff: [-0.09, -0.068, 0.34] } : { kind: 'band', from: 'footL', fromOff: sole('handL'), to: 'footR', toOff: sole('handR') });
         if (o.uni || att === 'handle') for (const n of sides) r.held.push({ name: 'handle', node: n, axis: o.axis || 'x' });
-        else r.held.push({ name: att === 'rope' ? 'rope' : 'bar', node: 'hands', o: { len: 0.45 } });
+        else if (att !== 'rope') r.held.push({ name: 'bar', node: 'hands', o: { len: 0.45 } }); // a rope: the band strands themselves end in the fists
       } else if (o.uni || att === 'handle' || k === 'suspension') {
         const shared = Math.abs(a[0]) <= 0.15 ? anchor(a, sides.length > 1 ? 'hands' : sides[0]) : null; // one central anchor serves both hands
         for (const n of sides) {
@@ -167,8 +167,14 @@ function hold(k, o = {}) {
           r.lines.push({ kind: lk, from, to: n });
         }
       } else {
-        r.held.push({ name: att === 'rope' ? 'rope' : 'bar', node: 'hands', o: { len: 0.45 } });
-        r.lines.push({ kind: lk, from: anchor(a, 'hands'), to: 'hands' });
+        const from = anchor(a, 'hands');
+        if (att === 'rope') { // the cable ends in the knot; a strand runs from it into each fist
+          r.lines.push({ kind: lk, from, to: 'knot', knot: from });
+          for (const n of ['handL', 'handR']) r.lines.push({ kind: 'rope', from: 'knot', knot: from, to: n });
+        } else {
+          r.held.push({ name: 'bar', node: 'hands', o: { len: 0.45 } });
+          r.lines.push({ kind: lk, from, to: 'hands' });
+        }
       }
       break;
     }
@@ -1334,7 +1340,7 @@ const WOODCHOP_VARIANTS = {
     const P = (l, r) => ({ ...base, hL: l.hL, eL: l.eL, hR: mir(r.hL), eR: mir(r.eL) });
     const mid = { hL: lerp3(hi.hL, lo.hL, 0.5), eL: hi.eL };
     return { keys: loop([P(hi, lo), P(mid, mid), P(lo, hi), P(mid, mid)]), period: 0.9, cam: { az: 60, el: 8 },
-      lines: [{ kind: 'strap', from: [0.2, 0.04, 2.6], to: 'handL' }, { kind: 'strap', from: [-0.2, 0.04, 2.6], to: 'handR' }], props: [['post', { x: 0, z: 2.66, h: 0.3 }]] };
+      lines: [{ kind: 'rope', from: [0.2, 0.04, 2.6], to: 'handL', wave: { delay: 0.45 } }, { kind: 'rope', from: [-0.2, 0.04, 2.6], to: 'handR', wave: { delay: 0.45 } }], props: [['post', { x: 0, z: 2.66, h: 0.3 }]] };
   },
   // the chop reversed: from low beside one foot, the hands drive up and across to high over the other shoulder
   lift(params) {
@@ -3131,6 +3137,72 @@ const FAMILIES = { deadlift: DEADLIFT_V, romanian_deadlift: RDL_V, calf_raise: C
 Object.assign(OHP_VARIANTS, PRESS_MORE);
 for (const [name, t] of Object.entries(FAMILIES)) { const fn = PATTERNS[name]; PATTERNS[name] = (params = {}, ...rest) => (t[params.variant] ? t[params.variant](params) : fn(params, ...rest)); }
 
+
+// ---------- each exercise's own motion ----------
+// params.tune (scripts/figure3d/build.mjs tuneOf): [range %, period per mille, rhythm, head deg, stance cm, grip cm,
+// turnout deg]. Applied to the keys a movement makes, so the motion stays the movement's own:
+// - range: every key moves toward the start (a rep) or the middle (a loop) by the same factor, so a partial is
+//   the same path cut short. Hands and feet set on something in the world (a bar, the floor, a box) keep their
+//   place, and so does the floor contact;
+// - period and rhythm: the rep takes longer or shorter, and its time is warped by a smooth, monotonic curve
+//   (t + a sin 2πt / 2π), which shifts time between the holds and the moves without a jerk;
+// - head: the neck's pitch; stance and turnout: planted feet a little wider or narrower, toes turned;
+// - grip: hands that work in the chest frame a little wider or narrower.
+const NUM = (v) => typeof v === 'number';
+function towards(ref, p, f, skip) {
+  const out = { ...p };
+  for (const k in p) {
+    if (skip.has(k) || !(k in ref)) continue;
+    const a = ref[k], b = p[k];
+    if (NUM(a) && NUM(b)) out[k] = a + (b - a) * f;
+    else if (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every(NUM) && b.every(NUM)) out[k] = b.map((x, i) => a[i] + (x - a[i]) * f);
+  }
+  return out;
+}
+function meanPose(keys) {
+  const m = {}, n = keys.length;
+  for (const k in keys[0].p) {
+    const vs = keys.map((x) => x.p[k]);
+    if (vs.every(NUM)) m[k] = vs.reduce((a, b) => a + b, 0) / n;
+    else if (vs.every((v) => Array.isArray(v) && v.length === vs[0].length && v.every(NUM))) m[k] = vs[0].map((_, i) => vs.reduce((a, v) => a + v[i], 0) / n);
+  }
+  return m;
+}
+export function tuneSpec(spec, tune) {
+  if (!Array.isArray(tune) || !spec.keys?.length) return spec;
+  const [rom = 100, per = 1000, rh = 0, head = 0, stance = 0, grip = 0, turn = 0] = tune;
+  const fr = { hL: 'c', hR: 'c', fL: 'w', fR: 'w', ...spec.frames }, rep = !!spec.keys.tempo;
+  // a hand or foot set in the world that never moves is a contact (a bar, the floor): it keeps its place; one that
+  // moves in the world (a hinge's hands sliding down the legs) shortens its path with the rest
+  const skip = new Set(['ground', 'stop']), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  for (const s of ['hL', 'hR', 'fL', 'fR']) if (fr[s] === 'w' && spec.keys.every((k) => same(k.p[s], spec.keys[0].p[s]))) skip.add(s);
+  const ref = rep ? spec.keys[0].p : meanPose(spec.keys);
+  // loops (runs, circles) keep most of their amplitude: their range words say less
+  const f = rep ? rom / 100 : 1 - (1 - rom / 100) * 0.35;
+  const planted = fr.fL === 'w' && fr.fR === 'w' && spec.keys.every((k) => (k.p.fL || [0, 0.075])[1] < 0.12 && (!k.p.fR || k.p.fR[1] < 0.12) && (k.p.ground ?? 1) !== 0);
+  const hands = fr.hL === 'c' && fr.hR === 'c';
+  const a = rh / 100, warp = (t) => t + (a * Math.sin(2 * Math.PI * t)) / (2 * Math.PI);
+  const keys = spec.keys.map((k) => {
+    let p = f < 1 ? towards(ref, k.p, f, skip) : { ...k.p };
+    if (head) { const n = p.neck || [0, 0, 0]; p.neck = [n[0] + head, n[1], n[2]]; }
+    if (planted && (stance || turn)) {
+      const d = stance / 200; // half on each side
+      const L = p.fL || [0.11, 0.075, 0.01];
+      p.fL = [L[0] + Math.sign(L[0] || 1) * d, L[1], L[2]];
+      if (p.fR) p.fR = [p.fR[0] + Math.sign(p.fR[0] || -1) * d, p.fR[1], p.fR[2]];
+      if (turn) { const x = p.aux || [0, 0, 0, 0]; p.aux = [x[0] || 0, (x[1] || 0) + turn, x[2] || 0, x[3] || 0]; }
+    }
+    if (hands && grip) {
+      const L = p.hL || [0.21, -0.26, 0.04], g = grip / 200;
+      if (Math.abs(L[0]) > 0.06) p.hL = [L[0] + Math.sign(L[0]) * g, L[1], L[2]];
+      if (p.hR && Math.abs(p.hR[0]) > 0.06) p.hR = [p.hR[0] + Math.sign(p.hR[0]) * g, p.hR[1], p.hR[2]];
+    }
+    return { ...k, t: warp(k.t), p };
+  });
+  if (spec.keys.tempo) { const m = spec.keys.tempo; keys.tempo = { ...m, a: warp(m.a), b: warp(m.b), c: warp(m.c) }; }
+  return { ...spec, keys, period: Math.round((spec.period || 3.2) * per * 10) / 10000 };
+}
+
 // Knees of a planted leg point where the toes do. Poles are given in the pelvis frame, so once the torso leans
 // forward a plain "forward" pole points at the floor, nearly along the leg, and the knees splay sideways.
 // Re-aim it at the world's forward for every flat-footed, forward-leaning pose.
@@ -3146,4 +3218,42 @@ function aimKnees(spec) {
   }
   return spec;
 }
-for (const name of Object.keys(PATTERNS)) { const fn = PATTERNS[name]; PATTERNS[name] = (...a) => aimKnees(fn(...a)); }
+for (const name of Object.keys(PATTERNS)) { const fn = PATTERNS[name]; PATTERNS[name] = (params = {}, ...rest) => aimKnees(tuneSpec(fn(params.tune ? { ...params, tune: undefined } : params, ...rest), params.tune)); }
+
+// ---------- both hands on one implement ----------
+// A medicine ball, a plate, one dumbbell or kettlebell held in both hands, a single handle: the object sits
+// between the hands, so the hands must stay on it. Shared arm paths were written for a bar and left a ball
+// floating between hands half a metre apart. Here the hands close in on the object by one factor over the
+// rep (their midpoint and the arm path stay), a short cable bar grows to the grip on it, a handle taken wide becomes a
+// bar, and plates worked out to the sides (a plate raise to each side) become one plate in each hand.
+export const GRIP_W = { medball: 0.26, plate: 0.32, dumbbell: 0.16, kettlebell: 0.12, handle: 0.14 };
+const DEF_H = [0.21, -0.26, 0.04];
+const handsOf = (P) => { const l = P.hL || DEF_H; return [l, P.hR || mir(l)]; };
+function gripFit(spec) {
+  const fr = spec.frames || {};
+  if (!spec.held || (fr.hL || 'c') !== (fr.hR || 'c')) return spec;
+  let sep = 0;
+  for (const k of spec.keys) { const [l, r] = handsOf(k.p); sep = Math.max(sep, Math.hypot(l[0] - r[0], l[1] - r[1], l[2] - r[2])); }
+  const held = [];
+  let squeeze = 0;
+  for (const h of spec.held) {
+    if (h.node !== 'hands') { held.push(h); continue; }
+    if (h.name === 'bar') { held.push({ ...h, o: { ...h.o, len: Math.max(h.o?.len || 0.7, sep + 0.16) } }); continue; }
+    if (h.name === 'handle' && sep > 0.3) { held.push({ ...h, name: 'bar', o: { len: sep + 0.16 } }); continue; }
+    if (h.name === 'plate' && sep > 0.62) { for (const n of ['handL', 'handR']) held.push({ name: 'plate', node: n, axis: 'x' }); continue; }
+    if (GRIP_W[h.name] && sep > GRIP_W[h.name]) squeeze = squeeze ? Math.min(squeeze, GRIP_W[h.name]) : GRIP_W[h.name];
+    held.push(h);
+  }
+  spec.held = held;
+  if (squeeze) {
+    const keys = spec.keys.map((k) => {
+      // one factor for the whole rep, so the hands keep the shape of their path and close in smoothly
+      const [l, r] = handsOf(k.p), m = [(l[0] + r[0]) / 2, (l[1] + r[1]) / 2, (l[2] + r[2]) / 2], f = squeeze / sep / 2;
+      return { ...k, p: { ...k.p, hL: m.map((x, i) => x + (l[i] - r[i]) * f), hR: m.map((x, i) => x - (l[i] - r[i]) * f) } };
+    });
+    if (spec.keys.tempo) keys.tempo = spec.keys.tempo;
+    spec.keys = keys;
+  }
+  return spec;
+}
+for (const name of Object.keys(PATTERNS)) { const fn = PATTERNS[name]; PATTERNS[name] = (...a) => gripFit(fn(...a)); }

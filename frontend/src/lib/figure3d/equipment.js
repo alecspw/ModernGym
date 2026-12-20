@@ -279,8 +279,8 @@ export function buildStatic(list) {
 }
 
 // Dynamic rod between two points (cable, band, strap, lever arm): unit cylinder along +y, rescaled each frame.
-const unitGeo = { cable: roundCyl(0.007, 1, 8).translate(0, 0.5, 0), band: roundCyl(0.013, 1, 10).translate(0, 0.5, 0), lever: roundCyl(0.03, 1, 14).translate(0, 0.5, 0), strap: roundCyl(0.011, 1, 8).translate(0, 0.5, 0) };
-const lineMat = { cable: COL.dark, band: COL.blue, lever: COL.frame, strap: COL.blue };
+const unitGeo = { cable: roundCyl(0.007, 1, 8).translate(0, 0.5, 0), band: roundCyl(0.013, 1, 10).translate(0, 0.5, 0), lever: roundCyl(0.03, 1, 14).translate(0, 0.5, 0), strap: roundCyl(0.011, 1, 8).translate(0, 0.5, 0), rope: roundCyl(0.017, 1, 10).translate(0, 0.5, 0) };
+const lineMat = { cable: COL.dark, band: COL.blue, lever: COL.frame, strap: COL.blue, rope: COL.dark };
 export function lineMesh(kind) { return outlined(unitGeo[kind], toon(lineMat[kind])); }
 const _d = new THREE.Vector3();
 export function setLine(mesh, a, c) {
