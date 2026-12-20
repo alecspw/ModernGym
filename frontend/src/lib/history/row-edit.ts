@@ -26,10 +26,13 @@ import type { Side } from '../../types/training.ts'
  * still holds that same weight is inherited and follows; a row with a load of its own (a pyramid's
  * 70/85/100/110, or each set's weight carried from last time) keeps it. Without it, every later
  * undone row follows, as before. Back-off rows always follow, since they hang off the edited one.
+ *
+ * `opts.carry` false (#2156, Settings > Workout > Changing a weight updates later sets, off): the
+ * edit stays on its own set and nothing below it follows.
  */
-export function cascadeWeight(rows: SetRow[], from: number, value: number | null | undefined, side?: Side | null, backoffStep: number = 0, opts: { prev?: unknown } | null = {}): SetRow[] {
+export function cascadeWeight(rows: SetRow[], from: number, value: number | null | undefined, side?: Side | null, backoffStep: number = 0, opts: { prev?: unknown, carry?: boolean } | null = {}): SetRow[] {
   const source = rows[from]
-  if (!source || isWarmupRow(source)) return rows.slice()
+  if (!source || isWarmupRow(source) || opts?.carry === false) return rows.slice()
   const sides: Side[] | null = isSideSet(source) ? (side ? [side] : ['L', 'R']) : null
   const next = rows.slice()
   const stepDown = backoffStep > 0 && value != null

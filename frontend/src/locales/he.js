@@ -6595,4 +6595,9 @@ export default {
   "Your own": "שלך",
   "Show {0} exercise": "הצג {0} תרגיל",
   "Show {0} exercises": {"one": "הצג {0} תרגיל", "two": "הצג {0} תרגילים", "other": "הצג {0} תרגילים"},
+  "Pause between exercises": "הפסקה בין תרגילים",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "אחרי הסט האחרון של תרגיל, האימון מושהה עד שתמשיך. הזמן להחלפת משקולות לא נספר.",
+  "Workout paused. Resume when you are ready for the next exercise.": "האימון מושהה. המשך כשתהיה מוכן לתרגיל הבא.",
+  "Changing a weight updates later sets": "שינוי משקל מעדכן את הסטים הבאים",
+  "Off changes only the set you edit.": "כבוי משנה רק את הסט שאתה עורך.",
 }

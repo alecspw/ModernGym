@@ -6620,4 +6620,9 @@ export default {
   "Your own": "自分の種目",
   "Show {0} exercise": "{0}種目を表示",
   "Show {0} exercises": "{0}種目を表示",
+  "Pause between exercises": "種目間の一時停止",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "種目の最後のセットの後、再開するまでワークアウトが一時停止します。プレートを交換する時間はカウントされません。",
+  "Workout paused. Resume when you are ready for the next exercise.": "ワークアウトを一時停止しました。次の種目の準備ができたら再開してください。",
+  "Changing a weight updates later sets": "重量の変更を後のセットにも反映",
+  "Off changes only the set you edit.": "オフにすると編集したセットだけが変わります。",
 }

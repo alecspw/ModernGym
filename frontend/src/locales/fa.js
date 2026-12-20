@@ -6654,4 +6654,9 @@ export default {
   "Your own": "تمرین‌های شما",
   "Show {0} exercise": "نمایش {0} تمرین",
   "Show {0} exercises": "نمایش {0} تمرین",
+  "Pause between exercises": "مکث بین حرکت‌ها",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "پس از آخرین ست یک حرکت، تمرین تا وقتی ادامه دهید متوقف می‌ماند. زمان تعویض وزنه‌ها حساب نمی‌شود.",
+  "Workout paused. Resume when you are ready for the next exercise.": "تمرین متوقف شد. هر وقت برای حرکت بعدی آماده بودید ادامه دهید.",
+  "Changing a weight updates later sets": "تغییر وزن، ست‌های بعدی را هم به‌روز می‌کند",
+  "Off changes only the set you edit.": "خاموش فقط ستی را که ویرایش می‌کنید تغییر می‌دهد.",
 }

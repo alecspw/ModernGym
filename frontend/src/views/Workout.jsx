@@ -95,7 +95,7 @@ import { nextOpenSet, workoutKeyAction } from '../lib/workout-keys.js'
 import { MUSCLE_NAME } from '../lib/muscles.ts'
 import FocusView from './FocusView.jsx'
 import { startOrPreview } from '../components/StartSheets.jsx'
-import { isPaused, canPause, pauseWorkout, resumeWorkout, liveStartAt, noteTick } from '../lib/workout-pause.js'
+import { isPaused, canPause, pauseWorkout, resumeWorkout, liveStartAt, noteTick, pauseForNextExercise } from '../lib/workout-pause.js'
 import { entryDbLoad, bellsIn, ownedWeightsFor, stepOwned } from '../lib/dumbbells.ts'
 import { machineOf, machineLine } from '../lib/machine-settings.ts'
 import { sessionGymView, gymsOf, activeGym, gymLabel, switchGym, reRoundOpenSets } from '../lib/gym-inventory.ts'
@@ -374,7 +374,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
       const row = setSideField(e.sets[i], side, field, v)
       row.sides[side].weightOrigin = WEIGHT_ORIGIN_MANUAL
       e.sets[i] = markWarmupEdited(row, field)
-      e.sets = cascadeWeight(e.sets, i, v, side, e.target?.backoffStep, { prev })
+      e.sets = cascadeWeight(e.sets, i, v, side, e.target?.backoffStep, { prev, carry: s.weightCarry !== false })
       rerampOpen(s, e, i)
     }), true)
   }
@@ -1937,7 +1937,7 @@ function ActiveWorkout() {
       e.sets[i].weightOrigin = WEIGHT_ORIGIN_MANUAL
       // Only the later sets that still held this set's old weight follow (#1166): a pyramid's
       // or last time's per-set loads stay their own.
-      e.sets = cascadeWeight(e.sets, i, v, undefined, e.target?.backoffStep, { prev })
+      e.sets = cascadeWeight(e.sets, i, v, undefined, e.target?.backoffStep, { prev, carry: useStore.getState().S.weightCarry !== false })
       rerampOpen(useStore.getState().S, e, i)
     }
     // A warm-up you changed is yours from now on ("Your last session" carries it, #525).
@@ -2824,6 +2824,17 @@ function ActiveWorkout() {
         const { roundDone, superset } = recheckRestShape(fresh.entries, freshUnit, idx, i)
         if (restOnRecheck({ timerRunning: !!(rest && !rest.ready), unitDone: freshUnitDone, lastUnit: freshWorkoutDone, roundDone })) startRest(restAfter, idx, { forSet: i, rest: restKindAfter({ row: fresh.entries[idx].sets[i], unitDone: freshUnitDone, superset }) })
         return
+      }
+
+      // Pause between exercises (#2160): the workout stops once the flow below has started the
+      // rest, so the rest and the clock both wait while plates are changed. Resume carries on.
+      if (pauseForNextExercise(useStore.getState().S, fresh, { isNew: progress.isNew, unitDone: freshUnitDone, hasNext: !!nextUnit })) {
+        setTimeout(() => {
+          if (!canPause(useStore.getState().S.active) || isPaused(useStore.getState().S.active)) return
+          update(s => { if (s.active) pauseWorkout(s.active) })
+          useUI.getState().pauseAuto()
+          useUI.getState().toast(t('Workout paused. Resume when you are ready for the next exercise.'))
+        }, 0)
       }
 
       // With finished exercises folding away in the list, the one you just finished does too: the

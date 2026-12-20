@@ -201,3 +201,10 @@ export function wallMax(dayMs, latest) {
   }
   return top
 }
+
+// A pause between exercises (#2160, Settings > Workout > Pause between exercises): with it on,
+// finishing an exercise with another still to come pauses the workout, so the minutes spent
+// changing plates or adjusting dumbbells are not counted. Resume carries on into the rest.
+/** Whether ticking a set should pause the workout for the change to the next exercise. */
+export const pauseForNextExercise = (S, A, { isNew, unitDone, hasNext }) =>
+  S?.pauseBetweenExercises === true && !!isNew && !!unitDone && !!hasNext && canPause(A) && !isPaused(A)

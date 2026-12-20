@@ -6685,4 +6685,9 @@ export default {
   "Your own": "Власні",
   "Show {0} exercise": "Показати {0} вправу",
   "Show {0} exercises": {"one": "Показати {0} вправу", "few": "Показати {0} вправи", "many": "Показати {0} вправ", "other": "Показати {0} вправи"},
+  "Pause between exercises": "Пауза між вправами",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Після останнього підходу вправи тренування стає на паузу, доки ви його не продовжите. Час на зміну млинців не враховується.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Тренування на паузі. Продовжте, коли будете готові до наступної вправи.",
+  "Changing a weight updates later sets": "Зміна ваги оновлює наступні підходи",
+  "Off changes only the set you edit.": "Вимкнено: змінюється лише підхід, який ви редагуєте.",
 }

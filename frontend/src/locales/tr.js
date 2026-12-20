@@ -6688,4 +6688,9 @@ export default {
   "Your own": "Kendi egzersizlerin",
   "Show {0} exercise": "{0} egzersizi göster",
   "Show {0} exercises": "{0} egzersizi göster",
+  "Pause between exercises": "Egzersizler arasında duraklat",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Bir egzersizin son setinden sonra antrenman, devam edene kadar duraklatılır. Plaka değiştirmeye harcanan süre sayılmaz.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Antrenman duraklatıldı. Sonraki egzersize hazır olduğunda devam et.",
+  "Changing a weight updates later sets": "Ağırlığı değiştirmek sonraki setleri günceller",
+  "Off changes only the set you edit.": "Kapalıyken yalnızca düzenlediğin set değişir.",
 }

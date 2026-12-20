@@ -6688,4 +6688,9 @@ export default {
   "Your own": "Tuyos",
   "Show {0} exercise": "Ver {0} ejercicio",
   "Show {0} exercises": "Ver {0} ejercicios",
+  "Pause between exercises": "Pausa entre ejercicios",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Tras la última serie de un ejercicio, el entrenamiento se pausa hasta que lo reanudes. El tiempo de cambiar discos no cuenta.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Entrenamiento en pausa. Reanúdalo cuando estés listo para el siguiente ejercicio.",
+  "Changing a weight updates later sets": "Cambiar un peso actualiza las series siguientes",
+  "Off changes only the set you edit.": "Desactivado, solo cambia la serie que editas.",
 }

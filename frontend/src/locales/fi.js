@@ -6595,4 +6595,9 @@ export default {
   "Your own": "Omat",
   "Show {0} exercise": "Näytä {0} liike",
   "Show {0} exercises": "Näytä {0} liikettä",
+  "Pause between exercises": "Tauko liikkeiden välillä",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Liikkeen viimeisen sarjan jälkeen treeni pysähtyy, kunnes jatkat. Levyjen vaihtoon kulunutta aikaa ei lasketa.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Treeni tauolla. Jatka, kun olet valmis seuraavaan liikkeeseen.",
+  "Changing a weight updates later sets": "Painon muutos päivittää myöhemmät sarjat",
+  "Off changes only the set you edit.": "Pois päältä muuttaa vain muokkaamaasi sarjaa.",
 }

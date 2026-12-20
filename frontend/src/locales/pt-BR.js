@@ -4835,6 +4835,11 @@ export const PT_BR_OVERRIDES = {
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Alguns planos mudam de uma semana para outra. Escolha 2 semanas ou mais para planejar cada uma.",
   // --- Exercises: filters by muscle and quick picks ---
   "Your own": "Seus",
+  "Pause between exercises": "Pausa entre exercícios",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Depois da última série de um exercício, o treino fica pausado até você retomar. O tempo trocando as anilhas não é contado.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Treino pausado. Retome quando você estiver pronto para o próximo exercício.",
+  "Changing a weight updates later sets": "Mudar um peso atualiza as séries seguintes",
+  "Off changes only the set you edit.": "Desligado, muda só a série que você editar.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

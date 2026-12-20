@@ -6684,4 +6684,9 @@ export default {
   "Your own": "Jūsų",
   "Show {0} exercise": "Rodyti {0} pratimą",
   "Show {0} exercises": {"one": "Rodyti {0} pratimą", "few": "Rodyti {0} pratimus", "many": "Rodyti {0} pratimo", "other": "Rodyti {0} pratimų"},
+  "Pause between exercises": "Pauzė tarp pratimų",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Po paskutinio pratimo serijos treniruotė sustabdoma, kol ją pratęsi. Diskų keitimo laikas neskaičiuojamas.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Treniruotė sustabdyta. Tęsk, kai būsi pasiruošęs kitam pratimui.",
+  "Changing a weight updates later sets": "Svorio keitimas atnaujina vėlesnes serijas",
+  "Off changes only the set you edit.": "Išjungus keičiasi tik redaguojama serija.",
 }

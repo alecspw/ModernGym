@@ -711,9 +711,19 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {warmupRestRow}
         {warmupTierRows}
         {nextRestRow}
+        {/* #2160: finishing an exercise pauses the workout until Resume, for plate changes. */}
+        <Row icon="pause" iconTint="var(--teal)" title={t('Pause between exercises')} subtitle={t('After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.')}>
+          <Switch aria-label={t('Pause between exercises')} checked={S.pauseBetweenExercises === true}
+            onChange={v => update(s => { s.pauseBetweenExercises = v })} />
+        </Row>
         {restPauseRow}
       </Section>
       <Section title={t('Logging')}>
+        {/* #2156: off, a weight edit stays on its own set (lib/history/row-edit.ts cascadeWeight). */}
+        <Row icon="arrowDown" iconTint="var(--blue)" title={t('Changing a weight updates later sets')} subtitle={t('Off changes only the set you edit.')}>
+          <Switch aria-label={t('Changing a weight updates later sets')} checked={S.weightCarry !== false}
+            onChange={v => update(s => { s.weightCarry = v })} />
+        </Row>
         {/* Two names for the same judgement, so the column asks in the scale you already think in.
             The (i) sits before the control: you read it on the way to the choice, not after it. */}
         {on('effort') && <Row icon="gauge" iconTint="var(--purple)" title={t('Effort per set')}>

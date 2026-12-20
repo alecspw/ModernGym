@@ -6628,4 +6628,9 @@ export default {
   "Your own": "Dine egne",
   "Show {0} exercise": "Vis {0} øvelse",
   "Show {0} exercises": "Vis {0} øvelser",
+  "Pause between exercises": "Pause mellem øvelser",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Efter det sidste sæt i en øvelse sættes træningen på pause, til du genoptager den. Tiden til at skifte skiver tælles ikke med.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Træning sat på pause. Genoptag, når du er klar til næste øvelse.",
+  "Changing a weight updates later sets": "Ændring af en vægt opdaterer senere sæt",
+  "Off changes only the set you edit.": "Fra ændrer kun det sæt, du redigerer.",
 }

@@ -6735,4 +6735,9 @@ export default {
   "Your own": "Dina egna",
   "Show {0} exercise": "Visa {0} övning",
   "Show {0} exercises": "Visa {0} övningar",
+  "Pause between exercises": "Paus mellan övningar",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Efter sista setet i en övning pausas passet tills du fortsätter. Tiden för att byta viktskivor räknas inte.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Passet är pausat. Fortsätt när du är redo för nästa övning.",
+  "Changing a weight updates later sets": "Ändrad vikt uppdaterar senare set",
+  "Off changes only the set you edit.": "Av ändrar bara setet du redigerar.",
 }

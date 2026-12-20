@@ -6653,4 +6653,9 @@ export default {
   "Your own": "Milik Anda",
   "Show {0} exercise": "Tampilkan {0} latihan",
   "Show {0} exercises": "Tampilkan {0} latihan",
+  "Pause between exercises": "Jeda antar latihan",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Setelah set terakhir sebuah latihan, sesi dijeda sampai kamu melanjutkan. Waktu mengganti piringan tidak dihitung.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Sesi dijeda. Lanjutkan saat kamu siap untuk latihan berikutnya.",
+  "Changing a weight updates later sets": "Mengubah beban memperbarui set berikutnya",
+  "Off changes only the set you edit.": "Mati hanya mengubah set yang kamu edit.",
 };

@@ -6691,4 +6691,9 @@ export default {
   "Your own": "Sajátok",
   "Show {0} exercise": "{0} gyakorlat mutatása",
   "Show {0} exercises": "{0} gyakorlat mutatása",
+  "Pause between exercises": "Szünet a gyakorlatok között",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Egy gyakorlat utolsó sorozata után az edzés szünetel, amíg nem folytatod. A tárcsacserével töltött idő nem számít bele.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Edzés szüneteltetve. Folytasd, ha készen állsz a következő gyakorlatra.",
+  "Changing a weight updates later sets": "A súly módosítása a későbbi sorozatokat is frissíti",
+  "Off changes only the set you edit.": "Kikapcsolva csak a szerkesztett sorozat változik.",
 }

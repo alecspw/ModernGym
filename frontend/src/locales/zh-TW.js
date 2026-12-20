@@ -6681,4 +6681,9 @@ export default {
   "Your own": "我的動作",
   "Show {0} exercise": "顯示 {0} 個動作",
   "Show {0} exercises": "顯示 {0} 個動作",
+  "Pause between exercises": "動作之間暫停",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "完成一個動作的最後一組後，訓練會暫停，直到你繼續。更換槓片的時間不會計入。",
+  "Workout paused. Resume when you are ready for the next exercise.": "訓練已暫停。準備好下一個動作時再繼續。",
+  "Changing a weight updates later sets": "更改重量時一併更新之後的組",
+  "Off changes only the set you edit.": "關閉時只會更改你編輯的那一組。",
 }

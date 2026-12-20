@@ -6708,4 +6708,9 @@ export default {
   "Your own": "Eigene",
   "Show {0} exercise": "{0} Übung anzeigen",
   "Show {0} exercises": "{0} Übungen anzeigen",
+  "Pause between exercises": "Pause nach jeder Übung",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Nach dem letzten Satz einer Übung pausiert das Training, bis du es fortsetzt. Die Zeit zum Scheibenwechseln zählt nicht.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Training pausiert. Setze fort, wenn du für die nächste Übung bereit bist.",
+  "Changing a weight updates later sets": "Gewichtsänderung übernimmt spätere Sätze",
+  "Off changes only the set you edit.": "Aus ändert nur den Satz, den du bearbeitest.",
 }

@@ -6699,4 +6699,9 @@ export default {
   "Your own": "ของคุณเอง",
   "Show {0} exercise": "แสดง {0} ท่า",
   "Show {0} exercises": "แสดง {0} ท่า",
+  "Pause between exercises": "พักระหว่างท่า",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "หลังเซ็ตสุดท้ายของท่า การออกกำลังกายจะหยุดชั่วคราวจนกว่าคุณจะทำต่อ เวลาที่ใช้เปลี่ยนแผ่นน้ำหนักจะไม่ถูกนับ",
+  "Workout paused. Resume when you are ready for the next exercise.": "หยุดการออกกำลังกายชั่วคราวแล้ว ทำต่อเมื่อพร้อมสำหรับท่าถัดไป",
+  "Changing a weight updates later sets": "การเปลี่ยนน้ำหนักจะอัปเดตเซ็ตถัดไป",
+  "Off changes only the set you edit.": "ปิดจะเปลี่ยนเฉพาะเซ็ตที่คุณแก้ไข",
 }

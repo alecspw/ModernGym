@@ -6688,4 +6688,9 @@ export default {
   "Your own": "आपके अपने",
   "Show {0} exercise": "{0} व्यायाम दिखाएँ",
   "Show {0} exercises": "{0} व्यायाम दिखाएँ",
+  "Pause between exercises": "एक्सरसाइज़ के बीच विराम",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "किसी एक्सरसाइज़ के आखिरी सेट के बाद, वर्कआउट तब तक रुका रहता है जब तक आप फिर से शुरू न करें। प्लेट बदलने का समय नहीं गिना जाता।",
+  "Workout paused. Resume when you are ready for the next exercise.": "वर्कआउट रुका है। अगली एक्सरसाइज़ के लिए तैयार हों तो फिर से शुरू करें।",
+  "Changing a weight updates later sets": "वज़न बदलने पर आगे के सेट भी बदलते हैं",
+  "Off changes only the set you edit.": "बंद होने पर सिर्फ़ वही सेट बदलता है जिसे आप बदलते हैं।",
 }

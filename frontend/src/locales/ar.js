@@ -6743,4 +6743,9 @@ export default {
   "Your own": "تمارينك",
   "Show {0} exercise": "عرض {0} تمرين",
   "Show {0} exercises": {"zero": "عرض {0} تمرين", "one": "عرض {0} تمرين", "two": "عرض {0} تمرين", "few": "عرض {0} تمارين", "many": "عرض {0} تمرينًا", "other": "عرض {0} تمرين"},
+  "Pause between exercises": "إيقاف مؤقت بين التمارين",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "بعد آخر مجموعة من التمرين، يتوقف التمرين مؤقتًا حتى تستأنفه. لا يُحتسب الوقت المستغرق في تبديل الأقراص.",
+  "Workout paused. Resume when you are ready for the next exercise.": "تم إيقاف التمرين مؤقتًا. استأنف عندما تكون جاهزًا للتمرين التالي.",
+  "Changing a weight updates later sets": "تغيير الوزن يحدّث المجموعات التالية",
+  "Off changes only the set you edit.": "عند الإيقاف يتغير فقط المجموعة التي تعدّلها.",
 }

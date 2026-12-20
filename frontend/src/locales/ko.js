@@ -6688,4 +6688,9 @@ export default {
   "Your own": "내 운동",
   "Show {0} exercise": "운동 {0}개 보기",
   "Show {0} exercises": "운동 {0}개 보기",
+  "Pause between exercises": "운동 사이 일시정지",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "한 운동의 마지막 세트가 끝나면 다시 시작할 때까지 운동이 일시정지됩니다. 원판을 바꾸는 시간은 계산되지 않습니다.",
+  "Workout paused. Resume when you are ready for the next exercise.": "운동이 일시정지되었습니다. 다음 운동 준비가 되면 다시 시작하세요.",
+  "Changing a weight updates later sets": "무게를 바꾸면 이후 세트도 바뀜",
+  "Off changes only the set you edit.": "끄면 수정한 세트만 바뀝니다.",
 }

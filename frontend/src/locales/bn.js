@@ -6767,4 +6767,9 @@ export default {
   "Your own": "আপনার নিজের",
   "Show {0} exercise": "{0}টি ব্যায়াম দেখান",
   "Show {0} exercises": "{0}টি ব্যায়াম দেখান",
+  "Pause between exercises": "ব্যায়ামের মাঝে বিরতি",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "একটি ব্যায়ামের শেষ সেটের পরে, আপনি আবার শুরু না করা পর্যন্ত ওয়ার্কআউট থেমে থাকে। প্লেট বদলানোর সময় গোনা হয় না।",
+  "Workout paused. Resume when you are ready for the next exercise.": "ওয়ার্কআউট থামানো হয়েছে। পরের ব্যায়ামের জন্য প্রস্তুত হলে আবার শুরু করুন।",
+  "Changing a weight updates later sets": "ওজন বদলালে পরের সেটগুলোও বদলায়",
+  "Off changes only the set you edit.": "বন্ধ থাকলে শুধু যে সেটটি সম্পাদনা করেন সেটিই বদলায়।",
 }

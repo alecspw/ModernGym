@@ -6688,4 +6688,9 @@ export default {
   "Your own": "我的动作",
   "Show {0} exercise": "显示 {0} 个动作",
   "Show {0} exercises": "显示 {0} 个动作",
+  "Pause between exercises": "动作之间暂停",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "完成一个动作的最后一组后，训练会暂停，直到你继续。更换杠铃片的时间不计入。",
+  "Workout paused. Resume when you are ready for the next exercise.": "训练已暂停。准备好下一个动作时再继续。",
+  "Changing a weight updates later sets": "更改重量时同步更新之后的组",
+  "Off changes only the set you edit.": "关闭时只更改你编辑的那一组。",
 }

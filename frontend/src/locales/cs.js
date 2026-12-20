@@ -6654,4 +6654,9 @@ export default {
   "Your own": "Vlastní",
   "Show {0} exercise": "Zobrazit {0} cvik",
   "Show {0} exercises": {"one": "Zobrazit {0} cvik", "few": "Zobrazit {0} cviky", "many": "Zobrazit {0} cviku", "other": "Zobrazit {0} cviků"},
+  "Pause between exercises": "Pauza mezi cviky",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Po poslední sérii cviku se trénink pozastaví, dokud ho neobnovíš. Čas výměny kotoučů se nepočítá.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Trénink pozastaven. Obnov ho, až budeš připraven na další cvik.",
+  "Changing a weight updates later sets": "Změna váhy upraví i další série",
+  "Off changes only the set you edit.": "Vypnuto mění jen sérii, kterou upravuješ.",
 }

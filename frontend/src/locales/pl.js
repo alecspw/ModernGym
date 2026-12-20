@@ -6688,4 +6688,9 @@ export default {
   "Your own": "Własne",
   "Show {0} exercise": "Pokaż {0} ćwiczenie",
   "Show {0} exercises": {"one": "Pokaż {0} ćwiczenie", "few": "Pokaż {0} ćwiczenia", "many": "Pokaż {0} ćwiczeń", "other": "Pokaż {0} ćwiczenia"},
+  "Pause between exercises": "Przerwa między ćwiczeniami",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Po ostatniej serii ćwiczenia trening zostaje wstrzymany, dopóki go nie wznowisz. Czas zmiany talerzy nie jest liczony.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Trening wstrzymany. Wznów, gdy będziesz gotowy na kolejne ćwiczenie.",
+  "Changing a weight updates later sets": "Zmiana ciężaru aktualizuje kolejne serie",
+  "Off changes only the set you edit.": "Wyłączone zmienia tylko edytowaną serię.",
 }

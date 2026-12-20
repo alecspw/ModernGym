@@ -6654,4 +6654,9 @@ export default {
   "Your own": "Của bạn",
   "Show {0} exercise": "Hiện {0} bài tập",
   "Show {0} exercises": "Hiện {0} bài tập",
+  "Pause between exercises": "Tạm dừng giữa các bài tập",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "Sau hiệp cuối của một bài tập, buổi tập tạm dừng cho đến khi bạn tiếp tục. Thời gian thay bánh tạ không được tính.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Buổi tập đã tạm dừng. Tiếp tục khi bạn sẵn sàng cho bài tiếp theo.",
+  "Changing a weight updates later sets": "Đổi mức tạ sẽ cập nhật các hiệp sau",
+  "Off changes only the set you edit.": "Tắt thì chỉ hiệp bạn sửa thay đổi.",
 };

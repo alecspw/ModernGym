@@ -6690,4 +6690,9 @@ export default {
   "Your own": "Свои",
   "Show {0} exercise": "Показать {0} упражнение",
   "Show {0} exercises": {"one": "Показать {0} упражнение", "few": "Показать {0} упражнения", "many": "Показать {0} упражнений", "other": "Показать {0} упражнения"},
+  "Pause between exercises": "Пауза между упражнениями",
+  "After the last set of an exercise, the workout pauses until you resume. Time spent changing plates is not counted.": "После последнего подхода упражнения тренировка ставится на паузу, пока вы её не продолжите. Время на смену блинов не учитывается.",
+  "Workout paused. Resume when you are ready for the next exercise.": "Тренировка на паузе. Продолжите, когда будете готовы к следующему упражнению.",
+  "Changing a weight updates later sets": "Изменение веса меняет следующие подходы",
+  "Off changes only the set you edit.": "Выключено: меняется только редактируемый подход.",
 }
