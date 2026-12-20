@@ -6,6 +6,19 @@ tag. Write it for the people using the app: what changed for them, short, no em 
 
 ## Unreleased
 
+## v1.4.4 (2026-12-20)
+
+- A new Flow layout for workouts, the default with the Modern theme. Every exercise sits in one list with only the current one open. One button per set starts a timer, finishes the set and shows how long it took. The rest timer appears right under the set, folded exercises show their rest countdown, and supersets are marked A1, A2. Pick another layout any time in the workout menu.
+- Better exercise filters: filter by target muscle, your favourites, your own exercises or ones you have done before. Every option shows how many exercises it has, the button tells you how many match, and the filters stay while the app is open.
+- About 600 more exercises have their own 3D movement, including hinges, calf raises, jumps, presses, pull-ups, carries, Olympic lifts and stretches.
+- Plans can repeat over 2 to 5 weeks, with a different routine set for each week.
+- New setting: changing a weight can stay on that one set instead of updating the sets after it.
+- New setting: pause between exercises, to change plates without the time counting toward the workout.
+- A stronger vibration when a new record banner comes up.
+- Imported CSV files with day/month/year dates are read correctly.
+- First-time setup no longer asks for kg or lb twice.
+- From upstream: equipment filters grouped by kind, unit setup on first run, photo stats, kneeling assisted pull-ups and clearer deload wording.
+
 ## v1.4.3 (2026-12-19)
 
 - Rep and hold ranges without automatic progression. Pick No automatic progression on an exercise and set "Reps from" (or "Seconds from") for targets like 3 x 5-8 or 3 x 30-45 s. The app shows the range and last time's numbers and never changes the weight, reps or sets for you.
