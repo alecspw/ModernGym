@@ -23,10 +23,11 @@ Your data lives in a folder you control. No outside account, no subscription, no
 
 <table align="center">
 <tr>
+<td align="center"><img src="assets/screenshots/workout-flow-dark.png" alt="Workout screen: the current exercise open, the rest folded below" width="190"><br><sub>Workout</sub></td>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-dark.png"><img src="assets/screenshots/home-light.png" alt="Home" width="190"></picture><br><sub>Home</sub></td>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/exercise-3d-dark.png"><img src="assets/screenshots/exercise-3d-light.png" alt="3D movement figure" width="190"></picture><br><sub>3D figure</sub></td>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/plan-routines-dark.png"><img src="assets/screenshots/plan-routines-light.png" alt="Weekly plan" width="190"></picture><br><sub>Plan</sub></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/stats-charts-dark.png"><img src="assets/screenshots/stats-charts-light.png" alt="Training load" width="190"></picture><br><sub>Training load</sub></td>
+<td align="center"><img src="assets/screenshots/exercise-filters-dark.png" alt="Exercise filters with counts" width="190"><br><sub>Exercise filters</sub></td>
 </tr>
 </table>
 

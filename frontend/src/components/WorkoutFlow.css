@@ -2,9 +2,9 @@
 .wf { display: flex; flex-direction: column; gap: 8px; }
 .wf-group { position: relative; display: flex; flex-direction: column; gap: 8px; padding-inline-start: 12px; }
 .wf-group::before { content: ''; position: absolute; inset-inline-start: 2px; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; background: var(--acc); }
-.wf-slim { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 12px; border: 0; border-radius: 14px; background: var(--card); color: inherit; font: inherit; text-align: start; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.wf-slim { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 12px; border: 0; border-radius: 14px; background: var(--surface); color: inherit; font: inherit; text-align: start; cursor: pointer; transition: transform .15s ease, background .15s ease; }
 .wf-slim:active { transform: scale(.985); }
-.wf-ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--card2, rgba(127,127,127,.12)); font-weight: 700; font-size: var(--fs-footnote); }
+.wf-ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--surface-2, rgba(127,127,127,.12)); font-weight: 700; font-size: var(--fs-footnote); }
 .wf-slim.done .wf-ico { background: var(--green); color: #fff; }
 .wf-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .wf-slim.done .wf-name { opacity: .6; }
@@ -13,7 +13,7 @@
 .wf-pill.rest { background: color-mix(in srgb, var(--orange) 16%, transparent); color: var(--orange); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
 .wf-ss { flex: none; padding: 2px 7px; border-radius: 7px; background: rgba(127,127,127,.14); color: var(--acc); font-size: var(--fs-caption, 12px); font-weight: 700; }
 .wf-ss-cur { display: inline-block; margin-bottom: 6px; }
-.wf-cur { animation: wf-open .26s cubic-bezier(.2,.8,.2,1); transform-origin: top; }
+.wf-cur { margin-bottom: 8px; animation: wf-open .26s cubic-bezier(.2,.8,.2,1); transform-origin: top; }
 @keyframes wf-open { from { opacity: 0; transform: translateY(-6px) scaleY(.97); } }
 
 .wf-clock { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 64px; height: 40px; padding: 0 8px; border: 0; border-radius: 10px; font: inherit; font-size: var(--fs-footnote); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
