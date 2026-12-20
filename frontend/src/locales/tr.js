@@ -6693,4 +6693,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Antrenman duraklatıldı. Sonraki egzersize hazır olduğunda devam et.",
   "Changing a weight updates later sets": "Ağırlığı değiştirmek sonraki setleri günceller",
   "Off changes only the set you edit.": "Kapalıyken yalnızca düzenlediğin set değişir.",
+  "Flow": "Akış",
+  "Can’t switch exercise": "Egzersiz değiştirilemiyor",
+  "Finish the current set before switching exercises.": "Egzersiz değiştirmeden önce mevcut seti bitir.",
+  "Finish set": "Seti bitir",
+  "Took {0}": "Süre {0}",
 }

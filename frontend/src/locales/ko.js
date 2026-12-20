@@ -6693,4 +6693,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "운동이 일시정지되었습니다. 다음 운동 준비가 되면 다시 시작하세요.",
   "Changing a weight updates later sets": "무게를 바꾸면 이후 세트도 바뀜",
   "Off changes only the set you edit.": "끄면 수정한 세트만 바뀝니다.",
+  "Flow": "흐름",
+  "Can’t switch exercise": "운동을 바꿀 수 없어요",
+  "Finish the current set before switching exercises.": "운동을 바꾸기 전에 지금 세트를 끝내세요.",
+  "Finish set": "세트 끝내기",
+  "Took {0}": "소요 {0}",
 }

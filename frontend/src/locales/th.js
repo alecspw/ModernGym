@@ -6704,4 +6704,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "หยุดการออกกำลังกายชั่วคราวแล้ว ทำต่อเมื่อพร้อมสำหรับท่าถัดไป",
   "Changing a weight updates later sets": "การเปลี่ยนน้ำหนักจะอัปเดตเซ็ตถัดไป",
   "Off changes only the set you edit.": "ปิดจะเปลี่ยนเฉพาะเซ็ตที่คุณแก้ไข",
+  "Flow": "โฟลว์",
+  "Can’t switch exercise": "เปลี่ยนท่าไม่ได้",
+  "Finish the current set before switching exercises.": "ทำเซ็ตปัจจุบันให้เสร็จก่อนเปลี่ยนท่า",
+  "Finish set": "จบเซ็ต",
+  "Took {0}": "ใช้เวลา {0}",
 }

@@ -6659,4 +6659,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "تمرین متوقف شد. هر وقت برای حرکت بعدی آماده بودید ادامه دهید.",
   "Changing a weight updates later sets": "تغییر وزن، ست‌های بعدی را هم به‌روز می‌کند",
   "Off changes only the set you edit.": "خاموش فقط ستی را که ویرایش می‌کنید تغییر می‌دهد.",
+  "Flow": "جریان",
+  "Can’t switch exercise": "نمی‌توان حرکت را عوض کرد",
+  "Finish the current set before switching exercises.": "پیش از عوض کردن حرکت، ست فعلی را تمام کن.",
+  "Finish set": "پایان ست",
+  "Took {0}": "طول کشید {0}",
 }

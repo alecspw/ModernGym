@@ -6633,4 +6633,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Træning sat på pause. Genoptag, når du er klar til næste øvelse.",
   "Changing a weight updates later sets": "Ændring af en vægt opdaterer senere sæt",
   "Off changes only the set you edit.": "Fra ændrer kun det sæt, du redigerer.",
+  "Flow": "Flow",
+  "Can’t switch exercise": "Kan ikke skifte øvelse",
+  "Finish the current set before switching exercises.": "Gør det aktuelle sæt færdigt, før du skifter øvelse.",
+  "Finish set": "Afslut sæt",
+  "Took {0}": "Tog {0}",
 }

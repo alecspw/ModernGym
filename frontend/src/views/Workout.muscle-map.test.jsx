@@ -33,6 +33,7 @@ const entry = (id, sets) => ({ id, target: { sets: sets.length, reps: 8 }, sets 
 let root, container
 function setActive(entries, { wc, workoutView } = {}) {
   const S = JSON.parse(JSON.stringify(DEF))
+  S.workoutViewSet = true
   if (wc) S.wc = { ...S.wc, ...wc }
   S.hints = { swipeSets: true }
   S.active = { id: 'mm', d: '2026-10-19', start: Date.now(), routineId: null, name: 'Push', bw: null, cur: 0, entries, ...(workoutView ? { workoutView } : {}) }

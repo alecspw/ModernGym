@@ -6695,4 +6695,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Тренировка на паузе. Продолжите, когда будете готовы к следующему упражнению.",
   "Changing a weight updates later sets": "Изменение веса меняет следующие подходы",
   "Off changes only the set you edit.": "Выключено: меняется только редактируемый подход.",
+  "Flow": "Поток",
+  "Can’t switch exercise": "Нельзя сменить упражнение",
+  "Finish the current set before switching exercises.": "Закончи текущий подход, прежде чем менять упражнение.",
+  "Finish set": "Закончить подход",
+  "Took {0}": "Заняло {0}",
 }

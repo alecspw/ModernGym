@@ -6693,4 +6693,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "训练已暂停。准备好下一个动作时再继续。",
   "Changing a weight updates later sets": "更改重量时同步更新之后的组",
   "Off changes only the set you edit.": "关闭时只更改你编辑的那一组。",
+  "Flow": "流式",
+  "Can’t switch exercise": "无法切换动作",
+  "Finish the current set before switching exercises.": "请先完成当前组再切换动作。",
+  "Finish set": "完成本组",
+  "Took {0}": "用时 {0}",
 }

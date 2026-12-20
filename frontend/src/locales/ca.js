@@ -6722,4 +6722,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Entrenament en pausa. Reprèn-lo quan estiguis a punt per al següent exercici.",
   "Changing a weight updates later sets": "Canviar un pes actualitza les sèries següents",
   "Off changes only the set you edit.": "Desactivat, només canvia la sèrie que edites.",
+  "Flow": "Flux",
+  "Can’t switch exercise": "No es pot canviar d’exercici",
+  "Finish the current set before switching exercises.": "Acaba la sèrie actual abans de canviar d’exercici.",
+  "Finish set": "Acaba la sèrie",
+  "Took {0}": "Ha durat {0}",
 }

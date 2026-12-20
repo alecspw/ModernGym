@@ -4840,6 +4840,11 @@ export const PT_BR_OVERRIDES = {
   "Workout paused. Resume when you are ready for the next exercise.": "Treino pausado. Retome quando você estiver pronto para o próximo exercício.",
   "Changing a weight updates later sets": "Mudar um peso atualiza as séries seguintes",
   "Off changes only the set you edit.": "Desligado, muda só a série que você editar.",
+  "Flow": "Fluxo",
+  "Can’t switch exercise": "Não é possível trocar de exercício",
+  "Finish the current set before switching exercises.": "Termine a série atual antes de trocar de exercício.",
+  "Finish set": "Terminar série",
+  "Took {0}": "Levou {0}",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

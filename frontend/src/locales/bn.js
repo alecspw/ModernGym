@@ -6772,4 +6772,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "ওয়ার্কআউট থামানো হয়েছে। পরের ব্যায়ামের জন্য প্রস্তুত হলে আবার শুরু করুন।",
   "Changing a weight updates later sets": "ওজন বদলালে পরের সেটগুলোও বদলায়",
   "Off changes only the set you edit.": "বন্ধ থাকলে শুধু যে সেটটি সম্পাদনা করেন সেটিই বদলায়।",
+  "Flow": "ফ্লো",
+  "Can’t switch exercise": "ব্যায়াম বদলানো যাবে না",
+  "Finish the current set before switching exercises.": "ব্যায়াম বদলানোর আগে বর্তমান সেট শেষ করুন।",
+  "Finish set": "সেট শেষ করুন",
+  "Took {0}": "সময় লেগেছে {0}",
 }

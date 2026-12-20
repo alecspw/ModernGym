@@ -6696,4 +6696,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Edzés szüneteltetve. Folytasd, ha készen állsz a következő gyakorlatra.",
   "Changing a weight updates later sets": "A súly módosítása a későbbi sorozatokat is frissíti",
   "Off changes only the set you edit.": "Kikapcsolva csak a szerkesztett sorozat változik.",
+  "Flow": "Folyam",
+  "Can’t switch exercise": "Nem lehet gyakorlatot váltani",
+  "Finish the current set before switching exercises.": "Gyakorlatváltás előtt fejezd be az aktuális sorozatot.",
+  "Finish set": "Sorozat befejezése",
+  "Took {0}": "Időtartam {0}",
 }

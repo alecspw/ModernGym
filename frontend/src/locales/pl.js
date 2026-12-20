@@ -6693,4 +6693,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Trening wstrzymany. Wznów, gdy będziesz gotowy na kolejne ćwiczenie.",
   "Changing a weight updates later sets": "Zmiana ciężaru aktualizuje kolejne serie",
   "Off changes only the set you edit.": "Wyłączone zmienia tylko edytowaną serię.",
+  "Flow": "Przepływ",
+  "Can’t switch exercise": "Nie można zmienić ćwiczenia",
+  "Finish the current set before switching exercises.": "Dokończ bieżącą serię, zanim zmienisz ćwiczenie.",
+  "Finish set": "Zakończ serię",
+  "Took {0}": "Trwało {0}",
 }

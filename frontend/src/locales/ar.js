@@ -6748,4 +6748,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "تم إيقاف التمرين مؤقتًا. استأنف عندما تكون جاهزًا للتمرين التالي.",
   "Changing a weight updates later sets": "تغيير الوزن يحدّث المجموعات التالية",
   "Off changes only the set you edit.": "عند الإيقاف يتغير فقط المجموعة التي تعدّلها.",
+  "Flow": "تدفق",
+  "Can’t switch exercise": "لا يمكن تبديل التمرين",
+  "Finish the current set before switching exercises.": "أنهِ المجموعة الحالية قبل تبديل التمارين.",
+  "Finish set": "إنهاء المجموعة",
+  "Took {0}": "استغرقت {0}",
 }

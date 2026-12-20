@@ -45,6 +45,7 @@ beforeEach(() => {
 
   const S = JSON.parse(JSON.stringify(DEF))
   S.workoutView = 'cards'
+  S.workoutViewSet = true
   S.effort = 'rir'
   S.restSec = 90
   S.sound = false

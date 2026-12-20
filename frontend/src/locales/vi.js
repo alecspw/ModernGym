@@ -6659,4 +6659,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Buổi tập đã tạm dừng. Tiếp tục khi bạn sẵn sàng cho bài tiếp theo.",
   "Changing a weight updates later sets": "Đổi mức tạ sẽ cập nhật các hiệp sau",
   "Off changes only the set you edit.": "Tắt thì chỉ hiệp bạn sửa thay đổi.",
+  "Flow": "Luồng",
+  "Can’t switch exercise": "Không thể đổi bài tập",
+  "Finish the current set before switching exercises.": "Hoàn thành hiệp hiện tại trước khi đổi bài tập.",
+  "Finish set": "Kết thúc hiệp",
+  "Took {0}": "Mất {0}",
 };

@@ -6658,4 +6658,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Sesi dijeda. Lanjutkan saat kamu siap untuk latihan berikutnya.",
   "Changing a weight updates later sets": "Mengubah beban memperbarui set berikutnya",
   "Off changes only the set you edit.": "Mati hanya mengubah set yang kamu edit.",
+  "Flow": "Alur",
+  "Can’t switch exercise": "Tidak bisa ganti latihan",
+  "Finish the current set before switching exercises.": "Selesaikan set saat ini sebelum ganti latihan.",
+  "Finish set": "Selesaikan set",
+  "Took {0}": "Durasi {0}",
 };

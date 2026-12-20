@@ -1,4 +1,5 @@
 import { showsDashboard } from '../lib/trainer-api.js'
+import { savedWorkoutView } from '../lib/workout-flow.js'
 import { BRAND, UPSTREAM, UPSTREAM_URL, SOURCE_URL } from '../lib/brand.js'
 import { openWhatsDifferent } from '../components/WhatsDifferent.jsx'
 import { recordHintsOn } from '../lib/set-records.js'
@@ -516,8 +517,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   }
   const on = id => isOn(S, id)
   const mode = scheduleModeOf(S)
-  const layout = ['list', 'compact', 'focus'].includes(S.workoutView) ? S.workoutView : 'cards'
-  const layoutLabel = { cards: t('Cards'), list: t('List'), compact: t('Compact'), focus: t('Focus') }[layout] || t('Cards')
+  const layout = savedWorkoutView(S)
+  const layoutLabel = { cards: t('Cards'), list: t('List'), compact: t('Compact'), focus: t('Focus'), flow: t('Flow') }[layout] || t('Cards')
   const activeProfile = (S.equipProfiles || []).find(p => p.id === S.activeEquipId)
   const themeLabel = ({ dark: t('Dark'), light: t('Light'), modern: t('Modern'), system: t('System') }[S.theme || 'modern'] || t('Modern'))
     + (S.theme === 'modern' && (S.modernMode === 'dark' || S.modernMode === 'light') ? ' · ' + (S.modernMode === 'dark' ? t('Dark') : t('Light')) : '')
@@ -776,8 +777,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             unknown values read as cards. The workout's ⋯ menu can override it for one session. */}
         <Row icon="layout" iconTint="var(--blue)" title={t('Layout')}>
           <Segmented className="seg-inline"
-            options={[{ value: 'cards', label: t('Cards') }, { value: 'list', label: t('List') }, { value: 'compact', label: t('Compact') }, { value: 'focus', label: t('Focus') }]}
-            value={layout} onChange={v => update(s => { s.workoutView = v })} />
+            options={[{ value: 'cards', label: t('Cards') }, { value: 'list', label: t('List') }, { value: 'compact', label: t('Compact') }, { value: 'focus', label: t('Focus') }, { value: 'flow', label: t('Flow') }]}
+            value={layout} onChange={v => update(s => { s.workoutView = v; s.workoutViewSet = true })} />
         </Row>
         {/* The saved side of the Layout menu's "Collapse completed exercises" (#241): on here, every
             session starts with it, and the menu still flips it for one session. Setting it here

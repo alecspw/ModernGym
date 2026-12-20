@@ -6689,4 +6689,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Treniruotė sustabdyta. Tęsk, kai būsi pasiruošęs kitam pratimui.",
   "Changing a weight updates later sets": "Svorio keitimas atnaujina vėlesnes serijas",
   "Off changes only the set you edit.": "Išjungus keičiasi tik redaguojama serija.",
+  "Flow": "Srautas",
+  "Can’t switch exercise": "Negalima perjungti pratimo",
+  "Finish the current set before switching exercises.": "Prieš keisdamas pratimą, užbaik dabartinę seriją.",
+  "Finish set": "Baigti seriją",
+  "Took {0}": "Truko {0}",
 }

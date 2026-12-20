@@ -6600,4 +6600,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "האימון מושהה. המשך כשתהיה מוכן לתרגיל הבא.",
   "Changing a weight updates later sets": "שינוי משקל מעדכן את הסטים הבאים",
   "Off changes only the set you edit.": "כבוי משנה רק את הסט שאתה עורך.",
+  "Flow": "זרימה",
+  "Can’t switch exercise": "אי אפשר להחליף תרגיל",
+  "Finish the current set before switching exercises.": "סיים את הסט הנוכחי לפני החלפת תרגיל.",
+  "Finish set": "סיום סט",
+  "Took {0}": "נמשך {0}",
 }

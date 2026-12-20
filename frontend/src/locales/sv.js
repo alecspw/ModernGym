@@ -6740,4 +6740,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Passet är pausat. Fortsätt när du är redo för nästa övning.",
   "Changing a weight updates later sets": "Ändrad vikt uppdaterar senare set",
   "Off changes only the set you edit.": "Av ändrar bara setet du redigerar.",
+  "Flow": "Flöde",
+  "Can’t switch exercise": "Kan inte byta övning",
+  "Finish the current set before switching exercises.": "Avsluta det pågående setet innan du byter övning.",
+  "Finish set": "Avsluta set",
+  "Took {0}": "Tog {0}",
 }

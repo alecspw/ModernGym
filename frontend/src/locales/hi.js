@@ -6693,4 +6693,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "वर्कआउट रुका है। अगली एक्सरसाइज़ के लिए तैयार हों तो फिर से शुरू करें।",
   "Changing a weight updates later sets": "वज़न बदलने पर आगे के सेट भी बदलते हैं",
   "Off changes only the set you edit.": "बंद होने पर सिर्फ़ वही सेट बदलता है जिसे आप बदलते हैं।",
+  "Flow": "फ़्लो",
+  "Can’t switch exercise": "व्यायाम नहीं बदल सकते",
+  "Finish the current set before switching exercises.": "व्यायाम बदलने से पहले मौजूदा सेट पूरा करें।",
+  "Finish set": "सेट पूरा करें",
+  "Took {0}": "लगा {0}",
 }

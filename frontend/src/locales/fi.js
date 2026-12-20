@@ -6600,4 +6600,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Treeni tauolla. Jatka, kun olet valmis seuraavaan liikkeeseen.",
   "Changing a weight updates later sets": "Painon muutos päivittää myöhemmät sarjat",
   "Off changes only the set you edit.": "Pois päältä muuttaa vain muokkaamaasi sarjaa.",
+  "Flow": "Virta",
+  "Can’t switch exercise": "Liikettä ei voi vaihtaa",
+  "Finish the current set before switching exercises.": "Viimeistele nykyinen sarja ennen kuin vaihdat liikettä.",
+  "Finish set": "Lopeta sarja",
+  "Took {0}": "Kesto {0}",
 }

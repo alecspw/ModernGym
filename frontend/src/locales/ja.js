@@ -6625,4 +6625,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "ワークアウトを一時停止しました。次の種目の準備ができたら再開してください。",
   "Changing a weight updates later sets": "重量の変更を後のセットにも反映",
   "Off changes only the set you edit.": "オフにすると編集したセットだけが変わります。",
+  "Flow": "フロー",
+  "Can’t switch exercise": "種目を切り替えられません",
+  "Finish the current set before switching exercises.": "種目を切り替える前に、今のセットを終えてください。",
+  "Finish set": "セットを終了",
+  "Took {0}": "所要 {0}",
 }

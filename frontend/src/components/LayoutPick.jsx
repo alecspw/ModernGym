@@ -24,7 +24,7 @@ function Preview({ kind }) {
 function LayoutPickSheet({ close }) {
   const update = useStore(s => s.update)
   const pick = v => {
-    update(s => { s.workoutView = v; if (s.active) delete s.active.workoutView })
+    update(s => { s.workoutView = v; s.workoutViewSet = true; if (s.active) delete s.active.workoutView })
     close()
   }
   const opts = [

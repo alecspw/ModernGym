@@ -110,6 +110,8 @@ import { formulaOf } from '../lib/onerm.ts'
 import { cues } from '../lib/spoken-cues.js'
 import { recordBaseline, entryRecords, recordHint, liveRecordsOn, recordHintsOn, recordSoundOn } from '../lib/set-records.js'
 import RestCard from '../components/RestCard.jsx'
+import WorkoutFlow, { SetClock } from '../components/WorkoutFlow.jsx'
+import { sessionWorkoutView, stampSetDuration, timingSetIn } from '../lib/workout-flow.js'
 import { InlineRest, LastTimeChips, useHoldEl, openAnchorMenu, AnchorMenu, notesSheet, StatTiles } from '../components/WorkoutQuick.jsx'
 import { fillFromLast } from '../lib/workout-glance.js'
 import { RecordMark } from '../components/SetRecord.jsx'
@@ -246,7 +248,7 @@ function LadderNext ({ entry, next }) {
   </div>
 }
 
-function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, onToggleSide, onField, onAddSet, onRemoveSet, onAddWarmup, onKeepWarmups, onAskCoach, onRemoveSetAt, onCopySetAt, onStartTimed, onPairPrev, onPairNext, onSetRowRef, onProgressionSettings, onRest, onNoProg, routineUpdate, onSwap, onSwapBackup, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onRemoveExercise, onHold, busy }) {
+function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, onToggleSide, onField, onAddSet, onRemoveSet, onAddWarmup, onKeepWarmups, onAskCoach, onRemoveSetAt, onCopySetAt, onStartTimed, onPairPrev, onPairNext, onSetRowRef, onProgressionSettings, onRest, onNoProg, routineUpdate, onSwap, onSwapBackup, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onRemoveExercise, onHold, busy, clockFor }) {
   const headSwipe = !editing && !dense && !!onRemoveExercise && !!onSwap
   const numHold = useHoldEl(el => openNumMenu(Number(el.dataset.i), el))
   // The block reads the state as its exercise sees it (lib/ex-unit.js): in the exercise's own
@@ -1096,8 +1098,10 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   }
   const tagMark = s => { const tag = setTagOf(s); return tag ? <span className="settag" style={{ '--tag': tag.color }} aria-hidden="true">{tag.shape}</span> : null }
   const failSay = (s, label) => { const tag = setTagOf(s); const l = isFailureSet(s) ? label + ', ' + t('Taken to failure') : label; return tag ? l + ', ' + setTagName(tag.id) : l }
+  // The flow layout's set timer (components/WorkoutFlow.jsx SetClock) takes the timed set's slot.
+  const clocked = !!clockFor && !timed && !editing
   const plainRow = (s, i) => (
-    <div ref={el => onSetRowRef?.(i, el)} data-tour="set" className={'setrow' + (s.done ? ' done' : '') + (col3 ? ' eff3' : '') + (timed ? ' timed' : '')}>
+    <div ref={el => onSetRowRef?.(i, el)} data-tour="set" className={'setrow' + (s.done ? ' done' : '') + (col3 ? ' eff3' : '') + (timed || clocked ? ' timed' : '')}>
       <button type="button" className={'n' + kindCls(s)} aria-label={inEx(trendSay(i, failSay(s, setSay(s, i))))} aria-describedby={optsId} title={t('Set type')} data-i={i} {...numHold} onClick={() => openSetMenu(s, i)}>{numFace(s, setNumOf(s, i))}{failMark(s)}{tagMark(s)}{trendMark(i)}</button>
       {/* Both words sit in the pill's one grid cell (::before/::after, hidden), so Left and
           Right are as wide as the longer of the two in every language and the inputs
@@ -1111,7 +1115,10 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
           set off itself. The checkbox stays for anyone who timed it on their own watch. */}
       {timed && !editing && <button className="setgo" aria-label={inSet(s, i, t('Start set'))} disabled={s.done || !!working}
         onClick={() => onStartTimed(i)}><Icon name="play" /></button>}
-      <Check checked={s.done} tour="tick" label={doneSay(s, i)} onChange={() => onToggle(i)} />
+      {clocked && clockFor(s, i, { start: inSet(s, i, t('Start set')), finish: inSet(s, i, t('Finish set')), undo: doneSay(s, i) })}
+      {/* With the set clock the one button starts, finishes and undoes the set; the plain tick
+          stays for screen readers and keyboards, out of sight. */}
+      <Check checked={s.done} tour="tick" label={doneSay(s, i)} onChange={() => onToggle(i)} className={clocked ? 'vh' : ''} />
     </div>
   )
   // Swipe on sets (v1.3.11, Settings → Workout): a set row swiped toward the start of the line is
@@ -1617,8 +1624,9 @@ function ActiveWorkout() {
   // parameterised, so these only change what is rendered — completion, rest, top-weight and
   // auto-advance share one path. Unknown/absent values read as cards, keeping every
   // pre-existing profile (and a session started before this field) as it was.
-  const requestedView = A.workoutView || S.workoutView
-  const workoutView = ['list', 'compact', 'focus'].includes(requestedView) ? requestedView : 'cards'
+  // flow is the Modern theme's default until a layout is picked (lib/workout-flow.js).
+  const workoutView = sessionWorkoutView(S, A)
+  const flowMode = workoutView === 'flow'
   const listMode = workoutView === 'list' || workoutView === 'compact'
   const focusMode = workoutView === 'focus'
   const dense = workoutView === 'compact'
@@ -2231,6 +2239,34 @@ function ActiveWorkout() {
     onNoProg: routineKeepsOut(A.entries[idx]) ? null : on => setNoProg(idx, on),
     routineUpdate: routineUpdateFor(idx),
   })
+  // The flow layout (components/WorkoutFlow.jsx): its own ticks stamp the set timer's duration,
+  // and a set being timed keeps its exercise current until it is done.
+  const flowProps = idx => {
+    const base = blockProps(idx)
+    const stamp = i => update(s => { stampSetDuration(s.active?.entries[idx]?.sets[i]) })
+    return {
+      ...base,
+      onToggle: (i, f) => { stamp(i); base.onToggle(i, f) },
+      clockFor: (s, i, say) => <SetClock set={s} say={say}
+        onStart={() => update(st => {
+          for (const e of st.active?.entries || []) for (const x of e.sets) if (x.t0 && !x.done) delete x.t0
+          const x = st.active?.entries[idx]?.sets[i]
+          if (x && !x.done) x.t0 = Date.now()
+        })}
+        onFinish={() => { stamp(i); base.onToggle(i) }}
+        onUndo={() => base.onToggle(i)} />,
+    }
+  }
+  const flowSelect = idx => {
+    const live = useStore.getState().S.active
+    if (!live || idx === live.cur) return
+    if (timingSetIn(live.entries[live.cur])) {
+      confirmSheet({ title: t('Can’t switch exercise'), message: t('Finish the current set before switching exercises.'), confirmText: t('Got it'), noCancel: true })
+      return
+    }
+    haptic('light')
+    update(s => { if (s.active) s.active.cur = idx })
+  }
   const selectFocusEntry = idx => update(s => { if (s.active) s.active.cur = idx })
   const advanceFocusUnit = () => update(s => {
     if (!s.active) return
@@ -2266,12 +2302,13 @@ function ActiveWorkout() {
   // The header ⋮ re-lays-out the running session without touching the saved default
   // (Settings → During a workout → Workout view). It writes s.active.workoutView, which the
   // render above prefers over S.workoutView.
-  const setWorkoutView = v => update(s => { if (s.active) s.active.workoutView = v })
+  const setWorkoutView = v => update(s => { if (s.active) { s.active.workoutView = v; s.active.viewPicked = true } })
   const LAYOUT_LABEL = {
     cards: t('Cards'),
     list: t('List'),
     compact: t('Compact'),
     focus: t('Focus'),
+    flow: t('Flow'),
   }
   const openLayoutMenu = () => menuSheet({
     title: t('Layout'),
@@ -2280,6 +2317,7 @@ function ActiveWorkout() {
       { icon: 'list', label: t('List'), on: workoutView === 'list', onClick: () => setWorkoutView('list') },
       { icon: 'compact', label: t('Compact'), on: workoutView === 'compact', onClick: () => setWorkoutView('compact') },
       { icon: 'target', label: t('Focus'), on: workoutView === 'focus', onClick: () => setWorkoutView('focus') },
+      { icon: 'list', label: t('Flow'), on: flowMode, onClick: () => setWorkoutView('flow') },
       listMode && { icon: 'minimize', label: t('Collapse completed exercises'),
         sub: t('Keep the current exercise open'), on: collapseOn,
         onClick: () => update(s => { if (s.active) s.active.collapseCompleted = !collapseOn }) },
@@ -3259,7 +3297,7 @@ function ActiveWorkout() {
     {/* In list mode the whole session scrolls under the header, so the header (name, clock,
         set counter, discard/finish, progress) stays pinned — the one thing you want in view
         while you are somewhere in the middle of a long stack. Cards mode never scrolls far. */}
-    <div className={'whdr' + (listMode ? ' stick' : '')} ref={hdrRef}>
+    <div className={'whdr' + (listMode || flowMode ? ' stick' : '')} ref={hdrRef}>
     {/* ⌄ leaves the screen and keeps the session running (the tab bar's Resume brings it back);
         in the editor of a saved workout it is the ✕ that closes the editor. Finish is a labelled pill
         rather than a check that looked like a set tick: it opens the Finish sheet (Finish and save,
@@ -3314,7 +3352,11 @@ function ActiveWorkout() {
         whichever exercise is on screen. Not while editing a saved workout: that is the log. */}
     {!editing && sessionRoutineNotes(S, A).map(n => <RoutineNoteCard key={n.id} name={n.name} note={n.note} />)}
 
-    {A.entries.length ? (listMode ? (
+    {A.entries.length ? (flowMode ? (
+      <WorkoutFlow units={units} cur={cur} entries={A.entries} onSelect={flowSelect}
+        renderCurrent={idx => <ExerciseBlock entryIdx={idx} compact={units.some(u => u.length > 1 && u.includes(idx))}
+          onSetRowRef={(setIdx, el) => bindSetRef(A.entries[idx], setIdx, el)} {...flowProps(idx)} />} />
+    ) : listMode ? (
       <div className="workout-list" data-testid="workout-list" ref={el => { listRef.current = el; unitReorder.listRef.current = el }}>
         {units.map((u, ui) => {
           const multi = u.length > 1
@@ -3438,11 +3480,11 @@ function ActiveWorkout() {
     </>) : <div className="empty"><div className="ico"><Icon name="shuffle" /></div>{t('Freestyle workout. Add your first exercise and off you go.')}</div>}
 
     <div style={{ height: 12 }} />
-    {!listMode && <div className="row">
+    {!listMode && !flowMode && <div className="row">
       <Button icon="chevronLeft" disabled={unitIdx <= 0} onClick={() => navigateUnit(-1)}>{t('Prev')}</Button>
       <Button trailingIcon="chevronRight" disabled={unitIdx < 0 || unitIdx >= units.length - 1} onClick={() => navigateUnit(1)}>{t('Next')}</Button>
     </div>}
-    {!listMode && <div style={{ height: 10 }} />}
+    {!listMode && !flowMode && <div style={{ height: 10 }} />}
     {wc.exerciseButtons && listMode && A.entries.length > 0 && <div className="muted small" style={{ marginBottom: 6 }}>{t('Move, swap and remove below act on the exercise marked {0}.', t('Current'))}</div>}
     {/* The end of the workout (redesign 1.4.5, P3): adding an exercise and the session's note are
         one inset list of two rows, not two centred text buttons 40px apart, so the finish button

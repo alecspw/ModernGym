@@ -6659,4 +6659,9 @@ export default {
   "Workout paused. Resume when you are ready for the next exercise.": "Trénink pozastaven. Obnov ho, až budeš připraven na další cvik.",
   "Changing a weight updates later sets": "Změna váhy upraví i další série",
   "Off changes only the set you edit.": "Vypnuto mění jen sérii, kterou upravuješ.",
+  "Flow": "Tok",
+  "Can’t switch exercise": "Cvik nelze přepnout",
+  "Finish the current set before switching exercises.": "Před přepnutím cviku dokonči aktuální sérii.",
+  "Finish set": "Dokončit sérii",
+  "Took {0}": "Trvalo {0}",
 }
