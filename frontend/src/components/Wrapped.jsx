@@ -88,7 +88,7 @@ function Card({ card, index, total, still, st, body, onHideBody }) {
       {card.bigKind === 'text' && card.big && <div className="wr-bigtext" style={{ '--d': 1 }}>{card.big}</div>}
       {card.title && <div className={card.bigKind === 'none' ? 'wr-title wr-title-lg' : 'wr-title'} style={{ '--d': 2 }}>{card.title}</div>}
       {(card.lines || []).map((line, i) => <div key={i} className="wr-line" style={{ '--d': 3 + i }}>{line}</div>)}
-      {card.map && <div className="wr-map" style={{ '--d': 4 }} aria-hidden="true"><BodyMap load={card.load || st.load} body={body} /></div>}
+      {card.map && <div className="wr-map" style={{ '--d': 4 }} aria-hidden="true"><BodyMap load={card.load || st.load} body={body} aria-hidden="true" /></div>}
       {card.zones && <div className="wr-zones" style={{ '--d': 4 }}><RepZones amounts={card.zones.sets} total={card.zones.total} /></div>}
       {card.radar && <div className="wr-radar" style={{ '--d': 4 }}><MuscleRadar groups={card.radar} /></div>}
       {card.bars && <div className="wr-bars" style={{ '--d': 4 }} aria-hidden="true">
