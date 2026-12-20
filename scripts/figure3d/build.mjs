@@ -51,6 +51,10 @@ export const NAME_RULES = [
   R(/\bhandstand|\bwall walks?\b/, 'handstand'),
   // the Olympic lifts and their kettlebell cousins, each with its own movement (patterns.js)
   R(/\bthrusters?\b/, 'thruster'),
+  R(/\bsnatch balance/, 'squat', { variant: 'overhead' }),
+  // pulls: the floor pull and the jump with no catch, timed like the lift they train
+  R(/\bsnatch (high )?pull|\bsnatch deadlift/, 'snatch', { variant: 'pull' }),
+  R(/\b(hang )?clean (high )?pull|\bclean deadlift/, 'clean', { variant: 'pull' }),
   R(/\bsnatch\b/, 'snatch', null, (n) => !/balance|pull|grip|deadlift|high pull/.test(n)),
   R(/\bclean\b/, 'clean', null, (n) => !/jerk|press|pull|grip|deadlift|swing/.test(n)),
   R(/\btire flip|\batlas stones?|\bstrongman loading|\bsandbag shouldering/, 'deadlift'),
@@ -173,6 +177,7 @@ function inferParams(n, e, textLow, pattern) {
     : pattern === 'chest_fly' && /\blow\b/.test(n) && !/\bhigh\b/.test(n) ? 'low'
     : pattern === 'handstand' && /\bpush|\bpress/.test(n) ? 'press' : null;
   if (variant) p.variant = variant;
+  else if (FAMILY_V[pattern]) { const v = pickBy(n, FAMILY_V[pattern]); if (v) p.variant = v; }
   if (pattern === 'stretch_static') { const sk = stretchKind(n); if (sk) p.kind = sk; }
   if (pattern === 'lunge') { // where the load rides (patterns.js lungeLoad)
     const a = /\boverhead|\bhands overhead|\boverhead reach/.test(n) ? 'overhead' : /\bfront rack/.test(n) ? 'rack' : /\bgoblet/.test(n) ? 'goblet' : null;
@@ -350,6 +355,81 @@ function squatVariant(n, e) {
   ]) if (re.test(n) && (!sled || /pistol/.test(n))) return v;
   return null;
 }
+
+// the families patterns.js gives their own members since 1.5 (FAMILIES there): [regex on the name, variant, not?]
+const FAMILY_V = {
+  deadlift: [
+    [/\bsumo\b(?!.*high pull)/, 'sumo'], [/\brack pull|\bfrom blocks|\bpin pull/, 'rack_pull'], [/\b(single|one) leg|\bone legged|\bkickstand|\bsingle leg/, 'single_leg'],
+    [/\bsuitcase|\bone arm side deadlift/, 'suitcase'], [/\breverse hyper|\breverse (back )?extension|\breverse hyperextension/, 'reverse_hyper'],
+    [/\bhyperextension|\bback extension|\bglute ham hyper/, 'hyper', /\blying|\bfloor|\bsuperman|\breverse/],
+  ],
+  romanian_deadlift: [
+    [/\bswing\b/, 'swing', /\barms?\b|\bcurl|\brear delt|\bpull up|\bchair|\bbatwing/], [/\bpull through/, 'pull_through'], [/\bglute ham raise|\bglute-ham/, 'glute_ham'],
+    [/\bjefferson/, 'jefferson'], [/\b(single|one) (stiff )?leg|\bsingle leg|\bone leg/, 'single_leg'],
+  ],
+  calf_raise: [
+    [/\btibialis|\btoe raise|\bdorsi ?flexion|\bsitting toe/, 'tibialis'], [/\bdonkey/, 'donkey'], [/\bcalf (forward |side to side )?jump|\bsingle leg calf jump/, 'jump'],
+    [/\b(sled|lever) .*calf press|\bcalf press on leg press|\bleg press/, 'press', /\bseated/], [/\b(single|one) leg/, 'single_leg'],
+  ],
+  jump: [
+    [/\bjump rope|\bskip rope|\bdouble under|\bskipping/, 'rope'], [/\bpogo|\btoe jump|\brepeated small jumps|\belastic bed|\bsquare hop/, 'pogo'], [/\btuck jump/, 'tuck'],
+    [/\bbox jump(?! down)|\bjump box|\bjump on fit box|\bjump step box|\bstair jump|\bsplit jump to box/, 'box'], [/\bskater/, 'skater'], [/\bsplit jump|\bjump split|\bscissor jumps/, 'split'],
+    [/\bbroad jump|\blong jump|\bforward jump/, 'broad'], [/\blateral (box |hurdle )?(jump|hop|bound)|\bside to side (hop|jump)|\bside jump|\bzigzag/, 'lateral'],
+    [/\bsingle leg (hop|hopping|pogo|vertical)|\bsingle leg lateral hop|\b4 way single leg hop/, 'single_leg'], [/\bjump(ing)? squat|\bsquat jump|\bplyo squat|\bjumping pistol/, 'squat'],
+  ],
+  bench_press: [
+    [/\bfloor (chest )?press|\bon floor|\bfloor press/, 'floor'], [/\balternat/, 'alternate'], [/\bwide/, 'wide'], [/\bclose|\bnarrow|\bsqueeze|\bdiamond/, 'close'],
+  ],
+  overhead_press: [
+    [/\bclean and (press|jerk)|\bclean press|\bcurl to (shoulder )?press/, 'clean_press'], [/\b(throw|toss)\b/, 'throw'], [/\bcuban/, 'cuban'],
+    [/\balternat|\bseesaw/, 'alternate'],
+  ],
+  triceps_extension: [
+    [/\btate/, 'tate'], [/\bincline/, 'incline'], [/\bbent over/, 'bent_over'], [/\bhigh pulley|\bhigh cross|\bcable high/, 'cable_high'], [/\blever|\bmachine/, 'machine', /\bsmith/],
+  ],
+  pull_up: [
+    [/\bmuscle ?up/, 'muscle_up'], [/\bscapular/, 'scapular'], [/\barcher/, 'archer'], [/\brope (climb|pull)|\bclimb/, 'rope_climb'], [/\bhold\b|\bisometric|\btop pull up/, 'hold'],
+    [/\bseated|\blow bar|\bbetween chairs|\bin squatting/, 'low_bar'],
+  ],
+  glute_bridge: [
+    [/\bmarch|\bwalk\b/, 'march'], [/\bfrog/, 'frog'], [/\bpelvic tilt\b(?! into)/, 'tilt'], [/\bon bench|\belevated|\bon stability ball|\bball\b|\blegs on bench/, 'feet_up'],
+    [/\bstraight leg glute|\bhamstring bridge|\bheel glute/, 'straight'],
+  ],
+  hip_thrust: [[/\bfrog/, 'frog'], [/\bkneeling|\bon knees|\bkneeling glute/, 'kneeling'], [/\bstanding/, 'standing'], [/\bsingle leg|\bstaggered/, 'single_leg']],
+  wrist_curl: [
+    [/\bbehind (the )?back|\bback wrist/, 'behind'], [/\bwrist roller|\bwrist roll\b/, 'roller'], [/\bhang\b|\bhandboard/, 'hang'],
+    [/\bsqueeze|\bgripper|\btorsion|\bmas wrestling|\bfingal|\bapollon|\bhalf crimp|\bopen hand grip/, 'squeeze'], [/\bstanding/, 'standing'],
+  ],
+  run: [
+    [/\bhigh knee/, 'high_knees'], [/\bbutt kick/, 'butt_kicks'], [/\bshuffle|\bside shuttle|\blateral speed step/, 'shuffle'], [/\bsprint/, 'sprint'],
+    [/\bwalk|\bmarching|\bwalking/, 'walk'],
+  ],
+  cardio_machine: [
+    [/\browing|\brower/, 'rower'], [/\belliptical|\bcross trainer|\bwave machine/, 'elliptical'], [/\bstepmill|\bstepper|\bstair/, 'stair'],
+    [/\btreadmill/, 'walk', /\brun\b/], [/\bhands bike|\barm (bike|ergometer)|\bupper body ergometer/, 'arm_bike'],
+  ],
+  dip: [[/\blever|\bmachine/, 'machine'], [/\bstraight bar/, 'straight_bar'], [/\bon floor|\bfloor/, 'floor']],
+  sit_up: [[/\bturkish/, 'get_up'], [/\bglute ham/, 'ghd'], [/\bdecline/, 'decline'], [/\bbutterfly|\bfrog sit/, 'butterfly'], [/\btwist|\belbow to knee|\bcross/, 'twist']],
+  side_plank: [[/\bstar\b|\bwith raised leg|\bhip abduction \(star/, 'star'], [/\bleg (lift|raise)|\bhip abduction/, 'leg_lift'], [/\bbent knee|\bbent leg|\bkneeling|\bbeginner/, 'knee'], [/\bdip|\bhip drop/, 'dip']],
+  step_up: [[/\blateral|\bcrossover|\bside/, 'lateral'], [/\bknee (raise|drive)/, 'knee_drive']],
+  leg_press: [[/\bhorizontal|\bseated leg press/, 'horizontal'], [/\bvertical/, 'vertical']],
+  leg_extension: [[/\bstanding|^knee extension/, 'standing'], [/\bone leg|\bsingle|\balternate/, 'single']],
+  seated_row: [[/\bone arm|\bsingle arm|\balternating/, 'one_arm'], [/\bwide/, 'wide']],
+  carry: [[/\boverhead/, 'overhead'], [/\bsuitcase|\bunilateral/, 'suitcase'], [/\bgoblet|\bbear hug|\bzercher|\bshield|\btimber/, 'front'], [/\byoke|\bshoulders\)/, 'yoke'],
+    [/\bsled (backward )?push|\btorque tank/, 'sled_push'], [/\bsled .*(drag|pull)/, 'sled_drag']],
+  shrug: [[/\bbehind (the )?back|\bback (wide )?shrug/, 'behind'], [/\boverhead/, 'overhead'], [/\bparallel bars|\binverted shrug/, 'dip_bars'], [/\bhanging/, 'hang']],
+  triceps_kickback: [[/\bseated/, 'seated'], [/\bone arm|\bsingle arm/, 'bench', /\bcable|\bband/]],
+  good_morning: [[/\bseated|\bsitting/, 'seated'], [/\bsingle leg/, 'single_leg']],
+  upright_row: [[/\bsumo high pull/, 'sumo_high_pull'], [/\bhigh pull/, 'high_pull']],
+  jumping_jack: [[/\bcriss cross|\bcross (jump )?jacks?/, 'cross'], [/\bsquat jack|\blow jacks|\bplyo jacks/, 'squat'], [/\bsplit jacks/, 'split'], [/\bpush up jack/, 'plank']],
+  mountain_climber: [[/\bbear crawl/, 'bear'], [/\bcross (body|kick)|\bcross body/, 'cross'], [/\bspider/, 'spider']],
+  burpee: [[/\bpush up/, 'push_up'], [/\bsquat thrust/, 'no_jump']],
+  neck: [[/\bside lying/, 'side_lying'], [/\bside|\bbend/, 'side'], [/\btwist|\brotation/, 'turn'], [/\blying neck flexion|\blying chin|\bweighted lying neck flexion/, 'lying_flex'], [/\blying neck extension|\bprone/, 'prone_ext']],
+  pullover: [[/\blever|\bmachine/, 'machine'], [/\bbent arm/, 'bent_arm'], [/\bon floor/, 'floor'], [/\bexercise ball|\bstability ball/, 'ball']],
+  split_squat: [[/\bfront (foot|leg) elevated/, 'front_elevated']],
+  clean: [[/\bpull\b/, 'pull'], [/\bhang/, 'hang'], [/\bmuscle/, 'muscle'], [/\bfull clean|\bsplit clean/, 'full']],
+  snatch: [[/\bhang/, 'hang'], [/\bpower/, 'power'], [/\bmuscle/, 'muscle']],
+};
 // first [regex, variant, not?] whose regex matches the name (and its `not` does not)
 function pickBy(n, table) {
   for (const [re, v, not] of table) if (re.test(n) && !(not && not.test(n))) return v;
@@ -461,6 +541,12 @@ function stretchKind(n) {
     [/\bneck\b.*\bextension/, 'neck_extend'],
     [/\bneck\b.*\b(rotation|rotating|rotational|turn)/, 'neck_turn'],
     [/\bbehind (the )?back|\bclasp|\binterlock/, 'behind_back'],
+    [/\bchild|\bpuppy|\banimal resting/, 'child'],
+    [/\bstanding forward (bend|fold)|\buttanasana|\bhands to feet|\bpyramid|\bwide legged forward|\bstanding toe touch/, 'forward_fold'],
+    [/\btriangle|\bside angle|\bhalf moon/, 'triangle'], [/\bpigeon|\blizard/, 'pigeon'], [/\btree pose|\beagle|\bmountain pose|\bdancer/, 'tree'],
+    [/\bcamel|\bwheel pose|\bbow (yoga )?pose|\bfish pose|\bupward bow|\bustrasana/, 'backbend'], [/\bcorpse|\bsavasana|\bcrocodile|\blegs up the wall/, 'rest'],
+    [/\bshoulder stand|\bplow/, 'shoulder_stand'], [/\bhappy baby/, 'happy_baby'], [/\bhero pose|\bvajrasana|\bthunderbolt|\bvirasana/, 'kneel_sit'],
+    [/\bwide angle|\bupavista|\bstraddle/, 'wide_fold'],
     [/\breach(ing)? up|\babove head|\boverhead|\bupright .*stretch|\bstanding .*reach up/, 'overhead_reach'],
   ]) if (re.test(n)) return k;
   return null;
