@@ -273,7 +273,8 @@ export function createFigure(host, { pattern, params, reduced = false, freeze = 
     box.expandByScalar(0.2)
     const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3())
     const r = Math.max(s.y, Math.hypot(s.x, s.z) * 0.92) / 2 / Math.min(1, camera.aspect)
-    const dist = r / Math.tan((camera.fov * Math.PI / 180) / 2) + 0.35
+    // spec.cam.zoom > 1 moves in on a small floor pose whose mat and margins would otherwise leave it tiny
+    const dist = (r / Math.tan((camera.fov * Math.PI / 180) / 2) + 0.35) / (spec.cam?.zoom ?? 1)
     const azr = (az ?? VIEW[pattern] ?? spec.cam?.az ?? 35) * Math.PI / 180
     const el = (spec.cam?.el ?? 12) * Math.PI / 180
     // sun over the shoulder; its shadow box covers the whole rep and the equipment

@@ -3,6 +3,8 @@
 // what it was checked as (frontend/src/lib/figure3d/pinned.test.js fails if the catalogue renames one, or if
 // the generated file disagrees). Add an exercise here once it has been looked at: [movement, catalogue name].
 export const PINNED = {
+  "0946": ["plank", "crane pose bakasana"],
+  "10543": ["stretch_static", "kneeling bend knee chair supported"],
   "0025": ["bench_press", "barbell bench press"],
   "0030": ["bench_press", "barbell close-grip bench press"],
   "0033": ["bench_press", "barbell decline bench press"],

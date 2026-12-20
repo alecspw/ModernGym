@@ -214,6 +214,48 @@ describe('figure3d supports', () => {
       // an arm stretch named seated is drawn sitting, one named kneeling kneeling
       for (const id of ['1745', '1835', '1975', '1988']) expect(Math.max(...poseSamples(byId(id).spec, 8).map((f) => f.pelvis.y)), id).toBeLessThan(0.6)
     })
+    it('draws each moving push-up its own way: rolling to a side plank, crossing, walking round, knee to elbow, staggered, sliding', () => {
+      const V = { 3553: 'rotate', 3964: 'rotate', '0681': 'rotate', 3492: 'rotate', 3979: 'cross', 3784: 'crossed', 3985: 'hand_walk', '0258': 'clock', 1138: 'spider', 5278: 'staggered', 3922: 'slide', '0261': 'corkscrew' }
+      for (const [id, v] of Object.entries(V)) expect(byId(id.padStart(4, '0')).o.variant, id).toBe(v)
+      const P = (id) => poseSamples(byId(id).spec, 48)
+      for (const id of ['3553', '0681']) expect(P(id).some((f) => Math.max(f.handL.y, f.handR.y) > 1.1 && Math.min(f.handL.y, f.handR.y) < 0.1), id).toBe(true) // one arm to the ceiling, the other on the floor
+      expect(P('3979').some((f) => f.handL.x < 0 && f.handL.y < 0.1 && f.handR.y < 0.1)).toBe(true) // a hand placed across the other
+      for (const f of P('3784')) expect(f.handL.x).toBeLessThan(f.handR.x) // wrists crossed throughout
+      { const w = P('3985').map((f) => f.handL.x - f.handR.x); expect(Math.min(...w)).toBeLessThan(0.4); expect(Math.max(...w)).toBeGreaterThan(0.7) } // narrow, then wide
+      { const c = P('0258'), mx = c.map((f) => (f.handL.x + f.handR.x) / 2), fz = c.map((f) => f.footL.z); expect(Math.max(...mx) - Math.min(...mx)).toBeGreaterThan(0.4); expect(Math.max(...fz) - Math.min(...fz)).toBeLessThan(0.2) } // hands round, feet put
+      expect(P('1138').some((f) => f.footL.x > 0.35 && f.footL.y > 0.1)).toBe(true) // the knee out to the elbow
+      expect(P('5278').some((f) => Math.abs(f.handL.z - f.handR.z) > 0.2)).toBe(true)
+      expect(P('3922').some((f) => f.handL.x - f.handR.x > 0.75)).toBe(true)
+      { const x = P('0261').map((f) => f.footL.x + f.footR.x); expect(Math.max(...x) - Math.min(...x)).toBeGreaterThan(0.3) } // the hips swing the feet round
+    })
+    it('perches the frog stand and crow on the hands: hips high, knees on the arms, feet off the floor', () => {
+      for (const id of ['3301', '0946']) {
+        const { o, spec } = byId(id), P = poseSamples(spec, 16)
+        expect(o.variant, id).toBe('frog')
+        for (const f of P) { expect(f.pelvis.y, id).toBeGreaterThan(0.5); expect(f.handL.y, id).toBeLessThan(0.1); expect(f.pelvis.y, id).toBeGreaterThan(f.back.y - 0.1) }
+        expect(P.some((f) => f.footL.y > 0.35 && f.footR.y > 0.35), id).toBe(true)
+      }
+    })
+    it('keeps the raised leg straight on the box for the leg-up hamstring stretch, bent for the bent-knee one', () => {
+      for (const f of poseSamples(byId('1910').spec, 16)) expect(f.footL.distanceTo(f.pelvis)).toBeGreaterThan(0.72)
+      for (const f of poseSamples(byId('1912').spec, 16)) expect(f.footL.distanceTo(f.pelvis)).toBeLessThan(0.62)
+      for (const id of ['1910', '1912']) expect(names(byId(id).spec), id).toContain('box')
+    })
+    it('lies face down on a flat bench for the cable supine reverse fly', () => {
+      const { o, spec } = byId('0240')
+      expect(o.variant).toBe('flat'); expect(names(spec)).toContain('bench'); expect(names(spec)).not.toContain('slab')
+      for (const f of poseSamples(spec, 16)) expect(Math.abs(f.back.y - f.pelvis.y)).toBeLessThan(0.08)
+      expect(near(spec, 'pelvis', 'pad', 0.08).every(Boolean)).toBe(true)
+    })
+    it('kneels for the chair-supported knee bend and the lat stretches, the bench one sinking the chest', () => {
+      { const { spec } = byId('10543'), P = poseSamples(spec, 16); expect(names(spec)).toContain('slab'); for (const f of P) { expect(f.pelvis.y).toBeLessThan(0.5); expect(f.handL.y).toBeGreaterThan(0.8) } const y = P.map((f) => f.pelvis.y); expect(Math.max(...y) - Math.min(...y)).toBeGreaterThan(0.04) }
+      { const { o, spec } = byId('4559'), P = poseSamples(spec, 16); expect(o.kind).toBe('kneel_lat'); expect(names(spec)).toContain('bench'); for (const f of P) expect(f.pelvis.y).toBeLessThan(0.55); const b = P.map((f) => f.back.y); expect(Math.max(...b) - Math.min(...b)).toBeGreaterThan(0.12) }
+      for (const f of poseSamples(byId('1346').spec, 8)) expect(f.pelvis.y).toBeLessThan(0.55) // kneeling, leaning to the side as its instructions say
+    })
+    it('frames the small floor stretches close', () => {
+      expect(byId('1424').spec.cam.zoom).toBeGreaterThan(1.1)
+      expect(byId('4299').spec.cam.el).toBeGreaterThan(25) // from above, so the heel drawn to the seat shows
+    })
   })
 })
 

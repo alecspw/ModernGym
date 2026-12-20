@@ -83,6 +83,7 @@ export const NAME_RULES = [
   R(/\bkicks?\b/, 'leg_raise', null, (n, e) => e.category === 'combat'),
   R(/\blying hip flexion/, 'leg_raise'),
   R(/\bleg hip\b|\bhanging (straight |bent )?(legs?|knees?)|\bleg pull in|\bknee (up|in)\b/, 'leg_raise'),
+  R(/\bpush ?ups? to side plank/, 'push_up', { variant: 'rotate' }),
   R(/\bside plank|\bplank\b.*\bside\b|\bside bridge|\bvasisthasana|\bcopenhagen/, 'side_plank'),
   R(/\bplanks?\b|\bhollow|\bab (wheel|roller|rollout)|\broller ?outs?\b|\brollouts?\b|\bbird dog|\bbear hold|\bhover|\bboat\b|\bnavasana|\bdolphin|\bchaturanga|\bdownward|\bupward dog|\bcobra|\b(back|front) lever|\bplanche|\bhuman flag/, 'plank', null, (n) => !/(push ?ups?|pushups?)\b(?! position)/.test(n)),
   R(/\bpunch|\bjab\b|\buppercut|\b(left|right) hook|\bboxing|\bshadow box/, 'woodchop'),
@@ -389,7 +390,19 @@ function pushVariant(n) {
     [/\bwall\b(?! supported)|\bpush with chair/, 'wall'],
     [/\bclap|\bplyo|\bdrop push|\bexplosive|\bjump(ing)? push|\bsuperman push/, 'plyo'],
     [/\bplanche/, 'planche'],
-    [/\bknee (drive|tuck|tap|chest)|\bknee to|\bspider(man)? push|\bgrasshopper|\bkick through|\bleg kick|\bknee\) push|\b\(knee chest\)/, 'knee_drive'],
+    [/\brotat|\btwist push|\bt push|\bpush ups? to t\b/, 'rotate'],
+    [/\bcorkscrew/, 'corkscrew'],
+    [/\bbird dog push/, 'bird_dog'],
+    [/\bpush ups? in child|\bpush ups? to child/, 'child'],
+    [/\bchest tap push/, 'shoulder_tap'],
+    [/\bclock|\baround the (world|clock) push/, 'clock'],
+    [/\bcross arms?|\bcrossed (arms?|hands?)/, 'crossed'],
+    [/\bcross ?body|\bcross ?over push/, 'cross'],
+    [/\bhand by hand|\bin and out push/, 'hand_walk'],
+    [/\bspider ?(man)? push/, 'spider'],
+    [/\bstagger/, 'staggered'],
+    [/\bside push ups? with towel|\bslid(e|ing) push/, 'slide'],
+    [/\bknee (drive|tuck|tap|chest)|\bknee to|\bgrasshopper|\bkick through|\bleg kick|\bknee\) push|\b\(knee chest\)/, 'knee_drive'],
     [/\bisometric|\bhold push|\bchaturanga|\bpush up hold/, 'hold_low'],
     [/\bhands? release|\brelease push|\bpush up w\b/, 'release'],
     [/\bhindu|\bdive ?bomber|\bcobra push/, 'hindu'],
@@ -495,7 +508,7 @@ const FAMILY_V = {
     [/\bhigh knee/, 'high_knees'], [/\bbutt kick/, 'butt_kicks'], [/\bshuffle|\bside shuttle|\blateral speed step/, 'shuffle'], [/\bsprint/, 'sprint'],
     [/\bwalk|\bmarching|\bwalking/, 'walk'],
     [/\bquick feet|\bquick step|\bfast feet|\btrot/, 'quick_feet'], [/\bpranc|\bskips?\b|\bskipping/, 'prance'], [/\bstair|\bstep up run/, 'stair'], [/\bknee bends?/, 'knee_bends'],
-    [/\bladder|\bdot drill|\bagility|\bquick step drill|\b1 2 stick/, 'ladder'], [/\bbackwards? run|\brun backwards?|\bretro run/, 'backward'],
+    [/\bladder|\bdot drill|\bagility|\bquick step drill|\b1 2 stick|\b(t|x|l|cone|123 back|balloon) drill/, 'ladder'], [/\bbackwards? run|\brun backwards?|\bretro run/, 'backward'],
   ],
   cardio_machine: [
     [/\browing|\brower/, 'rower'], [/\belliptical|\bcross trainer|\bwave machine/, 'elliptical'], [/\bstepmill|\bstepper|\bstair/, 'stair'],
@@ -617,7 +630,7 @@ const REAR_V = [
   [/\bface pull/, 'face_pull', /bent over/],
   [/\brear delt (horizontal )?row/, 'rear_row'],
   [/\by[ -]raise|\by elevation/, 'y_raise'],
-  [/\bcable supine reverse fly/, 'incline'], // the catalogue has it face down on a flat bench
+  [/\bcable supine reverse fly/, 'flat'], // the catalogue has it face down on a flat bench
   [/\bincline|\bchest support|\blying (rear|one arm rear)|\bprone|\bsupport head|\bt[ -]raise|\blying on floor/, 'incline', /\bcable|\bsupine/],
 ];
 const FLY_V = [
@@ -660,12 +673,15 @@ function stretchKind(n) {
     [/\bcamel|\bwheel pose|\bbow (yoga )?pose|\bfish pose|\bupward bow|\bustrasana/, 'backbend'], [/\bcorpse|\bsavasana|\bcrocodile|\blegs up the wall/, 'rest'],
     [/\bshoulder stand|\bplow/, 'shoulder_stand'], [/\bhappy baby/, 'happy_baby'], [/\bhero pose|\bvajrasana|\bthunderbolt|\bvirasana/, 'kneel_sit'],
     [/\bwide angle|\bupavista|\bstraddle/, 'wide_fold'],
+    [/\bkneeling lat stretch on (a )?bench|\bbench lat stretch/, 'kneel_lat'],
+    [/\bkneeling bend knee chair/, 'kneel_chair'],
     [/\bside lat|\blat stretch|\bside (bend|bending) stretch|\bstanding (side|lateral) stretch|\bside stretch/, 'side_bend'],
     [/\bstanding .*(rotation|twist)|\bbig turn|\bback rotation/, 'stand_twist'],
     [/\blean back|\bbackbend|\bback bend|\bstanding .*extension stretch/, 'stand_backbend'],
     [/\breach forward|\bupper back stretch|\bmiddle back stretch|\brhomboid/, 'reach_forward'],
     [/\bacross (the )?chest|\bcross ?over shoulder|\bcross body shoulder|\bwrap around|\bposterior (deltoid|shoulder)/, 'cross_arm'],
     [/\boverhead tri|\btriceps? stretch|\bbent arm shoulder|\bbehind (the )?head/, 'overhead_tricep'],
+    [/\bhigh leg bent knee|\bleg up bent knee/, 'leg_up_bent'],
     [/\bleg up hamstring|\bhigh leg|\bleg on (a )?(chair|bench|box|table)|\bfoot on (a )?(chair|bench|box)/, 'leg_up_ham'],
     [/\btoe (up|down) hamstring|\brunners? stretch|\bhalf bend|\bstaggered hamstring|\bheel (on|to) (the )?floor/, 'heel_ham'],
     [/\b(standing|reach down|forward).*\bcrossed (legs?|ankles?)|\bcrossed (legs?|ankles?) .*(forward|reach down|toe touch)/, 'crossed_fold'],
@@ -674,7 +690,7 @@ function stretchKind(n) {
   return null;
 }
 // standing-only kinds: a stretch named sitting, lying or kneeling never keeps these (floorKind picks a floor pose)
-const STANDING_KINDS = new Set(['leg_up_ham', 'heel_ham', 'crossed_fold', 'forward_fold', 'tree', 'triangle']);
+const STANDING_KINDS = new Set(['leg_up_ham', 'leg_up_bent', 'heel_ham', 'crossed_fold', 'forward_fold', 'tree', 'triangle']);
 // The floor pose for a stretch whose name says seated, lying, prone or kneeling: by name, then the body region.
 // null: an arm, shoulder or neck stretch, drawn as the standing one set down on that base (patterns.js settle).
 function floorKind(n, r, pos, k) {
