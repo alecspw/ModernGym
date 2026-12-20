@@ -6646,4 +6646,11 @@ export default {
   "This week is": "Minggu ini adalah",
   "Your weeks take turns, then start again from week 1.": "Minggu-minggumu bergiliran, lalu mulai lagi dari minggu 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Beberapa program berubah dari minggu ke minggu. Pilih 2 minggu atau lebih untuk merencanakan masing-masing.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Semua otot",
+  "Done before": "Pernah dilakukan",
+  "Target muscle": "Otot sasaran",
+  "Your own": "Milik Anda",
+  "Show {0} exercise": "Tampilkan {0} latihan",
+  "Show {0} exercises": "Tampilkan {0} latihan",
 };

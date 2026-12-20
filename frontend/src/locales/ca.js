@@ -6710,4 +6710,11 @@ export default {
   "This week is": "Aquesta setmana és",
   "Your weeks take turns, then start again from week 1.": "Les setmanes van alternant i després tornen a començar per la setmana 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Alguns plans canvien d’una setmana a l’altra. Tria 2 setmanes o més per planificar-ne cadascuna.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Tots els músculs",
+  "Done before": "Fets abans",
+  "Target muscle": "Múscul objectiu",
+  "Your own": "Els teus",
+  "Show {0} exercise": "Mostra {0} exercici",
+  "Show {0} exercises": "Mostra {0} exercicis",
 }

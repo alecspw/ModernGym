@@ -6728,4 +6728,11 @@ export default {
   "This week is": "Den här veckan är",
   "Your weeks take turns, then start again from week 1.": "Dina veckor turas om och börjar sedan om från vecka 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Vissa upplägg ändras från vecka till vecka. Välj 2 veckor eller fler för att planera varje vecka.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Alla muskler",
+  "Done before": "Gjorda förut",
+  "Target muscle": "Målmuskel",
+  "Your own": "Dina egna",
+  "Show {0} exercise": "Visa {0} övning",
+  "Show {0} exercises": "Visa {0} övningar",
 }

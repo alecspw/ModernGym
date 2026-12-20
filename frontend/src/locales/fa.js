@@ -6647,4 +6647,11 @@ export default {
   "This week is": "این هفته",
   "Your weeks take turns, then start again from week 1.": "هفته‌هایت به نوبت می‌آیند و بعد دوباره از هفته 1 شروع می‌شوند.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "بعضی برنامه‌ها هر هفته فرق می‌کنند. 2 هفته یا بیشتر انتخاب کن تا هر کدام را جدا برنامه‌ریزی کنی.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "همه عضلات",
+  "Done before": "قبلاً انجام‌شده",
+  "Target muscle": "عضله هدف",
+  "Your own": "تمرین‌های شما",
+  "Show {0} exercise": "نمایش {0} تمرین",
+  "Show {0} exercises": "نمایش {0} تمرین",
 }

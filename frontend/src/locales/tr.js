@@ -6681,4 +6681,11 @@ export default {
   "This week is": "Bu hafta",
   "Your weeks take turns, then start again from week 1.": "Haftaların sırayla döner, sonra 1. haftadan yeniden başlar.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Bazı planlar haftadan haftaya değişir. Her birini planlamak için 2 veya daha fazla hafta seç.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Tüm kaslar",
+  "Done before": "Daha önce yapılan",
+  "Target muscle": "Hedef kas",
+  "Your own": "Kendi egzersizlerin",
+  "Show {0} exercise": "{0} egzersizi göster",
+  "Show {0} exercises": "{0} egzersizi göster",
 }

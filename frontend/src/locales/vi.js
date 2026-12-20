@@ -6647,4 +6647,11 @@ export default {
   "This week is": "Tuần này là",
   "Your weeks take turns, then start again from week 1.": "Các tuần lần lượt luân phiên, rồi bắt đầu lại từ tuần 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Một số kế hoạch thay đổi theo từng tuần. Chọn 2 tuần trở lên để lên kế hoạch cho từng tuần.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Tất cả nhóm cơ",
+  "Done before": "Đã tập",
+  "Target muscle": "Cơ mục tiêu",
+  "Your own": "Của bạn",
+  "Show {0} exercise": "Hiện {0} bài tập",
+  "Show {0} exercises": "Hiện {0} bài tập",
 };

@@ -6681,4 +6681,11 @@ export default {
   "This week is": "이번 주는",
   "Your weeks take turns, then start again from week 1.": "주가 차례로 돌아가고, 끝나면 1주차부터 다시 시작해요.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "주마다 바뀌는 플랜도 있어요. 2주 이상을 골라 주별로 계획하세요.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "모든 근육",
+  "Done before": "해 본 운동",
+  "Target muscle": "목표 근육",
+  "Your own": "내 운동",
+  "Show {0} exercise": "운동 {0}개 보기",
+  "Show {0} exercises": "운동 {0}개 보기",
 }

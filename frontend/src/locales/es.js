@@ -6681,4 +6681,11 @@ export default {
   "This week is": "Esta semana es",
   "Your weeks take turns, then start again from week 1.": "Tus semanas se van turnando y luego vuelven a empezar por la semana 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Algunos planes cambian de una semana a otra. Elige 2 semanas o más para planificar cada una.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Todos los músculos",
+  "Done before": "Ya hechos",
+  "Target muscle": "Músculo objetivo",
+  "Your own": "Tuyos",
+  "Show {0} exercise": "Ver {0} ejercicio",
+  "Show {0} exercises": "Ver {0} ejercicios",
 }

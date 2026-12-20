@@ -5286,3 +5286,11 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* equipment drawings on the filter chips (#2143) */
 .chip>.eqi{flex:none;margin:-2px 6px -2px -2px;vertical-align:-3px;opacity:.85}
 .chip.on>.eqi{opacity:1}
+/* Exercises → Filters: a count on every chip, and the result count on the button that closes */
+.chip-n{margin-inline-start:6px;font-size:var(--fs-caption);opacity:.55;font-variant-numeric:tabular-nums}
+.chip.on .chip-n{opacity:.75}
+.lib-fsheet .chip>.icn{margin:-2px 5px -2px -2px;font-size:.95em}
+.lib-fmore{color:var(--acc-ink)}
+.lib-fsheet .chip{display:inline-flex;align-items:center}
+.lib-ffoot{position:sticky;bottom:0;display:flex;flex-direction:column;gap:4px;margin:16px -4px 0;padding:12px 4px calc(4px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg-el) 28%)}
+.lib-ffoot>*{width:100%}

@@ -6736,4 +6736,11 @@ export default {
   "This week is": "هذا الأسبوع هو",
   "Your weeks take turns, then start again from week 1.": "تتناوب أسابيعك، ثم تبدأ من جديد من الأسبوع 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "بعض الخطط تتغير من أسبوع لآخر. اختر أسبوعين أو أكثر لتخطط لكل منها.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "كل العضلات",
+  "Done before": "تمرنت عليها سابقًا",
+  "Target muscle": "العضلة المستهدفة",
+  "Your own": "تمارينك",
+  "Show {0} exercise": "عرض {0} تمرين",
+  "Show {0} exercises": {"zero": "عرض {0} تمرين", "one": "عرض {0} تمرين", "two": "عرض {0} تمرين", "few": "عرض {0} تمارين", "many": "عرض {0} تمرينًا", "other": "عرض {0} تمرين"},
 }

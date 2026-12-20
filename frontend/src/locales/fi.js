@@ -6588,4 +6588,11 @@ export default {
   "This week is": "Tämä viikko on",
   "Your weeks take turns, then start again from week 1.": "Viikot vuorottelevat ja alkavat sitten taas viikosta 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Jotkin ohjelmat vaihtuvat viikosta toiseen. Valitse 2 viikkoa tai enemmän suunnitellaksesi kunkin.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Kaikki lihakset",
+  "Done before": "Tehty aiemmin",
+  "Target muscle": "Kohdelihas",
+  "Your own": "Omat",
+  "Show {0} exercise": "Näytä {0} liike",
+  "Show {0} exercises": "Näytä {0} liikettä",
 }

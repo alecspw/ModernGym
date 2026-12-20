@@ -6647,4 +6647,11 @@ export default {
   "This week is": "Tento týden je",
   "Your weeks take turns, then start again from week 1.": "Týdny se střídají a pak začnou znovu od týdne 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Některé plány se týden od týdne mění. Vyber 2 a více týdnů a naplánuj každý zvlášť.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Všechny svaly",
+  "Done before": "Už cvičené",
+  "Target muscle": "Cílový sval",
+  "Your own": "Vlastní",
+  "Show {0} exercise": "Zobrazit {0} cvik",
+  "Show {0} exercises": {"one": "Zobrazit {0} cvik", "few": "Zobrazit {0} cviky", "many": "Zobrazit {0} cviku", "other": "Zobrazit {0} cviků"},
 }

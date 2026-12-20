@@ -6683,4 +6683,11 @@ export default {
   "This week is": "Эта неделя —",
   "Your weeks take turns, then start again from week 1.": "Недели идут по очереди, а затем снова начинаются с недели 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Некоторые планы меняются от недели к неделе. Выбери 2 недели или больше, чтобы спланировать каждую.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Все мышцы",
+  "Done before": "Уже делали",
+  "Target muscle": "Целевая мышца",
+  "Your own": "Свои",
+  "Show {0} exercise": "Показать {0} упражнение",
+  "Show {0} exercises": {"one": "Показать {0} упражнение", "few": "Показать {0} упражнения", "many": "Показать {0} упражнений", "other": "Показать {0} упражнения"},
 }

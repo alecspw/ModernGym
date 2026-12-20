@@ -6613,4 +6613,11 @@ export default {
   "This week is": "今週は",
   "Your weeks take turns, then start again from week 1.": "週が順番に回り、最後まで行くと第1週に戻ります。",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "週ごとに内容が変わるプランもあります。2週以上を選ぶと、週ごとに計画できます。",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "すべての筋肉",
+  "Done before": "実施済み",
+  "Target muscle": "対象の筋肉",
+  "Your own": "自分の種目",
+  "Show {0} exercise": "{0}種目を表示",
+  "Show {0} exercises": "{0}種目を表示",
 }

@@ -6760,4 +6760,11 @@ export default {
   "This week is": "এই সপ্তাহটি হলো",
   "Your weeks take turns, then start again from week 1.": "তোমার সপ্তাহগুলো পালা করে চলে, তারপর আবার সপ্তাহ 1 থেকে শুরু হয়।",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "কিছু পরিকল্পনা এক সপ্তাহ থেকে আরেক সপ্তাহে বদলায়। প্রতিটি পরিকল্পনা করতে 2 বা তার বেশি সপ্তাহ বেছে নাও।",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "সব পেশি",
+  "Done before": "আগে করা",
+  "Target muscle": "লক্ষ্য পেশি",
+  "Your own": "আপনার নিজের",
+  "Show {0} exercise": "{0}টি ব্যায়াম দেখান",
+  "Show {0} exercises": "{0}টি ব্যায়াম দেখান",
 }

@@ -6692,4 +6692,11 @@ export default {
   "This week is": "สัปดาห์นี้คือ",
   "Your weeks take turns, then start again from week 1.": "สัปดาห์ของคุณจะสลับกันไป แล้วเริ่มใหม่ที่สัปดาห์ 1",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "บางแผนเปลี่ยนไปในแต่ละสัปดาห์ เลือก 2 สัปดาห์ขึ้นไปเพื่อวางแผนแต่ละสัปดาห์",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "กล้ามเนื้อทั้งหมด",
+  "Done before": "เคยทำแล้ว",
+  "Target muscle": "กล้ามเนื้อเป้าหมาย",
+  "Your own": "ของคุณเอง",
+  "Show {0} exercise": "แสดง {0} ท่า",
+  "Show {0} exercises": "แสดง {0} ท่า",
 }

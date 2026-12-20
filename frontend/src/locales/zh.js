@@ -6681,4 +6681,11 @@ export default {
   "This week is": "本周是",
   "Your weeks take turns, then start again from week 1.": "各周轮流进行，结束后再从第 1 周开始。",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "有些计划每周不同。选择 2 周或以上，分别安排每一周。",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "所有肌肉",
+  "Done before": "练过的",
+  "Target muscle": "目标肌肉",
+  "Your own": "我的动作",
+  "Show {0} exercise": "显示 {0} 个动作",
+  "Show {0} exercises": "显示 {0} 个动作",
 }

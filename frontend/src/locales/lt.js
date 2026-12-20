@@ -6677,4 +6677,11 @@ export default {
   "This week is": "Ši savaitė yra",
   "Your weeks take turns, then start again from week 1.": "Savaitės keičiasi paeiliui, o tada vėl prasideda nuo 1 savaitės.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Kai kurie planai keičiasi kas savaitę. Pasirink 2 ar daugiau savaičių ir suplanuok kiekvieną.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Visi raumenys",
+  "Done before": "Jau daryti",
+  "Target muscle": "Tikslinis raumuo",
+  "Your own": "Jūsų",
+  "Show {0} exercise": "Rodyti {0} pratimą",
+  "Show {0} exercises": {"one": "Rodyti {0} pratimą", "few": "Rodyti {0} pratimus", "many": "Rodyti {0} pratimo", "other": "Rodyti {0} pratimų"},
 }

@@ -6684,4 +6684,11 @@ export default {
   "This week is": "Ez a hét a",
   "Your weeks take turns, then start again from week 1.": "A hetek váltják egymást, aztán újra az 1. héttől indulnak.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Egyes tervek hétről hétre változnak. Válassz 2 vagy több hetet, és tervezd meg mindegyiket.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Minden izom",
+  "Done before": "Már csinált",
+  "Target muscle": "Célizom",
+  "Your own": "Sajátok",
+  "Show {0} exercise": "{0} gyakorlat mutatása",
+  "Show {0} exercises": "{0} gyakorlat mutatása",
 }

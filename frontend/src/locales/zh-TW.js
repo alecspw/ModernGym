@@ -6674,4 +6674,11 @@ export default {
   "This week is": "本週是",
   "Your weeks take turns, then start again from week 1.": "各週輪流進行，結束後再從第 1 週開始。",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "有些計畫每週不同。選擇 2 週以上，分別安排每一週。",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "所有肌肉",
+  "Done before": "練過的",
+  "Target muscle": "目標肌肉",
+  "Your own": "我的動作",
+  "Show {0} exercise": "顯示 {0} 個動作",
+  "Show {0} exercises": "顯示 {0} 個動作",
 }

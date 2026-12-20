@@ -6621,4 +6621,11 @@ export default {
   "This week is": "Denne uge er",
   "Your weeks take turns, then start again from week 1.": "Dine uger skiftes, og så starter de forfra fra uge 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Nogle planer ændrer sig fra uge til uge. Vælg 2 uger eller flere for at planlægge hver af dem.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Alle muskler",
+  "Done before": "Lavet før",
+  "Target muscle": "Målmuskel",
+  "Your own": "Dine egne",
+  "Show {0} exercise": "Vis {0} øvelse",
+  "Show {0} exercises": "Vis {0} øvelser",
 }

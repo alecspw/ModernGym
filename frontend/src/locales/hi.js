@@ -6681,4 +6681,11 @@ export default {
   "This week is": "यह हफ़्ता है",
   "Your weeks take turns, then start again from week 1.": "तुम्हारे हफ़्ते बारी-बारी चलते हैं, फिर हफ़्ता 1 से दोबारा शुरू होते हैं।",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "कुछ प्लान हर हफ़्ते बदलते हैं। हर हफ़्ते की योजना बनाने के लिए 2 या ज़्यादा हफ़्ते चुनो।",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "सभी मांसपेशियाँ",
+  "Done before": "पहले किए गए",
+  "Target muscle": "लक्षित मांसपेशी",
+  "Your own": "आपके अपने",
+  "Show {0} exercise": "{0} व्यायाम दिखाएँ",
+  "Show {0} exercises": "{0} व्यायाम दिखाएँ",
 }

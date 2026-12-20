@@ -6678,4 +6678,11 @@ export default {
   "This week is": "Цей тиждень —",
   "Your weeks take turns, then start again from week 1.": "Тижні йдуть по черзі, а потім знову починаються з тижня 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Деякі плани змінюються щотижня. Обери 2 тижні або більше, щоб спланувати кожен.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "Усі м’язи",
+  "Done before": "Уже робили",
+  "Target muscle": "Цільовий м’яз",
+  "Your own": "Власні",
+  "Show {0} exercise": "Показати {0} вправу",
+  "Show {0} exercises": {"one": "Показати {0} вправу", "few": "Показати {0} вправи", "many": "Показати {0} вправ", "other": "Показати {0} вправи"},
 }

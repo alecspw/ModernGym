@@ -6588,4 +6588,11 @@ export default {
   "This week is": "השבוע הזה הוא",
   "Your weeks take turns, then start again from week 1.": "השבועות מתחלפים ואז מתחילים שוב משבוע 1.",
   "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "יש תוכניות שמשתנות משבוע לשבוע. בחר 2 שבועות או יותר כדי לתכנן כל אחד.",
+  // --- Exercises: filters by muscle and quick picks ---
+  "All muscles": "כל השרירים",
+  "Done before": "בוצעו בעבר",
+  "Target muscle": "שריר מטרה",
+  "Your own": "שלך",
+  "Show {0} exercise": "הצג {0} תרגיל",
+  "Show {0} exercises": {"one": "הצג {0} תרגיל", "two": "הצג {0} תרגילים", "other": "הצג {0} תרגילים"},
 }

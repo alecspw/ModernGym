@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import Library from './Library.jsx'
+import Library, { resetLibraryFilters } from './Library.jsx'
 import { EXDB } from '../lib/exercises.ts'
 import { ownCasedNameLang, EXERCISE_NAME_LANGS, _setLangState } from '../lib/i18n-core.ts'
 
@@ -41,6 +41,7 @@ beforeEach(() => {
   mocks.user = null; mocks.sync = null
   mocks.S = { unit: 'kg', lang: 'en', routines: [], workouts: [], customEx: [], exWeights: {}, equipProfiles: [], activeEquipId: null, equipFilterOn: false }
   document.body.innerHTML = ''
+  resetLibraryFilters()
 })
 afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) }) })
 
@@ -262,7 +263,7 @@ describe('Library filters, several picks', () => {
     const sh = document.createElement('div'); document.body.appendChild(sh)
     const root = createRoot(sh); mounted.push(root)
     act(() => root.render(sheet.render(() => {})))
-    const chip = text => [...sh.querySelectorAll('.chip')].find(b => b.textContent.trim() === text)
+    const chip = text => [...sh.querySelectorAll('.chip')].find(b => (b.textContent.replace(b.querySelector('.chip-n')?.textContent || '', '')).trim() === text)
     act(() => { chip('Dumbbell').click() })
     act(() => { chip('Cable').click() })
     expect(chip('Dumbbell').getAttribute('aria-pressed')).toBe('true')
