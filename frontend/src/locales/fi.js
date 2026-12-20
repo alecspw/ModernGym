@@ -6580,4 +6580,8 @@ export default {
   "At a time": "Tiettyyn aikaan",
   "{0} min, the average of your recent workouts of this routine.": "{0} min, tämän rutiinin viimeisimpien treeniesi keskiarvo.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Kesto seuraa treenejäsi, kun olet tehnyt tämän rutiinin.",
+  "Weeks in the schedule": "Viikkoja ohjelmassa",
+  "This week is": "Tämä viikko on",
+  "Your weeks take turns, then start again from week 1.": "Viikot vuorottelevat ja alkavat sitten taas viikosta 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Jotkin ohjelmat vaihtuvat viikosta toiseen. Valitse 2 viikkoa tai enemmän suunnitellaksesi kunkin.",
 }

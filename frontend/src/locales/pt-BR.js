@@ -4831,6 +4831,8 @@ export const PT_BR_OVERRIDES = {
   "At a time": "Em um horário",
   "{0} min, the average of your recent workouts of this routine.": "{0} min, a média dos seus treinos recentes desta rotina.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Vai acompanhar seus treinos quando você tiver feito esta rotina.",
+  "Your weeks take turns, then start again from week 1.": "Suas semanas se alternam e depois recomeçam na semana 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Alguns planos mudam de uma semana para outra. Escolha 2 semanas ou mais para planejar cada uma.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

@@ -6670,4 +6670,8 @@ export default {
   "At a time": "У певний час",
   "{0} min, the average of your recent workouts of this routine.": "{0} хв, середнє твоїх останніх тренувань за цією програмою.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} хв. Тривалість підлаштується під тренування, коли ти виконаєш цю програму.",
+  "Weeks in the schedule": "Тижнів у розкладі",
+  "This week is": "Цей тиждень —",
+  "Your weeks take turns, then start again from week 1.": "Тижні йдуть по черзі, а потім знову починаються з тижня 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Деякі плани змінюються щотижня. Обери 2 тижні або більше, щоб спланувати кожен.",
 }

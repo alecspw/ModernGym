@@ -6683,4 +6683,8 @@ export default {
   "At a time": "A un orario",
   "{0} min, the average of your recent workouts of this routine.": "{0} min, la media dei tuoi ultimi allenamenti di questa routine.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Seguirà i tuoi allenamenti quando avrai fatto questa routine.",
+  "Weeks in the schedule": "Settimane del programma",
+  "This week is": "Questa settimana è la",
+  "Your weeks take turns, then start again from week 1.": "Le settimane si alternano e poi ricominciano dalla settimana 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Alcuni piani cambiano da una settimana all’altra. Scegli 2 o più settimane per pianificarle una per una.",
 }

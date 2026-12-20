@@ -3,6 +3,7 @@
 import { todayISO, isoOf } from '../format.ts'
 import { queueNext, pinState, queueLiveOn, loopIds } from '../queue.ts'
 import { dayPick, dayPickList } from '../day-pick.ts'
+import { weekFor } from '../week-cycle.js'
 import type { ISODate, Routine, State, Weekday } from '../../types/model.ts'
 import type { NextTrainingDay } from '../../types/history.ts'
 
@@ -44,7 +45,8 @@ export function effectiveRoutineIds(S: State, iso: ISODate, today: ISODate = tod
   // A routine in the loop this app runs has no weekday of its own, whichever segment is running
   // (#1913): its old fixed-week days would otherwise come back beside the rotation.
   const loop = loopIds(S)
-  const weekday = ([] as string[]).concat(S.week![wd as Weekday] || []).filter(id => S.routines.some(r => r.id === id) && !loop.has(id))
+  // A multi-week schedule (lib/week-cycle.js) gives the date's own week of the cycle; week 1 is S.week.
+  const weekday = ([] as string[]).concat((weekFor(S, iso) as State['week'])?.[wd as Weekday] || []).filter(id => S.routines.some(r => r.id === id) && !loop.has(id))
   const q = pin === 'open' ? ov : queueNext(S, iso, today)
   // The planner's weekday pointers stay hidden on the queue's day even when it has no session for
   // it (every remaining one pinned to another day): those sessions have their days.

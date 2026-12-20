@@ -6613,4 +6613,8 @@ export default {
   "At a time": "På et tidspunkt",
   "{0} min, the average of your recent workouts of this routine.": "{0} min, gennemsnittet af dine seneste træninger med denne rutine.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Den følger dine træninger, når du har lavet denne rutine.",
+  "Weeks in the schedule": "Uger i skemaet",
+  "This week is": "Denne uge er",
+  "Your weeks take turns, then start again from week 1.": "Dine uger skiftes, og så starter de forfra fra uge 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Nogle planer ændrer sig fra uge til uge. Vælg 2 uger eller flere for at planlægge hver af dem.",
 }

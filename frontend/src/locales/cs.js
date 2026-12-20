@@ -6639,4 +6639,8 @@ export default {
   "At a time": "V určitý čas",
   "{0} min, the average of your recent workouts of this routine.": "{0} min, průměr tvých posledních tréninků této rutiny.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Bude se řídit tvými tréninky, jakmile tuto rutinu odcvičíš.",
+  "Weeks in the schedule": "Týdnů v rozvrhu",
+  "This week is": "Tento týden je",
+  "Your weeks take turns, then start again from week 1.": "Týdny se střídají a pak začnou znovu od týdne 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Některé plány se týden od týdne mění. Vyber 2 a více týdnů a naplánuj každý zvlášť.",
 }

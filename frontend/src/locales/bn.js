@@ -6752,4 +6752,8 @@ export default {
   "At a time": "নির্দিষ্ট সময়ে",
   "{0} min, the average of your recent workouts of this routine.": "{0} মিনিট, এই রুটিনের আপনার সাম্প্রতিক ওয়ার্কআউটের গড়।",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} মিনিট। এই রুটিন করার পরে এটি আপনার ওয়ার্কআউট অনুসরণ করবে।",
+  "Weeks in the schedule": "সূচিতে সপ্তাহ",
+  "This week is": "এই সপ্তাহটি হলো",
+  "Your weeks take turns, then start again from week 1.": "তোমার সপ্তাহগুলো পালা করে চলে, তারপর আবার সপ্তাহ 1 থেকে শুরু হয়।",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "কিছু পরিকল্পনা এক সপ্তাহ থেকে আরেক সপ্তাহে বদলায়। প্রতিটি পরিকল্পনা করতে 2 বা তার বেশি সপ্তাহ বেছে নাও।",
 }

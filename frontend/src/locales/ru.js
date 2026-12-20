@@ -6675,4 +6675,8 @@ export default {
   "At a time": "В определённое время",
   "{0} min, the average of your recent workouts of this routine.": "{0} мин, среднее твоих последних тренировок по этой программе.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} мин. Длительность подстроится под тренировки, когда ты выполнишь эту программу.",
+  "Weeks in the schedule": "Недель в расписании",
+  "This week is": "Эта неделя —",
+  "Your weeks take turns, then start again from week 1.": "Недели идут по очереди, а затем снова начинаются с недели 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Некоторые планы меняются от недели к неделе. Выбери 2 недели или больше, чтобы спланировать каждую.",
 }

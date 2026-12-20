@@ -6669,4 +6669,8 @@ export default {
   "At a time": "Tam tikru laiku",
   "{0} min, the average of your recent workouts of this routine.": "{0} min., tavo paskutinių šios rutinos treniruočių vidurkis.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Trukmė seks tavo treniruotes, kai atliksi šią rutiną.",
+  "Weeks in the schedule": "Savaitės tvarkaraštyje",
+  "This week is": "Ši savaitė yra",
+  "Your weeks take turns, then start again from week 1.": "Savaitės keičiasi paeiliui, o tada vėl prasideda nuo 1 savaitės.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Kai kurie planai keičiasi kas savaitę. Pasirink 2 ar daugiau savaičių ir suplanuok kiekvieną.",
 }

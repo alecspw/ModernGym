@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
+import { cycleLength, cycleWeekIndex, weekdayIdsAt, setCycleLength, setCycleWeekNow } from '../lib/week-cycle.js'
 import { DAYN, DAYS, weekOrder, weekStartOf, uid, exCount, routineCount, todayISO, fmtDate } from '../lib/format.ts'
 import { t } from '../lib/i18n.js'
 import { nameIn, said } from '../lib/a11y-name.js'
@@ -297,12 +298,17 @@ function Schedule({ S, update, nav, mode }) {
   const ws = weekStartOf(S)
   const todayDow = new Date().getDay()
   const routineOf = id => S.routines.find(x => x.id === id)
-  const dayRoutines = d => [].concat(S.week[d] || []).map(routineOf).filter(Boolean)
+  // A multi-week schedule (#2161, lib/week-cycle.js): the week on screen, 0 = week 1 (S.week).
+  const cycleN = cycleLength(S)
+  const nowWeek = cycleWeekIndex(S, todayISO())
+  const [shownWeek, setShownWeek] = useState(nowWeek)
+  const wk = mode === 'week' && shownWeek < cycleN ? shownWeek : 0
+  const dayRoutines = d => weekdayIdsAt(S, wk, d).map(routineOf).filter(Boolean)
   // One weekday: what is on it at a glance, and a tap to change it (dayAssignSheet picks one
   // routine, several for a combined day, or a rest day).
   const dayRow = (d, rs = dayRoutines(d)) => {
-    return <div key={d} className="item plan-day" data-day={d} aria-label={t(DAYN[d])} {...tappable(() => dayAssignSheet(d))}>
-      <span className={'plan-day-n' + (d === todayDow ? ' today' : '')} aria-hidden="true">{t(DAYS[d])}</span>
+    return <div key={d} className="item plan-day" data-day={d} aria-label={t(DAYN[d])} {...tappable(() => (wk ? dayAssignSheet(d, wk) : dayAssignSheet(d)))}>
+      <span className={'plan-day-n' + (d === todayDow && wk === nowWeek ? ' today' : '')} aria-hidden="true">{t(DAYS[d])}</span>
       <span className={'lrow-i' + (rs.length ? '' : ' rest')}><Icon name={rs.length ? glyphOf(rs[0].emoji) : 'moon'} /></span>
       <div className="grow">
         <div className="tt">{rs.length ? deriveSessionName(rs.map(r => r.name)) : t('Rest day')}</div>
@@ -354,7 +360,23 @@ function Schedule({ S, update, nav, mode }) {
     </div>}
 
     {mode === 'week' ? <>
-      <h4 className="sec">{t('This week')}</h4>
+      <Section className="plan-cycle" footer={cycleN > 1
+        ? t('Your weeks take turns, then start again from week 1.')
+        : t('Some plans change from one week to the next. Pick 2 weeks or more to plan each one.')}>
+        <Row icon="calendar" iconTint="var(--blue)" title={t('Weeks in the schedule')}>
+          <Segmented className="seg-inline" value={String(cycleN)}
+            onChange={v => { update(s => { setCycleLength(s, Number(v), todayISO()) }); if (shownWeek >= Number(v)) setShownWeek(0) }}
+            options={[1, 2, 3, 4, 5].map(n => ({ value: String(n), label: String(n) }))} />
+        </Row>
+        {cycleN > 1 && <Row icon="flag" iconTint="var(--green)" title={t('This week is')}>
+          <Segmented className="seg-inline" value={String(nowWeek)}
+            onChange={v => update(s => { setCycleWeekNow(s, todayISO(), Number(v)) })}
+            options={Array.from({ length: cycleN }, (_, i) => ({ value: String(i), label: t('Week {0}', i + 1) }))} />
+        </Row>}
+      </Section>
+      {cycleN > 1 && <Segmented className="plan-cycle-weeks" value={String(wk)} onChange={v => setShownWeek(Number(v))}
+        options={Array.from({ length: cycleN }, (_, i) => ({ value: String(i), label: t('Week {0}', i + 1) }))} />}
+      <h4 className="sec">{cycleN > 1 ? (wk === nowWeek ? t('Week {0}', wk + 1) + ' · ' + t('This week') : t('Week {0}', wk + 1)) : t('This week')}</h4>
       <div className="list plan-week" data-tour="plan-week">{weekOrder(ws).map(d => dayRow(d))}</div>
       <p className="sect-f">{t('Want two routines on one day? Tap the day and pick both.')}</p>
     </> : <div className="rotation">

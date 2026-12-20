@@ -6638,4 +6638,8 @@ export default {
   "At a time": "Pada jam tertentu",
   "{0} min, the average of your recent workouts of this routine.": "{0} mnt, rata-rata latihan terbarumu untuk rutinitas ini.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} mnt. Akan mengikuti latihanmu setelah kamu melakukan rutinitas ini.",
+  "Weeks in the schedule": "Minggu dalam jadwal",
+  "This week is": "Minggu ini adalah",
+  "Your weeks take turns, then start again from week 1.": "Minggu-minggumu bergiliran, lalu mulai lagi dari minggu 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Beberapa program berubah dari minggu ke minggu. Pilih 2 minggu atau lebih untuk merencanakan masing-masing.",
 };

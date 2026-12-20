@@ -6702,4 +6702,8 @@ export default {
   "At a time": "A una hora",
   "{0} min, the average of your recent workouts of this routine.": "{0} min, la mitjana dels teus últims entrenaments d’aquesta rutina.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Seguirà els teus entrenaments quan hagis fet aquesta rutina.",
+  "Weeks in the schedule": "Setmanes de la planificació",
+  "This week is": "Aquesta setmana és",
+  "Your weeks take turns, then start again from week 1.": "Les setmanes van alternant i després tornen a començar per la setmana 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Alguns plans canvien d’una setmana a l’altra. Tria 2 setmanes o més per planificar-ne cadascuna.",
 }

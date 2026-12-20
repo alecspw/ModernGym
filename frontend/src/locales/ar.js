@@ -6728,4 +6728,8 @@ export default {
   "At a time": "في وقت محدد",
   "{0} min, the average of your recent workouts of this routine.": "{0} دقيقة، متوسط تمارينك الأخيرة لهذا الروتين.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} دقيقة. ستتبع تمارينك بعد أن تؤدي هذا الروتين.",
+  "Weeks in the schedule": "أسابيع الجدول",
+  "This week is": "هذا الأسبوع هو",
+  "Your weeks take turns, then start again from week 1.": "تتناوب أسابيعك، ثم تبدأ من جديد من الأسبوع 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "بعض الخطط تتغير من أسبوع لآخر. اختر أسبوعين أو أكثر لتخطط لكل منها.",
 }

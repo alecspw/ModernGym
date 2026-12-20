@@ -1,4 +1,5 @@
 import { useCircuit } from './store/useCircuit.js'
+import { cycleLength, weekdayIdsAt, setWeekdayAt } from './lib/week-cycle.js'
 import { CircuitResults } from './components/CircuitCard.jsx'
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from './store/useStore.js'
@@ -2069,15 +2070,15 @@ export const dayNoteSheet = iso => ui().openSheet(close => <DayNote iso={iso} cl
 // take them off (two or more make a combined day, docs/dev/COMBINE_ROUTINES.md), in the order
 // tapped, which is the order the session runs them; "Rest day" clears it. The sheet stays open
 // for a second pick, so "Done" closes it. The weekday never stores [] (the key goes instead).
-export function DayAssign({ day, close }) {
+export function DayAssign({ day, week = 0, close }) {
   const st = useStore(s => s.S)
-  const cur = [].concat(st.week[day] || [])
+  // `week`: which week of a multi-week schedule (lib/week-cycle.js); 0 is week 1, S.week.
+  const cur = weekdayIdsAt(st, week, day)
   const toggle = id => update(s => {
-    const ids = [].concat(s.week[day] || [])
-    const next = ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id]
-    if (next.length) s.week[day] = next; else delete s.week[day]
+    const ids = weekdayIdsAt(s, week, day)
+    setWeekdayAt(s, week, day, ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id])
   })
-  const rest = () => { update(s => { delete s.week[day] }); close() }
+  const rest = () => { update(s => { setWeekdayAt(s, week, day, []) }); close() }
   const [loose, ...folders] = groupRoutines(st.routines)
   const dayRow = r => {
     const on = cur.includes(r.id)
@@ -2088,7 +2089,7 @@ export function DayAssign({ day, close }) {
     </div>
   }
   return <>
-    <h3 style={{ marginBottom: 2 }}>{t(DAYN[day])}</h3>
+    <h3 style={{ marginBottom: 2 }}>{cycleLength(st) > 1 ? t(DAYN[day]) + ' · ' + t('Week {0}', week + 1) : t(DAYN[day])}</h3>
     <div className="muted small" style={{ marginBottom: 10 }}>{t('Pick one routine, or more to train them together.')}</div>
     <div className="list menu-list">
       <div className="item menu-item" {...tappable(rest)}><span className="lrow-i" style={{ background: 'var(--surface-3)' }}><Icon name="moon" /></span><div className="grow"><div className="tt">{t('Rest day')}</div></div><span className={'menu-on' + (!cur.length ? ' is-on' : '')}><Icon name="check" /></span></div>
@@ -2113,7 +2114,7 @@ export function DayAssign({ day, close }) {
     <Button variant="primary" onClick={close}>{t('Done')}</Button>
   </>
 }
-export const dayAssignSheet = day => ui().openSheet(close => <DayAssign day={day} close={close} />)
+export const dayAssignSheet = (day, week = 0) => ui().openSheet(close => <DayAssign day={day} week={week} close={close} />)
 
 /* ============================ workout detail ============================ */
 // Correcting when a saved session happened: typed in from another app, or logged on the wrong

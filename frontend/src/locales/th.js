@@ -6684,4 +6684,8 @@ export default {
   "At a time": "ตามเวลา",
   "{0} min, the average of your recent workouts of this routine.": "{0} นาที ค่าเฉลี่ยของการออกกำลังกายล่าสุดในรูทีนนี้",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} นาที จะเป็นไปตามการออกกำลังกายของคุณเมื่อคุณทำรูทีนนี้แล้ว",
+  "Weeks in the schedule": "จำนวนสัปดาห์ในตาราง",
+  "This week is": "สัปดาห์นี้คือ",
+  "Your weeks take turns, then start again from week 1.": "สัปดาห์ของคุณจะสลับกันไป แล้วเริ่มใหม่ที่สัปดาห์ 1",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "บางแผนเปลี่ยนไปในแต่ละสัปดาห์ เลือก 2 สัปดาห์ขึ้นไปเพื่อวางแผนแต่ละสัปดาห์",
 }

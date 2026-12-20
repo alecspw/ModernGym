@@ -9,6 +9,7 @@
 import { isoOf } from './format.ts'
 import { sequenceOf } from './rotation.js'
 import { loopIds } from './queue.ts'
+import { cycleLength, cycleWeekIndex, weekdayIdsAt } from './week-cycle.js'
 
 const BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
 export const DEFAULT_MINUTES = 60
@@ -52,7 +53,7 @@ export function averageMinutes(workouts, routineId, n = 5) {
  * When a routine comes round: `{ start, rrule }` with `start` the next ISO date it is planned on
  * from `today` (looking `horizon` days ahead through `dayRoutines(iso)`, the day plan) and
  * `rrule` the repeat, or null for a routine on no weekday and in no loop (one event on `today`).
- * Fixed weekdays come from `S.week`; a routine in the loop repeats every loop length.
+ * Fixed weekdays come from `S.week` (or each week of a multi-week cycle, every N weeks); a routine in the loop repeats every loop length.
  * A routine that is twice in the loop gives one entry per place.
  */
 export function routineSchedule(S, routineId, today, dayRoutines, horizon = 60) {
@@ -74,6 +75,18 @@ export function routineSchedule(S, routineId, today, dayRoutines, horizon = 60) 
       start: addDays(first, (p - places[0] + len) % len),
       rrule: `FREQ=DAILY;INTERVAL=${len}`,
     }))
+  }
+  // A multi-week schedule (lib/week-cycle.js): one weekly event every N weeks per weekday of
+  // each week of the cycle that holds it, from the next date that is that week's.
+  const n = cycleLength(S)
+  if (n > 1) {
+    const out = []
+    for (let i = 0; i < 7 * n; i++) {
+      const iso = addDays(today, i)
+      const wd = new Date(iso + 'T12:00:00').getDay()
+      if (weekdayIdsAt(S, cycleWeekIndex(S, iso), wd).includes(routineId)) out.push({ start: iso, rrule: `FREQ=WEEKLY;INTERVAL=${n};BYDAY=${BYDAY[wd]}` })
+    }
+    return out.length ? out : [{ start: today, rrule: null }]
   }
   const days = BYDAY.map((_, wd) => wd).filter(wd => [].concat(S?.week?.[wd] || []).includes(routineId))
   if (!days.length) return [{ start: today, rrule: null }]

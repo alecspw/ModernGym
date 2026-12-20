@@ -6605,4 +6605,8 @@ export default {
   "At a time": "時刻を指定",
   "{0} min, the average of your recent workouts of this routine.": "{0}分、このルーティンの最近のワークアウトの平均です。",
   "{0} min. It will follow your workouts once you have done this routine.": "{0}分。このルーティンを行うと、ワークアウトに合わせて変わります。",
+  "Weeks in the schedule": "スケジュールの週数",
+  "This week is": "今週は",
+  "Your weeks take turns, then start again from week 1.": "週が順番に回り、最後まで行くと第1週に戻ります。",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "週ごとに内容が変わるプランもあります。2週以上を選ぶと、週ごとに計画できます。",
 }

@@ -6639,4 +6639,8 @@ export default {
   "At a time": "در ساعتی مشخص",
   "{0} min, the average of your recent workouts of this routine.": "{0} دقیقه، میانگین تمرین‌های اخیرت با این روتین.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} دقیقه. وقتی این روتین را انجام دادی، از تمرین‌هایت پیروی می‌کند.",
+  "Weeks in the schedule": "هفته‌های برنامه",
+  "This week is": "این هفته",
+  "Your weeks take turns, then start again from week 1.": "هفته‌هایت به نوبت می‌آیند و بعد دوباره از هفته 1 شروع می‌شوند.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "بعضی برنامه‌ها هر هفته فرق می‌کنند. 2 هفته یا بیشتر انتخاب کن تا هر کدام را جدا برنامه‌ریزی کنی.",
 }

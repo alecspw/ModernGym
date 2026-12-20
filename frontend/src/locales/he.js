@@ -6580,4 +6580,8 @@ export default {
   "At a time": "בשעה מסוימת",
   "{0} min, the average of your recent workouts of this routine.": "{0} דק׳, הממוצע של האימונים האחרונים שלך בשגרה זו.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} דק׳. זה יתאים את עצמו לאימונים שלך אחרי שתבצע את השגרה הזו.",
+  "Weeks in the schedule": "שבועות בלוח",
+  "This week is": "השבוע הזה הוא",
+  "Your weeks take turns, then start again from week 1.": "השבועות מתחלפים ואז מתחילים שוב משבוע 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "יש תוכניות שמשתנות משבוע לשבוע. בחר 2 שבועות או יותר כדי לתכנן כל אחד.",
 }

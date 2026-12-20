@@ -6720,4 +6720,8 @@ export default {
   "At a time": "Vid en tid",
   "{0} min, the average of your recent workouts of this routine.": "{0} min, snittet av dina senaste pass med den här rutinen.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} min. Den följer dina pass när du har kört den här rutinen.",
+  "Weeks in the schedule": "Veckor i schemat",
+  "This week is": "Den här veckan är",
+  "Your weeks take turns, then start again from week 1.": "Dina veckor turas om och börjar sedan om från vecka 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Vissa upplägg ändras från vecka till vecka. Välj 2 veckor eller fler för att planera varje vecka.",
 }

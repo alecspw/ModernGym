@@ -6673,4 +6673,8 @@ export default {
   "At a time": "किसी समय पर",
   "{0} min, the average of your recent workouts of this routine.": "{0} मिनट, इस रूटीन के आपके हाल के वर्कआउट का औसत।",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} मिनट। यह रूटीन करने के बाद यह आपके वर्कआउट के अनुसार होगा।",
+  "Weeks in the schedule": "शेड्यूल में हफ़्ते",
+  "This week is": "यह हफ़्ता है",
+  "Your weeks take turns, then start again from week 1.": "तुम्हारे हफ़्ते बारी-बारी चलते हैं, फिर हफ़्ता 1 से दोबारा शुरू होते हैं।",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "कुछ प्लान हर हफ़्ते बदलते हैं। हर हफ़्ते की योजना बनाने के लिए 2 या ज़्यादा हफ़्ते चुनो।",
 }

@@ -6676,4 +6676,8 @@ export default {
   "At a time": "Adott időpontban",
   "{0} min, the average of your recent workouts of this routine.": "{0} perc, ennek a rutinnak a legutóbbi edzéseid átlaga.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} perc. Az edzéseidet követi majd, ha már elvégezted ezt a rutint.",
+  "Weeks in the schedule": "Hetek a beosztásban",
+  "This week is": "Ez a hét a",
+  "Your weeks take turns, then start again from week 1.": "A hetek váltják egymást, aztán újra az 1. héttől indulnak.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Egyes tervek hétről hétre változnak. Válassz 2 vagy több hetet, és tervezd meg mindegyiket.",
 }

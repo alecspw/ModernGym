@@ -6666,4 +6666,8 @@ export default {
   "At a time": "指定時間",
   "{0} min, the average of your recent workouts of this routine.": "{0} 分鐘，這是你最近幾次此課表訓練的平均時長。",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} 分鐘。完成這個課表後會依你的訓練時長調整。",
+  "Weeks in the schedule": "課表週數",
+  "This week is": "本週是",
+  "Your weeks take turns, then start again from week 1.": "各週輪流進行，結束後再從第 1 週開始。",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "有些計畫每週不同。選擇 2 週以上，分別安排每一週。",
 }

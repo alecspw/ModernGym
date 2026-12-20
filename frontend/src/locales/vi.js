@@ -6639,4 +6639,8 @@ export default {
   "At a time": "Vào một giờ",
   "{0} min, the average of your recent workouts of this routine.": "{0} phút, trung bình các buổi tập gần đây của bài này.",
   "{0} min. It will follow your workouts once you have done this routine.": "{0} phút. Sẽ theo các buổi tập của bạn khi bạn đã tập bài này.",
+  "Weeks in the schedule": "Số tuần trong lịch",
+  "This week is": "Tuần này là",
+  "Your weeks take turns, then start again from week 1.": "Các tuần lần lượt luân phiên, rồi bắt đầu lại từ tuần 1.",
+  "Some plans change from one week to the next. Pick 2 weeks or more to plan each one.": "Một số kế hoạch thay đổi theo từng tuần. Chọn 2 tuần trở lên để lên kế hoạch cho từng tuần.",
 };
