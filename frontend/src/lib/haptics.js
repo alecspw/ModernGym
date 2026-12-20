@@ -50,3 +50,23 @@ export function haptic(kind = 'light') {
   }
   try { navigator.vibrate && navigator.vibrate(WEB[kind] ?? WEB.light) } catch { /* no buzzer */ }
 }
+
+// A record or a medal: felt in a pocket. Not a motion, so Reduce Motion does not mute it; the
+// app's own haptics switch still does. The success tap, then two firm pulses on the phones.
+export function celebrate() {
+  if (!on) return
+  lastAt = now()
+  if (nativeFn) return void nativeFn('celebrate')
+  if (MOBILE) {
+    plugin ||= import('@capacitor/haptics').catch(() => null)
+    plugin.then(m => {
+      if (!m) return
+      const { Haptics, ImpactStyle, NotificationType } = m
+      Haptics.notification({ type: NotificationType.Success }).catch(() => {})
+      setTimeout(() => Haptics.impact({ style: ImpactStyle.Heavy }).catch(() => {}), 180)
+      setTimeout(() => Haptics.impact({ style: ImpactStyle.Heavy }).catch(() => {}), 330)
+    }).catch(() => {})
+    return
+  }
+  try { navigator.vibrate && navigator.vibrate(WEB.success) } catch { /* no buzzer */ }
+}

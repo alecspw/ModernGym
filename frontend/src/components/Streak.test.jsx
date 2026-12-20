@@ -122,7 +122,7 @@ describe('Home party', () => {
     expect(party.getAttribute('role')).toBeNull()
     expect(party.querySelector('.medal-silver')).toBeTruthy()
     expect(party.querySelectorAll('.burst i')).toHaveLength(12)
-    expect(buzz).toHaveBeenCalledTimes(1); expect(buzz).toHaveBeenCalledWith('success'); _setNative(null)
+    expect(buzz).toHaveBeenCalledTimes(1); expect(buzz).toHaveBeenCalledWith('celebrate'); _setNative(null)
     expect(useStore.getState().S.streakSeen).toEqual({ badge: 12, wk: '2026-10-26' })
     act(() => party.click())
     expect(el.querySelector('.streak-party')).toBeNull()
